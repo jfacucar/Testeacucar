@@ -103,6 +103,7 @@ body{padding-bottom:86px}
 .v3.ok{background:#e6f6ec;color:#0d3f22;border:1.5px solid #b9e3c8}
 .v3.warn{background:#ffd84d;color:#3d2a00;border:1.5px solid #f0c227}
 .v3.bad{background:#e8402c;color:#fff;border:1.5px solid #c92d1b}
+.v3.nada{background:light-dark(#eef3f6,#16342c);color:var(--mut);border:1.5px solid var(--line)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
 .card{background:light-dark(#fff,#13302a);border-radius:19px;padding:12px 11px 13px;position:relative;overflow:hidden;
  min-height:134px;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(16,40,56,.05),0 6px 18px rgba(16,40,56,.07)}
@@ -385,13 +386,15 @@ function condicoes(){
  if(av==="2")push(2,"Aviso oficial do INMET ativo no seu ponto: adie a pulverização e o voo. O alerta pesa mais que qualquer previsão.");
  else if(av==="1")push(1,"Aviso do INMET de perigo potencial no seu ponto: o tempo pode virar. Trabalhe com janela curta e olho no céu.");
  if(!CL){cond={T:NaN,RH:NaN,W:NaN,dt:NaN,g};
-  $("v-cond").className="v3 ok";
-  $("v-cond").innerHTML='<div><h1>Sem leitura ainda</h1><p>Toque em ler o clima daqui.</p></div>';
+  $("v-cond").className="v3 nada";
+  $("v-cond").innerHTML='<div><h1>Sem leitura ainda</h1><p>Toque em ler o clima daqui. Sem leitura o app não tem o que dizer.</p></div>';
   $("cards").innerHTML="";$("n-cond").innerHTML="";return}
  const T=CL.T,RH=CL.RH,W=CL.W,G=CL.G,dt=CL.dt,hora=CL.momento;
  cond={T,RH,W,dt,g};
  if(dt>12)push(2,"Delta T acima de 12: a gota evapora antes de depositar. Pare a aplicação.");
- else if(dt>10)push(1,"Delta T entre 10 e 12: só com gota muito grossa, de 353 µm para cima.");
+ else if(dt>10)push(isFinite(g)&&g>=353?1:2,isFinite(g)&&g>=353
+  ?"Delta T entre 10 e 12, aceitável só porque a gota está em 353 µm ou mais. Baixe a altura e encurte a passada."
+  :`Delta T entre 10 e 12 exige gota de 353 µm para cima, e a sua está em ${isFinite(g)?fm(g,0)+" µm":"tamanho não informado"}. Com essa gota, não aplique.`);
  else if(dt>8)push(1,"Delta T entre 8 e 10: faixa de cautela, aumente a gota e baixe a altura.");
  else if(dt<2)push(1,"Delta T abaixo de 2: ar quase saturado, típico de inversão térmica. A nuvem de gotas fica suspensa e caminha longe.");
  if(RH<50)push(1,"Umidade abaixo de 50%: evaporação alta, perda de gota fina. Confira o Delta T, que é o critério que manda.");
@@ -401,7 +404,9 @@ function condicoes(){
  if(isFinite(W)){
   if(W>=d.wind)push(2,`Vento de ${fm(W)} km/h chega ao limite de voo do ${d.n}, que é ${fm(d.wind)} km/h. A própria DJI proíbe voar daí para cima.`);
   else if(W>15)push(2,"Vento acima de 15 km/h: deriva alta, não aplique. Se a bula pedir menos, vale a bula.");
-  else if(W>10)push(1,"Vento entre 10 e 15 km/h: só com gota grossa e a favor de área não sensível. A DJI recomenda aplicar abaixo de 10,8 km/h quando o produto tem risco de deriva.");
+  else if(W>10.8&&(tipo==="hs"||tipo==="hc"||tipo==="fi"||tipo==="des"))push(2,
+   `Vento de ${fm(W)} km/h com ${TIPON[tipo]}: o manual do ${d.n} manda aplicar abaixo de 10,8 km/h justamente para esse tipo de produto. Espere o vento cair.`);
+  else if(W>10)push(1,"Vento entre 10 e 15 km/h: só com gota grossa e a favor de área não sensível. O manual da DJI pede abaixo de 10,8 km/h para herbicida, fungicida e inseticida.");
   else if(W<4)push(1,"Vento abaixo de 4 km/h: calmaria é risco, não é condição boa. Indica inversão térmica, e a gota fica suspensa em vez de depositar.");
  }
  if(isFinite(G)){
@@ -416,17 +421,25 @@ function condicoes(){
         :"Fim de tarde com vento abaixo de 11 km/h: a inversão começa a se formar perto do pôr do sol. Encerre a aplicação.");
   push(0,"Sinais de inversão no campo: orvalho, neblina, fumaça ou poeira parada caminhando de lado rente ao chão, sons distantes mais nítidos, cheiro mais forte. Considere a inversão desfeita só depois que a temperatura subir mais de 5 °C acima da mínima e o vento passar de 7 km/h por 45 minutos.");
  }
- if(isFinite(CL.chuva)&&CL.chuva>0.2)push(2,`Chuva de ${fm(CL.chuva)} mm prevista para a próxima hora. Chuva depois da aplicação lava o produto: respeite o período sem chuva da bula.`);
+ if(isFinite(CL.chuva)&&CL.chuva>0.2)push(2,`Choveu ${fm(CL.chuva)} mm na última hora. Folha molhada escorre a calda, e chuva perto da aplicação lava o produto: respeite o período sem chuva da bula.`);
  if(isFinite(g)){
   if(g<150)push(1,"Gota abaixo de 150 µm é a fração que mais deriva. Só com vento baixo e sem alvo sensível ao redor.");
   if(g>353)push(1,"Gota muito grossa: pouca deriva, porém cobertura baixa — ruim para fungicida e produto de contato.");
   const a=ALVO[tipo];
   if(a&&Math.abs(g-a[0])>60)push(1,`Para ${a[1]} a referência é perto de ${a[0]} µm, e você está em ${fm(g,0)} µm. Confirme a cobertura no papel hidrossensível: a meta é de 20 a 30 gotas/cm² para inseticida e de 50 a 70 para fungicida.`);
  }
- if($("alvo").value==="1")push(1,"Há área sensível a favor do vento: aumente a gota, baixe a altura e deixe faixa de segurança na borda. Os 20 m da Portaria 298 valem para povoação, moradia isolada, manancial de captação, APP e reserva legal, e são o piso legal — a bula pode exigir mais.");
- if(CL.divT>3||CL.divW>8)push(1,CL.chefe
-  ?`O Google e os outros modelos discordam (${fm(CL.divT)} °C e ${fm(CL.divW)} km/h de diferença). Previsão incerta neste ponto: medir no talhão deixa de ser recomendação e vira necessidade.`
-  :`Os modelos discordam entre si (até ${fm(CL.divT)} °C e ${fm(CL.divW)} km/h de diferença). Previsão incerta neste ponto: medir no talhão deixa de ser recomendação e vira necessidade.`);
+ if($("alvo").value==="1")push(isFinite(W)&&W>10?2:1,(isFinite(W)&&W>10?`Área sensível a favor do vento com ${fm(W)} km/h: deriva alcança o vizinho. Não aplique esta borda agora. `:"")+"Há área sensível a favor do vento: aumente a gota, baixe a altura e deixe faixa de segurança na borda. Os 20 m da Portaria 298 valem para povoação, moradia isolada, manancial de captação, APP e reserva legal, e são o piso legal — a bula pode exigir mais.");
+ if(CL.divT>3||CL.divW>8||CL.divD>60)push(1,CL.chefe
+  ?`O Google e os outros modelos discordam (${fm(CL.divT)} °C, ${fm(CL.divW)} km/h e ${fm(CL.divD,0)}° de diferença). Previsão incerta neste ponto: medir no talhão deixa de ser recomendação e vira necessidade.`
+  :`Os modelos discordam entre si (até ${fm(CL.divT)} °C, ${fm(CL.divW)} km/h e ${fm(CL.divD,0)}° de diferença). Previsão incerta neste ponto: medir no talhão deixa de ser recomendação e vira necessidade.`);
+ const falta=[];
+ if(!isFinite(T))falta.push("temperatura");
+ if(!isFinite(RH))falta.push("umidade");
+ if(!isFinite(dt))falta.push("Delta T");
+ if(!isFinite(W))falta.push("vento");
+ if(!isFinite(G))falta.push("rajada");
+ if(!isFinite(CL.chuva))falta.push("chuva");
+ if(falta.length)push(1,`A fonte não trouxe ${falta.join(", ")}. O app não pode dizer que está bom o que não conseguiu ler: meça no talhão antes de decidir.`);
  if(!n.length)n.push({l:0,t:"Temperatura, umidade, Delta T, vento, rajada e gota dentro das faixas recomendadas."});
  desenha(lvl,cg,g);
  const vt=lvl===2?"Não é bom para voar":lvl===1?"Dá para voar com ressalva":"Bom para voar";
@@ -466,7 +479,7 @@ function desenha(lvl,cg,g){
  const u=(x,un)=>`${x}<small>${un}</small>`;
  c.push(card("Temperatura",u(fm(T),"°C"),`UR ${fm(RH,0)}%`,
   nv(T,30,Math.min(32.1,d.t[1]))||(T<d.t[0]?2:0),"temp"));
- c.push(card("Delta T",fm(dt),dt>8?"faixa boa: 2 a 8":"dentro de 2 a 8",
+ c.push(card("Delta T",fm(dt),dt>8?"faixa boa: 2 a 8":dt<2?"abaixo de 2: ar quase saturado":"dentro de 2 a 8",
   !isFinite(dt)?3:(dt>12?2:(dt>8||dt<2)?1:0),"dt"));
  c.push(card("Vento",u(fm(W),"km/h"),`limite do voo ${fm(d.wind)}`,
   !isFinite(W)?3:(W>=d.wind||W>15)?2:(W>10||W<4)?1:0,"vento"));
@@ -480,7 +493,7 @@ function desenha(lvl,cg,g){
   CL.momento==="dia"?0:CL.momento==="tarde"?1:2,"sol"));
  c.push(card("Gota",`<span style="font-size:22px">${esc(cg)}</span>`,`${fm(g,0)} µm no DV0.5`,
   !isFinite(g)?3:(g<150)?1:(g>353)?1:0,"gota"));
- c.push(card("Chuva",isFinite(CL.chuva)?u(fm(CL.chuva),"mm"):"—","na próxima hora",
+ c.push(card("Chuva",isFinite(CL.chuva)?u(fm(CL.chuva),"mm"):"—","caiu na última hora",
   !isFinite(CL.chuva)?3:CL.chuva>0.2?2:0,"chuva"));
  c.push(card("Nuvens",isFinite(CL.nuvem)?u(fm(CL.nuvem,0),"%"):"—","cobertura do céu",3,"nuvem"));
  $("cards").innerHTML=c.join("");
@@ -597,7 +610,7 @@ function sol(lat,lon,base=new Date()){
 function momento(s){
  if(!s)return "dia";
  const a=Date.now(),h=36e5,ni=s.nascer.getTime(),po=s.por.getTime();
- if(a<ni-0.5*h||a>po+0.5*h)return "noite";
+ if(a<ni-0.5*h||a>po)return "noite";
  if(a<ni+1.5*h)return "cedo";
  if(a>po-2*h)return "tarde";
  return "dia";
@@ -743,15 +756,20 @@ function dentro(pt,poly){
  }
  return bate;
 }
+const TIPON={hs:"herbicida sistêmico",hc:"herbicida de contato",fi:"fungicida ou inseticida",des:"dessecação"};
 const GRAVE=/tempestade|chuvas intensas|acumulado|vendaval|vento|declínio|geada|granizo/i;
 async function avisos(la,lo){
  const d=await jget("https://apiprevmet3.inmet.gov.br/avisos/ativos");
  const todos=[].concat(d.hoje||[],d.futuro||[]);
  const agora=Date.now();
+ const vistos=new Set();
  return todos.filter(a=>{
   const ini=Date.parse((a.inicio||"").replace(" ","T")), fim=Date.parse((a.fim||"").replace(" ","T"));
   if(isFinite(fim)&&fim<agora)return false;
   if(isFinite(ini)&&ini>agora+36e5*18)return false;
+  a.futuro=isFinite(ini)&&ini>agora;
+  const ch=(a.descricao||"")+"|"+(a.severidade||"")+"|"+(a.inicio||"")+"|"+(a.fim||"");
+  if(vistos.has(ch))return false; vistos.add(ch);
   let g=a.poligono;if(typeof g==="string"){try{g=JSON.parse(g)}catch(e){g=null}}
   return dentro([lo,la],g);
  });
@@ -762,12 +780,11 @@ function mostraAviso(L){
  L.sort((x,y)=>(/grande/i.test(y.severidade)?2:/potencial/i.test(y.severidade)?0:1)
               -(/grande/i.test(x.severidade)?2:/potencial/i.test(x.severidade)?0:1));
  const a=L[0], pot=/potencial/i.test(a.severidade), grave=GRAVE.test(a.descricao||"");
- const n=(!pot||grave&&!pot)?2:1;
- b.dataset.nivel=(grave&&!pot)?"2":pot?"1":"2";
+ b.dataset.nivel=(grave||!pot)?"2":"1";
  const cor=a.aviso_cor||"#F96602";
  b.style.display="";b.style.borderColor=cor;b.style.background=cor+"22";
  b.innerHTML=`<div style="font-weight:700;font-size:16px">Aviso oficial do INMET: ${esc(a.descricao||"")}</div>`
-  +`<div style="margin-top:4px;font-weight:600">${esc(a.severidade||"")} · vale até ${esc((a.fim||"").slice(0,16))}</div>`
+  +`<div style="margin-top:4px;font-weight:600">${esc(a.severidade||"")} · ${a.futuro?"começa "+esc((a.inicio||"").slice(0,16)):"valendo agora"}, até ${esc((a.fim||"").slice(0,16))}</div>`
   +`<div style="margin-top:8px;font-size:14px;line-height:1.45">${esc(String(a.riscos||"").slice(0,240))}</div>`
   +(L.length>1?`<div style="margin-top:8px;font-size:13px;opacity:.8">Mais ${L.length-1} aviso${L.length>2?"s":""} ativo${L.length>2?"s":""} aqui.</div>`:"")
   +`<div style="margin-top:8px;font-size:13px"><b>Regra do app:</b> aviso oficial pesa mais que previsão. ${b.dataset.nivel==="2"?"Adie a pulverização e o voo.":"Trate o dia com cautela redobrada."}</div>`;
@@ -833,22 +850,26 @@ async function clima(la,lo,nome){
   CL=null;tudo();return}
  const G=ok.find(x=>x.chefe), mod=ok.filter(x=>!x.chefe);
  const prim=G?[G]:mod;
- const vals=k=>prim.map(x=>x[k]).filter(isFinite);
+ const num=v=>typeof v==="number"&&Number.isFinite(v);
+ const vals=k=>prim.map(x=>x[k]).filter(num);
  const med=k=>{const v=vals(k);return v.length?v.reduce((a,b)=>a+b,0)/v.length:NaN};
  const amp=k=>{
-  if(G){const m=mod.map(x=>x[k]).filter(isFinite);
-   return (m.length&&isFinite(G[k]))?Math.abs(G[k]-m.reduce((a,b)=>a+b,0)/m.length):0}
+  if(G){const m=mod.map(x=>x[k]).filter(num);
+   return (m.length&&num(G[k]))?Math.abs(G[k]-m.reduce((a,b)=>a+b,0)/m.length):0}
   const v=vals(k);return v.length>1?Math.max(...v)-Math.min(...v):0};
  const ds=vals("dir");
  const dir=ds.length?(Math.atan2(ds.reduce((a,d)=>a+Math.sin(d*Math.PI/180),0),
                                  ds.reduce((a,d)=>a+Math.cos(d*Math.PI/180),0))*180/Math.PI+360)%360:NaN;
+ let divD=0;
+ for(let i=0;i<ds.length;i++)for(let j=i+1;j<ds.length;j++){
+  const dd=Math.abs(ds[i]-ds[j]); divD=Math.max(divD,dd>180?360-dd:dd)}
  const T=med("T"),RH=med("RH");
  const s=sol(la,lo);
  let base=null,bd=1e9;
  for(const b of BASES){const k=dkm(la,lo,b.la,b.lo);if(k<bd){bd=k;base=b}}
  CL={T,RH,W:med("W"),G:med("G"),dir,nuvem:med("nuvem"),chuva:med("chuva"),
   dt:(isFinite(T)&&RH>0&&RH<=100)?T-tw(T,RH):NaN,
-  divT:amp("T"),divW:amp("W"),
+  divT:amp("T"),divW:amp("W"),divD,
   fontes:ok.map(x=>x.nome),chefe:G?"Google":null,local:nome,quando:hhmm(new Date()),
   nascer:s?hhmm(s.nascer):"—",por:s?hhmm(s.por):"—",momento:momento(s),
   base:base&&bd<160?`${base.n} a ${Math.round(bd)} km`:null};
