@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conferência de pulverização</title>
+<meta name="claude:search" content="Ferramenta de campo para conferir os parâmetros de uma aplicação com drone de pulverização agrícola DJI Agras T70P. Calcula a vazão necessária a partir de taxa, velocidade e faixa, verifica os limites do drone, avalia vento, temperatura, umidade, Delta T, altura e tamanho de gota, calcula a calda por tanque e compara o planejado com o executado depois do voo. Também chamada de calculadora de calibração, checklist de pulverização ou conferidor de aplicação.">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#071b14);--ink:light-dark(#0d1a15,#eaf3ee);
+--deep:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--amber:#f2a33c;
+--line:light-dark(#d4ded8,#1d3b31);--card:light-dark(#f4f8f5,#0c2721);--mut:light-dark(#4d6359,#9ab5a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--deep);color:#fff}
+header h1{font-size:clamp(28px,5.2vw,48px);font-weight:700;letter-spacing:-.02em;padding-right:58px}
+header p{color:#bfded6;max-width:60ch;margin:10px 0 0}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:8px;margin-top:22px;padding-bottom:4px}
+nav a{flex:none;color:var(--deep);background:var(--lime);text-decoration:none;padding:9px 14px;border-radius:999px;font-weight:600;font-size:14px}
+h2{font-size:clamp(21px,3vw,27px);font-weight:700;margin-bottom:4px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 18px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:5px}
+input,select{width:100%;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);
+border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:44px}
+input:focus,select:focus{outline:2px solid var(--deep);outline-offset:1px}
+button{font:600 15px "Inter Tight",Inter,sans-serif;background:var(--deep);color:#fff;border:0;
+border-radius:10px;padding:12px 18px;min-height:44px;cursor:pointer}
+button.ghost{background:transparent;color:var(--deep);border:1px solid var(--deep)}
+:root[data-theme=dark] button.ghost{color:var(--lime);border-color:var(--lime)}
+.out{background:var(--card);border-radius:14px;padding:18px;margin-top:18px}
+.big{font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(30px,6vw,44px);font-weight:700;line-height:1;letter-spacing:-.02em}
+.unit{font-size:15px;font-weight:600;color:var(--mut);margin-left:4px}
+.kpi{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.kpi div span{display:block;font-size:13px;color:var(--mut)}
+.verdict{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-size:clamp(20px,3.4vw,26px);
+padding:14px 16px;border-radius:12px;margin-top:16px}
+.ok{background:var(--lime);color:#00332c}
+.warn{background:#ffe8c9;color:#6b3d00}
+.bad{background:var(--coral);color:#3b0d05}
+ul.notes{margin:14px 0 0;padding-left:20px;font-size:15px}
+ul.notes li{margin-bottom:6px}
+.bar{height:10px;border-radius:99px;background:light-dark(#dde7e0,#15342b);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--deep)}
+:root[data-theme=dark] .bar i{background:var(--lime)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mut);font-weight:600}
+#b-menu{position:fixed;top:12px;right:12px;z-index:30;width:46px;height:46px;min-height:46px;padding:0;
+border-radius:13px;background:var(--lime);color:#00463c;font-size:24px;line-height:1;border:1px solid rgba(0,0,0,.12)}
+#menu{position:fixed;top:66px;right:12px;z-index:30;min-width:232px;padding:8px;border-radius:15px;
+background:var(--bg);border:1px solid var(--line);box-shadow:0 14px 34px rgba(0,0,0,.22)}
+#menu[hidden]{display:none}
+#menu button{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);
+padding:12px 14px;border-radius:11px;font-weight:500}
+#menu button[aria-current=true]{background:var(--lime);color:#00332c;font-weight:700}
+#passos{display:flex;gap:8px;margin-top:20px;font-size:13px;color:#bfded6;flex-wrap:wrap}
+.resumo{font-size:14px;color:var(--mut);border-left:3px solid var(--deep);padding-left:12px;margin:0 0 18px}
+:root[data-theme=dark] .resumo{border-color:var(--lime)}
+footer{background:var(--card);color:var(--mut);font-size:13px}
+footer a{color:inherit}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}
+.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}
+.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}
+.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<button id="b-menu" aria-label="Abrir as abas" aria-expanded="false" aria-controls="menu">⋮</button>
+<div id="menu" hidden role="menu"></div>
+<header class="band"><div class="wrap">
+<h1>Conferência de pulverização</h1>
+<p>Antes de levantar voo: a vazão fecha com a taxa, o tempo está bom para aplicar, e o tanque dá para a área. Depois do voo: o que saiu bate com o que foi planejado.</p>
+<p id="passos"></p>
+</div></header>
+
+<section class="band" id="calibracao"><div class="wrap">
+<h2>Calibração da aplicação</h2>
+<p class="sub">Informe o drone, a taxa que quer aplicar, a faixa e a velocidade. O app diz qual vazão isso exige e se o drone entrega.</p>
+<div class="grid">
+<div><label for="drone">Drone</label><select id="drone"></select></div>
+<div><label for="bicos">Bicos</label><select id="bicos"><option value="2">2 bicos (padrão)</option><option value="4">4 bicos</option></select></div>
+<div><label for="taxa">Taxa de aplicação (L/ha)</label><input id="taxa" type="number" inputmode="decimal" step="0.5" value="15"></div>
+<div><label for="faixa">Faixa efetiva (m)</label><input id="faixa" type="number" inputmode="decimal" step="0.1" value="9"></div>
+<div><label for="vel">Velocidade de voo (km/h)</label><input id="vel" type="number" inputmode="decimal" step="0.5" value="25"></div>
+<div><label for="alt">Altura sobre a cultura (m)</label><input id="alt" type="number" inputmode="decimal" step="0.1" value="3"></div>
+</div>
+<div class="out">
+<div class="kpi">
+<div><span>Vazão necessária</span><b class="big" id="o-vazao">—</b><span class="unit">L/min</span></div>
+<div><span>Uso da vazão máxima</span><b class="big" id="o-uso">—</b><div class="bar"><i id="o-bar" style="width:0"></i></div></div>
+<div><span>Rendimento</span><b class="big" id="o-rend">—</b><span class="unit">ha/h</span></div>
+<div><span>Área por tanque</span><b class="big" id="o-hatk">—</b><span class="unit">ha</span></div>
+</div>
+<div id="v-cal" class="verdict ok">—</div>
+<ul class="notes" id="n-cal"></ul>
+</div>
+</div></section>
+
+<section class="band" id="condicoes"><div class="wrap">
+<h2>Condições e risco de gota</h2>
+<p class="sub">Delta T sai da temperatura e da umidade (bulbo úmido por Stull, 2011). Meça o vento no local e na altura do voo, não use previsão: a cada 15 ou 20 minutos durante a aplicação. Esses dados são de registro obrigatório pela Portaria MAPA 298/2021.</p>
+<div class="row" style="margin-top:0;margin-bottom:14px">
+<button id="b-geo">Usar minha localização</button>
+<input id="cidade" type="text" placeholder="ou digite a cidade" autocomplete="off" style="flex:1 1 180px;width:auto">
+<button class="ghost" id="b-cid">Buscar</button>
+</div>
+<p class="sub" id="clima-st" style="margin-bottom:14px">O clima entra por aqui e preenche os campos abaixo. É modelo de previsão, não medição no talhão: confirme o vento com anemômetro antes de liberar a aplicação.</p>
+<div class="grid">
+<div><label for="temp">Temperatura (°C)</label><input id="temp" type="number" inputmode="decimal" step="0.1" value="26"></div>
+<div><label for="ur">Umidade relativa (%)</label><input id="ur" type="number" inputmode="decimal" step="1" value="65"></div>
+<div><label for="vento">Vento (km/h)</label><input id="vento" type="number" inputmode="decimal" step="0.5" value="7"></div>
+<div><label for="dir">Direção do vento</label><input id="dir" type="text" placeholder="ex.: nordeste" autocomplete="off"></div>
+<div><label for="hora">Momento do dia</label><select id="hora">
+<option value="dia">Dia claro</option><option value="cedo">Amanhecer</option><option value="tarde">Fim de tarde</option><option value="noite">Noite</option></select></div>
+<div><label for="tipo">Tipo de produto</label><select id="tipo">
+<option value="0">Não informar</option><option value="hs">Herbicida sistêmico</option><option value="hc">Herbicida de contato</option><option value="fi">Fungicida ou inseticida</option><option value="des">Dessecação</option></select></div>
+<div><label for="gota">Tamanho de gota, DV0.5 (µm)</label><input id="gota" type="number" inputmode="decimal" step="10" value="200"></div>
+<div><label for="alvo">Sensível a favor do vento</label><select id="alvo"><option value="0">Nada por perto</option><option value="1">Lavoura, apiário ou casa a favor</option></select></div>
+</div>
+<div class="out">
+<div class="kpi">
+<div><span>Delta T</span><b class="big" id="o-dt">—</b><span class="unit">°C</span></div>
+<div><span>Bulbo úmido</span><b class="big" id="o-tw">—</b><span class="unit">°C</span></div>
+<div><span>Vento</span><b class="big" id="o-vms">—</b><span class="unit">km/h</span></div>
+<div><span>Classe de gota</span><b class="big" id="o-cg" style="font-size:26px">—</b></div>
+</div>
+<div id="v-cond" class="verdict ok">—</div>
+<ul class="notes" id="n-cond"></ul>
+</div>
+</div></section>
+
+<section class="band" id="calda"><div class="wrap">
+<h2>Calda e tanque</h2>
+<p class="sub">A dose do produto é por hectare, na unidade da bula.</p>
+<p class="resumo" id="r-calda"></p>
+<div class="grid">
+<div><label for="area">Área a aplicar (ha)</label><input id="area" type="number" inputmode="decimal" step="0.1" value="50"></div>
+<div><label for="prod">Produto</label><input id="prod" type="text" placeholder="nome na bula" autocomplete="off"></div>
+<div><label for="dose">Dose por hectare</label><input id="dose" type="number" inputmode="decimal" step="0.01" value="1"></div>
+<div><label for="un">Unidade da dose</label><select id="un"><option>L/ha</option><option>kg/ha</option></select></div>
+</div>
+<div class="out">
+<div class="kpi">
+<div><span>Calda total</span><b class="big" id="o-calda">—</b><span class="unit">L</span></div>
+<div><span>Tanques cheios</span><b class="big" id="o-voos">—</b></div>
+<div><span>Produto total</span><b class="big" id="o-ptot">—</b><span class="unit" id="u1">L</span></div>
+<div><span>Produto por tanque</span><b class="big" id="o-ptk">—</b><span class="unit" id="u2">L</span></div>
+</div>
+<ul class="notes" id="n-calda"></ul>
+</div>
+</div></section>
+
+<section class="band" id="posvoo"><div class="wrap">
+<h2>Relatório pós-voo</h2>
+<p class="sub">Digite o que o drone executou. O app calcula a taxa real e a diferença para o planejado, e monta o registro com os campos exigidos pela Portaria 298.</p>
+<p class="resumo" id="r-pos"></p>
+<div class="grid">
+<div><label for="cultura">Cultura</label><input id="cultura" type="text" placeholder="ex.: soja" autocomplete="off"></div>
+<div><label for="talhao">Talhão</label><input id="talhao" type="text" autocomplete="off"></div>
+<div><label for="piloto">Piloto remoto</label><input id="piloto" type="text" autocomplete="off"></div>
+<div><label for="data">Data</label><input id="data" type="date"></div>
+<div><label for="exarea">Área aplicada (ha)</label><input id="exarea" type="number" inputmode="decimal" step="0.01"></div>
+<div><label for="exvol">Calda gasta (L)</label><input id="exvol" type="number" inputmode="decimal" step="0.1"></div>
+<div><label for="extempo">Tempo de voo (min)</label><input id="extempo" type="number" inputmode="decimal" step="1"></div>
+</div>
+<div class="out">
+<div class="kpi">
+<div><span>Taxa real</span><b class="big" id="o-treal">—</b><span class="unit">L/ha</span></div>
+<div><span>Diferença da planejada</span><b class="big" id="o-dif">—</b><span class="unit">%</span></div>
+<div><span>Rendimento real</span><b class="big" id="o-rreal">—</b><span class="unit">ha/h</span></div>
+</div>
+<div id="v-pos" class="verdict ok">Preencha área e calda gasta.</div>
+<div class="row">
+<button id="b-salvar">Salvar no diário</button>
+<button class="ghost" id="b-copiar">Copiar registro</button>
+</div>
+</div>
+<h3 style="margin-top:28px;font-size:19px">Diário de aplicações</h3>
+<p class="sub">Guardado só neste aparelho, neste navegador.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Data</th><th>Cultura</th><th>Talhão</th><th>Área</th><th>Taxa real</th><th>Dif.</th><th>Delta T</th><th>Vento</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+</div></section>
+
+<section class="band" id="modelos"><div class="wrap">
+<h2>Limites do DJI Agras T70P</h2>
+<p class="sub">Valores da página oficial de especificações da DJI. A faixa efetiva depende do cenário; a resistência ao vento é do fabricante, não um limite agronômico. Outros modelos entram depois.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Dado</th><th>Valor</th><th>Observação</th></tr></thead><tbody>
+<tr><td>Tanque de calda</td><td>70 L</td><td>Carga operacional de 70 kg</td></tr>
+<tr><td>Vazão máxima</td><td>30 L/min</td><td>2 bicos LX07550SX, padrão</td></tr>
+<tr><td>Vazão máxima</td><td>40 L/min</td><td>4 bicos de névoa LX09550SX, opcionais</td></tr>
+<tr><td>Faixa efetiva</td><td>4 a 11 m</td><td>Depende do cenário; confirme no papel hidrossensível</td></tr>
+<tr><td>Tamanho de gota</td><td>50 a 500 µm</td><td>Ajustado em µm no app da DJI</td></tr>
+<tr><td>Distância entre bicos</td><td>1874 mm</td><td>Bicos traseiros</td></tr>
+<tr><td>Velocidade máxima</td><td>72 km/h</td><td>20 m/s. Na UE, Japão e Coreia o limite é 49,7 km/h</td></tr>
+<tr><td>Desvio de obstáculos</td><td>até 49,7 km/h</td><td>13,8 m/s. Acima disso a DJI não garante o desvio</td></tr>
+<tr><td>Subida e descida</td><td>10,8 km/h</td><td>3 m/s</td></tr>
+<tr><td>Vento</td><td>voo proibido a partir de 21,6 km/h</td><td>6 m/s. A DJI recomenda aplicar abaixo de 10,8 km/h quando há risco de deriva</td></tr>
+<tr><td>Temperatura</td><td>0 a 40 °C</td><td>Faixa de operação da aeronave</td></tr>
+<tr><td>Peso máx. de decolagem</td><td>102 / 126 kg</td><td>2 bicos, com bateria DB1580 ou DB2160, ao nível do mar</td></tr>
+<tr><td>Peso máx. de decolagem</td><td>105 / 130 kg</td><td>4 bicos, com bateria DB1580 ou DB2160</td></tr>
+<tr><td>Raio máximo de voo</td><td>2000 m</td><td>Configurável</td></tr>
+<tr><td>Altura mínima útil</td><td>1,5 m</td><td>Abaixo disso o desvio de obstáculos não funciona</td></tr>
+<tr><td>Chuva e tempo severo</td><td>não voar</td><td>Chuva forte, acima de 25 mm em 12 h, neve, gelo, neblina ou raios</td></tr>
+</tbody></table></div>
+<p class="sub" style="margin-top:14px">A DJI não publica a autonomia pulverizando com tanque cheio nem hectares por hora do T70P. O tempo de 7 minutos que aparece no manual é de voo pairando com 126 kg, não de aplicação. Também não publica faixa de altura recomendada para pulverizar: os 3 m que aparecem nas notas são do teste de espalhamento de sólidos.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p><b>De onde vem cada regra.</b> Delta T, vento e sinais de inversão seguem o GRDC (<i>Practical tips for spraying</i>, revisão de janeiro de 2025, e <i>Surface temperature inversions</i>). As classes de gota usam a ASABE S572.3 / ISO 25358, em valores aproximados de DV0.5: muito fina abaixo de 150 µm, fina até 196, média até 271, grossa até 352, muito grossa até 486. Altura e deposição vêm de Cunha e colaboradores, <i>Revista Ciência Agronômica</i>, 2023. Os limites do drone vêm da página de especificações e do manual do T70P, em ag.dji.com. As faixas de temperatura e de umidade isoladas, os limites de 15% e 90% da bomba e a tolerância de 5% e 10% no pós-voo são regra interna deste app, sem norma que as sustente — o critério com fonte é o Delta T.</p>
+<p><b>O que a lei exige.</b> A Portaria MAPA nº 298/2021 não fixa limite de vento, temperatura ou umidade: ela obriga a avaliar as condições (art. 9º, IX), a registrar temperatura, umidade relativa, direção e velocidade do vento, altura de voo, produto, dose e aeronave de cada aplicação (art. 10), a manter 20 m de distância de povoações, moradias isoladas, mananciais de captação, APP e reserva legal (art. 9º, I), e a guardar os registros por pelo menos dois anos (art. 19). Os limites que mandam de verdade são os da bula e do receituário agronômico. Esta ferramenta é apoio ao operador e não substitui nenhum dos dois.</p>
+</div></footer>
+
+<script>{
+const D=[
+ {id:"T70P",n:"Agras T70P",tk:70,q2:30,q4:40,w:[4,11],g:[50,500],
+  wind:21.6,windRec:10.8,vmax:72,vobst:49.7,t:[0,40]}
+];
+const $=i=>document.getElementById(i), num=i=>parseFloat($(i).value), fm=(x,d=1)=>isFinite(x)?x.toFixed(d).replace(".",","):"—";
+$("drone").innerHTML=D.map(d=>`<option value="${d.id}">${d.n}</option>`).join("");
+$("drone").value="T70P";
+const dr=()=>D.find(d=>d.id===$("drone").value);
+const qmax=()=>$("bicos").value==="4"?dr().q4:dr().q2;
+
+function setV(el,cls,txt){el.className="verdict "+cls;el.textContent=txt}
+
+let cal={};
+function calib(){
+ const d=dr(),taxa=num("taxa"),faixa=num("faixa"),v=num("vel"),alt=num("alt"),qm=qmax();
+ const ok=taxa>0&&faixa>0&&v>0;
+ const q=ok?taxa*faixa*(v/3.6)*60/10000:NaN;
+ const uso=ok?q/qm*100:NaN;
+ const rend=ok?faixa*v*1000/10000:NaN;
+ const hatk=taxa>0?d.tk/taxa:NaN;
+ cal={taxa,faixa,v,alt,q,hatk,rend,tk:d.tk};
+ $("o-vazao").textContent=fm(q,2);$("o-uso").textContent=ok?Math.round(uso)+"%":"—";
+ $("o-bar").style.width=Math.min(100,Math.max(0,uso||0))+"%";
+ $("o-rend").textContent=fm(rend);$("o-hatk").textContent=fm(hatk);
+ const n=[];let cls="ok",txt="Parâmetros coerentes para o "+d.n+".";
+ if(!ok){setV($("v-cal"),"warn","Preencha taxa, faixa e velocidade.");$("n-cal").innerHTML="";return}
+ if(uso>100){cls="bad";txt="A vazão exigida passa do que a bomba entrega.";
+  n.push(`São precisos ${fm(q,2)} L/min e o limite com ${$("bicos").value} bicos é ${qm} L/min. Aumente a velocidade para ${fm(qm*600/(taxa*faixa),1)} km/h, reduza a taxa para ${fm(qm*600/(faixa*v),1)} L/ha, ou use 4 bicos.`)}
+ else if(uso>90){cls="warn";txt="No limite da bomba: pouca margem.";n.push("A bomba trabalha acima de 90% da vazão máxima e não sobra folga para ajustar no voo. Regra interna, não é limite do fabricante.")}
+ else if(uso<8){n.push("A bomba vai trabalhar abaixo de 8% do que entrega. O T70P é feito para volume alto, então em baixo volume isso é normal, mas confirme no voo que a vazão se mantém estável. Regra interna: a DJI não publica a vazão mínima controlável.")}
+ if(faixa<d.w[0]||faixa>d.w[1])n.push(`A faixa de ${fm(faixa)} m está fora dos ${d.w[0]}–${d.w[1]} m de faixa efetiva do ${d.n}. Confirme com papel hidrossensível.`);
+ if(alt>0&&alt<1.5)n.push("Altura abaixo de 1,5 m: o desvio de obstáculos e o acompanhamento de terreno do T70P só funcionam de 1,5 m para cima.");
+ else if(alt>3)n.push("Acima de 3 m a faixa até alarga, mas a deposição cai e a deriva cresce. Em milho, 1,5 m depositou como o costal e 3 m depositou menos.");
+ if(v>d.vmax)n.push(`Acima de ${fm(d.vmax,0)} km/h o ${d.n} não voa: essa é a velocidade máxima de operação.`);
+ else if(v>d.vobst)n.push(`Acima de ${fm(d.vobst,0)} km/h o desvio de obstáculos deixa de ter eficácia garantida pela DJI, e a colisão passa a ser responsabilidade do operador.`);
+ n.push(`Cada tanque cheio (${d.tk} L) cobre ${fm(hatk)} ha nessa taxa.`);
+ setV($("v-cal"),cls,txt);$("n-cal").innerHTML=n.map(t=>"<li>"+t+"</li>").join("");
+}
+
+let cond={};
+function tw(T,RH){return T*Math.atan(0.151977*Math.sqrt(RH+8.313659))+Math.atan(T+RH)-Math.atan(RH-1.676331)+0.00391838*Math.pow(RH,1.5)*Math.atan(0.023101*RH)-4.686035}
+const ALVO={hs:[250,"herbicida sistêmico"],hc:[200,"herbicida de contato"],fi:[175,"fungicida ou inseticida"],des:[250,"dessecação"]};
+function classe(g){return !isFinite(g)?"—":g<150?"Muito fina":g<197?"Fina":g<272?"Média":g<353?"Grossa":g<487?"Muito grossa":"Extrem. grossa"}
+function condicoes(){
+ const T=num("temp"),RH=num("ur"),W=num("vento"),g=num("gota"),d=dr();
+ const hora=$("hora").value,tipo=$("tipo").value;
+ const okm=isFinite(T)&&isFinite(RH)&&RH>0&&RH<=100;
+ const wb=okm?tw(T,RH):NaN,dt=okm?T-wb:NaN;
+ const cg=classe(g);
+ cond={T,RH,W,dt,g};
+ $("o-dt").textContent=fm(dt);$("o-tw").textContent=fm(wb);$("o-vms").textContent=fm(W);$("o-cg").textContent=cg;
+ const n=[];let lvl=0;
+ const push=(l,t)=>{lvl=Math.max(lvl,l);n.push(t)};
+ if(!okm){setV($("v-cond"),"warn","Preencha temperatura e umidade.");$("n-cond").innerHTML="";return}
+ if(dt>12)push(2,"Delta T acima de 12: a gota evapora antes de depositar. Pare a aplicação.");
+ else if(dt>10)push(1,"Delta T entre 10 e 12: só com gota muito grossa, de 353 µm para cima.");
+ else if(dt>8)push(1,"Delta T entre 8 e 10: faixa de cautela, aumente a gota e baixe a altura.");
+ else if(dt<2)push(1,"Delta T abaixo de 2: ar quase saturado, típico de inversão térmica. A nuvem de gotas fica suspensa e caminha longe.");
+ if(RH<50)push(1,"Umidade abaixo de 50%: evaporação alta, perda de gota fina. Confira o Delta T, que é o critério que manda.");
+ if(T>32)push(1,"Acima de 32 °C a evaporação e o risco de fitotoxidez sobem. Confira o Delta T e prefira o fim do dia.");
+ else if(T>30)push(1,"Acima de 30 °C: prefira o começo da manhã ou o fim da tarde.");
+ if(T<d.t[0]||T>d.t[1])push(2,`Fora da faixa de operação do ${d.n} (${d.t[0]} a ${d.t[1]} °C).`);
+ if(isFinite(W)){
+  if(W>=d.wind)push(2,`Vento de ${fm(W)} km/h chega ao limite de voo do ${d.n}, que é ${fm(d.wind)} km/h. A própria DJI proíbe voar daí para cima.`);
+  else if(W>15)push(2,"Vento acima de 15 km/h: deriva alta, não aplique. Se a bula pedir menos, vale a bula.");
+  else if(W>10)push(1,"Vento entre 10 e 15 km/h: só com gota grossa e a favor de área não sensível. A DJI recomenda aplicar abaixo de 10,8 km/h quando o produto tem risco de deriva.");
+  else if(W<4)push(1,"Vento abaixo de 4 km/h: calmaria é risco, não é condição boa. Indica inversão térmica, e a gota fica suspensa em vez de depositar.");
+ }
+ if(hora!=="dia"){
+  const noite=hora==="noite"||hora==="cedo";
+  if(!isFinite(W)||W<11)push(noite?2:1,
+   noite?"Aplicação de madrugada ou no amanhecer com vento abaixo de 11 km/h: inversão térmica provável. Não aplique."
+        :"Fim de tarde com vento abaixo de 11 km/h: a inversão começa a se formar perto do pôr do sol. Encerre a aplicação.");
+  push(0,"Sinais de inversão no campo: orvalho, neblina, fumaça ou poeira parada caminhando de lado rente ao chão, sons distantes mais nítidos, cheiro mais forte. Considere a inversão desfeita só depois que a temperatura subir mais de 5 °C acima da mínima e o vento passar de 7 km/h por 45 minutos.");
+ }
+ if(isFinite(g)){
+  if(g<150)push(1,"Gota abaixo de 150 µm é a fração que mais deriva. Só com vento baixo e sem alvo sensível ao redor.");
+  if(g>353)push(1,"Gota muito grossa: pouca deriva, porém cobertura baixa — ruim para fungicida e produto de contato.");
+  const a=ALVO[tipo];
+  if(a&&Math.abs(g-a[0])>60)push(1,`Para ${a[1]} a referência é perto de ${a[0]} µm, e você está em ${fm(g,0)} µm. Confirme a cobertura no papel hidrossensível: a meta é de 20 a 30 gotas/cm² para inseticida e de 50 a 70 para fungicida.`);
+ }
+ if($("alvo").value==="1")push(1,"Há área sensível a favor do vento: aumente a gota, baixe a altura e deixe faixa de segurança na borda. Os 20 m da Portaria 298 valem para povoação, moradia isolada, manancial de captação, APP e reserva legal, e são o piso legal — a bula pode exigir mais.");
+ if(!n.length)n.push("Temperatura, umidade, Delta T, vento e gota dentro das faixas recomendadas.");
+ setV($("v-cond"),lvl===2?"bad":lvl===1?"warn":"ok",lvl===2?"Não aplique agora.":lvl===1?"Aplicação com ressalvas.":"Boas condições para aplicar.");
+ $("n-cond").innerHTML=n.map(t=>"<li>"+t+"</li>").join("");
+}
+
+function calda(){
+ const area=num("area"),dose=num("dose"),u=$("un").value,taxa=cal.taxa,tk=cal.tk;
+ const ok=area>0&&taxa>0;
+ const total=ok?area*taxa:NaN, voos=ok?Math.ceil(total/tk):NaN;
+ const ptot=ok&&isFinite(dose)?dose*area:NaN, ptk=isFinite(dose)?dose*cal.hatk:NaN;
+ $("o-calda").textContent=ok?Math.round(total):"—";$("o-voos").textContent=ok?voos:"—";
+ $("o-ptot").textContent=fm(ptot,2);$("o-ptk").textContent=fm(ptk,3);
+ const un=u==="kg/ha"?"kg":"L";$("u1").textContent=un;$("u2").textContent=un;
+ const n=[];
+ if(ok){
+  const ult=total-(voos-1)*tk;
+  n.push(`${voos} tanque${voos>1?"s":""} de ${tk} L; o último leva ${fm(ult)} L.`);
+  n.push(`Em cada tanque cheio: ${fm(ptk,3)} ${un} de produto${$("prod").value?" de "+$("prod").value:""} para ${fm(cal.hatk)} ha.`);
+  if(cal.rend>0)n.push(`Tempo de voo estimado para a área: ${fm(area/cal.rend)} h, sem contar abastecimento e troca de bateria.`);
+ } else n.push("Preencha a área e a taxa de aplicação.");
+ $("n-calda").innerHTML=n.map(t=>"<li>"+t+"</li>").join("");
+}
+
+let pos={};
+function posvoo(){
+ const a=num("exarea"),vol=num("exvol"),tmin=num("extempo");
+ const ok=a>0&&vol>0;
+ const tr=ok?vol/a:NaN, dif=ok&&cal.taxa>0?(tr/cal.taxa-1)*100:NaN, rr=a>0&&tmin>0?a/(tmin/60):NaN;
+ pos={a,vol,tmin,tr,dif};
+ $("o-treal").textContent=fm(tr,2);$("o-dif").textContent=isFinite(dif)?(dif>0?"+":"")+fm(dif,0):"—";$("o-rreal").textContent=fm(rr);
+ if(!ok){setV($("v-pos"),"warn","Preencha área e calda gasta.");return}
+ const ad=Math.abs(dif);
+ setV($("v-pos"),ad<=5?"ok":ad<=10?"warn":"bad",
+  ad<=5?`Aplicação dentro do planejado: ${fm(tr,2)} L/ha contra ${fm(cal.taxa,2)} L/ha previstos.`
+  :`${dif>0?"Aplicou mais calda que o previsto":"Aplicou menos calda que o previsto"}: ${fm(tr,2)} L/ha contra ${fm(cal.taxa,2)} L/ha. Confira a faixa real no papel hidrossensível, a velocidade efetiva e a sobreposição. A tolerância de 5% e 10% é regra interna, não vem de norma.`);
+}
+
+function texto(){
+ const d=dr(),u=$("un").value==="kg/ha"?"kg":"L";
+ return ["REGISTRO DE APLICAÇÃO COM ARP",
+ "Data: "+($("data").value||"—"),
+ "Piloto remoto: "+($("piloto").value||"—"),
+ "Cultura: "+($("cultura").value||"—")+"   Talhão: "+($("talhao").value||"—"),
+ "Aeronave: DJI "+d.n+"  ("+$("bicos").value+" bicos)",
+ "Produto: "+($("prod").value||"—")+"   Dose: "+fm(num("dose"),2)+" "+$("un").value,
+ "Taxa planejada: "+fm(cal.taxa,2)+" L/ha   Taxa real: "+fm(pos.tr,2)+" L/ha ("+(isFinite(pos.dif)?(pos.dif>0?"+":"")+fm(pos.dif,0)+"%":"—")+")",
+ "Área aplicada: "+fm(pos.a,2)+" ha   Calda gasta: "+fm(pos.vol,1)+" L   Produto: "+fm(num("dose")*pos.a,2)+" "+u,
+ "Altura de voo: "+fm(cal.alt)+" m   Velocidade: "+fm(cal.v)+" km/h   Faixa: "+fm(cal.faixa)+" m",
+ "Meteorologia na aplicação: "+fm(cond.T)+" °C, UR "+fm(cond.RH,0)+"%, Delta T "+fm(cond.dt)+" °C, vento "+fm(cond.W)+" km/h "+($("dir").value||"(direção não informada)"),
+ "Tamanho de gota: "+fm(cond.g,0)+" µm"].join("\n");
+}
+
+const KEY="voos.pulv.v1";
+let voos=[];try{voos=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){voos=[]}
+function tabela(){
+ $("tb").innerHTML=voos.length?voos.map((v,i)=>`<tr><td>${esc(v.data)}</td><td>${esc(v.cultura)}</td><td>${esc(v.talhao)}</td><td>${esc(v.area)} ha</td><td>${esc(v.taxa)} L/ha</td><td>${esc(v.dif)}</td><td>${esc(v.dt)}</td><td>${esc(v.vento)} km/h</td><td><button class="ghost" data-i="${i}" style="padding:6px 10px;min-height:0;font-size:13px">Apagar</button></td></tr>`).join(""):'<tr><td colspan="9" style="color:var(--mut)">Nenhuma aplicação salva ainda.</td></tr>';
+}
+function esc(s){return String(s??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function salvar(){
+ if(!(pos.a>0&&pos.vol>0)){setV($("v-pos"),"warn","Preencha área e calda gasta antes de salvar.");return}
+ voos.unshift({data:$("data").value||new Date().toLocaleDateString("pt-BR"),cultura:$("cultura").value||"—",
+  talhao:$("talhao").value||"—",area:fm(pos.a,2),taxa:fm(pos.tr,2),
+  dif:(isFinite(pos.dif)?(pos.dif>0?"+":"")+fm(pos.dif,0)+"%":"—"),dt:fm(cond.dt),vento:fm(cond.W)});
+ try{localStorage.setItem(KEY,JSON.stringify(voos.slice(0,200)))}catch(e){}
+ tabela();
+}
+$("tb").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;
+ voos.splice(+b.dataset.i,1);try{localStorage.setItem(KEY,JSON.stringify(voos))}catch(e2){}tabela()});
+$("b-salvar").addEventListener("click",salvar);
+$("b-copiar").addEventListener("click",async e=>{
+ try{await navigator.clipboard.writeText(texto());e.target.textContent="Copiado";setTimeout(()=>e.target.textContent="Copiar registro",1800)}
+ catch(err){e.target.textContent="Não deu para copiar";setTimeout(()=>e.target.textContent="Copiar registro",1800)}});
+
+const ROSA=["norte","nordeste","leste","sudeste","sul","sudoeste","oeste","noroeste"];
+const st=(t,erro)=>{const e=$("clima-st");e.textContent=t;e.style.color=erro?"var(--coral)":"var(--mut)"};
+async function clima(lat,lon,nome){
+ st("Buscando o clima…");
+ const u="https://api.open-meteo.com/v1/forecast?latitude="+encodeURIComponent(lat)+"&longitude="+encodeURIComponent(lon)
+  +"&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation"
+  +"&wind_speed_unit=kmh&timezone=auto";
+ let r;
+ try{r=await fetch(u)}catch(e){
+  st("Não deu para buscar o clima: esta página não tem acesso à internet. Isso funciona na versão hospedada em endereço próprio; aqui preencha os campos à mão.",1);return}
+ if(!r.ok){st("O serviço de clima respondeu com erro "+r.status+". Tente de novo em alguns minutos.",1);return}
+ const d=(await r.json()).current;
+ if(!d){st("O serviço de clima não devolveu dados para esse ponto.",1);return}
+ $("temp").value=d.temperature_2m;$("ur").value=d.relative_humidity_2m;
+ $("vento").value=d.wind_speed_10m;
+ $("dir").value=ROSA[Math.round(((d.wind_direction_10m%360)+360)%360/45)%8];
+ const h=new Date(d.time).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+ st(`${nome} · leitura das ${h} · rajada de ${d.wind_gusts_10m} km/h · chuva de ${d.precipitation} mm na última hora. `
+  +`Vento medido a 10 m de altura pelo modelo, não no talhão. Confirme com anemômetro na altura do voo antes de liberar a aplicação.`);
+ tudo();
+}
+function geo(){
+ if(!navigator.geolocation){st("Este navegador não informa a localização. Digite a cidade.",1);return}
+ st("Pegando sua localização…");
+ navigator.geolocation.getCurrentPosition(
+  p=>clima(p.coords.latitude.toFixed(4),p.coords.longitude.toFixed(4),"Sua posição"),
+  e=>st(e.code===1?"Você não autorizou a localização. Autorize no navegador ou digite a cidade."
+       :"Não deu para pegar a localização aqui. Digite a cidade.",1),
+  {enableHighAccuracy:true,timeout:15000,maximumAge:300000});
+}
+async function porCidade(){
+ const q=$("cidade").value.trim();
+ if(!q){st("Digite o nome da cidade.",1);return}
+ st("Procurando a cidade…");
+ let r;
+ try{r=await fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&language=pt&name="+encodeURIComponent(q))}
+ catch(e){st("Não deu para procurar a cidade: esta página não tem acesso à internet.",1);return}
+ const j=await r.json(),c=j.results&&j.results[0];
+ if(!c){st("Não achei essa cidade. Confira o nome.",1);return}
+ clima(c.latitude,c.longitude,[c.name,c.admin1].filter(Boolean).join(", "));
+}
+$("b-geo").addEventListener("click",geo);
+$("b-cid").addEventListener("click",porCidade);
+$("cidade").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();porCidade()}});
+
+const ABAS=[["calibracao","Calibração"],["condicoes","Condições e gota"],["calda","Calda e tanque"],
+ ["posvoo","Relatório pós-voo"],["modelos","Limites do T70P"]];
+$("menu").innerHTML=ABAS.map(([i,t])=>`<button role="menuitem" data-ir="${i}">${t}</button>`).join("");
+function abre(id,comHash){
+ if(!ABAS.some(([i])=>i===id))id=ABAS[0][0];
+ ABAS.forEach(([i])=>{$(i).hidden=i!==id});
+ $("menu").querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.ir===id));
+ const n=ABAS.findIndex(([i])=>i===id);
+ $("passos").textContent=`Aba ${n+1} de ${ABAS.length} · ${ABAS[n][1]} · toque nos três pontos para trocar`;
+ if(comHash&&location.hash.slice(1)!==id)location.hash=id;
+ menu(false);window.scrollTo(0,0);
+}
+function menu(abrir){
+ $("menu").hidden=!abrir;$("b-menu").setAttribute("aria-expanded",abrir?"true":"false");
+}
+$("b-menu").addEventListener("click",e=>{e.stopPropagation();menu($("menu").hidden)});
+$("menu").addEventListener("click",e=>{const b=e.target.closest("button[data-ir]");if(b)abre(b.dataset.ir,true)});
+document.addEventListener("click",e=>{if(!$("menu").hidden&&!e.target.closest("#menu,#b-menu"))menu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});
+addEventListener("hashchange",()=>abre(location.hash.slice(1),false));
+
+function tudo(){calib();condicoes();calda();posvoo();
+ const d=dr();
+ $("r-calda").textContent=`Da calibração: ${fm(cal.taxa,1)} L/ha, faixa de ${fm(cal.faixa,1)} m, tanque de ${d.tk} L.`;
+ $("r-pos").textContent=`Planejado: ${fm(cal.taxa,1)} L/ha a ${fm(cal.v,1)} km/h e ${fm(cal.alt,1)} m de altura.`;
+}
+document.addEventListener("input",tudo);document.addEventListener("change",tudo);
+tabela();tudo();abre(location.hash.slice(1),false);
+}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
