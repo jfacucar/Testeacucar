@@ -482,12 +482,43 @@ function mostraChave(){
  $("gkey-st").textContent=k?"Chave guardada. O Google entra como fonte principal.":"Sem chave: o app usa os três modelos abertos.";
  $("gkey-st").style.color=k?"var(--deep)":"var(--mut)";
 }
-$("b-gkey").addEventListener("click",()=>{
- const v=$("gkey").value.trim();
+$("b-gkey").addEventListener("click",async()=>{
+ const v=$("gkey").value.trim(), st=$("gkey-st");
  try{v?localStorage.setItem(GK,v):localStorage.removeItem(GK)}catch(e){}
- mostraChave();mostraToken();
- $("gkey-st").textContent=v?"Chave salva. Toque em ler o clima daqui.":"Chave apagada.";
+ if(!v){mostraChave();st.textContent="Chave apagada. O app volta aos modelos livres.";return}
+ st.style.color="var(--mut)";st.textContent="Conferindo a chave com o Google...";
+ const diag=await testaChave(v);
+ st.style.color=diag.ok?"var(--deep)":"var(--coral)";
+ st.innerHTML=diag.msg;
 });
+async function testaChave(k){
+ let r,txt,j=null;
+ try{
+  r=await fetch("https://weather.googleapis.com/v1/currentConditions:lookup?key="+encodeURIComponent(k)
+   +"&location.latitude=-5.95&location.longitude=-45.55&unitsSystem=METRIC");
+  txt=await r.text();try{j=JSON.parse(txt)}catch(e){}
+ }catch(e){
+  return {ok:false,msg:"Não deu para falar com o Google. Veja se o aparelho está com internet e toque em Salvar de novo."};
+ }
+ const err=(j&&j.error)||{}, det=JSON.stringify(err)+txt;
+ if(r.ok&&j&&j.temperature&&isFinite(j.temperature.degrees)){
+  const w=j&&j.wind&&j.wind.speed?` Vento ${fm(j.wind.speed.value||0,0)} km/h.`:"";
+  return {ok:true,msg:`<b>Chave funcionando.</b> O Google respondeu ${fm(j.temperature.degrees)} °C neste ponto.${w} Agora toque em <b>Ler o clima daqui</b>: o rodapé deve dizer Google WeatherNext.`};
+ }
+ if(/API_KEY_HTTP_REFERRER_BLOCKED|referer|referrer/i.test(det))
+  return {ok:false,msg:"A chave está <b>travada para outro endereço</b>. No console do Google, em Restrições de aplicativo, deixe <b>Nenhuma</b> ou inclua <b>jfacucar.github.io/*</b>."};
+ if(/SERVICE_DISABLED|has not been used|is disabled/i.test(det))
+  return {ok:false,msg:"A chave é válida, mas a <b>Weather API ainda não está ativada</b> no projeto. Abra console.cloud.google.com/apis/library/weather.googleapis.com e toque em Ativar. Depois espere um minuto e salve de novo."};
+ if(/API_KEY_INVALID|not valid|API key not/i.test(det))
+  return {ok:false,msg:"O Google não reconheceu essa chave. Confira se copiou inteira, começando com AIza, sem espaço no começo ou no fim."};
+ if(/API_KEY_SERVICE_BLOCKED|restricted|not authorized/i.test(det))
+  return {ok:false,msg:"A chave existe, mas <b>não tem permissão para a Weather API</b>. No console, em Restrições de API, marque a Weather API ou deixe sem restrição."};
+ if(r.status===429||/RESOURCE_EXHAUSTED|quota/i.test(det))
+  return {ok:false,msg:"As <b>100 consultas do dia acabaram</b>. Volta sozinho amanhã, sem cobrança nenhuma."};
+ if(/BILLING|billing/i.test(det))
+  return {ok:false,msg:"O Google está pedindo <b>conta de faturamento</b> para essa chave. A chave de demonstração não precisa: confira se pegou a chave pelo link do Maps Demo Key."};
+ return {ok:false,msg:"O Google recusou a chave (erro "+r.status+"). Mensagem dele: "+esc((err.message||txt||"").slice(0,160))};
+}
 const IK="pulv.ikey.v1";
 const ikey=()=>{try{return localStorage.getItem(IK)||""}catch(e){return ""}};
 function mostraToken(){
