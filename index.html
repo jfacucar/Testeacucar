@@ -340,7 +340,7 @@ function condicoes(){
   lvl===2?"Não é bom para voar":lvl===1?"Dá para voar com ressalva":"Bom para voar");
  $("v-cond").classList.add("hero");
  $("v-cond").insertAdjacentHTML("beforeend",
-  `<small>${esc(CL.local)} · leitura das ${CL.quando} · ${CL.chefe?"fonte: Google WeatherNext"+(CL.fontes.length>1?`, conferido por ${CL.fontes.length-1} modelo${CL.fontes.length>2?"s":""}`:""):`média de ${CL.fontes.length} modelo${CL.fontes.length>1?"s":""}`}${CL.base?" · base INMET mais perto: "+esc(CL.base):""}</small>`);
+  `<small>${esc(CL.local)} · leitura das ${CL.quando} · ${CL.chefe?"Google WeatherNext":`média de ${CL.fontes.length} modelo${CL.fontes.length>1?"s":""}`}</small>`);
  $("n-cond").innerHTML=n.map(t=>"<li>"+t+"</li>").join("");
 }
 const nv=(x,at,no)=>!isFinite(x)?3:x>=no?2:x>=at?1:0;
