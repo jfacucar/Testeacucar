@@ -83,11 +83,62 @@ footer a{color:inherit}
 .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}
 .stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== layout novo da aba Condições ===== */
+body{padding-bottom:86px}
+.sky{position:relative;height:200px;overflow:hidden;border-radius:0 0 30px 30px;margin:-2px -18px 0;
+ background:linear-gradient(170deg,#7cc3ef 0%,#a8d8f2 42%,#d8ecf7 78%,#eef3f6 100%)}
+.sky svg.art{position:absolute;inset:0;width:100%;height:100%}
+.sky .txt{position:relative;padding:16px 20px 0;color:#0f1b24}
+.sky .loc{display:flex;align-items:center;gap:6px;font-weight:600;font-size:15px}
+.sky .tmp{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;font-size:66px;line-height:.95;letter-spacing:-.045em;margin:6px 0 0}
+.sky .tmp span{font-size:25px;font-weight:600;vertical-align:super;margin-left:2px;letter-spacing:0}
+.sky .mt{margin-top:6px;font-size:14.5px;font-weight:500;color:#1c3a4b}
+.sky.noite .txt{color:#fff;text-shadow:0 1px 10px rgba(0,20,40,.45)}
+.sky.noite .mt{color:#e8f2f8}
+.v3{margin:14px 0 0;position:relative;border-radius:22px;padding:17px 18px;display:flex;gap:13px;align-items:flex-start;
+ box-shadow:0 1px 2px rgba(16,40,56,.05),0 6px 18px rgba(16,40,56,.09)}
+.v3 h1{margin:0;font-family:"Inter Tight",Inter,sans-serif;font-size:25px;line-height:1.12;letter-spacing:-.025em;font-weight:700}
+.v3 p{margin:5px 0 0;font-size:12.5px;opacity:.8;font-weight:500}
+.v3.ok{background:#e6f6ec;color:#0d3f22;border:1.5px solid #b9e3c8}
+.v3.warn{background:#ffd84d;color:#3d2a00;border:1.5px solid #f0c227}
+.v3.bad{background:#e8402c;color:#fff;border:1.5px solid #c92d1b}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.card{background:light-dark(#fff,#13302a);border-radius:19px;padding:12px 11px 13px;position:relative;overflow:hidden;
+ min-height:134px;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(16,40,56,.05),0 6px 18px rgba(16,40,56,.07)}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--cc,#cfdae2)}
+.card .ic{height:26px;margin-bottom:5px;display:flex;align-items:center;color:var(--cc)}
+.card h4{margin:0;font-size:12.5px;font-weight:600;color:var(--mut);line-height:1.2}
+.card .v{margin-top:auto;padding-top:5px;font-family:"Inter Tight",Inter,sans-serif;font-weight:700;
+ letter-spacing:-.025em;font-size:26px;line-height:1.06;overflow-wrap:anywhere}
+.card .v small{font-size:13px;font-weight:600;letter-spacing:0;margin-left:1px}
+.card .f{margin-top:4px;font-size:11px;color:var(--mut);line-height:1.3}
+.c-ok{--cc:#1f8a4c}.c-at{--cc:#edae1c}.c-no{--cc:#c42a1c}.c-nt{--cc:#9fb6c4}
+.c-ok .v{color:light-dark(#13602f,#8fe0ab)}.c-at .v{color:light-dark(#7a4c00,#ffd98a)}.c-no .v{color:light-dark(#9e1f13,#ffb3a8)}
+.motivos{background:light-dark(#fff,#13302a);border-radius:19px;padding:2px 16px;margin-top:12px;
+ box-shadow:0 1px 2px rgba(16,40,56,.05),0 6px 18px rgba(16,40,56,.07)}
+.motivos .m{display:flex;gap:12px;padding:13px 0;border-top:1px solid var(--line);align-items:flex-start}
+.motivos .m:first-child{border-top:0}
+.motivos .m .mi{flex:0 0 22px;margin-top:2px}
+.motivos .m .mt{font-size:14px;line-height:1.45}
+.sec3{margin:22px 4px 10px;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+#navb{position:fixed;left:0;right:0;bottom:0;z-index:40;background:light-dark(rgba(255,255,255,.94),rgba(10,38,32,.94));
+ backdrop-filter:saturate(180%) blur(14px);border-top:1px solid var(--line);
+ display:grid;grid-template-columns:repeat(6,1fr);padding:7px 2px calc(7px + env(safe-area-inset-bottom))}
+#navb button{background:0;border:0;padding:5px 0 3px;font:inherit;color:var(--mut);cursor:pointer;
+ display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;font-size:10.5px;font-weight:600;line-height:1.1}
+#navb button[aria-current=true]{color:var(--deep)}
+#navb button[aria-current=true] .pill{background:light-dark(#e6f6ec,#1b4a3c)}
+#navb .pill{width:44px;height:26px;border-radius:99px;display:flex;align-items:center;justify-content:center}
+#b-menu{display:none}
+body.ceu header{display:none}
+body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 </style>
 </head>
 <body>
 <button id="b-menu" aria-label="Abrir as abas" aria-expanded="false" aria-controls="menu">⋮</button>
 <div id="menu" hidden role="menu"></div>
+<nav id="navb" aria-label="Abas"></nav>
 <header class="band"><div class="wrap">
 <h1>Conferência de pulverização</h1>
 <p>Antes de levantar voo: a vazão fecha com a taxa, o tempo está bom para aplicar, e o tanque dá para a área. Depois do voo: o que saiu bate com o que foi planejado.</p>
@@ -118,31 +169,35 @@ footer a{color:inherit}
 </div></section>
 
 <section class="band" id="condicoes"><div class="wrap">
-<h2>Condições no seu ponto</h2>
-<p class="sub" id="metodo">Nenhum valor de clima se digita aqui: o app lê tudo nas suas coordenadas. Esses dados são de registro obrigatório pela Portaria MAPA 298/2021.</p>
-<details id="cfg-g" style="margin:0 0 14px">
-<summary style="cursor:pointer;font-weight:600;font-size:15px">Ligar o Google (previsão mais fina)</summary>
-<p class="sub" style="margin:10px 0">O Google usa o WeatherNext 3, modelo de inteligência artificial com grade de 5 km, atualizado de hora em hora, contra os 9 km e quatro atualizações diárias do melhor dos outros três. Para usar, cole aqui uma chave da Weather API do Google. Crie em console.cloud.google.com, ative a Weather API e <b>restrinja a chave ao endereço deste site</b>, para ninguém mais poder usá-la. A chave fica guardada só neste aparelho.</p>
-<div class="row" style="margin-top:0">
-<input id="gkey" type="text" placeholder="cole a chave do Google aqui" autocomplete="off" spellcheck="false" style="flex:1 1 200px;width:auto">
-<button class="ghost" id="b-gkey">Salvar</button></div>
-<p class="sub" id="gkey-st" style="margin:10px 0 0"></p>
-<hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
-<p class="sub" style="margin:0 0 10px"><b>Token do INMET.</b> Com ele o app lê as estações automáticas brasileiras, que são medição de instrumento, não previsão, e no Maranhão ficam bem mais perto de você que os aeroportos. Peça o token por e-mail para cadastro.act@inmet.gov.br. Enquanto não tiver, o app usa só as estações de aeroporto.</p>
-<div class="row" style="margin-top:0">
-<input id="ikey" type="text" placeholder="cole o token do INMET aqui" autocomplete="off" spellcheck="false" style="flex:1 1 200px;width:auto">
-<button class="ghost" id="b-ikey">Salvar</button></div>
-<p class="sub" id="ikey-st" style="margin:10px 0 0"></p>
-</details>
-<div class="row" style="margin-top:0;margin-bottom:12px">
+<div class="sky" id="sky">
+ <svg class="art" viewBox="0 0 430 206" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><radialGradient id="sg"><stop offset="0" stop-color="#fff6c9"/><stop offset=".55" stop-color="#ffd84a"/><stop offset="1" stop-color="#ffc117"/></radialGradient>
+  <linearGradient id="cl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e8f2f8"/></linearGradient>
+  <filter id="sf" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+  <circle id="halo" cx="340" cy="60" r="46" fill="#ffe489" filter="url(#sf)" opacity=".85"/>
+  <circle id="sol" cx="340" cy="60" r="31" fill="url(#sg)"/>
+  <g id="nuv" fill="url(#cl)" opacity=".95"><ellipse cx="312" cy="96" rx="40" ry="25"/><ellipse cx="345" cy="88" rx="32" ry="24"/>
+   <ellipse cx="372" cy="100" rx="34" ry="20"/><rect x="305" y="96" width="78" height="22" rx="11"/></g>
+  <g fill="#fff" opacity=".4"><ellipse cx="78" cy="150" rx="54" ry="16"/><ellipse cx="120" cy="144" rx="40" ry="14"/><ellipse cx="205" cy="168" rx="62" ry="14"/></g>
+ </svg>
+ <div class="txt">
+  <div class="loc"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><span id="sky-loc">Condições no seu ponto</span></div>
+  <div class="tmp" id="sky-t">--<span>°C</span></div>
+  <div class="mt" id="sky-m">Toque em ler o clima daqui</div>
+ </div>
+</div>
+<div class="row" style="margin-top:16px;margin-bottom:10px">
 <button id="b-geo">Ler o clima daqui</button>
 <input id="cidade" type="text" placeholder="ou digite a cidade" autocomplete="off" style="flex:1 1 170px;width:auto">
 <button class="ghost" id="b-cid">Buscar</button>
 </div>
 <p class="sub" id="clima-st" style="margin-bottom:4px">Toque em ler o clima daqui e autorize a localização no aparelho.</p>
+<div id="v-cond" class="v3 ok"><div></div></div>
 <div id="aviso-box" style="display:none;border-radius:14px;padding:14px 16px;margin:0 0 12px;border:2px solid"></div>
-<div id="v-cond" class="verdict ok hero">Sem leitura ainda<small>Os três centros são lidos quando você tocar no botão.</small></div>
+<h3 class="sec3" id="sec-cards" hidden>O que o céu está fazendo</h3>
 <div class="cards" id="cards"></div>
+<h3 class="sec3">Por que esse veredito</h3>
+<div class="motivos" id="n-cond"></div>
 <div class="out" id="reais-box" style="margin-top:14px;display:none">
 <h3 style="margin:0 0 10px;font-size:17px">Medição real mais perto de você</h3>
 <p class="sub" id="reais-st" style="margin:0 0 12px"></p>
@@ -158,9 +213,26 @@ footer a{color:inherit}
 <div><label for="gota">Tamanho de gota, DV0.5 (µm)</label><input id="gota" type="number" inputmode="decimal" step="10" value="200"></div>
 <div><label for="alvo">Sensível a favor do vento</label><select id="alvo"><option value="0">Nada por perto</option><option value="1">Lavoura, apiário ou casa a favor</option></select></div>
 </div>
-<ul class="notes" id="n-cond"></ul>
 </div>
 </div></section>
+
+<details style="margin-top:18px"><summary style="cursor:pointer;font-weight:600;font-size:15px">De onde vem esse clima, e ligar o Google ou o INMET</summary>
+<p class="sub" id="metodo" style="margin:10px 0 14px">Nenhum valor de clima se digita aqui: o app lê tudo nas suas coordenadas. Esses dados são de registro obrigatório pela Portaria MAPA 298/2021.</p>
+<details id="cfg-g" style="margin:0 0 14px">
+<summary style="cursor:pointer;font-weight:600;font-size:15px">Ligar o Google (previsão mais fina)</summary>
+<p class="sub" style="margin:10px 0">O Google usa o WeatherNext 3, modelo de inteligência artificial com grade de 5 km, atualizado de hora em hora, contra os 9 km e quatro atualizações diárias do melhor dos outros três. Para usar, cole aqui uma chave da Weather API do Google. Crie em console.cloud.google.com, ative a Weather API e <b>restrinja a chave ao endereço deste site</b>, para ninguém mais poder usá-la. A chave fica guardada só neste aparelho.</p>
+<div class="row" style="margin-top:0">
+<input id="gkey" type="text" placeholder="cole a chave do Google aqui" autocomplete="off" spellcheck="false" style="flex:1 1 200px;width:auto">
+<button class="ghost" id="b-gkey">Salvar</button></div>
+<p class="sub" id="gkey-st" style="margin:10px 0 0"></p>
+<hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+<p class="sub" style="margin:0 0 10px"><b>Token do INMET.</b> Com ele o app lê as estações automáticas brasileiras, que são medição de instrumento, não previsão, e no Maranhão ficam bem mais perto de você que os aeroportos. Peça o token por e-mail para cadastro.act@inmet.gov.br. Enquanto não tiver, o app usa só as estações de aeroporto.</p>
+<div class="row" style="margin-top:0">
+<input id="ikey" type="text" placeholder="cole o token do INMET aqui" autocomplete="off" spellcheck="false" style="flex:1 1 200px;width:auto">
+<button class="ghost" id="b-ikey">Salvar</button></div>
+<p class="sub" id="ikey-st" style="margin:10px 0 0"></p>
+</details>
+</details>
 
 <section class="band" id="calda"><div class="wrap">
 <h2>Calda e tanque</h2>
@@ -308,13 +380,13 @@ function classe(g){return !isFinite(g)?"—":g<150?"Muito fina":g<197?"Fina":g<2
 function condicoes(){
  const d=dr(), g=num("gota"), tipo=$("tipo").value, cg=classe(g);
  const n=[];let lvl=0;
- const push=(l,t)=>{lvl=Math.max(lvl,l);n.push(t)};
+ const push=(l,t)=>{lvl=Math.max(lvl,l);n.push({l,t})};
  const av=$("aviso-box").dataset.nivel;
  if(av==="2")push(2,"Aviso oficial do INMET ativo no seu ponto: adie a pulverização e o voo. O alerta pesa mais que qualquer previsão.");
  else if(av==="1")push(1,"Aviso do INMET de perigo potencial no seu ponto: o tempo pode virar. Trabalhe com janela curta e olho no céu.");
  if(!CL){cond={T:NaN,RH:NaN,W:NaN,dt:NaN,g};
-  setV($("v-cond"),"warn","Sem leitura ainda");$("v-cond").classList.add("hero");
-  $("v-cond").innerHTML='Sem leitura ainda<small>Toque em ler o clima daqui para os três centros responderem.</small>';
+  $("v-cond").className="v3 ok";
+  $("v-cond").innerHTML='<div><h1>Sem leitura ainda</h1><p>Toque em ler o clima daqui.</p></div>';
   $("cards").innerHTML="";$("n-cond").innerHTML="";return}
  const T=CL.T,RH=CL.RH,W=CL.W,G=CL.G,dt=CL.dt,hora=CL.momento;
  cond={T,RH,W,dt,g};
@@ -355,17 +427,35 @@ function condicoes(){
  if(CL.divT>3||CL.divW>8)push(1,CL.chefe
   ?`O Google e os outros modelos discordam (${fm(CL.divT)} °C e ${fm(CL.divW)} km/h de diferença). Previsão incerta neste ponto: medir no talhão deixa de ser recomendação e vira necessidade.`
   :`Os modelos discordam entre si (até ${fm(CL.divT)} °C e ${fm(CL.divW)} km/h de diferença). Previsão incerta neste ponto: medir no talhão deixa de ser recomendação e vira necessidade.`);
- if(!n.length)n.push("Temperatura, umidade, Delta T, vento, rajada e gota dentro das faixas recomendadas.");
+ if(!n.length)n.push({l:0,t:"Temperatura, umidade, Delta T, vento, rajada e gota dentro das faixas recomendadas."});
  desenha(lvl,cg,g);
- setV($("v-cond"),lvl===2?"bad":lvl===1?"warn":"ok",
-  lvl===2?"Não é bom para voar":lvl===1?"Dá para voar com ressalva":"Bom para voar");
- $("v-cond").classList.add("hero");
- $("v-cond").insertAdjacentHTML("beforeend",
-  `<small>${esc(CL.local)} · leitura das ${CL.quando} · ${CL.chefe?"Google WeatherNext":`média de ${CL.fontes.length} modelo${CL.fontes.length>1?"s":""}`}</small>`);
- $("n-cond").innerHTML=n.map(t=>"<li>"+t+"</li>").join("");
+ const vt=lvl===2?"Não é bom para voar":lvl===1?"Dá para voar com ressalva":"Bom para voar";
+ const ve=$("v-cond");ve.className="v3 "+(lvl===2?"bad":lvl===1?"warn":"ok");
+ ve.innerHTML=`<span style="flex:0 0 auto;margin-top:1px">${lvl?ICO.alerta.replace('width="25" height="25"','width="30" height="30"'):ICO.ok.replace('width="25" height="25"','width="30" height="30"')}</span>`
+  +`<div><h1>${vt}</h1><p>${esc(CL.local)} · leitura das ${CL.quando} · ${CL.chefe?"Google WeatherNext":`média de ${CL.fontes.length} modelo${CL.fontes.length>1?"s":""}`}</p></div>`;
+ $("n-cond").innerHTML=n.map(o=>{
+  const cor=o.l===2?"#c42a1c":o.l===1?"#b87400":"#1f8a4c";
+  return `<div class="m"><span class="mi" style="color:${cor}">${(o.l?ICO.alerta:ICO.ok).replace('width="25" height="25"','width="22" height="22"')}</span><span class="mt">${o.t}</span></div>`;
+ }).join("");
 }
 const nv=(x,at,no)=>!isFinite(x)?3:x>=no?2:x>=at?1:0;
-function card(t,v,f,n){return `<div class="card ${n===0?"c-ok":n===1?"c-at":n===2?"c-no":"c-nt"}"><h4>${t}</h4><div class="v">${v}</div><div class="f">${f}</div></div>`}
+const SV=(d,extra="")=>`<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${d}${extra}</svg>`;
+const ICO={
+ temp:SV('<path d="M10 13.5V5a2 2 0 1 1 4 0v8.5a4.5 4.5 0 1 1-4 0Z"/>'),
+ dt:SV('<path d="M12 3c3 4 5 6.4 5 9a5 5 0 0 1-10 0c0-2.6 2-5 5-9Z"/><path d="m4 20 16-16" stroke-width="1.7" opacity=".55"/>'),
+ vento:SV('<path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 13h15a3 3 0 1 1-3 3"/><path d="M3 18h8"/>'),
+ raj:SV('<path d="M2 7h9a3 3 0 1 0-3-3"/><path d="M2 12h14a3.5 3.5 0 1 1-3.5 3.5"/><path d="m17 6 4 2-4 2"/>'),
+ dir:SV('<circle cx="12" cy="12" r="9"/><path d="m8.5 12 7 0m-2.6-3 2.6 3-2.6 3"/>'),
+ sol:SV('<circle cx="12" cy="13" r="3.6"/><path d="M12 5.4V3M5.6 13H3m18 0h-2.6M7.3 8.3 5.6 6.6m12.8 1.7 1.7-1.7M3 20h18"/>'),
+ gota:SV('<path d="M12 3c2.6 3.6 4.4 5.8 4.4 8.2a4.4 4.4 0 1 1-8.8 0C7.6 8.8 9.4 6.6 12 3Z"/><circle cx="18.5" cy="17.5" r="2.2"/><circle cx="6" cy="18.5" r="1.6"/>'),
+ chuva:SV('<path d="M17.5 17.5A4.5 4.5 0 0 0 17 8.6a6 6 0 0 0-11.5 1.7A3.9 3.9 0 0 0 6.5 18"/><path d="M9 20.5 8 22m4-1.5-1 1.5m4-1.5-1 1.5"/>'),
+ nuvem:SV('<path d="M17.5 19A4.5 4.5 0 0 0 17 10.1a6 6 0 0 0-11.5 1.7A3.9 3.9 0 0 0 6.5 19Z"/>'),
+ alerta:SV('<path d="M10.3 3.9 1.9 18.3A1.9 1.9 0 0 0 3.5 21h17a1.9 1.9 0 0 0 1.6-2.7L13.7 3.9a1.9 1.9 0 0 0-3.4 0Z"/><path d="M12 9v4.5M12 17.2h.01"/>'),
+ ok:SV('<circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16 9.7"/>')
+};
+function card(t,v,f,n,ic){return `<div class="card ${n===0?"c-ok":n===1?"c-at":n===2?"c-no":"c-nt"}">`
+ +`<div class="ic">${ICO[ic]||""}</div><h4>${t}</h4><div class="v">${v}</div><div class="f">${f}</div></div>`}
+
 function seta(deg){const r=(deg+180)%360;
  return `<svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" style="vertical-align:middle">
  <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".45"/>
@@ -373,27 +463,48 @@ function seta(deg){const r=(deg+180)%360;
  <g transform="rotate(${r} 20 20)"><path d="M20 7 L20 31 M20 31 L15 24 M20 31 L25 24" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`}
 function desenha(lvl,cg,g){
  const d=dr(),c=[],T=CL.T,RH=CL.RH,W=CL.W,G=CL.G,dt=CL.dt;
- c.push(card("Temperatura",fm(T)+"°C",`UR: ${fm(RH,0)}%`,
-  nv(T,30,Math.min(32.1,d.t[1]))||(T<d.t[0]?2:0)));
- c.push(card("Delta T",fm(dt),dt>8?"acima da faixa de 2 a 8":"faixa boa é de 2 a 8",
-  !isFinite(dt)?3:(dt>12?2:(dt>8||dt<2)?1:0)));
- c.push(card("Vento",fm(W)+" km/h",`medido a 10 m · limite do voo ${fm(d.wind)}`,
-  !isFinite(W)?3:(W>=d.wind||W>15)?2:(W>10||W<4)?1:0));
- c.push(card("Rajadas",isFinite(G)?fm(G)+" km/h":"—",
+ const u=(x,un)=>`${x}<small>${un}</small>`;
+ c.push(card("Temperatura",u(fm(T),"°C"),`UR ${fm(RH,0)}%`,
+  nv(T,30,Math.min(32.1,d.t[1]))||(T<d.t[0]?2:0),"temp"));
+ c.push(card("Delta T",fm(dt),dt>8?"faixa boa: 2 a 8":"dentro de 2 a 8",
+  !isFinite(dt)?3:(dt>12?2:(dt>8||dt<2)?1:0),"dt"));
+ c.push(card("Vento",u(fm(W),"km/h"),`limite do voo ${fm(d.wind)}`,
+  !isFinite(W)?3:(W>=d.wind||W>15)?2:(W>10||W<4)?1:0,"vento"));
+ c.push(card("Rajadas",isFinite(G)?u(fm(G),"km/h"):"—",
   isFinite(G)?"máxima em 3 s":"sem rajada nesta fonte",
-  !isFinite(G)?3:(G>=d.wind)?2:(G>20)?1:0));
- c.push(card("Dir. do vento",`<span class="rosa">${seta(CL.dir)}</span>`,
-  `${rosa(CL.dir)} · vem de ${Math.round(CL.dir)}°`,3));
- c.push(card("Horários do sol",`${CL.nascer} / ${CL.por}`,
-  CL.momento==="dia"?"dia claro, sem inversão":CL.momento==="noite"?"noite: inversão provável":CL.momento==="cedo"?"amanhecer: inversão provável":"fim de tarde: inversão se formando",
-  CL.momento==="dia"?0:CL.momento==="tarde"?1:2));
- c.push(card("Classe de gota",cg,`${fm(g,0)} µm no DV0.5`,
-  !isFinite(g)?3:(g<150)?1:(g>353)?1:0));
- c.push(card("Chuva",isFinite(CL.chuva)?fm(CL.chuva)+" mm":"—","prevista na próxima hora",
-  !isFinite(CL.chuva)?3:CL.chuva>0.2?2:0));
- c.push(card("Nuvens",isFinite(CL.nuvem)?fm(CL.nuvem,0)+"%":"—","cobertura do céu",3));
+  !isFinite(G)?3:(G>=d.wind)?2:(G>20)?1:0,"raj"));
+ c.push(card("Direção",`<span style="font-size:20px">${esc(rosa(CL.dir))}</span>`,
+  `vem de ${Math.round(CL.dir)}°`,3,"dir"));
+ c.push(card("Sol",`<span style="font-size:20px">${CL.nascer}<br>${CL.por}</span>`,
+  CL.momento==="dia"?"dia claro, sem inversão":CL.momento==="noite"?"noite: inversão provável":CL.momento==="cedo"?"amanhecer: inversão provável":"inversão se formando",
+  CL.momento==="dia"?0:CL.momento==="tarde"?1:2,"sol"));
+ c.push(card("Gota",`<span style="font-size:22px">${esc(cg)}</span>`,`${fm(g,0)} µm no DV0.5`,
+  !isFinite(g)?3:(g<150)?1:(g>353)?1:0,"gota"));
+ c.push(card("Chuva",isFinite(CL.chuva)?u(fm(CL.chuva),"mm"):"—","na próxima hora",
+  !isFinite(CL.chuva)?3:CL.chuva>0.2?2:0,"chuva"));
+ c.push(card("Nuvens",isFinite(CL.nuvem)?u(fm(CL.nuvem,0),"%"):"—","cobertura do céu",3,"nuvem"));
  $("cards").innerHTML=c.join("");
+ $("sec-cards").hidden=false;
+ ceu();
 }
+function ceu(){
+ if(!CL)return;
+ $("sky-loc").textContent=CL.local||"Sua posição";
+ $("sky-t").innerHTML=isFinite(CL.T)?fm(CL.T)+"<span>°C</span>":"--<span>°C</span>";
+ const nb=isFinite(CL.nuvem)?(CL.nuvem<15?"Céu limpo":CL.nuvem<45?"Poucas nuvens":CL.nuvem<80?"Parcialmente nublado":"Nublado"):"";
+ $("sky-m").innerHTML=(nb?esc(nb)+" &nbsp;·&nbsp; ":"")
+  +(isFinite(CL.W)?`<b>${esc(rosa(CL.dir))} ${fm(CL.W)} km/h</b>`:"");
+ const noite=CL.momento==="noite";
+ $("sky").classList.toggle("noite",noite||CL.momento==="cedo");
+ $("sky").style.background=noite
+  ?"linear-gradient(170deg,#24405c 0%,#3a5f80 45%,#8aa6bd 80%,var(--bg) 100%)"
+  :CL.momento==="tarde"?"linear-gradient(170deg,#6fb0e0 0%,#b9cfe2 38%,#f3d9b8 74%,var(--bg) 100%)"
+  :"linear-gradient(170deg,#7cc3ef 0%,#a8d8f2 42%,#d8ecf7 78%,var(--bg) 100%)";
+ $("sol").style.opacity=noite?".18":"1";
+ $("halo").style.opacity=noite?".10":".85";
+ $("nuv").style.opacity=isFinite(CL.nuvem)?Math.max(.25,Math.min(1,CL.nuvem/55)).toFixed(2):".95";
+}
+
 
 function calda(){
  const area=num("area"),dose=num("dose"),u=$("un").value,taxa=cal.taxa,tk=cal.tk;
@@ -776,13 +887,26 @@ $("cidade").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault(
 mostraChave();mostraToken();metodo();
 const ABAS=[["calibracao","Calibração"],["condicoes","Condições no seu ponto"],["calda","Calda e tanque"],
  ["posvoo","Relatório pós-voo"],["planejar","Planejar na véspera"],["modelos","Limites do T70P"]];
+const NICO={calibracao:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/>',
+ condicoes:'<path d="M17.5 18A4.5 4.5 0 0 0 17 9.1a6 6 0 0 0-11.5 1.7A3.9 3.9 0 0 0 6.5 18Z"/>',
+ calda:'<path d="M12 3c3.4 4.6 5.6 7.4 5.6 10.2a5.6 5.6 0 1 1-11.2 0C6.4 10.4 8.6 7.6 12 3Z"/>',
+ posvoo:'<rect x="5" y="3" width="14" height="18" rx="2.4"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+ planejar:'<rect x="3.5" y="5" width="17" height="16" rx="2.4"/><path d="M3.5 10h17M8 3v4m8-4v4"/>',
+ modelos:'<circle cx="12" cy="12" r="1.6"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="m6.5 7.2 4 3.4m7-3.4-4 3.4M6.5 16.8l4-3.4m7 3.4-4-3.4"/>'};
+const CURTO={calibracao:"Calibrar",condicoes:"Condições",calda:"Calda",posvoo:"Pós-voo",planejar:"Véspera",modelos:"Limites"};
+$("navb").innerHTML=ABAS.map(([i])=>`<button data-ir="${i}"><span class="pill">`
+ +`<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${NICO[i]||""}</svg>`
+ +`</span>${CURTO[i]||i}</button>`).join("");
+$("navb").addEventListener("click",e=>{const b=e.target.closest("button");if(b)abre(b.dataset.ir,true)});
 $("menu").innerHTML=ABAS.map(([i,t])=>`<button role="menuitem" data-ir="${i}">${t}</button>`).join("");
 function abre(id,comHash){
  if(!ABAS.some(([i])=>i===id))id=ABAS[0][0];
  ABAS.forEach(([i])=>{$(i).hidden=i!==id});
+ document.body.classList.toggle("ceu",id==="condicoes");
  $("menu").querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.ir===id));
+ $("navb").querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.ir===id));
  const n=ABAS.findIndex(([i])=>i===id);
- $("passos").textContent=`Aba ${n+1} de ${ABAS.length} · ${ABAS[n][1]} · toque nos três pontos para trocar`;
+ $("passos").textContent=`Aba ${n+1} de ${ABAS.length} · ${ABAS[n][1]} · use a barra de baixo para trocar`;
  if(comHash&&location.hash.slice(1)!==id)location.hash=id;
  menu(false);window.scrollTo(0,0);
 }
