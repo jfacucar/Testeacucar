@@ -44,6 +44,18 @@ padding:14px 16px;border-radius:12px;margin-top:16px}
 .ok{background:var(--lime);color:#00332c}
 .warn{background:#ffe8c9;color:#6b3d00}
 .bad{background:var(--coral);color:#3b0d05}
+.cards{display:grid;gap:9px;grid-template-columns:repeat(3,1fr);margin-top:14px}
+@media(max-width:330px){.cards{grid-template-columns:repeat(2,1fr)}}
+.card{border-radius:14px;padding:12px 10px;text-align:center;border:1px solid rgba(0,0,0,.08)}
+.card h4{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:-.01em}
+.card .v{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-size:clamp(19px,4.8vw,28px);line-height:1.05;overflow-wrap:anywhere}
+.card .f{margin-top:6px;font-size:11.5px;line-height:1.35;opacity:.82}
+.c-ok{background:#bfe9b6;color:#12330b}
+.c-at{background:#ffdf8a;color:#4a3300}
+.c-no{background:#f2a79e;color:#3d0c05}
+.c-nt{background:#e3eef6;color:#102c3c}
+.verdict.hero{font-size:clamp(25px,6.2vw,36px);text-align:center;padding:20px 16px;line-height:1.1}
+.verdict.hero small{display:block;font-size:14px;font-weight:500;margin-top:8px;opacity:.82;line-height:1.35}
 ul.notes{margin:14px 0 0;padding-left:20px;font-size:15px}
 ul.notes li{margin-bottom:6px}
 .bar{height:10px;border-radius:99px;background:light-dark(#dde7e0,#15342b);overflow:hidden;margin-top:8px}
@@ -106,34 +118,25 @@ footer a{color:inherit}
 </div></section>
 
 <section class="band" id="condicoes"><div class="wrap">
-<h2>Condições e risco de gota</h2>
-<p class="sub">Delta T sai da temperatura e da umidade (bulbo úmido por Stull, 2011). Meça o vento no local e na altura do voo, não use previsão: a cada 15 ou 20 minutos durante a aplicação. Esses dados são de registro obrigatório pela Portaria MAPA 298/2021.</p>
-<div class="row" style="margin-top:0;margin-bottom:14px">
-<button id="b-geo">Usar minha localização</button>
-<input id="cidade" type="text" placeholder="ou digite a cidade" autocomplete="off" style="flex:1 1 180px;width:auto">
+<h2>Condições no seu ponto</h2>
+<p class="sub">Três centros meteorológicos consultados ao mesmo tempo nas suas coordenadas e cruzados numa média: o europeu ECMWF, de 9 km, que é o modelo global mais preciso, servido pelo Instituto Meteorológico da Noruega; o alemão ICON, do DWD; e o americano GFS, da NOAA. Nenhum valor de clima se digita aqui. Esses dados são de registro obrigatório pela Portaria MAPA 298/2021.</p>
+<div class="row" style="margin-top:0;margin-bottom:12px">
+<button id="b-geo">Ler o clima daqui</button>
+<input id="cidade" type="text" placeholder="ou digite a cidade" autocomplete="off" style="flex:1 1 170px;width:auto">
 <button class="ghost" id="b-cid">Buscar</button>
 </div>
-<p class="sub" id="clima-st" style="margin-bottom:14px">O clima entra por aqui e preenche os campos abaixo. É modelo de previsão, não medição no talhão: confirme o vento com anemômetro antes de liberar a aplicação.</p>
+<p class="sub" id="clima-st" style="margin-bottom:4px">Toque em ler o clima daqui e autorize a localização no aparelho.</p>
+<div id="v-cond" class="verdict ok hero">Sem leitura ainda<small>Os três centros são lidos quando você tocar no botão.</small></div>
+<div class="cards" id="cards"></div>
+<div class="out">
+<h3 style="margin:0 0 12px;font-size:17px">Do seu trabalho</h3>
+<p class="sub" style="margin:0 0 14px">O clima vem pronto. O que depende da sua escolha continua aqui.</p>
 <div class="grid">
-<div><label for="temp">Temperatura (°C)</label><input id="temp" type="number" inputmode="decimal" step="0.1" value="26"></div>
-<div><label for="ur">Umidade relativa (%)</label><input id="ur" type="number" inputmode="decimal" step="1" value="65"></div>
-<div><label for="vento">Vento (km/h)</label><input id="vento" type="number" inputmode="decimal" step="0.5" value="7"></div>
-<div><label for="dir">Direção do vento</label><input id="dir" type="text" placeholder="ex.: nordeste" autocomplete="off"></div>
-<div><label for="hora">Momento do dia</label><select id="hora">
-<option value="dia">Dia claro</option><option value="cedo">Amanhecer</option><option value="tarde">Fim de tarde</option><option value="noite">Noite</option></select></div>
 <div><label for="tipo">Tipo de produto</label><select id="tipo">
 <option value="0">Não informar</option><option value="hs">Herbicida sistêmico</option><option value="hc">Herbicida de contato</option><option value="fi">Fungicida ou inseticida</option><option value="des">Dessecação</option></select></div>
 <div><label for="gota">Tamanho de gota, DV0.5 (µm)</label><input id="gota" type="number" inputmode="decimal" step="10" value="200"></div>
 <div><label for="alvo">Sensível a favor do vento</label><select id="alvo"><option value="0">Nada por perto</option><option value="1">Lavoura, apiário ou casa a favor</option></select></div>
 </div>
-<div class="out">
-<div class="kpi">
-<div><span>Delta T</span><b class="big" id="o-dt">—</b><span class="unit">°C</span></div>
-<div><span>Bulbo úmido</span><b class="big" id="o-tw">—</b><span class="unit">°C</span></div>
-<div><span>Vento</span><b class="big" id="o-vms">—</b><span class="unit">km/h</span></div>
-<div><span>Classe de gota</span><b class="big" id="o-cg" style="font-size:26px">—</b></div>
-</div>
-<div id="v-cond" class="verdict ok">—</div>
 <ul class="notes" id="n-cond"></ul>
 </div>
 </div></section>
@@ -189,26 +192,7 @@ footer a{color:inherit}
 <div class="scroll"><table class="stack"><thead><tr><th>Data</th><th>Cultura</th><th>Talhão</th><th>Área</th><th>Taxa real</th><th>Dif.</th><th>Delta T</th><th>Vento</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
 </div></section>
 
-<section class="band" id="bases" hidden><div class="wrap">
-<h2>Bases do MATOPIBA</h2>
-<p class="sub">Quarenta estações automáticas do INMET em operação no MATOPIBA, escolhidas da lista oficial do instituto. O app consulta as condições atuais nas coordenadas de cada uma e tira a média da região.</p>
-<div class="row" style="margin-top:0">
-<button id="b-bases">Atualizar leituras</button>
-<button class="ghost" id="b-usar">Usar a média nos campos</button>
-</div>
-<p class="sub" id="bases-st" style="margin-top:14px">Toque em atualizar para buscar as condições das quarenta bases.</p>
-<div class="out" id="bases-out" hidden>
-<div class="kpi">
-<div><span>Temperatura média</span><b class="big" id="m-temp">—</b><span class="unit">°C</span></div>
-<div><span>Umidade média</span><b class="big" id="m-ur">—</b><span class="unit">%</span></div>
-<div><span>Vento médio</span><b class="big" id="m-vento">—</b><span class="unit">km/h</span></div>
-<div><span>Delta T médio</span><b class="big" id="m-dt">—</b><span class="unit">°C</span></div>
-</div>
-<p class="resumo" id="m-disp" style="margin-top:16px"></p>
-</div>
-<div class="scroll" style="margin-top:18px"><table class="stack"><thead><tr><th>Estação</th><th>UF</th><th>Temp.</th><th>UR</th><th>Vento</th><th>Delta T</th><th>Situação</th></tr></thead><tbody id="tb-bases"><tr><td colspan="7" style="color:var(--mut)">Sem leituras ainda.</td></tr></tbody></table></div>
-<p class="sub" style="margin-top:16px"><b>A média cobre quatro estados.</b> Do norte do Tocantins ao oeste da Bahia são mais de mil quilômetros, e a diferença entre a estação mais fria e a mais quente passa de dez graus em boa parte dos dias. A média serve de panorama da região, para você saber como está o dia no geral. Ela não autoriza nem proíbe aplicação no seu talhão: quem decide isso é a medição no local, com anemômetro, na altura do voo.</p>
-</div></section>
+
 
 <section class="band" id="modelos"><div class="wrap">
 <h2>Limites do DJI Agras T70P</h2>
@@ -284,16 +268,15 @@ function tw(T,RH){return T*Math.atan(0.151977*Math.sqrt(RH+8.313659))+Math.atan(
 const ALVO={hs:[250,"herbicida sistêmico"],hc:[200,"herbicida de contato"],fi:[175,"fungicida ou inseticida"],des:[250,"dessecação"]};
 function classe(g){return !isFinite(g)?"—":g<150?"Muito fina":g<197?"Fina":g<272?"Média":g<353?"Grossa":g<487?"Muito grossa":"Extrem. grossa"}
 function condicoes(){
- const T=num("temp"),RH=num("ur"),W=num("vento"),g=num("gota"),d=dr();
- const hora=$("hora").value,tipo=$("tipo").value;
- const okm=isFinite(T)&&isFinite(RH)&&RH>0&&RH<=100;
- const wb=okm?tw(T,RH):NaN,dt=okm?T-wb:NaN;
- const cg=classe(g);
- cond={T,RH,W,dt,g};
- $("o-dt").textContent=fm(dt);$("o-tw").textContent=fm(wb);$("o-vms").textContent=fm(W);$("o-cg").textContent=cg;
+ const d=dr(), g=num("gota"), tipo=$("tipo").value, cg=classe(g);
  const n=[];let lvl=0;
  const push=(l,t)=>{lvl=Math.max(lvl,l);n.push(t)};
- if(!okm){setV($("v-cond"),"warn","Preencha temperatura e umidade.");$("n-cond").innerHTML="";return}
+ if(!CL){cond={T:NaN,RH:NaN,W:NaN,dt:NaN,g};
+  setV($("v-cond"),"warn","Sem leitura ainda");$("v-cond").classList.add("hero");
+  $("v-cond").innerHTML='Sem leitura ainda<small>Toque em ler o clima daqui para os três centros responderem.</small>';
+  $("cards").innerHTML="";$("n-cond").innerHTML="";return}
+ const T=CL.T,RH=CL.RH,W=CL.W,G=CL.G,dt=CL.dt,hora=CL.momento;
+ cond={T,RH,W,dt,g};
  if(dt>12)push(2,"Delta T acima de 12: a gota evapora antes de depositar. Pare a aplicação.");
  else if(dt>10)push(1,"Delta T entre 10 e 12: só com gota muito grossa, de 353 µm para cima.");
  else if(dt>8)push(1,"Delta T entre 8 e 10: faixa de cautela, aumente a gota e baixe a altura.");
@@ -308,6 +291,11 @@ function condicoes(){
   else if(W>10)push(1,"Vento entre 10 e 15 km/h: só com gota grossa e a favor de área não sensível. A DJI recomenda aplicar abaixo de 10,8 km/h quando o produto tem risco de deriva.");
   else if(W<4)push(1,"Vento abaixo de 4 km/h: calmaria é risco, não é condição boa. Indica inversão térmica, e a gota fica suspensa em vez de depositar.");
  }
+ if(isFinite(G)){
+  if(G>=d.wind)push(2,`Rajada de ${fm(G)} km/h alcança o limite de voo do ${d.n}. Uma rajada só já derruba a faixa e joga a gota fora do alvo.`);
+  else if(G>20)push(1,`Rajada de ${fm(G)} km/h: a faixa abre e fecha a cada lufada. Trabalhe com gota grossa e encurte a passada.`);
+  else if(isFinite(W)&&G>W*2.2&&G>12)push(1,"A rajada passa do dobro do vento médio: ar instável, a deriva vira loteria.");
+ }
  if(hora!=="dia"){
   const noite=hora==="noite"||hora==="cedo";
   if(!isFinite(W)||W<11)push(noite?2:1,
@@ -315,6 +303,7 @@ function condicoes(){
         :"Fim de tarde com vento abaixo de 11 km/h: a inversão começa a se formar perto do pôr do sol. Encerre a aplicação.");
   push(0,"Sinais de inversão no campo: orvalho, neblina, fumaça ou poeira parada caminhando de lado rente ao chão, sons distantes mais nítidos, cheiro mais forte. Considere a inversão desfeita só depois que a temperatura subir mais de 5 °C acima da mínima e o vento passar de 7 km/h por 45 minutos.");
  }
+ if(isFinite(CL.chuva)&&CL.chuva>0.2)push(2,`Chuva de ${fm(CL.chuva)} mm prevista para a próxima hora. Chuva depois da aplicação lava o produto: respeite o período sem chuva da bula.`);
  if(isFinite(g)){
   if(g<150)push(1,"Gota abaixo de 150 µm é a fração que mais deriva. Só com vento baixo e sem alvo sensível ao redor.");
   if(g>353)push(1,"Gota muito grossa: pouca deriva, porém cobertura baixa — ruim para fungicida e produto de contato.");
@@ -322,9 +311,45 @@ function condicoes(){
   if(a&&Math.abs(g-a[0])>60)push(1,`Para ${a[1]} a referência é perto de ${a[0]} µm, e você está em ${fm(g,0)} µm. Confirme a cobertura no papel hidrossensível: a meta é de 20 a 30 gotas/cm² para inseticida e de 50 a 70 para fungicida.`);
  }
  if($("alvo").value==="1")push(1,"Há área sensível a favor do vento: aumente a gota, baixe a altura e deixe faixa de segurança na borda. Os 20 m da Portaria 298 valem para povoação, moradia isolada, manancial de captação, APP e reserva legal, e são o piso legal — a bula pode exigir mais.");
- if(!n.length)n.push("Temperatura, umidade, Delta T, vento e gota dentro das faixas recomendadas.");
- setV($("v-cond"),lvl===2?"bad":lvl===1?"warn":"ok",lvl===2?"Não aplique agora.":lvl===1?"Aplicação com ressalvas.":"Boas condições para aplicar.");
+ if(CL.divT>3||CL.divW>8)push(1,`Os três centros discordam entre si (até ${fm(CL.divT)} °C e ${fm(CL.divW)} km/h de diferença). Previsão incerta neste ponto: medir no talhão deixa de ser recomendação e vira necessidade.`);
+ if(!n.length)n.push("Temperatura, umidade, Delta T, vento, rajada e gota dentro das faixas recomendadas.");
+ desenha(lvl,cg,g);
+ setV($("v-cond"),lvl===2?"bad":lvl===1?"warn":"ok",
+  lvl===2?"Não é bom para voar":lvl===1?"Dá para voar com ressalva":"Bom para voar");
+ $("v-cond").classList.add("hero");
+ $("v-cond").insertAdjacentHTML("beforeend",
+  `<small>${esc(CL.local)} · leitura das ${CL.quando} · ${CL.fontes.length} de 3 centros responderam${CL.base?" · base INMET mais perto: "+esc(CL.base):""}</small>`);
  $("n-cond").innerHTML=n.map(t=>"<li>"+t+"</li>").join("");
+}
+const nv=(x,at,no)=>!isFinite(x)?3:x>=no?2:x>=at?1:0;
+function card(t,v,f,n){return `<div class="card ${n===0?"c-ok":n===1?"c-at":n===2?"c-no":"c-nt"}"><h4>${t}</h4><div class="v">${v}</div><div class="f">${f}</div></div>`}
+function seta(deg){const r=(deg+180)%360;
+ return `<svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" style="vertical-align:middle">
+ <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".45"/>
+ <text x="20" y="8.5" font-size="7" text-anchor="middle" fill="currentColor" opacity=".7">N</text>
+ <g transform="rotate(${r} 20 20)"><path d="M20 7 L20 31 M20 31 L15 24 M20 31 L25 24" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`}
+function desenha(lvl,cg,g){
+ const d=dr(),c=[],T=CL.T,RH=CL.RH,W=CL.W,G=CL.G,dt=CL.dt;
+ c.push(card("Temperatura",fm(T)+"°C",`UR: ${fm(RH,0)}%`,
+  nv(T,30,Math.min(32.1,d.t[1]))||(T<d.t[0]?2:0)));
+ c.push(card("Delta T",fm(dt),dt>8?"acima da faixa de 2 a 8":"faixa boa é de 2 a 8",
+  !isFinite(dt)?3:(dt>12?2:(dt>8||dt<2)?1:0)));
+ c.push(card("Vento",fm(W)+" km/h",`medido a 10 m · limite do voo ${fm(d.wind)}`,
+  !isFinite(W)?3:(W>=d.wind||W>15)?2:(W>10||W<4)?1:0));
+ c.push(card("Rajadas",isFinite(G)?fm(G)+" km/h":"—",
+  isFinite(G)?"máxima em 3 s":"o ECMWF não publica rajada no Brasil",
+  !isFinite(G)?3:(G>=d.wind)?2:(G>20)?1:0));
+ c.push(card("Dir. do vento",`<span class="rosa">${seta(CL.dir)}</span>`,
+  `${rosa(CL.dir)} · vem de ${Math.round(CL.dir)}°`,3));
+ c.push(card("Horários do sol",`${CL.nascer} / ${CL.por}`,
+  CL.momento==="dia"?"dia claro, sem inversão":CL.momento==="noite"?"noite: inversão provável":CL.momento==="cedo"?"amanhecer: inversão provável":"fim de tarde: inversão se formando",
+  CL.momento==="dia"?0:CL.momento==="tarde"?1:2));
+ c.push(card("Classe de gota",cg,`${fm(g,0)} µm no DV0.5`,
+  !isFinite(g)?3:(g<150)?1:(g>353)?1:0));
+ c.push(card("Chuva",isFinite(CL.chuva)?fm(CL.chuva)+" mm":"—","prevista na próxima hora",
+  !isFinite(CL.chuva)?3:CL.chuva>0.2?2:0));
+ c.push(card("Nuvens",isFinite(CL.nuvem)?fm(CL.nuvem,0)+"%":"—","cobertura do céu",3));
+ $("cards").innerHTML=c.join("");
 }
 
 function calda(){
@@ -370,7 +395,7 @@ function texto(){
  "Taxa planejada: "+fm(cal.taxa,2)+" L/ha   Taxa real: "+fm(pos.tr,2)+" L/ha ("+(isFinite(pos.dif)?(pos.dif>0?"+":"")+fm(pos.dif,0)+"%":"—")+")",
  "Área aplicada: "+fm(pos.a,2)+" ha   Calda gasta: "+fm(pos.vol,1)+" L   Produto: "+fm(num("dose")*pos.a,2)+" "+u,
  "Altura de voo: "+fm(cal.alt)+" m   Velocidade: "+fm(cal.v)+" km/h   Faixa: "+fm(cal.faixa)+" m",
- "Meteorologia na aplicação: "+fm(cond.T)+" °C, UR "+fm(cond.RH,0)+"%, Delta T "+fm(cond.dt)+" °C, vento "+fm(cond.W)+" km/h "+($("dir").value||"(direção não informada)"),
+ "Meteorologia na aplicação: "+fm(cond.T)+" °C, UR "+fm(cond.RH,0)+"%, Delta T "+fm(cond.dt)+" °C, vento "+fm(cond.W)+" km/h "+(CL?rosa(CL.dir):"(direção não informada)"),
  "Tamanho de gota: "+fm(cond.g,0)+" µm"].join("\n");
 }
 
@@ -437,106 +462,109 @@ const BASES=[
 {cd:"A050",n:"Rio Sono",uf:"TO",la:-9.7933,lo:-47.1328},
 {cd:"A052",n:"Santa Rosa Do Tocantins",uf:"TO",la:-11.4289,lo:-48.185}];
 const ROSA=["norte","nordeste","leste","sudeste","sul","sudoeste","oeste","noroeste"];
+const rosa=d=>isFinite(d)?ROSA[Math.round(((d%360)+360)%360/45)%8]:"—";
 const st=(t,erro)=>{const e=$("clima-st");e.textContent=t;e.style.color=erro?"var(--coral)":"var(--mut)"};
-async function clima(lat,lon,nome){
- st("Buscando o clima…");
- const u="https://api.open-meteo.com/v1/forecast?latitude="+encodeURIComponent(lat)+"&longitude="+encodeURIComponent(lon)
-  +"&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation"
-  +"&wind_speed_unit=kmh&timezone=auto";
- let r;
- try{r=await fetch(u)}catch(e){
-  st("Não deu para buscar o clima: esta página não tem acesso à internet. Isso funciona na versão hospedada em endereço próprio; aqui preencha os campos à mão.",1);return}
- let j=null;try{j=await r.json()}catch(e){}
- if(!r.ok||!j||j.error||!j.current){
-  st(r.status===429
-   ?"O serviço gratuito de clima atingiu o limite de consultas desta rede. Costuma liberar no dia seguinte. Preencha os campos à mão por enquanto."
-   :"O serviço de clima não respondeu"+(j&&j.reason?": "+j.reason:" (erro "+r.status+")")+". Preencha à mão ou tente de novo.",1);
-  return}
- const d=j.current;
- $("temp").value=d.temperature_2m;$("ur").value=d.relative_humidity_2m;
- $("vento").value=d.wind_speed_10m;
- $("dir").value=ROSA[Math.round(((d.wind_direction_10m%360)+360)%360/45)%8];
- const h=new Date(d.time).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
- st(`${nome} · leitura das ${h} · rajada de ${d.wind_gusts_10m} km/h · chuva de ${d.precipitation} mm na última hora. `
-  +`Vento medido a 10 m de altura pelo modelo, não no talhão. Confirme com anemômetro na altura do voo antes de liberar a aplicação.`);
+let CL=null;
+const hhmm=d=>d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+
+function sol(lat,lon,base=new Date()){
+ const R=Math.PI/180;
+ const meio=new Date(base.getFullYear(),base.getMonth(),base.getDate(),12,0,0);
+ const JD=meio.getTime()/864e5+2440587.5;
+ const n=Math.round(JD-2451545+0.0008), Js=n-lon/360, M=(357.5291+0.98560028*Js)%360;
+ const C=1.9148*Math.sin(M*R)+0.02*Math.sin(2*M*R)+0.0003*Math.sin(3*M*R);
+ const L=(M+C+282.9372)%360, Jt=2451545+Js+0.0053*Math.sin(M*R)-0.0069*Math.sin(2*L*R);
+ const dec=Math.asin(Math.sin(L*R)*Math.sin(23.44*R));
+ const co=(Math.sin(-0.833*R)-Math.sin(lat*R)*Math.sin(dec))/(Math.cos(lat*R)*Math.cos(dec));
+ if(co>1||co<-1)return null;
+ const w=Math.acos(co)/R, ms=j=>new Date((j-2440587.5)*864e5);
+ return {nascer:ms(Jt-w/360),por:ms(Jt+w/360)};
+}
+function momento(s){
+ if(!s)return "dia";
+ const a=Date.now(),h=36e5,ni=s.nascer.getTime(),po=s.por.getTime();
+ if(a<ni-0.5*h||a>po+0.5*h)return "noite";
+ if(a<ni+1.5*h)return "cedo";
+ if(a>po-2*h)return "tarde";
+ return "dia";
+}
+const dkm=(a,b,c,d)=>{const R=6371,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r;
+ const h=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;
+ return 2*R*Math.asin(Math.sqrt(h))};
+
+async function jget(u){const r=await fetch(u);if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
+async function fonteMet(la,lo){
+ const d=await jget(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${la.toFixed(4)}&lon=${lo.toFixed(4)}`);
+ const t=d.properties.timeseries[0],i=t.data.instant.details;
+ return {nome:"ECMWF",T:i.air_temperature,RH:i.relative_humidity,W:i.wind_speed*3.6,G:NaN,
+  dir:i.wind_from_direction,nuvem:i.cloud_area_fraction,
+  chuva:t.data.next_1_hours?.details?.precipitation_amount,quando:t.time};
+}
+async function fonteOM(la,lo,modelo,nome){
+ const d=await jget(`https://api.open-meteo.com/v1/forecast?latitude=${la.toFixed(4)}&longitude=${lo.toFixed(4)}`
+  +`&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation,cloud_cover`
+  +`&wind_speed_unit=kmh&timezone=auto&models=${modelo}`);
+ const c=d.current||{};
+ return {nome,T:c.temperature_2m,RH:c.relative_humidity_2m,W:c.wind_speed_10m,G:c.wind_gusts_10m,
+  dir:c.wind_direction_10m,nuvem:c.cloud_cover,chuva:c.precipitation,quando:c.time};
+}
+async function clima(la,lo,nome){
+ st("Consultando os três centros meteorológicos…");
+ const rs=await Promise.allSettled([
+  fonteMet(la,lo),
+  fonteOM(la,lo,"icon_seamless","ICON"),
+  fonteOM(la,lo,"gfs_seamless","GFS")]);
+ const ok=rs.filter(r=>r.status==="fulfilled"&&isFinite(r.value.T)).map(r=>r.value);
+ if(!ok.length){
+  const m=rs.map(r=>r.reason&&String(r.reason.message||r.reason)).filter(Boolean)[0]||"";
+  st("Nenhum dos três centros respondeu. "+(/429/.test(m)?"O limite diário gratuito desta rede foi atingido; costuma liberar no dia seguinte.":"Confira a internet e tente de novo."),1);
+  CL=null;tudo();return}
+ const vals=k=>ok.map(x=>x[k]).filter(isFinite);
+ const med=k=>{const v=vals(k);return v.length?v.reduce((a,b)=>a+b,0)/v.length:NaN};
+ const amp=k=>{const v=vals(k);return v.length>1?Math.max(...v)-Math.min(...v):0};
+ const ds=vals("dir");
+ const dir=ds.length?(Math.atan2(ds.reduce((a,d)=>a+Math.sin(d*Math.PI/180),0),
+                                 ds.reduce((a,d)=>a+Math.cos(d*Math.PI/180),0))*180/Math.PI+360)%360:NaN;
+ const T=med("T"),RH=med("RH");
+ const s=sol(la,lo);
+ let base=null,bd=1e9;
+ for(const b of BASES){const k=dkm(la,lo,b.la,b.lo);if(k<bd){bd=k;base=b}}
+ CL={T,RH,W:med("W"),G:med("G"),dir,nuvem:med("nuvem"),chuva:med("chuva"),
+  dt:(isFinite(T)&&RH>0&&RH<=100)?T-tw(T,RH):NaN,
+  divT:amp("T"),divW:amp("W"),
+  fontes:ok.map(x=>x.nome),local:nome,quando:hhmm(new Date()),
+  nascer:s?hhmm(s.nascer):"—",por:s?hhmm(s.por):"—",momento:momento(s),
+  base:base&&bd<160?`${base.n} a ${Math.round(bd)} km`:null};
+ st(`${ok.join?"":""}Média de ${ok.length} centro${ok.length>1?"s":""}: ${ok.map(x=>x.nome).join(", ")}. `
+  +`Valores de modelo a 10 m de altura, no seu ponto. Confirme o vento com anemômetro na altura do voo.`);
  tudo();
 }
 function geo(){
- if(!navigator.geolocation){st("Este navegador não informa a localização. Digite a cidade.",1);return}
- st("Pegando sua localização…");
+ if(!navigator.geolocation){st("Este aparelho não informa a localização. Digite a cidade.",1);return}
+ st("Procurando sua localização…");
  navigator.geolocation.getCurrentPosition(
-  p=>clima(p.coords.latitude.toFixed(4),p.coords.longitude.toFixed(4),"Sua posição"),
-  e=>st(e.code===1?"Você não autorizou a localização. Autorize no navegador ou digite a cidade."
-       :"Não deu para pegar a localização aqui. Digite a cidade.",1),
-  {enableHighAccuracy:true,timeout:15000,maximumAge:300000});
+  p=>clima(p.coords.latitude,p.coords.longitude,"Sua posição"),
+  e=>st(e.code===1?"Você negou o acesso à localização. Autorize no navegador ou digite a cidade."
+       :"Não deu para pegar a localização. Digite a cidade.",1),
+  {enableHighAccuracy:true,timeout:15000,maximumAge:120000});
 }
 async function porCidade(){
  const q=$("cidade").value.trim();
  if(!q){st("Digite o nome da cidade.",1);return}
  st("Procurando a cidade…");
- let r;
- try{r=await fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&language=pt&name="+encodeURIComponent(q))}
- catch(e){st("Não deu para procurar a cidade: esta página não tem acesso à internet.",1);return}
- const j=await r.json(),c=j.results&&j.results[0];
- if(!c){st("Não achei essa cidade. Confira o nome.",1);return}
- clima(c.latitude,c.longitude,[c.name,c.admin1].filter(Boolean).join(", "));
+ try{
+  const d=await jget("https://geocoding-api.open-meteo.com/v1/search?count=1&language=pt&format=json&name="+encodeURIComponent(q));
+  const r=d.results&&d.results[0];
+  if(!r){st("Cidade não encontrada. Tente escrever de outro jeito.",1);return}
+  clima(r.latitude,r.longitude,[r.name,r.admin1].filter(Boolean).join(", "));
+ }catch(e){st("Não deu para procurar a cidade agora.",1)}
 }
 $("b-geo").addEventListener("click",geo);
 $("b-cid").addEventListener("click",porCidade);
 $("cidade").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();porCidade()}});
 
-function media(a){return a.reduce((x,y)=>x+y,0)/a.length}
-let LEITURAS=null;
-async function lerBases(){
- const el=$("bases-st");el.style.color="var(--mut)";
- el.textContent="Consultando as "+BASES.length+" bases…";
- const u="https://api.open-meteo.com/v1/forecast?latitude="+BASES.map(b=>b.la).join(",")
-  +"&longitude="+BASES.map(b=>b.lo).join(",")
-  +"&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_gusts_10m&wind_speed_unit=kmh&timezone=auto";
- let r,j;
- try{r=await fetch(u);j=await r.json()}catch(e){
-  el.textContent="Não deu para consultar as bases: sem acesso à internet nesta página.";el.style.color="var(--coral)";return}
- if(!r.ok||!j||j.error){
-  el.textContent=r.status===429
-   ?"O serviço gratuito de clima atingiu o limite de consultas desta rede. Costuma liberar no dia seguinte."
-   :"O serviço de clima não respondeu"+(j&&j.reason?": "+j.reason:" (erro "+r.status+")")+".";
-  el.style.color="var(--coral)";return}
- const lista=Array.isArray(j)?j:[j];
- LEITURAS=lista.map((x,i)=>{
-  const c=x.current||{},T=c.temperature_2m,RH=c.relative_humidity_2m;
-  const dt=(isFinite(T)&&RH>0)?T-tw(T,RH):NaN;
-  return Object.assign({},BASES[i],{T,RH,V:c.wind_speed_10m,R:c.wind_gusts_10m,dt,hora:c.time});
- }).filter(x=>isFinite(x.T));
- if(!LEITURAS.length){el.textContent="Nenhuma base devolveu leitura agora.";el.style.color="var(--coral)";return}
- const T=media(LEITURAS.map(x=>x.T)),RH=media(LEITURAS.map(x=>x.RH)),
-       V=media(LEITURAS.map(x=>x.V)),DT=media(LEITURAS.filter(x=>isFinite(x.dt)).map(x=>x.dt));
- $("m-temp").textContent=fm(T);$("m-ur").textContent=fm(RH,0);
- $("m-vento").textContent=fm(V);$("m-dt").textContent=fm(DT);
- $("bases-out").hidden=false;
- const vs=LEITURAS.map(x=>x.V),ts=LEITURAS.map(x=>x.T),ds=LEITURAS.filter(x=>isFinite(x.dt)).map(x=>x.dt);
- const frio=LEITURAS.reduce((a,b)=>b.T<a.T?b:a),quente=LEITURAS.reduce((a,b)=>b.T>a.T?b:a);
- $("m-disp").textContent=`Temperatura de ${fm(Math.min(...ts))} a ${fm(Math.max(...ts))} °C, de ${frio.n} a ${quente.n}. `
-  +`Vento de ${fm(Math.min(...vs))} a ${fm(Math.max(...vs))} km/h. Delta T de ${fm(Math.min(...ds))} a ${fm(Math.max(...ds))}.`;
- const sit=x=>!isFinite(x.dt)?"—":(x.V>=21.6||x.dt>12)?"Não aplicar":(x.V>15||x.dt>10||x.dt<2||x.V<4)?"Cautela":"Boa";
- $("tb-bases").innerHTML=LEITURAS.slice().sort((a,b)=>a.n.localeCompare(b.n,"pt")).map(x=>
-  `<tr><td>${esc(x.n)}</td><td>${esc(x.uf)}</td><td>${fm(x.T)} °C</td><td>${fm(x.RH,0)}%</td>`
-  +`<td>${fm(x.V)} km/h</td><td>${fm(x.dt)}</td><td>${sit(x)}</td></tr>`).join("");
- const h=LEITURAS[0].hora?new Date(LEITURAS[0].hora).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}):"agora";
- el.textContent=`${LEITURAS.length} bases lidas, referentes às ${h}. Valores de modelo nas coordenadas das estações do INMET, a 10 m de altura.`;
-}
-function usarMedia(){
- if(!LEITURAS){$("bases-st").textContent="Atualize as leituras primeiro.";$("bases-st").style.color="var(--coral)";return}
- $("temp").value=media(LEITURAS.map(x=>x.T)).toFixed(1);
- $("ur").value=Math.round(media(LEITURAS.map(x=>x.RH)));
- $("vento").value=media(LEITURAS.map(x=>x.V)).toFixed(1);
- $("dir").value="média regional";
- tudo();location.hash="condicoes";
-}
-$("b-bases").addEventListener("click",lerBases);
-$("b-usar").addEventListener("click",usarMedia);
-
-const ABAS=[["calibracao","Calibração"],["condicoes","Condições e gota"],["calda","Calda e tanque"],
- ["posvoo","Relatório pós-voo"],["bases","Bases do MATOPIBA"],["modelos","Limites do T70P"]];
+const ABAS=[["calibracao","Calibração"],["condicoes","Condições no seu ponto"],["calda","Calda e tanque"],
+ ["posvoo","Relatório pós-voo"],["modelos","Limites do T70P"]];
 $("menu").innerHTML=ABAS.map(([i,t])=>`<button role="menuitem" data-ir="${i}">${t}</button>`).join("");
 function abre(id,comHash){
  if(!ABAS.some(([i])=>i===id))id=ABAS[0][0];
