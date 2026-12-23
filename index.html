@@ -430,6 +430,13 @@ function condicoes(){
  if(CL.divT>3||CL.divW>8||CL.divD>60)push(1,CL.chefe
   ?`O Google e os outros modelos discordam (${fm(CL.divT)} °C, ${fm(CL.divW)} km/h e ${fm(CL.divD,0)}° de diferença). Previsão incerta neste ponto: medir no talhão deixa de ser recomendação e vira necessidade.`
   :`Os modelos discordam entre si (até ${fm(CL.divT)} °C, ${fm(CL.divW)} km/h e ${fm(CL.divD,0)}° de diferença). Previsão incerta neste ponto: medir no talhão deixa de ser recomendação e vira necessidade.`);
+ if(KP&&!KP.erro&&isFinite(KP.kp)){
+  const k=KP.kp;
+  if(k>=7)push(2,`Tempestade geomagnética ${escalaG(k)} agora, Kp ${fm(k,1)}. Nesse nível o RTK costuma perder o fix ou errar metros em vez de centímetros: a faixa sai do lugar, a passada sobrepõe ou deixa falha, e você só descobre depois. Não é a hora de aplicar guiado por RTK.`);
+  else if(k>=5)push(1,`Tempestade geomagnética ${escalaG(k)} agora, Kp ${fm(k,1)}. A correção RTK pode oscilar. Antes de levantar, confira se o drone está com fix fixo, e desconfie se a linha começar a andar de lado.`);
+  else if(k>=4)push(0,`Campo magnético agitado, Kp ${fm(k,1)}, ainda sem tempestade. Sem efeito esperado no RTK, mas se o fix cair hoje, a causa pode ser essa.`);
+ }
+ if(janelaCintilacao()&&CL.momento!=="dia")push(0,"Entre setembro e março, nas primeiras horas depois do pôr do sol, a ionosfera equatorial fica instável e o RTK pode falhar mesmo com o Kp baixo. O Kp é um índice global e não enxerga bem esse efeito aqui no Brasil.");
  const falta=[];
  if(!isFinite(T))falta.push("temperatura");
  if(!isFinite(RH))falta.push("umidade");
@@ -462,6 +469,7 @@ const ICO={
  chuva:SV('<path d="M17.5 17.5A4.5 4.5 0 0 0 17 8.6a6 6 0 0 0-11.5 1.7A3.9 3.9 0 0 0 6.5 18"/><path d="M9 20.5 8 22m4-1.5-1 1.5m4-1.5-1 1.5"/>'),
  nuvem:SV('<path d="M17.5 19A4.5 4.5 0 0 0 17 10.1a6 6 0 0 0-11.5 1.7A3.9 3.9 0 0 0 6.5 19Z"/>'),
  alerta:SV('<path d="M10.3 3.9 1.9 18.3A1.9 1.9 0 0 0 3.5 21h17a1.9 1.9 0 0 0 1.6-2.7L13.7 3.9a1.9 1.9 0 0 0-3.4 0Z"/><path d="M12 9v4.5M12 17.2h.01"/>'),
+ sat:SV('<path d="M5.5 11 3 8.5l3-3L8.5 8"/><path d="m13 18.5 2.5 2.5 3-3-2.5-2.5"/><path d="m8.2 7.8 8 8"/><path d="M11 5.4 13.6 2.8a2 2 0 0 1 2.8 0l4.8 4.8a2 2 0 0 1 0 2.8L18.6 13"/><path d="M5.4 11 2.8 13.6a2 2 0 0 0 0 2.8l4.8 4.8a2 2 0 0 0 2.8 0L13 18.6"/>'),
  ok:SV('<circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16 9.7"/>')
 };
 function card(t,v,f,n,ic){return `<div class="card ${n===0?"c-ok":n===1?"c-at":n===2?"c-no":"c-nt"}">`
@@ -494,6 +502,10 @@ function desenha(lvl,cg,g){
  c.push(card("Chuva",isFinite(CL.chuva)?u(fm(CL.chuva),"mm"):"—","caiu na última hora",
   !isFinite(CL.chuva)?3:CL.chuva>0.2?2:0,"chuva"));
  c.push(card("Nuvens",isFinite(CL.nuvem)?u(fm(CL.nuvem,0),"%"):"—","cobertura do céu",3,"nuvem"));
+ {const k=KP&&!KP.erro?KP.kp:NaN;
+  c.push(card("Kp, sinal do RTK",isFinite(k)?fm(k,1):"—",
+   !KP?"consultando o NOAA":KP.erro?"NOAA fora do ar":isFinite(k)&&k>=5?escalaG(k):"sem tempestade solar",
+   !isFinite(k)?3:k>=7?2:k>=5?1:k>=4?1:0,"sat"))}
  $("cards").innerHTML=c.join("");
  $("sec-cards").hidden=false;
  ceu();
@@ -782,6 +794,31 @@ function dentro(pt,poly){
 }
 const TIPON={hs:"herbicida sistêmico",hc:"herbicida de contato",fi:"fungicida ou inseticida",des:"dessecação"};
 const GRAVE=/tempestade|chuvas intensas|acumulado|vendaval|vento|declínio|geada|granizo/i;
+// Índice Kp do NOAA. Mede tempestade geomagnética, que degrada a correção
+// RTK: a precisão pode cair de centímetros para metros, ou o fix se perder.
+let KP=null;
+async function kp(){
+ try{
+  const d=await jget("https://services.swpc.noaa.gov/json/planetary_k_index_1m.json");
+  const u=d[d.length-1];
+  const v=Number(u.estimated_kp);
+  if(Number.isFinite(v))return {kp:v,quando:u.time_tag,fonte:"estimativa de agora"};
+  throw new Error("sem valor");
+ }catch(e){
+  const d=await jget("https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json");
+  const u=d[d.length-1];
+  const v=Number(u.Kp);
+  if(!Number.isFinite(v))throw new Error("sem valor");
+  return {kp:v,quando:u.time_tag,fonte:"medida de 3 em 3 horas"};
+ }
+}
+const escalaG=k=>k>=9?"G5, extrema":k>=8?"G4, severa":k>=7?"G3, forte":k>=6?"G2, moderada":k>=5?"G1, menor":"";
+// Setembro a março, nas primeiras horas depois do pôr do sol, é quando a
+// cintilação ionosférica equatorial mais castiga o RTK no Brasil.
+function janelaCintilacao(){
+ const d=new Date(), m=d.getMonth()+1;
+ return (m>=9||m<=3);
+}
 async function avisos(la,lo){
  const d=await jget("https://apiprevmet3.inmet.gov.br/avisos/ativos");
  const todos=[].concat(d.hoje||[],d.futuro||[]);
@@ -866,6 +903,7 @@ async function clima(la,lo,nome){
 
  st("Consultando os três centros meteorológicos…");
  const pa=avisos(la,lo).then(L=>{mostraAviso(L);condicoes()}).catch(()=>mostraAviso(null));
+ const pk=kp().then(r=>{KP=r;condicoes()}).catch(()=>{KP={erro:true};condicoes()});
  const pr=Promise.allSettled([reais(la,lo),reaisInmet(la,lo)]).then(rr=>{
   const todas=rr.flatMap(x=>x.status==="fulfilled"?x.value:[]);
   mostraReais(todas.sort((a,b)=>a.km-b.km).slice(0,3));
@@ -911,7 +949,7 @@ async function clima(la,lo,nome){
   : `Média de ${ok.length} modelo${ok.length>1?"s":""}: ${ok.map(x=>x.nome).join(", ")}. `
     +`Ligue o Google acima para previsão mais fina. Vento a 10 m: confirme com anemômetro.`);
  tudo();
- await Promise.allSettled([pr,pa]);
+ await Promise.allSettled([pr,pa,pk]);
 }
 function geo(){
  if(!navigator.geolocation){st("Este aparelho não informa a localização. Digite a cidade.",1);return}
