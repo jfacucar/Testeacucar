@@ -140,6 +140,7 @@ footer a{color:inherit}
 <button class="ghost" id="b-cid">Buscar</button>
 </div>
 <p class="sub" id="clima-st" style="margin-bottom:4px">Toque em ler o clima daqui e autorize a localização no aparelho.</p>
+<div id="aviso-box" style="display:none;border-radius:14px;padding:14px 16px;margin:0 0 12px;border:2px solid"></div>
 <div id="v-cond" class="verdict ok hero">Sem leitura ainda<small>Os três centros são lidos quando você tocar no botão.</small></div>
 <div class="cards" id="cards"></div>
 <div class="out" id="reais-box" style="margin-top:14px;display:none">
@@ -214,6 +215,23 @@ footer a{color:inherit}
 
 
 
+<section class="band" id="planejar"><div class="wrap">
+<h2>Planejar na véspera</h2>
+<p class="sub">O resto do app diz se dá para voar <b>agora</b>. Esta aba é para decidir <b>amanhã ou depois</b>, quando nenhuma leitura de agora serve. Abra as quatro e compare.</p>
+<div class="out" style="margin-top:14px">
+<h3 style="margin:0 0 4px;font-size:17px">As quatro fontes</h3>
+<div id="links4"><p class="sub">Toque em ler o clima daqui, na aba das condições, para os links saírem na sua posição.</p></div>
+</div>
+<div class="out" style="margin-top:14px">
+<h3 style="margin:0 0 10px;font-size:17px">Como decidir</h3>
+<ul style="margin:0;padding-left:20px;line-height:1.6">
+<li><b>3 ou 4 concordam:</b> pode planejar.</li>
+<li><b>2 a 2:</b> tenha plano B e confira de novo na véspera.</li>
+<li><b>Aviso do INMET ativo:</b> pesa mais que os outros. Adie a pulverização e o voo.</li>
+</ul>
+<p class="sub" style="margin:12px 0 0">O INMET serve sobretudo para os avisos. Não ter aviso ativo não quer dizer que não vai chover: quer dizer só que não há alerta oficial de evento severo. O app já busca esses avisos sozinho e mostra no topo das condições quando algum cobre o seu ponto.</p>
+</div>
+</div></section>
 <section class="band" id="modelos"><div class="wrap">
 <h2>Limites do DJI Agras T70P</h2>
 <p class="sub">Valores da página oficial de especificações da DJI. A faixa efetiva depende do cenário; a resistência ao vento é do fabricante, não um limite agronômico. Outros modelos entram depois.</p>
@@ -291,6 +309,9 @@ function condicoes(){
  const d=dr(), g=num("gota"), tipo=$("tipo").value, cg=classe(g);
  const n=[];let lvl=0;
  const push=(l,t)=>{lvl=Math.max(lvl,l);n.push(t)};
+ const av=$("aviso-box").dataset.nivel;
+ if(av==="2")push(2,"Aviso oficial do INMET ativo no seu ponto: adie a pulverização e o voo. O alerta pesa mais que qualquer previsão.");
+ else if(av==="1")push(1,"Aviso do INMET de perigo potencial no seu ponto: o tempo pode virar. Trabalhe com janela curta e olho no céu.");
  if(!CL){cond={T:NaN,RH:NaN,W:NaN,dt:NaN,g};
   setV($("v-cond"),"warn","Sem leitura ainda");$("v-cond").classList.add("hero");
   $("v-cond").innerHTML='Sem leitura ainda<small>Toque em ler o clima daqui para os três centros responderem.</small>';
@@ -597,6 +618,63 @@ function mostraReais(L){
   </div>`).join("");
 }
 
+function dentro(pt,poly){
+ if(!poly)return false;
+ const aneis=poly.type==="MultiPolygon"?poly.coordinates.flat():poly.type==="Polygon"?poly.coordinates:[];
+ let bate=false;
+ for(const anel of aneis){
+  let d=false;
+  for(let i=0,j=anel.length-1;i<anel.length;j=i++){
+   const xi=anel[i][0],yi=anel[i][1],xj=anel[j][0],yj=anel[j][1];
+   if((yi>pt[1])!==(yj>pt[1]) && pt[0]<(xj-xi)*(pt[1]-yi)/(yj-yi)+xi) d=!d;
+  }
+  if(d)bate=!bate;
+ }
+ return bate;
+}
+const GRAVE=/tempestade|chuvas intensas|acumulado|vendaval|vento|declínio|geada|granizo/i;
+async function avisos(la,lo){
+ const d=await jget("https://apiprevmet3.inmet.gov.br/avisos/ativos");
+ const todos=[].concat(d.hoje||[],d.futuro||[]);
+ const agora=Date.now();
+ return todos.filter(a=>{
+  const ini=Date.parse((a.inicio||"").replace(" ","T")), fim=Date.parse((a.fim||"").replace(" ","T"));
+  if(isFinite(fim)&&fim<agora)return false;
+  if(isFinite(ini)&&ini>agora+36e5*18)return false;
+  let g=a.poligono;if(typeof g==="string"){try{g=JSON.parse(g)}catch(e){g=null}}
+  return dentro([lo,la],g);
+ });
+}
+function mostraAviso(L){
+ const b=$("aviso-box");
+ if(!L||!L.length){b.style.display="none";b.dataset.nivel="";return}
+ L.sort((x,y)=>(/grande/i.test(y.severidade)?2:/potencial/i.test(y.severidade)?0:1)
+              -(/grande/i.test(x.severidade)?2:/potencial/i.test(x.severidade)?0:1));
+ const a=L[0], pot=/potencial/i.test(a.severidade), grave=GRAVE.test(a.descricao||"");
+ const n=(!pot||grave&&!pot)?2:1;
+ b.dataset.nivel=(grave&&!pot)?"2":pot?"1":"2";
+ const cor=a.aviso_cor||"#F96602";
+ b.style.display="";b.style.borderColor=cor;b.style.background=cor+"22";
+ b.innerHTML=`<div style="font-weight:700;font-size:16px">Aviso oficial do INMET: ${esc(a.descricao||"")}</div>`
+  +`<div style="margin-top:4px;font-weight:600">${esc(a.severidade||"")} · vale até ${esc((a.fim||"").slice(0,16))}</div>`
+  +`<div style="margin-top:8px;font-size:14px;line-height:1.45">${esc(String(a.riscos||"").slice(0,240))}</div>`
+  +(L.length>1?`<div style="margin-top:8px;font-size:13px;opacity:.8">Mais ${L.length-1} aviso${L.length>2?"s":""} ativo${L.length>2?"s":""} aqui.</div>`:"")
+  +`<div style="margin-top:8px;font-size:13px"><b>Regra do app:</b> aviso oficial pesa mais que previsão. ${b.dataset.nivel==="2"?"Adie a pulverização e o voo.":"Trate o dia com cautela redobrada."}</div>`;
+}
+function links4(la,lo,cidade){
+ const c=encodeURIComponent(cidade||"");
+ const L=[
+  ["Windy","compara ECMWF e GFS no mapa, com vento e chuva",`https://www.windy.com/?${la.toFixed(3)},${lo.toFixed(3)},9`],
+  ["Climatempo","previsão por cidade, hora a hora","https://www.climatempo.com.br/busca?termo="+c],
+  ["Avisos do INMET","alertas oficiais de chuva forte e vendaval","https://alertas2.inmet.gov.br/"],
+  ["Agrolink Agrotempo","voltado ao campo, com indicação de condição para aplicar defensivos","https://www.agrolink.com.br/agroclima/previsao-do-tempo"]
+ ];
+ $("links4").innerHTML=L.map((x,i)=>
+  `<div style="padding:11px 0;${i?"border-top:1px solid var(--line)":""}">
+   <a href="${x[2]}" target="_blank" rel="noopener" style="font-weight:600;font-size:15px">${esc(x[0])}</a>
+   <div class="sub" style="margin:2px 0 0">${esc(x[1])}</div></div>`).join("")
+  +(cidade?`<p class="sub" style="margin:12px 0 0">Cidade de referência: <b>${esc(cidade)}</b>, a estação do INMET mais perto de você.</p>`:"");
+}
 async function fonteGoogle(la,lo){
  const k=gkey();if(!k)throw new Error("sem chave");
  const d=await jget("https://weather.googleapis.com/v1/currentConditions:lookup?key="+encodeURIComponent(k)
@@ -623,7 +701,11 @@ async function fonteOM(la,lo,modelo,nome){
   dir:c.wind_direction_10m,nuvem:c.cloud_cover,chuva:c.precipitation,quando:c.time};
 }
 async function clima(la,lo,nome){
+ try{const b=BASES.map(x=>Object.assign({},x,{km:dkm(la,lo,x.la,x.lo)})).sort((p,q)=>p.km-q.km)[0];
+  links4(la,lo,b?b.n+" - "+b.uf:"")}catch(e){}
+
  st("Consultando os três centros meteorológicos…");
+ const pa=avisos(la,lo).then(L=>{mostraAviso(L);condicoes()}).catch(()=>mostraAviso(null));
  const pr=Promise.allSettled([reais(la,lo),reaisInmet(la,lo)]).then(rr=>{
   const todas=rr.flatMap(x=>x.status==="fulfilled"?x.value:[]);
   mostraReais(todas.sort((a,b)=>a.km-b.km).slice(0,3));
@@ -665,7 +747,7 @@ async function clima(la,lo,nome){
   : `Média de ${ok.length} modelo${ok.length>1?"s":""}: ${ok.map(x=>x.nome).join(", ")}. `
     +`Ligue o Google acima para previsão mais fina. Vento a 10 m: confirme com anemômetro.`);
  tudo();
- await pr;
+ await Promise.allSettled([pr,pa]);
 }
 function geo(){
  if(!navigator.geolocation){st("Este aparelho não informa a localização. Digite a cidade.",1);return}
@@ -693,7 +775,7 @@ $("cidade").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault(
 
 mostraChave();mostraToken();metodo();
 const ABAS=[["calibracao","Calibração"],["condicoes","Condições no seu ponto"],["calda","Calda e tanque"],
- ["posvoo","Relatório pós-voo"],["modelos","Limites do T70P"]];
+ ["posvoo","Relatório pós-voo"],["planejar","Planejar na véspera"],["modelos","Limites do T70P"]];
 $("menu").innerHTML=ABAS.map(([i,t])=>`<button role="menuitem" data-ir="${i}">${t}</button>`).join("");
 function abre(id,comHash){
  if(!ABAS.some(([i])=>i===id))id=ABAS[0][0];
