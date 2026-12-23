@@ -358,14 +358,14 @@ function calib(){
  const n=[];let cls="ok",txt="Parâmetros coerentes para o "+d.n+".";
  if(!ok){setV($("v-cal"),"warn","Preencha taxa, faixa e velocidade.");$("n-cal").innerHTML="";return}
  if(uso>100){cls="bad";txt="A vazão exigida passa do que a bomba entrega.";
-  n.push(`São precisos ${fm(q,2)} L/min e o limite com ${$("bicos").value} bicos é ${qm} L/min. Aumente a velocidade para ${fm(qm*600/(taxa*faixa),1)} km/h, reduza a taxa para ${fm(qm*600/(faixa*v),1)} L/ha, ou use 4 bicos.`)}
+  n.push(`São precisos ${fm(q,2)} L/min e o limite com ${$("bicos").value} bicos é ${qm} L/min. Reduza a velocidade para ${fm(qm*600/(taxa*faixa),1)} km/h, baixe a taxa para ${fm(qm*600/(faixa*v),1)} L/ha, ou use 4 bicos. Acelerar piora: a vazão exigida sobe junto com a velocidade.`)}
  else if(uso>90){cls="warn";txt="No limite da bomba: pouca margem.";n.push("A bomba trabalha acima de 90% da vazão máxima e não sobra folga para ajustar no voo. Regra interna, não é limite do fabricante.")}
  else if(uso<8){n.push("A bomba vai trabalhar abaixo de 8% do que entrega. O T70P é feito para volume alto, então em baixo volume isso é normal, mas confirme no voo que a vazão se mantém estável. Regra interna: a DJI não publica a vazão mínima controlável.")}
- if(faixa<d.w[0]||faixa>d.w[1])n.push(`A faixa de ${fm(faixa)} m está fora dos ${d.w[0]}–${d.w[1]} m de faixa efetiva do ${d.n}. Confirme com papel hidrossensível.`);
+ if(faixa<d.w[0]||faixa>d.w[1]){if(cls==="ok"){cls="warn";txt="Faixa fora do que o drone cobre."}n.push(`A faixa de ${fm(faixa)} m está fora dos ${d.w[0]}–${d.w[1]} m de faixa efetiva do ${d.n}. Confirme com papel hidrossensível.`)}
  if(alt>0&&alt<1.5)n.push("Altura abaixo de 1,5 m: o desvio de obstáculos e o acompanhamento de terreno do T70P só funcionam de 1,5 m para cima.");
  else if(alt>3)n.push("Acima de 3 m a faixa até alarga, mas a deposição cai e a deriva cresce. Em milho, 1,5 m depositou como o costal e 3 m depositou menos.");
- if(v>d.vmax)n.push(`Acima de ${fm(d.vmax,0)} km/h o ${d.n} não voa: essa é a velocidade máxima de operação.`);
- else if(v>d.vobst)n.push(`Acima de ${fm(d.vobst,0)} km/h o desvio de obstáculos deixa de ter eficácia garantida pela DJI, e a colisão passa a ser responsabilidade do operador.`);
+ if(v>d.vmax){cls="bad";txt=`Velocidade acima do limite do ${d.n}.`;n.push(`Acima de ${fm(d.vmax,0)} km/h o ${d.n} não voa: essa é a velocidade máxima de operação.`)}
+ else if(v>d.vobst){if(cls==="ok"){cls="warn";txt="Velocidade alta: desvio de obstáculos sem garantia."}n.push(`Acima de ${fm(d.vobst,0)} km/h o desvio de obstáculos deixa de ter eficácia garantida pela DJI, e a colisão passa a ser responsabilidade do operador.`)}
  n.push(`Cada tanque cheio (${d.tk} L) cobre ${fm(hatk)} ha nessa taxa.`);
  setV($("v-cal"),cls,txt);$("n-cal").innerHTML=n.map(t=>"<li>"+t+"</li>").join("");
 }
@@ -577,7 +577,12 @@ function texto(){
 }
 
 const KEY="voos.pulv.v1";
-let voos=[];try{voos=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){voos=[]}
+let voos=[];
+try{
+ const cru=JSON.parse(localStorage.getItem(KEY)||"[]");
+ // guardado pode vir nulo, string ou com buracos: só aproveita o que é registro
+ voos=Array.isArray(cru)?cru.filter(v=>v&&typeof v==="object"):[];
+}catch(e){voos=[]}
 function tabela(){
  $("tb").innerHTML=voos.length?voos.map((v,i)=>`<tr><td>${esc(v.data)}</td><td>${esc(v.cultura)}</td><td>${esc(v.talhao)}</td><td>${esc(v.area)} ha</td><td>${esc(v.taxa)} L/ha</td><td>${esc(v.dif)}</td><td>${esc(v.dt)}</td><td>${esc(v.vento)} km/h</td><td><button class="ghost" data-i="${i}" style="padding:6px 10px;min-height:0;font-size:13px">Apagar</button></td></tr>`).join(""):'<tr><td colspan="9" style="color:var(--mut)">Nenhuma aplicação salva ainda.</td></tr>';
 }
@@ -947,7 +952,7 @@ async function clima(la,lo,nome){
   ? `Google WeatherNext, grade de 5 km, no seu ponto`+(mod.length?`, conferido por ${mod.map(x=>x.nome).join(" e ")}`:"")
     +`. Vento a 10 m de altura: confirme com anemômetro na altura do voo.`
   : `Média de ${ok.length} modelo${ok.length>1?"s":""}: ${ok.map(x=>x.nome).join(", ")}. `
-    +`Ligue o Google acima para previsão mais fina. Vento a 10 m: confirme com anemômetro.`);
+    +`Para previsão mais fina, ligue o Google no fim desta aba. Vento a 10 m: confirme com anemômetro.`);
  tudo();
  await Promise.allSettled([pr,pa,pk]);
 }
