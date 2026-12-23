@@ -120,6 +120,14 @@ footer a{color:inherit}
 <section class="band" id="condicoes"><div class="wrap">
 <h2>Condições no seu ponto</h2>
 <p class="sub">Três centros meteorológicos consultados ao mesmo tempo nas suas coordenadas e cruzados numa média: o europeu ECMWF, de 9 km, que é o modelo global mais preciso, servido pelo Instituto Meteorológico da Noruega; o alemão ICON, do DWD; e o americano GFS, da NOAA. Nenhum valor de clima se digita aqui. Esses dados são de registro obrigatório pela Portaria MAPA 298/2021.</p>
+<details id="cfg-g" style="margin:0 0 14px">
+<summary style="cursor:pointer;font-weight:600;font-size:15px">Ligar o Google (previsão mais fina)</summary>
+<p class="sub" style="margin:10px 0">O Google usa o WeatherNext 3, modelo de inteligência artificial com grade de 5 km, atualizado de hora em hora, contra os 9 km e quatro atualizações diárias do melhor dos outros três. Para usar, cole aqui uma chave da Weather API do Google. Crie em console.cloud.google.com, ative a Weather API e <b>restrinja a chave ao endereço deste site</b>, para ninguém mais poder usá-la. A chave fica guardada só neste aparelho.</p>
+<div class="row" style="margin-top:0">
+<input id="gkey" type="text" placeholder="cole a chave do Google aqui" autocomplete="off" spellcheck="false" style="flex:1 1 200px;width:auto">
+<button class="ghost" id="b-gkey">Salvar</button></div>
+<p class="sub" id="gkey-st" style="margin:10px 0 0"></p>
+</details>
 <div class="row" style="margin-top:0;margin-bottom:12px">
 <button id="b-geo">Ler o clima daqui</button>
 <input id="cidade" type="text" placeholder="ou digite a cidade" autocomplete="off" style="flex:1 1 170px;width:auto">
@@ -311,14 +319,16 @@ function condicoes(){
   if(a&&Math.abs(g-a[0])>60)push(1,`Para ${a[1]} a referência é perto de ${a[0]} µm, e você está em ${fm(g,0)} µm. Confirme a cobertura no papel hidrossensível: a meta é de 20 a 30 gotas/cm² para inseticida e de 50 a 70 para fungicida.`);
  }
  if($("alvo").value==="1")push(1,"Há área sensível a favor do vento: aumente a gota, baixe a altura e deixe faixa de segurança na borda. Os 20 m da Portaria 298 valem para povoação, moradia isolada, manancial de captação, APP e reserva legal, e são o piso legal — a bula pode exigir mais.");
- if(CL.divT>3||CL.divW>8)push(1,`Os três centros discordam entre si (até ${fm(CL.divT)} °C e ${fm(CL.divW)} km/h de diferença). Previsão incerta neste ponto: medir no talhão deixa de ser recomendação e vira necessidade.`);
+ if(CL.divT>3||CL.divW>8)push(1,CL.chefe
+  ?`O Google e os outros modelos discordam (${fm(CL.divT)} °C e ${fm(CL.divW)} km/h de diferença). Previsão incerta neste ponto: medir no talhão deixa de ser recomendação e vira necessidade.`
+  :`Os modelos discordam entre si (até ${fm(CL.divT)} °C e ${fm(CL.divW)} km/h de diferença). Previsão incerta neste ponto: medir no talhão deixa de ser recomendação e vira necessidade.`);
  if(!n.length)n.push("Temperatura, umidade, Delta T, vento, rajada e gota dentro das faixas recomendadas.");
  desenha(lvl,cg,g);
  setV($("v-cond"),lvl===2?"bad":lvl===1?"warn":"ok",
   lvl===2?"Não é bom para voar":lvl===1?"Dá para voar com ressalva":"Bom para voar");
  $("v-cond").classList.add("hero");
  $("v-cond").insertAdjacentHTML("beforeend",
-  `<small>${esc(CL.local)} · leitura das ${CL.quando} · ${CL.fontes.length} de 3 centros responderam${CL.base?" · base INMET mais perto: "+esc(CL.base):""}</small>`);
+  `<small>${esc(CL.local)} · leitura das ${CL.quando} · ${CL.chefe?"fonte: Google WeatherNext"+(CL.fontes.length>1?`, conferido por ${CL.fontes.length-1} modelo${CL.fontes.length>2?"s":""}`:""):`média de ${CL.fontes.length} modelo${CL.fontes.length>1?"s":""}`}${CL.base?" · base INMET mais perto: "+esc(CL.base):""}</small>`);
  $("n-cond").innerHTML=n.map(t=>"<li>"+t+"</li>").join("");
 }
 const nv=(x,at,no)=>!isFinite(x)?3:x>=no?2:x>=at?1:0;
@@ -337,7 +347,7 @@ function desenha(lvl,cg,g){
  c.push(card("Vento",fm(W)+" km/h",`medido a 10 m · limite do voo ${fm(d.wind)}`,
   !isFinite(W)?3:(W>=d.wind||W>15)?2:(W>10||W<4)?1:0));
  c.push(card("Rajadas",isFinite(G)?fm(G)+" km/h":"—",
-  isFinite(G)?"máxima em 3 s":"o ECMWF não publica rajada no Brasil",
+  isFinite(G)?"máxima em 3 s":"sem rajada nesta fonte",
   !isFinite(G)?3:(G>=d.wind)?2:(G>20)?1:0));
  c.push(card("Dir. do vento",`<span class="rosa">${seta(CL.dir)}</span>`,
   `${rosa(CL.dir)} · vem de ${Math.round(CL.dir)}°`,3));
@@ -493,6 +503,29 @@ const dkm=(a,b,c,d)=>{const R=6371,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r;
  return 2*R*Math.asin(Math.sqrt(h))};
 
 async function jget(u){const r=await fetch(u);if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
+const GK="pulv.gkey.v1";
+const gkey=()=>{try{return localStorage.getItem(GK)||""}catch(e){return ""}};
+function mostraChave(){
+ const k=gkey();$("gkey").value=k;
+ $("gkey-st").textContent=k?"Chave guardada. O Google entra como fonte principal.":"Sem chave: o app usa os três modelos abertos.";
+ $("gkey-st").style.color=k?"var(--deep)":"var(--mut)";
+}
+$("b-gkey").addEventListener("click",()=>{
+ const v=$("gkey").value.trim();
+ try{v?localStorage.setItem(GK,v):localStorage.removeItem(GK)}catch(e){}
+ mostraChave();
+ $("gkey-st").textContent=v?"Chave salva. Toque em ler o clima daqui.":"Chave apagada.";
+});
+async function fonteGoogle(la,lo){
+ const k=gkey();if(!k)throw new Error("sem chave");
+ const d=await jget("https://weather.googleapis.com/v1/currentConditions:lookup?key="+encodeURIComponent(k)
+  +`&location.latitude=${la.toFixed(4)}&location.longitude=${lo.toFixed(4)}&unitsSystem=METRIC`);
+ const w=d.wind||{};
+ return {nome:"Google",chefe:true,T:d.temperature&&d.temperature.degrees,RH:d.relativeHumidity,
+  W:w.speed&&w.speed.value,G:w.gust&&w.gust.value,dir:w.direction&&w.direction.degrees,
+  nuvem:d.cloudCover,chuva:d.precipitation&&d.precipitation.qpf&&d.precipitation.qpf.quantity,
+  quando:d.currentTime};
+}
 async function fonteMet(la,lo){
  const d=await jget(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${la.toFixed(4)}&lon=${lo.toFixed(4)}`);
  const t=d.properties.timeseries[0],i=t.data.instant.details;
@@ -511,6 +544,7 @@ async function fonteOM(la,lo,modelo,nome){
 async function clima(la,lo,nome){
  st("Consultando os três centros meteorológicos…");
  const rs=await Promise.allSettled([
+  fonteGoogle(la,lo),
   fonteMet(la,lo),
   fonteOM(la,lo,"icon_seamless","ICON"),
   fonteOM(la,lo,"gfs_seamless","GFS")]);
@@ -519,9 +553,14 @@ async function clima(la,lo,nome){
   const m=rs.map(r=>r.reason&&String(r.reason.message||r.reason)).filter(Boolean)[0]||"";
   st("Nenhum dos três centros respondeu. "+(/429/.test(m)?"O limite diário gratuito desta rede foi atingido; costuma liberar no dia seguinte.":"Confira a internet e tente de novo."),1);
   CL=null;tudo();return}
- const vals=k=>ok.map(x=>x[k]).filter(isFinite);
+ const G=ok.find(x=>x.chefe), mod=ok.filter(x=>!x.chefe);
+ const prim=G?[G]:mod;
+ const vals=k=>prim.map(x=>x[k]).filter(isFinite);
  const med=k=>{const v=vals(k);return v.length?v.reduce((a,b)=>a+b,0)/v.length:NaN};
- const amp=k=>{const v=vals(k);return v.length>1?Math.max(...v)-Math.min(...v):0};
+ const amp=k=>{
+  if(G){const m=mod.map(x=>x[k]).filter(isFinite);
+   return (m.length&&isFinite(G[k]))?Math.abs(G[k]-m.reduce((a,b)=>a+b,0)/m.length):0}
+  const v=vals(k);return v.length>1?Math.max(...v)-Math.min(...v):0};
  const ds=vals("dir");
  const dir=ds.length?(Math.atan2(ds.reduce((a,d)=>a+Math.sin(d*Math.PI/180),0),
                                  ds.reduce((a,d)=>a+Math.cos(d*Math.PI/180),0))*180/Math.PI+360)%360:NaN;
@@ -532,11 +571,14 @@ async function clima(la,lo,nome){
  CL={T,RH,W:med("W"),G:med("G"),dir,nuvem:med("nuvem"),chuva:med("chuva"),
   dt:(isFinite(T)&&RH>0&&RH<=100)?T-tw(T,RH):NaN,
   divT:amp("T"),divW:amp("W"),
-  fontes:ok.map(x=>x.nome),local:nome,quando:hhmm(new Date()),
+  fontes:ok.map(x=>x.nome),chefe:G?"Google":null,local:nome,quando:hhmm(new Date()),
   nascer:s?hhmm(s.nascer):"—",por:s?hhmm(s.por):"—",momento:momento(s),
   base:base&&bd<160?`${base.n} a ${Math.round(bd)} km`:null};
- st(`${ok.join?"":""}Média de ${ok.length} centro${ok.length>1?"s":""}: ${ok.map(x=>x.nome).join(", ")}. `
-  +`Valores de modelo a 10 m de altura, no seu ponto. Confirme o vento com anemômetro na altura do voo.`);
+ st(G
+  ? `Google WeatherNext, grade de 5 km, no seu ponto`+(mod.length?`, conferido por ${mod.map(x=>x.nome).join(" e ")}`:"")
+    +`. Vento a 10 m de altura: confirme com anemômetro na altura do voo.`
+  : `Média de ${ok.length} modelo${ok.length>1?"s":""}: ${ok.map(x=>x.nome).join(", ")}. `
+    +`Ligue o Google acima para previsão mais fina. Vento a 10 m: confirme com anemômetro.`);
  tudo();
 }
 function geo(){
@@ -563,6 +605,7 @@ $("b-geo").addEventListener("click",geo);
 $("b-cid").addEventListener("click",porCidade);
 $("cidade").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();porCidade()}});
 
+mostraChave();
 const ABAS=[["calibracao","Calibração"],["condicoes","Condições no seu ponto"],["calda","Calda e tanque"],
  ["posvoo","Relatório pós-voo"],["modelos","Limites do T70P"]];
 $("menu").innerHTML=ABAS.map(([i,t])=>`<button role="menuitem" data-ir="${i}">${t}</button>`).join("");
