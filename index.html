@@ -329,10 +329,6 @@ body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 <p class="sub" style="margin-top:14px">A DJI não publica a autonomia pulverizando com tanque cheio nem hectares por hora do T70P. O tempo de 7 minutos que aparece no manual é de voo pairando com 126 kg, não de aplicação. Também não publica faixa de altura recomendada para pulverizar: os 3 m que aparecem nas notas são do teste de espalhamento de sólidos.</p>
 </div></section>
 
-<footer class="band"><div class="wrap">
-<p><b>De onde vem cada regra.</b> Delta T, vento e sinais de inversão seguem o GRDC (<i>Practical tips for spraying</i>, revisão de janeiro de 2025, e <i>Surface temperature inversions</i>). As classes de gota usam a ASABE S572.3 / ISO 25358, em valores aproximados de DV0.5: muito fina abaixo de 150 µm, fina até 196, média até 271, grossa até 352, muito grossa até 486. Altura e deposição vêm de Cunha e colaboradores, <i>Revista Ciência Agronômica</i>, 2023. Os limites do drone vêm da página de especificações e do manual do T70P, em ag.dji.com. As faixas de temperatura e de umidade isoladas, os limites de 15% e 90% da bomba e a tolerância de 5% e 10% no pós-voo são regra interna deste app, sem norma que as sustente — o critério com fonte é o Delta T.</p>
-<p><b>O que a lei exige.</b> A Portaria MAPA nº 298/2021 não fixa limite de vento, temperatura ou umidade: ela obriga a avaliar as condições (art. 9º, IX), a registrar temperatura, umidade relativa, direção e velocidade do vento, altura de voo, produto, dose e aeronave de cada aplicação (art. 10), a manter 20 m de distância de povoações, moradias isoladas, mananciais de captação, APP e reserva legal (art. 9º, I), e a guardar os registros por pelo menos dois anos (art. 19). Os limites que mandam de verdade são os da bula e do receituário agronômico. Esta ferramenta é apoio ao operador e não substitui nenhum dos dois.</p>
-</div></footer>
 
 <script>{
 const D=[
@@ -383,8 +379,10 @@ function condicoes(){
  const n=[];let lvl=0;
  const push=(l,t)=>{lvl=Math.max(lvl,l);n.push({l,t})};
  const av=$("aviso-box").dataset.nivel;
+ const avz=$("aviso-box").dataset.viz==="1";
  if(av==="2")push(2,"Aviso oficial do INMET ativo no seu ponto: adie a pulverização e o voo. O alerta pesa mais que qualquer previsão.");
- else if(av==="1")push(1,"Aviso do INMET de perigo potencial no seu ponto: o tempo pode virar. Trabalhe com janela curta e olho no céu.");
+ else if(av==="1")push(1,avz?"Há aviso do INMET na vizinhança, sem cobrir o seu ponto exato. A mancha do alerta é aproximada: olho no céu e janela curta."
+  :"Aviso do INMET de perigo potencial no seu ponto: o tempo pode virar. Trabalhe com janela curta e olho no céu.");
  if(!CL){cond={T:NaN,RH:NaN,W:NaN,dt:NaN,g};
   $("v-cond").className="v3 nada";
   $("v-cond").innerHTML='<div><h1>Sem leitura ainda</h1><p>Toque em ler o clima daqui. Sem leitura o app não tem o que dizer.</p></div>';
@@ -742,6 +740,32 @@ function mostraReais(L){
   </div>`).join("");
 }
 
+const limpa=v=>String(Array.isArray(v)?v.join(" "):(v||"")).replace(/^\[|\]$/g,"").replace(/^['"]|['"]$/g,"").replace(/['"],\s*['"]/g," ").trim();
+// distância até a borda, medindo cada LADO do polígono e não só os cantos:
+// um lado longo pode passar perto do ponto com os dois cantos longe.
+function bordakm(pt,poly){
+ if(!poly)return 1e9;
+ const aneis=poly.type==="MultiPolygon"?poly.coordinates.flat():poly.type==="Polygon"?poly.coordinates:[];
+ const kx=111.32*Math.cos(pt[1]*Math.PI/180), ky=110.57;
+ const X=pt[0]*kx, Y=pt[1]*ky;
+ let min=1e9;
+ for(const anel of aneis)for(let i=0;i<anel.length;i++){
+  const a=anel[i], b=anel[(i+1)%anel.length];
+  const ax=a[0]*kx, ay=a[1]*ky, bx=b[0]*kx, by=b[1]*ky;
+  const dx=bx-ax, dy=by-ay, L=dx*dx+dy*dy;
+  let t=L?((X-ax)*dx+(Y-ay)*dy)/L:0;
+  t=t<0?0:t>1?1:t;
+  const px=ax+t*dx, py=ay+t*dy;
+  const d=Math.hypot(X-px,Y-py);
+  if(d<min)min=d;
+ }
+ return min;
+}
+function munperto(la,lo){
+ let b=null,bd=1e9;
+ for(const x of BASES){const k=dkm(la,lo,x.la,x.lo);if(k<bd){bd=k;b=x}}
+ return (b&&bd<=70)?b.n:null;
+}
 function dentro(pt,poly){
  if(!poly)return false;
  const aneis=poly.type==="MultiPolygon"?poly.coordinates.flat():poly.type==="Polygon"?poly.coordinates:[];
@@ -771,21 +795,29 @@ async function avisos(la,lo){
   const ch=(a.descricao||"")+"|"+(a.severidade||"")+"|"+(a.inicio||"")+"|"+(a.fim||"");
   if(vistos.has(ch))return false; vistos.add(ch);
   let g=a.poligono;if(typeof g==="string"){try{g=JSON.parse(g)}catch(e){g=null}}
-  return dentro([lo,la],g);
+  if(dentro([lo,la],g)){a.perto=0;return true}
+  const db=bordakm([lo,la],g);
+  if(db<=25){a.perto=db;return true}
+  const mun=munperto(la,lo);
+  if(mun&&String(a.municipios||"").toLowerCase().includes(mun.toLowerCase())){a.perto=-1;a.mun=mun;return true}
+  return false;
  });
 }
 function mostraAviso(L){
  const b=$("aviso-box");
- if(!L||!L.length){b.style.display="none";b.dataset.nivel="";return}
+ if(!L||!L.length){b.style.display="none";b.dataset.nivel="";b.dataset.viz="";return}
  L.sort((x,y)=>(/grande/i.test(y.severidade)?2:/potencial/i.test(y.severidade)?0:1)
               -(/grande/i.test(x.severidade)?2:/potencial/i.test(x.severidade)?0:1));
  const a=L[0], pot=/potencial/i.test(a.severidade), grave=GRAVE.test(a.descricao||"");
- b.dataset.nivel=(grave||!pot)?"2":"1";
+ const viz=a.perto>0||a.perto===-1;
+ b.dataset.nivel=viz?"1":(grave||!pot)?"2":"1";b.dataset.viz=viz?"1":"";
  const cor=a.aviso_cor||"#F96602";
  b.style.display="";b.style.borderColor=cor;b.style.background=cor+"22";
  b.innerHTML=`<div style="font-weight:700;font-size:16px">Aviso oficial do INMET: ${esc(a.descricao||"")}</div>`
   +`<div style="margin-top:4px;font-weight:600">${esc(a.severidade||"")} · ${a.futuro?"começa "+esc((a.inicio||"").slice(0,16)):"valendo agora"}, até ${esc((a.fim||"").slice(0,16))}</div>`
-  +`<div style="margin-top:8px;font-size:14px;line-height:1.45">${esc(String(a.riscos||"").slice(0,240))}</div>`
+  +(a.perto>0?`<div style="margin-top:4px;font-size:13px">A mancha do aviso não cobre o seu ponto, mas passa a ${fm(a.perto,0)} km daqui.</div>`
+   :a.perto===-1?`<div style="margin-top:4px;font-size:13px">O seu ponto está fora da mancha, mas o INMET lista ${esc(a.mun||"")} entre os municípios do aviso.</div>`:"")
+  +`<div style="margin-top:8px;font-size:14px;line-height:1.45">${esc(limpa(a.riscos).slice(0,240))}</div>`
   +(L.length>1?`<div style="margin-top:8px;font-size:13px;opacity:.8">Mais ${L.length-1} aviso${L.length>2?"s":""} ativo${L.length>2?"s":""} aqui.</div>`:"")
   +`<div style="margin-top:8px;font-size:13px"><b>Regra do app:</b> aviso oficial pesa mais que previsão. ${b.dataset.nivel==="2"?"Adie a pulverização e o voo.":"Trate o dia com cautela redobrada."}</div>`;
 }
