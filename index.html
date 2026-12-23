@@ -189,6 +189,27 @@ footer a{color:inherit}
 <div class="scroll"><table class="stack"><thead><tr><th>Data</th><th>Cultura</th><th>Talhão</th><th>Área</th><th>Taxa real</th><th>Dif.</th><th>Delta T</th><th>Vento</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
 </div></section>
 
+<section class="band" id="bases" hidden><div class="wrap">
+<h2>Bases do MATOPIBA</h2>
+<p class="sub">Quarenta estações automáticas do INMET em operação no MATOPIBA, escolhidas da lista oficial do instituto. O app consulta as condições atuais nas coordenadas de cada uma e tira a média da região.</p>
+<div class="row" style="margin-top:0">
+<button id="b-bases">Atualizar leituras</button>
+<button class="ghost" id="b-usar">Usar a média nos campos</button>
+</div>
+<p class="sub" id="bases-st" style="margin-top:14px">Toque em atualizar para buscar as condições das quarenta bases.</p>
+<div class="out" id="bases-out" hidden>
+<div class="kpi">
+<div><span>Temperatura média</span><b class="big" id="m-temp">—</b><span class="unit">°C</span></div>
+<div><span>Umidade média</span><b class="big" id="m-ur">—</b><span class="unit">%</span></div>
+<div><span>Vento médio</span><b class="big" id="m-vento">—</b><span class="unit">km/h</span></div>
+<div><span>Delta T médio</span><b class="big" id="m-dt">—</b><span class="unit">°C</span></div>
+</div>
+<p class="resumo" id="m-disp" style="margin-top:16px"></p>
+</div>
+<div class="scroll" style="margin-top:18px"><table class="stack"><thead><tr><th>Estação</th><th>UF</th><th>Temp.</th><th>UR</th><th>Vento</th><th>Delta T</th><th>Situação</th></tr></thead><tbody id="tb-bases"><tr><td colspan="7" style="color:var(--mut)">Sem leituras ainda.</td></tr></tbody></table></div>
+<p class="sub" style="margin-top:16px"><b>A média cobre quatro estados.</b> Do norte do Tocantins ao oeste da Bahia são mais de mil quilômetros, e a diferença entre a estação mais fria e a mais quente passa de dez graus em boa parte dos dias. A média serve de panorama da região, para você saber como está o dia no geral. Ela não autoriza nem proíbe aplicação no seu talhão: quem decide isso é a medição no local, com anemômetro, na altura do voo.</p>
+</div></section>
+
 <section class="band" id="modelos"><div class="wrap">
 <h2>Limites do DJI Agras T70P</h2>
 <p class="sub">Valores da página oficial de especificações da DJI. A faixa efetiva depende do cenário; a resistência ao vento é do fabricante, não um limite agronômico. Outros modelos entram depois.</p>
@@ -374,6 +395,47 @@ $("b-copiar").addEventListener("click",async e=>{
  try{await navigator.clipboard.writeText(texto());e.target.textContent="Copiado";setTimeout(()=>e.target.textContent="Copiar registro",1800)}
  catch(err){e.target.textContent="Não deu para copiar";setTimeout(()=>e.target.textContent="Copiar registro",1800)}});
 
+const BASES=[
+{cd:"A429",n:"Barra",uf:"BA",la:-11.0847,lo:-43.1389},
+{cd:"A402",n:"Barreiras",uf:"BA",la:-12.1247,lo:-45.0269},
+{cd:"A416",n:"Correntina",uf:"BA",la:-13.3325,lo:-44.6175},
+{cd:"A404",n:"Luis Eduardo Magalhaes",uf:"BA",la:-12.085,lo:-45.7053},
+{cd:"A220",n:"Bacabal",uf:"MA",la:-4.2431,lo:-44.795},
+{cd:"A204",n:"Balsas",uf:"MA",la:-7.4556,lo:-46.0275},
+{cd:"A221",n:"Barra Do Corda",uf:"MA",la:-5.5067,lo:-45.2369},
+{cd:"A205",n:"Carolina",uf:"MA",la:-7.3372,lo:-47.4597},
+{cd:"A237",n:"Caxias",uf:"MA",la:-4.8214,lo:-43.3436},
+{cd:"A222",n:"Colinas",uf:"MA",la:-6.0331,lo:-44.2333},
+{cd:"A224",n:"Estreito",uf:"MA",la:-6.6533,lo:-47.4183},
+{cd:"A207",n:"Grajau",uf:"MA",la:-5.8161,lo:-46.1622},
+{cd:"A377",n:"Angical Do Piaui",uf:"PI",la:-6.0894,lo:-42.7275},
+{cd:"A375",n:"Baixa Grande Do Ribeiro",uf:"PI",la:-8.3335,lo:-45.0946},
+{cd:"A365",n:"Canto Do Buriti",uf:"PI",la:-8.1181,lo:-42.9758},
+{cd:"A374",n:"Corrente",uf:"PI",la:-10.4292,lo:-45.1731},
+{cd:"A311",n:"Floriano",uf:"PI",la:-6.7614,lo:-43.0033},
+{cd:"A354",n:"Oeiras",uf:"PI",la:-6.9742,lo:-42.1469},
+{cd:"A330",n:"Paulistana",uf:"PI",la:-8.1322,lo:-41.1431},
+{cd:"A343",n:"Picos",uf:"PI",la:-7.0711,lo:-41.4042},
+{cd:"A331",n:"Sao Joao Do Piaui",uf:"PI",la:-8.3644,lo:-42.2525},
+{cd:"A053",n:"Almas",uf:"TO",la:-11.2842,lo:-47.2122},
+{cd:"A054",n:"Araguacu",uf:"TO",la:-12.5922,lo:-49.5286},
+{cd:"A021",n:"Araguaina",uf:"TO",la:-7.1039,lo:-48.2011},
+{cd:"A044",n:"Araguatins",uf:"TO",la:-5.6436,lo:-48.1119},
+{cd:"A043",n:"Campos Lindos",uf:"TO",la:-8.1547,lo:-46.6394},
+{cd:"A049",n:"Colinas Do Tocantins",uf:"TO",la:-8.0928,lo:-48.4786},
+{cd:"A038",n:"Dianopolis",uf:"TO",la:-11.5944,lo:-46.8472},
+{cd:"A039",n:"Formoso Do Araguaia",uf:"TO",la:-11.8875,lo:-49.6083},
+{cd:"A019",n:"Gurupi",uf:"TO",la:-11.745,lo:-49.0517},
+{cd:"A055",n:"Lagoa Da Confusao",uf:"TO",la:-10.8283,lo:-49.8479},
+{cd:"A041",n:"Marianopolis Do To",uf:"TO",la:-9.5764,lo:-49.7233},
+{cd:"A040",n:"Mateiros",uf:"TO",la:-10.4344,lo:-45.9219},
+{cd:"A009",n:"Palmas",uf:"TO",la:-10.1478,lo:-48.3144},
+{cd:"A010",n:"Parana",uf:"TO",la:-12.615,lo:-47.8719},
+{cd:"A020",n:"Pedro Afonso",uf:"TO",la:-8.9686,lo:-48.1772},
+{cd:"A018",n:"Peixe",uf:"TO",la:-12.0153,lo:-48.5444},
+{cd:"A051",n:"Pium",uf:"TO",la:-10.4769,lo:-49.6294},
+{cd:"A050",n:"Rio Sono",uf:"TO",la:-9.7933,lo:-47.1328},
+{cd:"A052",n:"Santa Rosa Do Tocantins",uf:"TO",la:-11.4289,lo:-48.185}];
 const ROSA=["norte","nordeste","leste","sudeste","sul","sudoeste","oeste","noroeste"];
 const st=(t,erro)=>{const e=$("clima-st");e.textContent=t;e.style.color=erro?"var(--coral)":"var(--mut)"};
 async function clima(lat,lon,nome){
@@ -423,8 +485,58 @@ $("b-geo").addEventListener("click",geo);
 $("b-cid").addEventListener("click",porCidade);
 $("cidade").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();porCidade()}});
 
+function media(a){return a.reduce((x,y)=>x+y,0)/a.length}
+let LEITURAS=null;
+async function lerBases(){
+ const el=$("bases-st");el.style.color="var(--mut)";
+ el.textContent="Consultando as "+BASES.length+" bases…";
+ const u="https://api.open-meteo.com/v1/forecast?latitude="+BASES.map(b=>b.la).join(",")
+  +"&longitude="+BASES.map(b=>b.lo).join(",")
+  +"&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_gusts_10m&wind_speed_unit=kmh&timezone=auto";
+ let r,j;
+ try{r=await fetch(u);j=await r.json()}catch(e){
+  el.textContent="Não deu para consultar as bases: sem acesso à internet nesta página.";el.style.color="var(--coral)";return}
+ if(!r.ok||!j||j.error){
+  el.textContent=r.status===429
+   ?"O serviço gratuito de clima atingiu o limite de consultas desta rede. Costuma liberar no dia seguinte."
+   :"O serviço de clima não respondeu"+(j&&j.reason?": "+j.reason:" (erro "+r.status+")")+".";
+  el.style.color="var(--coral)";return}
+ const lista=Array.isArray(j)?j:[j];
+ LEITURAS=lista.map((x,i)=>{
+  const c=x.current||{},T=c.temperature_2m,RH=c.relative_humidity_2m;
+  const dt=(isFinite(T)&&RH>0)?T-tw(T,RH):NaN;
+  return Object.assign({},BASES[i],{T,RH,V:c.wind_speed_10m,R:c.wind_gusts_10m,dt,hora:c.time});
+ }).filter(x=>isFinite(x.T));
+ if(!LEITURAS.length){el.textContent="Nenhuma base devolveu leitura agora.";el.style.color="var(--coral)";return}
+ const T=media(LEITURAS.map(x=>x.T)),RH=media(LEITURAS.map(x=>x.RH)),
+       V=media(LEITURAS.map(x=>x.V)),DT=media(LEITURAS.filter(x=>isFinite(x.dt)).map(x=>x.dt));
+ $("m-temp").textContent=fm(T);$("m-ur").textContent=fm(RH,0);
+ $("m-vento").textContent=fm(V);$("m-dt").textContent=fm(DT);
+ $("bases-out").hidden=false;
+ const vs=LEITURAS.map(x=>x.V),ts=LEITURAS.map(x=>x.T),ds=LEITURAS.filter(x=>isFinite(x.dt)).map(x=>x.dt);
+ const frio=LEITURAS.reduce((a,b)=>b.T<a.T?b:a),quente=LEITURAS.reduce((a,b)=>b.T>a.T?b:a);
+ $("m-disp").textContent=`Temperatura de ${fm(Math.min(...ts))} a ${fm(Math.max(...ts))} °C, de ${frio.n} a ${quente.n}. `
+  +`Vento de ${fm(Math.min(...vs))} a ${fm(Math.max(...vs))} km/h. Delta T de ${fm(Math.min(...ds))} a ${fm(Math.max(...ds))}.`;
+ const sit=x=>!isFinite(x.dt)?"—":(x.V>=21.6||x.dt>12)?"Não aplicar":(x.V>15||x.dt>10||x.dt<2||x.V<4)?"Cautela":"Boa";
+ $("tb-bases").innerHTML=LEITURAS.slice().sort((a,b)=>a.n.localeCompare(b.n,"pt")).map(x=>
+  `<tr><td>${esc(x.n)}</td><td>${esc(x.uf)}</td><td>${fm(x.T)} °C</td><td>${fm(x.RH,0)}%</td>`
+  +`<td>${fm(x.V)} km/h</td><td>${fm(x.dt)}</td><td>${sit(x)}</td></tr>`).join("");
+ const h=LEITURAS[0].hora?new Date(LEITURAS[0].hora).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}):"agora";
+ el.textContent=`${LEITURAS.length} bases lidas, referentes às ${h}. Valores de modelo nas coordenadas das estações do INMET, a 10 m de altura.`;
+}
+function usarMedia(){
+ if(!LEITURAS){$("bases-st").textContent="Atualize as leituras primeiro.";$("bases-st").style.color="var(--coral)";return}
+ $("temp").value=media(LEITURAS.map(x=>x.T)).toFixed(1);
+ $("ur").value=Math.round(media(LEITURAS.map(x=>x.RH)));
+ $("vento").value=media(LEITURAS.map(x=>x.V)).toFixed(1);
+ $("dir").value="média regional";
+ tudo();location.hash="condicoes";
+}
+$("b-bases").addEventListener("click",lerBases);
+$("b-usar").addEventListener("click",usarMedia);
+
 const ABAS=[["calibracao","Calibração"],["condicoes","Condições e gota"],["calda","Calda e tanque"],
- ["posvoo","Relatório pós-voo"],["modelos","Limites do T70P"]];
+ ["posvoo","Relatório pós-voo"],["bases","Bases do MATOPIBA"],["modelos","Limites do T70P"]];
 $("menu").innerHTML=ABAS.map(([i,t])=>`<button role="menuitem" data-ir="${i}">${t}</button>`).join("");
 function abre(id,comHash){
  if(!ABAS.some(([i])=>i===id))id=ABAS[0][0];
