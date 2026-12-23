@@ -384,9 +384,13 @@ async function clima(lat,lon,nome){
  let r;
  try{r=await fetch(u)}catch(e){
   st("Não deu para buscar o clima: esta página não tem acesso à internet. Isso funciona na versão hospedada em endereço próprio; aqui preencha os campos à mão.",1);return}
- if(!r.ok){st("O serviço de clima respondeu com erro "+r.status+". Tente de novo em alguns minutos.",1);return}
- const d=(await r.json()).current;
- if(!d){st("O serviço de clima não devolveu dados para esse ponto.",1);return}
+ let j=null;try{j=await r.json()}catch(e){}
+ if(!r.ok||!j||j.error||!j.current){
+  st(r.status===429
+   ?"O serviço gratuito de clima atingiu o limite de consultas desta rede. Costuma liberar no dia seguinte. Preencha os campos à mão por enquanto."
+   :"O serviço de clima não respondeu"+(j&&j.reason?": "+j.reason:" (erro "+r.status+")")+". Preencha à mão ou tente de novo.",1);
+  return}
+ const d=j.current;
  $("temp").value=d.temperature_2m;$("ur").value=d.relative_humidity_2m;
  $("vento").value=d.wind_speed_10m;
  $("dir").value=ROSA[Math.round(((d.wind_direction_10m%360)+360)%360/45)%8];
