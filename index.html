@@ -142,11 +142,11 @@ footer a{color:inherit}
 <p class="sub" id="clima-st" style="margin-bottom:4px">Toque em ler o clima daqui e autorize a localização no aparelho.</p>
 <div id="v-cond" class="verdict ok hero">Sem leitura ainda<small>Os três centros são lidos quando você tocar no botão.</small></div>
 <div class="cards" id="cards"></div>
-<div class="out" style="margin-top:14px">
+<div class="out" id="reais-box" style="margin-top:14px;display:none">
 <h3 style="margin:0 0 10px;font-size:17px">Medição real mais perto de você</h3>
-<p class="sub" id="reais-st" style="margin:0 0 12px">As três estações de verdade mais próximas aparecem aqui depois da leitura.</p>
-<div class="scroll"><table class="stack"><thead><tr><th>Estação</th><th>Distância</th><th>Hora</th><th>Vento</th><th>Rajada</th><th>Temp.</th><th>UR</th><th>Delta T</th></tr></thead><tbody id="tb-reais"><tr><td colspan="8" style="color:var(--mut)">Sem leitura ainda.</td></tr></tbody></table></div>
-<p class="sub" style="margin:12px 0 0">Isto não é previsão: é instrumento medindo, de hora em hora, em estação de aeroporto. Vento a 10 m de altura. Quanto mais longe a estação, menos ela fala do seu talhão — use como conferência da previsão, nunca como liberação da aplicação.</p>
+<p class="sub" id="reais-st" style="margin:0 0 12px"></p>
+<div id="reais-lista"></div>
+<p class="sub" style="margin:12px 0 0">Instrumento medindo, não previsão. Vento a 10 m de altura.</p>
 </div>
 <div class="out">
 <h3 style="margin:0 0 12px;font-size:17px">Do seu trabalho</h3>
@@ -577,19 +577,18 @@ async function reaisInmet(la,lo){
   .filter(e=>isFinite(e.W)&&isFinite(e.idade)&&e.idade<3.5);
 }
 function mostraReais(L){
- const st=$("reais-st"), tb=$("tb-reais");
- if(!L||!L.length){
-  st.textContent="Nenhuma estação real respondeu com vento agora.";st.style.color="var(--coral)";
-  tb.innerHTML='<tr><td colspan="8" style="color:var(--mut)">Sem leitura.</td></tr>';return}
- const p=L[0];
- st.innerHTML=`A mais perto é <b>${esc(p.nome)}</b>, a <b>${Math.round(p.km)} km</b> daqui.`
-  +(p.km>80?" Distância grande: trate como panorama da região, não como o vento do seu talhão.":"");
- st.style.color=p.km>80?"var(--coral)":"var(--mut)";
- tb.innerHTML=L.map(e=>`<tr><td>${esc(e.nome)}${e.inmet?" <small>INMET</small>":" <small>aeroporto</small>"}</td><td>${Math.round(e.km)} km</td>`
-  +`<td>${new Date(e.t).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</td>`
-  +`<td>${fm(e.W)} km/h ${esc(rosa(e.dir))}</td><td>${isFinite(e.G)?fm(e.G)+" km/h":"—"}</td>`
-  +`<td>${fm(e.T)} °C</td><td>${fm(e.RH,0)}%</td><td>${fm(e.dt)}</td></tr>`).join("");
+ const box=$("reais-box");
+ const perto=(L||[]).filter(e=>e.km<=100);
+ if(!perto.length){box.style.display="none";return}
+ box.style.display="";
+ $("reais-st").innerHTML=`A mais perto é <b>${esc(perto[0].nome)}</b>, a <b>${Math.round(perto[0].km)} km</b> daqui.`;
+ $("reais-lista").innerHTML=perto.map(e=>
+  `<div style="padding:10px 0;border-top:1px solid var(--line)">
+   <div style="font-weight:600">${esc(e.nome)} <span style="font-weight:400;color:var(--mut)">· ${Math.round(e.km)} km · ${new Date(e.t).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</span></div>
+   <div style="margin-top:3px">Vento ${fm(e.W)} km/h ${esc(rosa(e.dir))}${isFinite(e.G)?", rajada "+fm(e.G):""} · ${fm(e.T)} °C · ${fm(e.RH,0)}% · Delta T ${fm(e.dt)}</div>
+  </div>`).join("");
 }
+
 async function fonteGoogle(la,lo){
  const k=gkey();if(!k)throw new Error("sem chave");
  const d=await jget("https://weather.googleapis.com/v1/currentConditions:lookup?key="+encodeURIComponent(k)
@@ -619,11 +618,8 @@ async function clima(la,lo,nome){
  st("Consultando os três centros meteorológicos…");
  const pr=Promise.allSettled([reais(la,lo),reaisInmet(la,lo)]).then(rr=>{
   const todas=rr.flatMap(x=>x.status==="fulfilled"?x.value:[]);
-  if(!todas.length)throw new Error("nada");
   mostraReais(todas.sort((a,b)=>a.km-b.km).slice(0,3));
- }).catch(()=>{
-  $("reais-st").textContent="Não deu para buscar as estações reais agora.";
-  $("reais-st").style.color="var(--coral)"});
+ }).catch(()=>{$("reais-box").style.display="none"});
  const rs=await Promise.allSettled([
   fonteGoogle(la,lo),
   fonteMet(la,lo),
