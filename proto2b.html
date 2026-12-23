@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffc414">
+<title>Proposta B · Condições</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#101820;--mut:#3d4852;--line:#dbe0e4;--bg:#edf0f2;
+--no:#b30f17;--at:#835300;--atb:#e09600;--ok:#08662b}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:500 15px/1.4 "IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.app{max-width:480px;margin:0 auto;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+svg{flex:none}
+.verdict{background:#ffc414;color:#140f00;padding:calc(8px + env(safe-area-inset-top)) 20px 10px}
+.where{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.where h1{font-size:15px;font-weight:600}
+.btn{min-height:44px;border-radius:99px;padding:0 18px;font-weight:700;border:2px solid var(--ink);background:transparent}
+.verdict h2{font-size:31px;line-height:1.08;letter-spacing:-.025em;font-weight:700;margin:2px 0 6px;max-width:12em;text-wrap:balance}
+.verdict p{font-size:13px;font-weight:600}
+.city{display:flex;gap:8px;padding:10px 0 0}
+input,select{width:100%;min-height:48px;font-size:16px;background:#fff;border:1.5px solid #6d7780;border-radius:12px;padding:8px 12px}
+.inmet{display:flex;gap:12px;align-items:flex-start;background:#101820;color:#fff;padding:6px 20px 7px}
+.inmet svg{color:#ff9a3d;margin-top:2px}
+.inmet h2{font-size:15px;font-weight:700}
+.inmet p{font-size:13px}
+.sheet{background:#fff;border-radius:18px;margin:8px 10px 0;overflow:hidden}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px}
+.q{padding:0 6px;border-left:1px solid var(--line);display:flex;flex-direction:column}
+.q:first-child{border:0}
+.q h3{font-size:13px;font-weight:600;white-space:nowrap}
+.n{font-family:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums;font-weight:700;line-height:1;white-space:nowrap}
+.q .n{font-size:27px;margin:4px 0 3px}
+.n small{font:600 13px "IBM Plex Sans",sans-serif;margin-left:3px}
+.note{font-size:13px;line-height:1.25;color:var(--mut)}
+.s{font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:5px;color:var(--c,var(--mut))}
+.q .s{margin-top:auto;padding-top:4px}
+.row{--c:var(--atb);padding:7px 14px 8px 16px;border-left:6px solid var(--b);border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.no{--c:var(--no);--b:var(--no)}.at{--c:var(--at);--b:var(--atb)}.ok{--c:var(--ok);--b:var(--ok)}
+.head{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.head h3{font-size:18px;font-weight:700;line-height:1.25;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px}
+.head .n{font-size:40px}
+.head .n.sun{font-size:25px}
+.row .why{font-size:15px;line-height:1.3;margin-top:5px;text-wrap:pretty}
+.row .why+.why{border-top:1px solid var(--line);padding-top:5px}
+.box{padding:16px}
+.box h2{font-size:18px;font-weight:700}
+.box p{color:var(--mut);font-size:14px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+summary{min-height:48px;display:flex;align-items:center;font-weight:700;font-size:16px;cursor:pointer}
+.foot{padding:16px 20px;color:var(--mut);font-size:14px}
+.bar{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:480px;display:flex;gap:10px;background:#fff;border-top:1px solid #b9c1c8;padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:5}
+.bar .btn{min-height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px}
+.bar .main{flex:1;background:var(--ink);color:#fff}
+dialog{border:0;border-radius:22px 22px 0 0;width:100%;max-width:480px;margin:auto auto 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));color:var(--ink)}
+dialog::backdrop{background:rgba(8,14,20,.62)}
+dialog h2{font-size:18px;padding:0 6px 8px}
+dialog button{display:block;width:100%;min-height:54px;border:0;border-top:1px solid var(--line);background:#fff;text-align:left;padding:0 12px;font-size:17px;font-weight:600}
+dialog [aria-current]{background:#101820;color:#fff;border-radius:10px}
+.other{padding:24px 20px;font-size:16px}
+:focus-visible{outline:3px solid #0b57d0;outline-offset:-3px}
+[hidden]{display:none!important}
+@media(max-width:400px){.verdict h2{font-size:30px}.strip{padding-inline:2px}.q{padding:0 5px}.q .n{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="app">
+<main id="cond">
+<header class="verdict">
+<div class="where"><h1>Condições no seu ponto</h1><button class="btn" id="b-city" type="button" aria-expanded="false" aria-controls="city">Cidade</button></div>
+<div class="city" id="city" hidden><input id="cidade" type="text" placeholder="ou digite a cidade" aria-label="Cidade"><button class="btn" type="button">Buscar</button></div>
+<h2>Dá para voar com ressalva</h2>
+<p>Sua posição · leitura das 18:15 · Google WeatherNext</p>
+</header>
+<div class="inmet" role="alert">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3L2 20.5h20z"/><path d="M12 10v5M12 16.5v2"/></svg>
+<div><h2>Aviso oficial do INMET: Tempestade</h2><p>Perigo Potencial. Trate o dia com cautela redobrada.</p></div>
+</div>
+
+<section class="sheet strip" aria-label="Sem alerta">
+<article class="q"><h3>Chuva</h3><div class="n">0,0<small>mm</small></div><p class="note">prevista na próxima hora</p><span class="s" style="--c:var(--ok)">✓ Bom</span></article>
+<article class="q"><h3>Gota</h3><div class="n">Média</div><p class="note">200 µm no DV0.5</p><span class="s" style="--c:var(--ok)">✓ Bom</span></article>
+<article class="q"><h3>Dir. do vento</h3><div class="n">Leste</div><p class="note">vem de 95°</p><span class="s">Informação</span></article>
+<article class="q"><h3>Nuvens</h3><div class="n">6<small>%</small></div><p class="note">cobertura do céu</p><span class="s">Informação</span></article>
+</section>
+
+<section class="sheet" aria-label="Fora da faixa e motivos do veredito">
+<article class="row no">
+<div class="head"><div><h3>Temperatura <span class="s">✕ Ruim</span></h3><p class="note">UR: 44%</p></div><div class="n">33,5<small>°C</small></div></div>
+<p class="why">Umidade abaixo de 50%: evaporação alta, perda de gota fina. Confira o Delta T, que é o critério que manda.</p>
+<p class="why">Acima de 32 °C a evaporação e o risco de fitotoxidez sobem. Confira o Delta T e prefira o fim do dia.</p>
+</article>
+<article class="row at">
+<div class="head"><div><h3>Delta T <span class="s">! Atenção</span></h3><p class="note">acima da faixa de 2 a 8</p></div><div class="n">9,4</div></div>
+<p class="why">Delta T entre 8 e 10: faixa de cautela, aumente a gota e baixe a altura.</p>
+</article>
+<article class="row at">
+<div class="head"><div><h3>Vento <span class="s">! Atenção</span></h3><p class="note">medido a 10 m · limite do voo 21,6</p></div><div class="n">11,2<small>km/h</small></div></div>
+<p class="why">Vento entre 10 e 15 km/h: só com gota grossa e a favor de área não sensível.</p>
+</article>
+<article class="row at">
+<div class="head"><div><h3>Rajadas <span class="s">! Atenção</span></h3><p class="note">máxima em 3 s</p></div><div class="n">21,4<small>km/h</small></div></div>
+<p class="why">Rajada de 21,4 km/h: a faixa abre e fecha a cada lufada. Trabalhe com gota grossa e encurte a passada.</p>
+</article>
+<article class="row at">
+<div class="head"><div><h3>Horários do sol <span class="s">! Atenção</span></h3><p class="note">fim de tarde, inversão se formando</p></div><div class="n sun">05:47<br>18:15</div></div>
+</article>
+</section>
+
+<section class="sheet box">
+<h2>Do seu trabalho</h2>
+<p>O clima vem pronto. O que depende da sua escolha continua aqui.</p>
+<label for="tipo">Tipo de produto</label><select id="tipo"><option>Não informar</option><option>Herbicida sistêmico</option><option>Herbicida de contato</option><option>Fungicida ou inseticida</option><option>Dessecação</option></select>
+<label for="gota">Tamanho de gota, DV0.5 (µm)</label><input id="gota" type="number" inputmode="decimal" step="10" value="200">
+<label for="alvo">Sensível a favor do vento</label><select id="alvo"><option>Nada por perto</option><option>Lavoura, apiário ou casa a favor</option></select>
+<details><summary>Ligar o Google (previsão mais fina)</summary><p>Nesta proposta os campos de chave não funcionam; no app eles continuam como estão.</p></details>
+</section>
+<p class="foot">Nenhum valor de clima se digita aqui: o app lê tudo nas suas coordenadas. Esses dados são de registro obrigatório pela Portaria MAPA 298/2021.</p>
+</main>
+<main id="other" class="other" hidden><h1 id="other-t"></h1><p>Esta aba não foi redesenhada nesta proposta.</p></main>
+</div>
+<div class="bar">
+<button class="btn" id="b-tabs" type="button" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Abas</button>
+<button class="btn main" type="button">Ler o clima daqui</button>
+</div>
+<dialog id="tabs" aria-labelledby="tabs-h">
+<h2 id="tabs-h">Abas</h2>
+<button type="button">Calibração</button>
+<button type="button" data-c aria-current="page">Condições no seu ponto</button>
+<button type="button">Calda e tanque</button>
+<button type="button">Relatório pós-voo</button>
+<button type="button">Planejar na véspera</button>
+<button type="button">Limites do T70P</button>
+</dialog>
+<script>
+const $=id=>document.getElementById(id);
+$("b-city").onclick=()=>{const c=$("city");c.hidden=!c.hidden;$("b-city").setAttribute("aria-expanded",!c.hidden);if(!c.hidden)$("cidade").focus()};
+$("b-tabs").onclick=()=>$("tabs").showModal();
+$("tabs").onclick=e=>{const d=$("tabs"),b=e.target.closest("button");
+ if(e.target===d){d.close();return}if(!b)return;
+ d.querySelectorAll("button").forEach(x=>x===b?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current"));
+ const c="c" in b.dataset;$("cond").hidden=!c;$("other").hidden=c;$("other-t").textContent=b.textContent;d.close();scrollTo(0,0)};
+</script>
+</body>
+</html>
