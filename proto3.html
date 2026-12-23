@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Conferência de pulverização</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+ --ink:#0f1b24; --mut:#5b6b78; --line:#e4eaef; --bg:#eef3f6; --card:#fff;
+ --ok:#1f8a4c; --okbg:#e6f6ec; --at:#b87400; --atbg:#fff4de; --no:#c42a1c; --nobg:#fdeae7;
+ --sh:0 1px 2px rgba(16,40,56,.05),0 6px 18px rgba(16,40,56,.07);
+}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding-bottom:84px}
+.num{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+
+/* ---------- céu ---------- */
+.sky{position:relative;height:208px;overflow:hidden;border-radius:0 0 30px 30px;
+ background:linear-gradient(170deg,#7cc3ef 0%,#a8d8f2 42%,#d8ecf7 78%,#eef3f6 100%)}
+.sky svg.art{position:absolute;inset:0;width:100%;height:100%}
+.sky .txt{position:relative;padding:14px 20px 0}
+.loc{display:flex;align-items:center;gap:6px;font-weight:600;font-size:15px;color:#123}
+.temp{font-family:"Inter Tight";font-weight:800;font-size:74px;line-height:.95;letter-spacing:-.045em;margin:6px 0 0}
+.temp span{font-size:26px;font-weight:600;vertical-align:super;margin-left:2px;letter-spacing:0}
+.meta{margin-top:6px;font-size:14.5px;font-weight:500;color:#1d3murder}
+.meta{color:#1c3a4b}
+.meta b{font-weight:600}
+
+/* ---------- conteúdo ---------- */
+.wrap{padding:0 14px}
+.verdict{margin:-26px 0 0;position:relative;border-radius:22px;padding:17px 18px;box-shadow:var(--sh);
+ display:flex;gap:13px;align-items:flex-start}
+.verdict .vi{flex:0 0 auto;margin-top:1px}
+.verdict h1{margin:0;font-family:"Inter Tight";font-size:25px;line-height:1.12;letter-spacing:-.025em;font-weight:700}
+.verdict p{margin:5px 0 0;font-size:12.5px;opacity:.78;font-weight:500}
+.v-ok{background:var(--okbg);color:#0d3f22;border:1.5px solid #b9e3c8}
+.v-at{background:#ffd84d;color:#3d2a00;border:1.5px solid #f0c227}
+.v-no{background:#e8402c;color:#fff;border:1.5px solid #c92d1b}
+
+.alerta{margin-top:12px;border-radius:18px;padding:13px 15px;display:flex;gap:11px;align-items:flex-start;
+ background:#fff;border:1.5px solid #f3b8ae;border-left:6px solid #e8402c;box-shadow:var(--sh)}
+.alerta b{display:block;font-size:15px;letter-spacing:-.01em}
+.alerta span{display:block;margin-top:3px;font-size:13px;color:var(--mut);line-height:1.4}
+
+h2.sec{margin:22px 4px 10px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.c{background:var(--card);border-radius:19px;padding:12px 11px 13px;box-shadow:var(--sh);
+ position:relative;overflow:hidden;min-height:132px;display:flex;flex-direction:column}
+.c::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--cc,#cfdae2)}
+.c .ic{height:26px;margin-bottom:5px;display:flex;align-items:center}
+.c .lb{font-size:12.5px;font-weight:600;color:var(--mut);line-height:1.2}
+.c .vl{margin-top:auto;padding-top:5px;font-size:27px;line-height:1.05}
+.c .vl small{font-size:13px;font-weight:600;letter-spacing:0;margin-left:1px}
+.c .ft{margin-top:4px;font-size:11px;color:var(--mut);line-height:1.3}
+.c.ok{--cc:var(--ok)} .c.at{--cc:#edae1c} .c.no{--cc:var(--no)} .c.nt{--cc:#9fb6c4}
+.c.ok .vl{color:#13602f} .c.at .vl{color:#7a4c00} .c.no .vl{color:#9e1f13}
+
+.motivo{background:#fff;border-radius:19px;box-shadow:var(--sh);padding:4px 16px;margin-top:10px}
+.motivo .m{display:flex;gap:12px;padding:13px 0;border-top:1px solid var(--line);align-items:flex-start}
+.motivo .m:first-child{border-top:0}
+.motivo .m .ic{flex:0 0 26px;margin-top:1px}
+.motivo .m div{font-size:14px;line-height:1.45}
+.motivo .m strong{display:block;font-size:12.5px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;margin-bottom:2px}
+.m.at strong{color:var(--at)} .m.no strong{color:var(--no)}
+
+.rodape{margin:16px 4px 4px;font-size:11.5px;color:var(--mut);line-height:1.5}
+
+/* ---------- barra ---------- */
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.93);
+ backdrop-filter:saturate(180%) blur(14px);border-top:1px solid var(--line);
+ display:grid;grid-template-columns:repeat(6,1fr);padding:7px 2px calc(7px + env(safe-area-inset-bottom))}
+nav button{background:0;border:0;padding:5px 0 3px;font:inherit;color:var(--mut);cursor:pointer;
+ display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;font-size:10.5px;font-weight:600}
+nav button[aria-current=true]{color:var(--ok)}
+nav button[aria-current=true] .pill{background:var(--okbg)}
+nav .pill{width:44px;height:26px;border-radius:99px;display:flex;align-items:center;justify-content:center}
+</style></head><body>
+
+<header class="sky">
+ <svg class="art" viewBox="0 0 430 208" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+   <radialGradient id="sg" cx="50%" cy="50%"><stop offset="0" stop-color="#fff6c9"/><stop offset=".55" stop-color="#ffd84a"/><stop offset="1" stop-color="#ffc117"/></radialGradient>
+   <linearGradient id="cl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e8f2f8"/></linearGradient>
+   <filter id="sf" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+  <circle cx="340" cy="60" r="46" fill="#ffe489" filter="url(#sf)" opacity=".85"/>
+  <circle cx="340" cy="60" r="31" fill="url(#sg)"/>
+  <g fill="url(#cl)" opacity=".95">
+   <ellipse cx="312" cy="96" rx="40" ry="25"/><ellipse cx="345" cy="88" rx="32" ry="24"/>
+   <ellipse cx="372" cy="100" rx="34" ry="20"/><rect x="305" y="96" width="78" height="22" rx="11"/>
+  </g>
+  <g fill="#fff" opacity=".4">
+   <ellipse cx="78" cy="150" rx="54" ry="16"/><ellipse cx="120" cy="144" rx="40" ry="14"/>
+   <ellipse cx="205" cy="168" rx="62" ry="14"/>
+  </g>
+ </svg>
+ <div class="txt">
+  <div class="loc">
+   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+   Sua posição
+  </div>
+  <div class="temp num">33,5<span>°C</span></div>
+  <div class="meta">Poucas nuvens &nbsp;·&nbsp; <b>Leste 11,2 km/h</b></div>
+ </div>
+</header>
+
+<div class="wrap">
+
+ <div class="verdict v-at">
+  <svg class="vi" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M10.3 3.9 1.9 18.3A1.9 1.9 0 0 0 3.5 21h17a1.9 1.9 0 0 0 1.6-2.7L13.7 3.9a1.9 1.9 0 0 0-3.4 0Z"/><path d="M12 9v4.5M12 17.2h.01"/></svg>
+  <div>
+   <h1>Dá para voar com ressalva</h1>
+   <p>Sua posição · leitura das 18:15 · Google WeatherNext</p>
+  </div>
+ </div>
+
+ <div class="alerta">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8402c" stroke-width="2.1" stroke-linecap="round"><path d="M10.3 3.9 1.9 18.3A1.9 1.9 0 0 0 3.5 21h17a1.9 1.9 0 0 0 1.6-2.7L13.7 3.9a1.9 1.9 0 0 0-3.4 0Z"/><path d="M12 9v4.5M12 17.2h.01"/></svg>
+  <div><b>Aviso do INMET: Tempestade</b>
+  <span>Perigo potencial, até amanhã 23h59. O alerta oficial pesa mais que a previsão: trate o dia com cautela redobrada.</span></div>
+ </div>
+
+ <h2 class="sec">O que o céu está fazendo</h2>
+ <div class="grid">
+
+  <div class="c no"><div class="ic">
+   <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#c42a1c" stroke-width="2" stroke-linecap="round"><path d="M10 13.5V5a2 2 0 1 1 4 0v8.5a4.5 4.5 0 1 1-4 0Z"/><path d="M12 16.5v.01"/></svg></div>
+   <div class="lb">Temperatura</div><div class="vl num">33,5<small>°C</small></div><div class="ft">UR 44% · acima de 32</div></div>
+
+  <div class="c at"><div class="ic">
+   <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#b87400" stroke-width="2" stroke-linecap="round"><path d="M12 3c3 4 5 6.4 5 9a5 5 0 0 1-10 0c0-2.6 2-5 5-9Z"/><path d="m4 20 16-16" stroke-width="1.7" opacity=".55"/></svg></div>
+   <div class="lb">Delta T</div><div class="vl num">9,4</div><div class="ft">faixa boa: 2 a 8</div></div>
+
+  <div class="c at"><div class="ic">
+   <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#b87400" stroke-width="2" stroke-linecap="round"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 13h15a3 3 0 1 1-3 3"/><path d="M3 18h8"/></svg></div>
+   <div class="lb">Vento</div><div class="vl num">11,2<small>km/h</small></div><div class="ft">limite do voo 21,6</div></div>
+
+  <div class="c at"><div class="ic">
+   <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#b87400" stroke-width="2" stroke-linecap="round"><path d="M2 7h9a3 3 0 1 0-3-3"/><path d="M2 12h14a3.5 3.5 0 1 1-3.5 3.5"/><path d="m17 6 4 2-4 2"/></svg></div>
+   <div class="lb">Rajadas</div><div class="vl num">21,4<small>km/h</small></div><div class="ft">máxima em 3 s</div></div>
+
+  <div class="c nt"><div class="ic">
+   <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#45606f" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 7 0m-2.6-3 2.6 3-2.6 3" stroke-linecap="round"/></svg></div>
+   <div class="lb">Direção</div><div class="vl num" style="font-size:22px">Leste</div><div class="ft">vem de 95°</div></div>
+
+  <div class="c at"><div class="ic">
+   <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#b87400" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="3.6"/><path d="M12 5.4V3M5.6 13H3m18 0h-2.6M7.3 8.3 5.6 6.6m12.8 1.7 1.7-1.7M3 20h18"/></svg></div>
+   <div class="lb">Sol</div><div class="vl num" style="font-size:21px">05:47<br>18:15</div><div class="ft">inversão se formando</div></div>
+
+  <div class="c ok"><div class="ic">
+   <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#1f8a4c" stroke-width="2" stroke-linecap="round"><path d="M12 3c2.6 3.6 4.4 5.8 4.4 8.2a4.4 4.4 0 1 1-8.8 0C7.6 8.8 9.4 6.6 12 3Z"/><circle cx="18.5" cy="17.5" r="2.2"/><circle cx="6" cy="18.5" r="1.6"/></svg></div>
+   <div class="lb">Gota</div><div class="vl num" style="font-size:23px">Média</div><div class="ft">200 µm no DV0.5</div></div>
+
+  <div class="c ok"><div class="ic">
+   <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#1f8a4c" stroke-width="2" stroke-linecap="round"><path d="M17.5 17.5A4.5 4.5 0 0 0 17 8.6a6 6 0 0 0-11.5 1.7A3.9 3.9 0 0 0 6.5 18"/><path d="M9 20.5 8 22m4-1.5-1 1.5m4-1.5-1 1.5"/></svg></div>
+   <div class="lb">Chuva</div><div class="vl num">0,0<small>mm</small></div><div class="ft">na próxima hora</div></div>
+
+  <div class="c nt"><div class="ic">
+   <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#45606f" stroke-width="2" stroke-linecap="round"><path d="M17.5 19A4.5 4.5 0 0 0 17 10.1a6 6 0 0 0-11.5 1.7A3.9 3.9 0 0 0 6.5 19Z"/></svg></div>
+   <div class="lb">Nuvens</div><div class="vl num">6<small>%</small></div><div class="ft">cobertura do céu</div></div>
+ </div>
+
+ <h2 class="sec">Por que a ressalva</h2>
+ <div class="motivo">
+  <div class="m at"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b87400" stroke-width="2" stroke-linecap="round"><path d="M12 3c3 4 5 6.4 5 9a5 5 0 0 1-10 0c0-2.6 2-5 5-9Z"/></svg></div>
+   <div><strong>Delta T 9,4</strong>Entre 8 e 10 é faixa de cautela: aumente a gota e baixe a altura.</div></div>
+  <div class="m no"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c42a1c" stroke-width="2" stroke-linecap="round"><path d="M10 13.5V5a2 2 0 1 1 4 0v8.5a4.5 4.5 0 1 1-4 0Z"/></svg></div>
+   <div><strong>33,5 °C e UR 44%</strong>Acima de 32 °C a evaporação e o risco de fitotoxidez sobem, e abaixo de 50% de umidade a gota fina se perde. Quem manda é o Delta T; prefira o fim do dia.</div></div>
+  <div class="m at"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b87400" stroke-width="2" stroke-linecap="round"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 13h15a3 3 0 1 1-3 3"/></svg></div>
+   <div><strong>Vento 11,2 km/h</strong>Entre 10 e 15 só com gota grossa e a favor de área não sensível.</div></div>
+  <div class="m at"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b87400" stroke-width="2" stroke-linecap="round"><path d="M2 7h9a3 3 0 1 0-3-3"/><path d="M2 12h14a3.5 3.5 0 1 1-3.5 3.5"/></svg></div>
+   <div><strong>Rajada 21,4 km/h</strong>A faixa abre e fecha a cada lufada. Gota grossa e passada curta.</div></div>
+ </div>
+
+ <p class="rodape">Vento medido a 10 m de altura: confirme com anemômetro na altura do voo. Esta tela é uma amostra de layout, com dados de exemplo.</p>
+</div>
+
+<nav>
+ <button><span class="pill"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></span>Calibrar</button>
+ <button aria-current="true"><span class="pill"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17.5 18A4.5 4.5 0 0 0 17 9.1a6 6 0 0 0-11.5 1.7A3.9 3.9 0 0 0 6.5 18Z"/><circle cx="12" cy="7" r="0"/></svg></span>Condições</button>
+ <button><span class="pill"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3c3.4 4.6 5.6 7.4 5.6 10.2a5.6 5.6 0 1 1-11.2 0C6.4 10.4 8.6 7.6 12 3Z"/></svg></span>Calda</button>
+ <button><span class="pill"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2.4"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>Pós-voo</button>
+ <button><span class="pill"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="16" rx="2.4"/><path d="M3.5 10h17M8 3v4m8-4v4"/></svg></span>Véspera</button>
+ <button><span class="pill"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 11v3"/><circle cx="12" cy="12" r="1.6"/><path d="m7 7 1.6 1.6M17 7l-1.6 1.6M4.6 16.4 7 15m12.4 1.4L17 15"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/></svg></span>Limites</button>
+</nav>
+</body></html>
