@@ -935,6 +935,11 @@ function faltaReg(){
 }
 function posvoo(){
  rascMexeu();
+ // primeiro os números novos: tudo abaixo compara com eles
+ const a=num("exarea"),vol=num("exvol"),tmin=num("extempo");
+ const ok=a>0&&vol>0;
+ const tr=ok?vol/a:NaN, dif=ok&&cal.taxa>0&&!semPlano?(tr/cal.taxa-1)*100:NaN, rr=a>0&&tmin>0?a/(tmin/60):NaN;
+ pos={a,vol,tmin,tr,dif};
  const f=faltaReg();
  $("n-pos").innerHTML=`<li class="${f.length?"falta":"pronto"}">`+(f.length?"Falta para o registro da Portaria 298: "+f.map(x=>`<span class="it">${x}</span>`).join('<span class="vg">, </span>')+'<span class="vg">.</span>':"Registro com todos os campos da Portaria 298.")+"</li>"
   +"<li>Se for o caso, guarde junto o receituário. "+(leituraVale()?"O clima é o da última leitura do app: leia durante a aplicação.":"O clima do registro precisa ser do horário do voo.")+"</li>"
@@ -944,10 +949,6 @@ function posvoo(){
  {const e=JSON.stringify(Object.keys(ASQ).map(k=>assVale(k)?2:ASS[k]?1:0));if(e!==assUlt){assUlt=e;assMostra()}}
  if(regId&&!svRoda&&$("sv-st").textContent&&regMudou()){$("sv-st").className="aviso sv warn";$("sv-st").textContent="Mudou depois de salvo. Toque em Salvar no diário para guardar a correção."}
  $("clv-st").textContent=leituraVale()&&!clvMsg?"":clvMsg||(isFinite(cr.T)?`Clima do voo: ${fm(cr.T)} °C, ${fm(cr.RH,0)}% de umidade, Delta T ${fm(cr.dt)}, vento ${fm(cr.W)} km/h de ${rosa(cr.dir)}. Fonte: ${cr.fonte}.`:"");
- const a=num("exarea"),vol=num("exvol"),tmin=num("extempo");
- const ok=a>0&&vol>0;
- const tr=ok?vol/a:NaN, dif=ok&&cal.taxa>0&&!semPlano?(tr/cal.taxa-1)*100:NaN, rr=a>0&&tmin>0?a/(tmin/60):NaN;
- pos={a,vol,tmin,tr,dif};
  $("o-treal").textContent=fm(tr,2);$("o-dif").textContent=isFinite(dif)?(dif>0?"+":"")+fm(dif,0):"—";$("o-rreal").textContent=fm(rr);
  if(!ok){setV($("v-pos"),"warn","Preencha área e calda gasta.");return}
  if(semPlano){setV($("v-pos"),"ok",`Taxa real de ${fm(tr,2)} L/ha. A planilha da DJI não traz a taxa planejada: para comparar, confirme a taxa na aba Calda.`);return}
