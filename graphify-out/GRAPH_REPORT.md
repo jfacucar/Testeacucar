@@ -1,108 +1,91 @@
 # Graph Report - Testeacucar  (2026-12-24)
 
 ## Corpus Check
-- Corpus is ~13,414 words - fits in a single context window. You may not need a graph.
+- 3 files · ~7,498 words
+- Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 50 nodes · 63 edges · 8 communities (7 shown, 1 thin omitted)
-- Extraction: 57% EXTRACTED · 38% INFERRED · 5% AMBIGUOUS · INFERRED: 24 edges (avg confidence: 0.82)
+- 89 nodes · 202 edges · 7 communities (6 shown, 1 thin omitted)
+- Extraction: 88% EXTRACTED · 12% INFERRED · 0% AMBIGUOUS · INFERRED: 25 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
-- Regras agronômicas e vento
-- Veredito de condições e inversão
-- Calibração e gota
-- Fontes de clima e INMET
-- Fontes de previsão e localização
-- Estrutura e limites do T70P
-- Calda, tanque e diário
-- Satélite e nuvem
+- Em torno de clima()
+- Em torno de tudo()
+- Em torno de condicoes()
+- Em torno de index.html
+- Em torno de CONTEXTO-APP-PULVERIZACAO.md
+- Em torno de satelite()
+- Em torno de README.md
 
 ## God Nodes (most connected - your core abstractions)
-1. `Função clima (orquestra fontes)` - 5 edges
-2. `Aba Condições e gota` - 4 edges
-3. `Open-Meteo (fonte de clima sem chave)` - 4 edges
-4. `Inversão térmica (camada 4 a 20 m)` - 4 edges
-5. `Satélite GOES-19 Band 13 com BlueMarble` - 4 edges
-6. `Token do INMET (pendente)` - 4 edges
-7. `Função condicoes (veredito de condições)` - 4 edges
-8. `Aba Calibração` - 3 edges
-9. `Aba Limites do T70P` - 3 edges
-10. `Limites do T70P (objeto D)` - 3 edges
+1. `clima()` - 25 edges
+2. `condicoes()` - 14 edges
+3. `desenha()` - 10 edges
+4. `jget()` - 10 edges
+5. `Aba condicoes: Condições no seu ponto` - 10 edges
+6. `esc()` - 9 edges
+7. `satelite()` - 9 edges
+8. `tudo()` - 9 edges
+9. `avisos()` - 8 edges
+10. `calib()` - 7 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Função fonteMet (api.met.no)` --conceptually_related_to--> `Faixas internas de temperatura, umidade e bomba (sem norma)`  [AMBIGUOUS]
-  index.html → README.md
-- `Delta T` --references--> `Bulbo úmido de Stull (2011)`  [INFERRED]
-  README.md → CONTEXTO-APP-PULVERIZACAO.md
-- `Função satelite (quadros GIBS)` --conceptually_related_to--> `Rumo da nuvem descartado (crescimento confunde deslocamento)`  [AMBIGUOUS]
-  index.html → CONTEXTO-APP-PULVERIZACAO.md
-- `index.html (app de página única)` --conceptually_related_to--> `Aba Limites do T70P`  [INFERRED]
-  index.html → README.md
-- `Índice Kp (NOAA SWPC, afeta RTK)` --conceptually_related_to--> `Aba Calibração`  [INFERRED]
-  CONTEXTO-APP-PULVERIZACAO.md → README.md
+- `Limites do T70P (objeto D no código)` --rationale_for--> `calib()`  [INFERRED]
+  CONTEXTO-APP-PULVERIZACAO.md → index.html
+- `Fórmulas de calibração (todas em km/h)` --rationale_for--> `calib()`  [INFERRED]
+  CONTEXTO-APP-PULVERIZACAO.md → index.html
+- `Chaves de localStorage` --rationale_for--> `mostraChave()`  [INFERRED]
+  CONTEXTO-APP-PULVERIZACAO.md → index.html
+- `Chaves de localStorage` --rationale_for--> `mostraToken()`  [INFERRED]
+  CONTEXTO-APP-PULVERIZACAO.md → index.html
+- `5. Fontes de dados` --rationale_for--> `avisos()`  [INFERRED]
+  CONTEXTO-APP-PULVERIZACAO.md → index.html
 
-## Communities (8 total, 1 thin omitted)
+## Import Cycles
+- None detected.
 
-### Community 0 - "Regras agronômicas e vento"
+## Communities (7 total, 1 thin omitted)
+
+### Community 0 - "Em torno de clima()"
+Cohesion: 0.14
+Nodes (20): 7. Inversão térmica — leia antes de mexer, Fonte api.met.no, Fonte api.open-meteo.com, Fonte apitempo.inmet.gov.br, Fonte geocoding-api.open-meteo.com, Fonte mesonet.agron.iastate.edu, Fonte services.swpc.noaa.gov, clima() (+12 more)
+
+### Community 1 - "Em torno de tudo()"
+Cohesion: 0.19
+Nodes (19): Aba calda: Calda e tanque, Aba calibracao: Calibração da aplicação, Aba posvoo: Relatório pós-voo, 4. Estrutura do app, Chaves de localStorage, Fórmulas de calibração (todas em km/h), Limites do T70P (objeto D no código), Estado cal: resultado da calibração (+11 more)
+
+### Community 2 - "Em torno de condicoes()"
+Cohesion: 0.26
+Nodes (15): Aba condicoes: Condições no seu ponto, 6. Normas e cálculos agronômicos, 9. Layout da aba Condições (aprovado, não mexer sem pedir), Bloco da gota, Estado CL: clima atual, Estado INV: inversão térmica, Estado KP: índice geomagnético, card() (+7 more)
+
+### Community 3 - "Em torno de index.html"
 Cohesion: 0.20
-Nodes (9): Delta T, Função fonteOM (Open-Meteo por modelo), Função frente (previsão de 6 h), Função links4 (Windy, Climatempo, INMET, Agrolink), Open-Meteo (fonte de clima sem chave), README do projeto, Aba Calda e tanque, Aba Condições e gota (+1 more)
+Nodes (11): Aba modelos: Limites do DJI Agras T70P, Aba planejar: Planejar na véspera, Fonte apiprevmet3.inmet.gov.br, abre(), avisos(), bordakm(), dentro(), janelaCintilacao() (+3 more)
 
-### Community 1 - "Veredito de condições e inversão"
-Cohesion: 0.32
-Nodes (6): Bloco da gota (régua e pílulas), Função condicoes (veredito de condições), Função inversao (temperatura 80 m menos 2 m), Função tw (bulbo úmido), Inversão térmica (camada 4 a 20 m), Bulbo úmido de Stull (2011)
+### Community 4 - "Em torno de CONTEXTO-APP-PULVERIZACAO.md"
+Cohesion: 0.15
+Nodes (12): 10. Testes Playwright, 11. Pendências, 12. Hosts liberados na rede da sessão, 13. Avisos para quem continuar, 1. O que é, 2. Onde está, 3. Regras de trabalho combinadas, 5. Fontes de dados (+4 more)
 
-### Community 2 - "Calibração e gota"
-Cohesion: 0.29
-Nodes (6): Fórmulas de calibração (vazão, rendimento, velocidade máxima), Função calib (vazão, uso, rendimento, tanque), Função classe (nome da gota), Função kp (NOAA), Índice Kp (NOAA SWPC, afeta RTK), Aba Calibração
-
-### Community 3 - "Fontes de clima e INMET"
-Cohesion: 0.29
-Nodes (6): Pedido de token por e-mail ao INMET, Documento de passagem (contexto), Função avisos (avisos INMET ativos), Função reaisInmet (estações INMET), Token do INMET (pendente), Testes Playwright (pasta de sessão perdida)
-
-### Community 4 - "Fontes de previsão e localização"
+### Community 5 - "Em torno de satelite()"
 Cohesion: 0.40
-Nodes (5): Google Weather (chave do próprio usuário), Função clima (orquestra fontes), Função fonteGoogle, Função fonteMet (api.met.no), Função geo e porCidade (localização)
-
-### Community 5 - "Estrutura e limites do T70P"
-Cohesion: 0.50
-Nodes (5): index.html (app de página única), Constante ABAS e navegação por hash, Objeto D com limites do T70P, Aba Limites do T70P, Limites do T70P (objeto D)
-
-### Community 6 - "Calda, tanque e diário"
-Cohesion: 0.50
-Nodes (4): Chaves de localStorage (voos, chaves de API), Função calda, Diário de voos (salvar, tabela), Função posvoo (taxa real e registro)
-
-## Ambiguous Edges - Review These
-- `Faixas internas de temperatura, umidade e bomba (sem norma)` → `Função fonteMet (api.met.no)`  [AMBIGUOUS]
-  index.html · relation: conceptually_related_to
-- `CEMADEN descartado (CORS restrito)` → `Google Weather (chave do próprio usuário)`  [AMBIGUOUS]
-  CONTEXTO-APP-PULVERIZACAO.md · relation: conceptually_related_to
-- `Rumo da nuvem descartado (crescimento confunde deslocamento)` → `Função satelite (quadros GIBS)`  [AMBIGUOUS]
-  index.html · relation: conceptually_related_to
+Nodes (6): 8. Satélite — o que foi aprendido, Rumo da nuvem — tentado e descartado, Fonte gibs.earthdata.nasa.gov, frente(), satelite(), vazia()
 
 ## Knowledge Gaps
-- **12 isolated node(s):** `Aba Calda e tanque`, `Aba Relatório pós-voo`, `Testes Playwright (pasta de sessão perdida)`, `Pedido de token por e-mail ao INMET`, `Função calda` (+7 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 13 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **19 isolated node(s):** `Aba modelos: Limites do DJI Agras T70P`, `Fonte mesonet.agron.iastate.edu`, `Fonte apitempo.inmet.gov.br`, `Fonte services.swpc.noaa.gov`, `Fonte apiprevmet3.inmet.gov.br` (+14 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 22 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Documento de passagem (contexto)` connect `Fontes de clima e INMET` to `Veredito de condições e inversão`, `Calibração e gota`, `Estrutura e limites do T70P`, `Calda, tanque e diário`, `Satélite e nuvem`?**
-  _High betweenness centrality (0.541) - this node is a cross-community bridge._
-- **Are the 2 inferred relationships involving `Open-Meteo (fonte de clima sem chave)` (e.g. with `Função fonteOM (Open-Meteo por modelo)` and `Função frente (previsão de 6 h)`) actually correct?**
-  _`Open-Meteo (fonte de clima sem chave)` has 2 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `Aba Calda e tanque`, `Aba Relatório pós-voo`, `Testes Playwright (pasta de sessão perdida)` to the rest of the system?**
-  _12 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Why does `README do projeto` connect `Regras agronômicas e vento` to `Calibração e gota`, `Estrutura e limites do T70P`?**
-  _High betweenness centrality (0.331) - this node is a cross-community bridge._
-
-### Low-confidence Hints
-_AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._
-
-- **What is the exact relationship between `Faixas internas de temperatura, umidade e bomba (sem norma)` and `Função fonteMet (api.met.no)`?**
-  _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
-- **What is the exact relationship between `CEMADEN descartado (CORS restrito)` and `Google Weather (chave do próprio usuário)`?**
-  _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
-- **What is the exact relationship between `Rumo da nuvem descartado (crescimento confunde deslocamento)` and `Função satelite (quadros GIBS)`?**
-  _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
+- **Why does `clima()` connect `Em torno de clima()` to `Em torno de tudo()`, `Em torno de condicoes()`, `Em torno de index.html`, `Em torno de CONTEXTO-APP-PULVERIZACAO.md`, `Em torno de satelite()`?**
+  _High betweenness centrality (0.013) - this node is a cross-community bridge._
+- **What connects `Aba modelos: Limites do DJI Agras T70P`, `Fonte mesonet.agron.iastate.edu`, `Fonte apitempo.inmet.gov.br` to the rest of the system?**
+  _19 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `Em torno de clima()` be split into smaller, more focused modules?**
+  _Cohesion score 0.14210526315789473 - nodes in this community are weakly interconnected._
+- **Why does `condicoes()` connect `Em torno de condicoes()` to `Em torno de index.html`?**
+  _High betweenness centrality (0.007) - this node is a cross-community bridge._
+- **Why does `tudo()` connect `Em torno de tudo()` to `Em torno de condicoes()`?**
+  _High betweenness centrality (0.003) - this node is a cross-community bridge._

@@ -6,29 +6,30 @@
 - Mexer só na aba pedida. Sem relatório durante o trabalho, só um resumo curto no fim.
 - Nunca pedir chave ou token no chat.
 
-## Gastar pouco
-- Não ler o `index.html` inteiro. Procurar o nome com Grep e ler só o trecho.
-- Só abrir `CONTEXTO-APP-PULVERIZACAO.md` na seção que a tarefa exige
-  (7: inversão, 8: satélite, 9: layout da aba Condições).
-- Não usar subagentes sem pedido.
-- Não refazer o grafo (`graphify-out/`) sem pedido.
-- Não ler os `proto*.html`: são protótipos antigos.
+## Usar o grafo antes de varrer o código
+O projeto está mapeado em `graphify-out/graph.json`: funções e quem chama quem,
+abas, fontes de dados, estado compartilhado e as seções do contexto, tudo com
+arquivo e linha. Consulte o grafo primeiro e abra só os trechos que ele apontar.
+Se a tarefa pedir mais, leia o que for preciso.
 
-## Onde está cada coisa no `index.html`
-Abas (`location.hash`, constante `ABAS`): calibracao, condicoes, calda, posvoo, planejar, modelos.
+Se o comando não existir: `uv tool install graphifyy`.
 
-| Assunto | Procurar |
+| Pergunta | Comando |
 |---|---|
-| Limites do drone | `const D=` |
-| Calibração | `function calib` |
-| Veredito e cartões | `function condicoes`, `function card` |
-| Classe de gota, Delta T | `function classe`, `function tw` |
-| Clima e fontes | `function clima`, `function fonte` |
-| Inversão térmica | `function inversao` |
-| Satélite, previsão 6 h | `function satelite`, `function frente` |
-| INMET, Kp | `function avisos`, `function reaisInmet`, `function kp` |
-| Calda | `function calda` |
-| Pós-voo e diário | `function posvoo`, `function salvar`, `function tabela` |
+| Onde está | `graphify def inversao` |
+| Quem usa, o que quebra se mudar | `graphify callers condicoes --depth 3` |
+| O que ela chama | `graphify callees clima` |
+| Caminho entre duas funções | `graphify chain geo tw` |
+| Aba, fontes, estado e regra ligados a ela | `graphify explain "inversao()"` |
+| Assunto espalhado | `graphify query "inversao condicoes vento"` |
+
+A ligação "rationale_for" leva à seção do `CONTEXTO-APP-PULVERIZACAO.md` que
+explica a função. Leia essa seção antes de mudar a função.
+
+Mudou o `index.html` ou os documentos? Refaça o grafo e envie junto no commit:
+`uv tool run --from graphifyy python tools/grafo.py`
+
+Não use `graphify update`: ele não lê o JavaScript de dentro do HTML.
 
 ## Antes de dar por pronto
 Testar com Playwright em 430x932, pt-BR, America/Fortaleza, -5,95 / -45,55,
