@@ -104,6 +104,19 @@ adianta pedir token. **Lição: sempre conferir o VALOR do cabeçalho CORS, não
 a presença.** Além disso não é token fixo, é login com e-mail e senha em
 ped.cemaden.gov.br com JWT de 4 h.
 
+### Planilha do DJI SmartFarm
+
+Não há API pública para Agras. O dono baixa o histórico em `.xlsx` e o app lê no
+próprio aparelho (`lePlanilha`, `voosDJI`). A DJI não escreve as unidades;
+conferidas em 19 voos reais do T70P: área em **m²**, volume em **litros**, uso
+por **mu** (666,67 m²), velocidade em **m/s**, altura e faixa em metros. Linha
+que não fecha entre área, volume e uso por mu fica de fora. "Body Code" é o
+número de série, não o cadastro da ANAC.
+
+Voo de outro dia não usa a leitura de agora: `climaVoo` busca o clima passado em
+`historical-forecast-api.open-meteo.com` e o registro diz que é modelo.
+Nunca pôr planilha real no repositório: tem nome de piloto e de propriedade.
+
 ## 6. Normas e cálculos agronômicos
 
 - **Delta T** pelo bulbo úmido de **Stull (2011)**.

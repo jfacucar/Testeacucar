@@ -6,7 +6,7 @@ Abre no navegador do celular, em abas:
 
 - **Condições e gota** — Delta T, vento, temperatura, umidade, altura, tamanho de gota e inversão térmica. Puxa o clima da sua localização pela Open-Meteo.
 - **Calda e tanque** — calda total, número de tanques e produto por tanque.
-- **Relatório de voo** — dados do voo, taxa real contra a planejada, diário no próprio aparelho e registro pronto para copiar.
+- **Relatório de voo** — dados do voo, taxa real contra a planejada, diário no próprio aparelho e registro pronto para copiar. Importa a planilha de voos do DJI SmartFarm.
 
 ## De onde vêm as regras
 
