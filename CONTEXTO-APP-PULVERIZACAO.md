@@ -184,6 +184,8 @@ Conta → Meus pilotos, com Copiar ID, Copiar link de convite e Gerar outro ID
 `data-aceita`/`data-nega`). Trocar o `cod` invalida o ID e o link antigos. A empresa também pode **tirar o
 piloto dela** (botão `data-sai`, que apaga `emp` e limpa os voos dele do aparelho);
 a conta do piloto continua, e ele pode pedir entrada em outra empresa.
+**Desativar e reativar conta é só do administrador** (pedido do dono): a empresa não vê
+o botão, e a regra recusa se ela tentar mudar `ativo` de um piloto dela.
 
 O link é `…/#conv=CODIGO`: `convLe()` roda antes de tudo, guarda em `lgConv` e limpa o
 endereço (senão `abre()` trataria como aba); `convUsa()` preenche o campo depois do

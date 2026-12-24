@@ -96,6 +96,8 @@ service cloud.firestore {
         && resource.data.papel == 'piloto' && resource.data.emp == request.auth.uid
         && resource.data.get('bloq', false) == false
         && request.resource.data.papel == 'piloto' && request.resource.data.emp == request.auth.uid
+        // desativar e reativar conta é só do administrador
+        && request.resource.data.ativo == resource.data.ativo
         && request.resource.data.email == resource.data.email && !('bloq' in request.resource.data);
       // a empresa tira o piloto dela: some o emp, e nada mais muda
       allow update: if empresa() && fichaOk()

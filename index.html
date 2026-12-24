@@ -1955,7 +1955,7 @@ async function leEquipe(){
   if(meuId)L=L.concat((await quemTem("ped",meuId)).filter(p=>!p.emp).map(p=>({...p,cand:true})));
  }
  else do{const j=await fs("/usuarios?pageSize=100"+(pg?"&pageToken="+encodeURIComponent(pg):""));L=L.concat((j.documents||[]).map(d=>({uid:d.name.split("/").pop(),...deFs(d)})));pg=j.nextPageToken}while(pg);
- L.sort((a,b)=>(b.pedido?1:0)-(a.pedido?1:0)||String(a.nome).localeCompare(String(b.nome),"pt-BR"));
+ L.sort((a,b)=>(b.pedido||b.cand?1:0)-(a.pedido||a.cand?1:0)||String(a.nome).localeCompare(String(b.nome),"pt-BR"));
  const igual=JSON.stringify(L)===JSON.stringify(EQP);EQP=L;if(!igual||!$("eq-l").childElementCount)mostraEquipe();
 }
 function mostraEspera(){
@@ -1965,7 +1965,7 @@ function mostraEspera(){
 }
 const ini=p=>`<span class="av" aria-hidden="true" style="background:${p.pedido||p.cand?"#7a4c00":p.papel==="admin"?"#00463c":"#2b6a99"}">${esc(String(p.nome||"?").trim().split(/\s+/).filter((x,i,L)=>!i||i===L.length-1).map(x=>x[0]).join("").toUpperCase())}</span>`;
 function mostraEquipe(){
- const esp=EQP.filter(p=>p.pedido).length;
+ const esp=EQP.filter(p=>p.pedido||p.cand).length;
  eqEmp();
  const dona=USU.papel==="empresa", oq=dona?["piloto","pilotos"]:["conta","contas"];
  $("eq-st").textContent=dona&&!EQP.length?"Nenhum piloto ainda. Adicione o primeiro aqui embaixo.":EQP.length+" "+oq[EQP.length===1?0:1]+(esp?`, ${esp} esperando você liberar`:"");
@@ -1977,7 +1977,7 @@ function mostraEquipe(){
   if(p.pedido)return `<div class="pes espera">${ini(p)}<b>${esc(p.nome)}</b><span class="tag">${p.papel==="empresa"?"Empresa esperando liberação":"Esperando liberação"}</span>
   <div class="sub">${esc(p.email)}${p.resp?" · responsável: "+esc(p.resp):""}</div><div class="row"><button data-liga="${esc(p.uid)}">Liberar</button><button class="ghost" data-recusa="${esc(p.uid)}">Recusar</button></div></div>`;
   return `<div class="pes${p.ativo?"":" off"}">${ini(p)}<b>${esc(p.nome)}</b><span class="tag">${!p.ativo?"Desativada":PAPEL[p.papel]||"Piloto"}</span>
-  <div class="sub">${esc(p.email)}${p.resp?" · responsável: "+esc(p.resp):""}${eu?" · você":""}</div>${p.bloq&&dona?`<div class="sub">Desativado pelo administrador.</div>`:""}${!dona&&p.papel==="piloto"&&p.ativo?`<div class="em"><label for="em-${esc(p.uid)}">Empresa</label><select id="em-${esc(p.uid)}" data-em="${esc(p.uid)}"><option value="">Nenhuma</option>${donas().concat(p.emp&&!donas().some(q=>q.uid===p.emp)?[{uid:p.emp}]:[]).map(q=>`<option value="${esc(q.uid)}"${q.uid===p.emp?" selected":""}>${esc(nomeDona(q.uid))}</option>`).join("")}</select></div>`:""}${eu||p.bloq&&dona?"":`<div class="row"><button class="ghost" data-liga="${esc(p.uid)}">${p.ativo?"Desativar":"Ativar de novo"}</button><button class="ghost" data-link="${esc(p.uid)}">Mandar link de senha</button>${dona&&p.papel==="piloto"&&p.emp===USU.uid?`<button class="ghost" data-sai="${esc(p.uid)}">Tirar da empresa</button>`:""}</div>`}</div>`}).join("");
+  <div class="sub">${esc(p.email)}${p.resp?" · responsável: "+esc(p.resp):""}${eu?" · você":""}</div>${p.bloq&&dona?`<div class="sub">Desativado pelo administrador.</div>`:""}${!dona&&p.papel==="piloto"&&p.ativo?`<div class="em"><label for="em-${esc(p.uid)}">Empresa</label><select id="em-${esc(p.uid)}" data-em="${esc(p.uid)}"><option value="">Nenhuma</option>${donas().concat(p.emp&&!donas().some(q=>q.uid===p.emp)?[{uid:p.emp}]:[]).map(q=>`<option value="${esc(q.uid)}"${q.uid===p.emp?" selected":""}>${esc(nomeDona(q.uid))}</option>`).join("")}</select></div>`:""}${eu||p.bloq&&dona?"":`<div class="row">${USU.papel==="admin"?`<button class="ghost" data-liga="${esc(p.uid)}">${p.ativo?"Desativar":"Ativar de novo"}</button>`:""}<button class="ghost" data-link="${esc(p.uid)}">Mandar link de senha</button>${dona&&p.papel==="piloto"&&p.emp===USU.uid?`<button class="ghost" data-sai="${esc(p.uid)}">Tirar da empresa</button>`:""}</div>`}</div>`}).join("");
  const q=$("quem").value;
  $("quem").innerHTML='<option value="">Todos</option>'+(USU.papel==="empresa"?`<option value="${esc(USU.uid)}">${esc(USU.nome)} (você)</option>`:"")+EQP.filter(p=>!p.cand).map(p=>`<option value="${esc(p.uid)}">${esc(p.nome)}</option>`).join("");
  $("quem").value=EQP.some(p=>p.uid===q)?q:"";
@@ -2011,6 +2011,7 @@ $("eq-l").addEventListener("click",async e=>{
  }
  const b=e.target.closest("button"), p=b&&EQP.find(x=>x.uid===(b.dataset.liga||b.dataset.link||b.dataset.recusa));if(!p)return;
  $("eq-st").textContent="";
+ if(b.dataset.liga&&USU.papel!=="admin"){$("eq-st").textContent="Só o administrador desativa ou reativa uma conta.";return}
  if(b.dataset.liga&&p.ativo&&!confirm(`Desativar a conta de ${p.nome}? A pessoa para de entrar, e as aplicações dela continuam guardadas.${p.papel==="empresa"?" Os pilotos dessa empresa também param de entrar.":""}`))return;
  b.disabled=true;
  try{
