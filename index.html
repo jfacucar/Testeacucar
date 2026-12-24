@@ -387,8 +387,13 @@ section:not(#calda,#condicoes){padding-top:14px}section:not(#calda) .wrap>h2{dis
 .pills .pill{letter-spacing:-.015em;border:2px solid var(--bor);background:var(--pap);font-size:15px;font-weight:600;min-height:48px;padding:9px 12px}.pills .pill.on{background:var(--aca);border-color:var(--aca);color:var(--sac)}
 .motivos{background:var(--pap);border-radius:22px;margin-inline:-6px;box-shadow:var(--som)}.motivos .m .mt{font-size:15.5px}.motivos .mi svg{width:23px;height:23px}
 #sat-wrap{border-radius:22px!important}.satbt{width:48px!important;height:48px!important;padding:0;min-height:48px;display:grid;place-items:center;font-size:19px!important}#sat-hora,#sat-km{font-size:14px!important}#sat-bar{min-height:44px}
-#sat-prev{display:grid!important;grid-template-columns:repeat(6,1fr);gap:4px!important;background:var(--pap);border-radius:22px;padding:14px 8px;box-shadow:var(--som)}
-.hp{text-align:center;font-size:14px;color:var(--apo)}.hp b{display:block;font-size:17px;color:var(--ink)}.hp i{display:flex;align-items:flex-end;width:26px;height:62px;margin:5px auto;border-radius:9px;background:light-dark(#e3eef6,#1b3f4a);overflow:hidden}.hp i u{display:block;width:100%;background:light-dark(#2b6a99,#7cc3ef)}.hp.mo b{color:var(--tno)}.hp.mo i u{background:light-dark(#a81f10,#ff7a66)}.hp span{display:block;font-weight:700;color:var(--ink)}
+#sat-prev{display:block!important;background:var(--pap);border-radius:22px;padding:15px 0 14px;box-shadow:var(--som);overflow:hidden;--ch:light-dark(#2b6a99,#7cc3ef);--nv:light-dark(#8fa1a8,#7d958e)}
+.oleg{display:flex;flex-wrap:wrap;gap:4px 18px;padding:0 16px 12px;font-size:14.5px;color:var(--apo)}.oleg span{display:flex;align-items:center;gap:7px}.oleg i{width:16px;height:4px;border-radius:2px;background:var(--ch)}.oleg .n{background:var(--nv)}
+#sat-prev svg{display:block;width:100%;height:auto;margin-top:2px}#sat-prev path{stroke-linecap:round}.an{fill:var(--nv);opacity:.2}.ln{fill:none;stroke:var(--nv);stroke-width:2}.ac{fill:var(--ch);opacity:.38}.lc{fill:none;stroke:var(--ch);stroke-width:3}
+#sat-prev circle{fill:var(--ch);stroke:var(--pap);stroke-width:2}#sat-prev circle.mo{fill:light-dark(#a81f10,#ff7a66);r:6.5px}
+.ol{display:grid;grid-template-columns:repeat(6,1fr);align-items:end;text-align:center;font-size:14.5px}.ol.pc{font:700 18px/1.2 "Inter Tight",Inter,sans-serif}.ol.pc small{display:block;font:600 13.5px Inter,sans-serif}.ol .mo{color:var(--ink)}.ol.pc .mo{color:var(--tno)}.ol.hr{font-weight:700;margin-top:9px}.ol.nu{color:var(--apo);margin-top:3px}.ol.nu .mo{color:inherit}.ol.nu>span::before{content:"";display:inline-block;width:8px;height:3px;border-radius:2px;background:var(--nv);vertical-align:middle;margin:-2px 4px 0 0}
+/* toque duplo sem querer ampliava a tela; com dois dedos continua ampliando */
+section:not(#calda),#navb{touch-action:manipulation}
 .dt summary{min-height:48px;display:flex;align-items:center;font-weight:600;font-size:15px;cursor:pointer;color:var(--aca);text-decoration:underline;text-underline-offset:3px}
 #vfix{position:fixed;z-index:34;top:0;left:0;right:0;display:none;align-items:center;gap:10px;min-height:54px;padding:env(safe-area-inset-top) 20px 0;border:0;border-radius:0;font:700 19px "Inter Tight",Inter,sans-serif;text-align:left;background:#2f3f3a;color:#fff}#vfix svg{width:25px;height:25px}
 #vfix.bad{background:#a81f10}#vfix.ok{background:#13602f}#vfix.warn{background:#ffd84d;color:#2e1f00}body.ceu #vfix.vis{display:flex}
@@ -532,7 +537,7 @@ section:not(#calda,#condicoes){padding-top:14px}section:not(#calda) .wrap>h2{dis
  <input id="sat-bar" type="range" min="0" max="6" value="6" step="1" style="flex:1;accent-color:#2e9e78" aria-label="Momento da imagem">
 </div>
 <div id="sat-frente" hidden style="margin-top:12px">
- <h3 class="sec3">Chance de chuva nas próximas horas</h3>
+ <h3 class="sec3">Chuva e nuvem nas próximas horas</h3>
  <div id="sat-prev" style="display:flex;gap:5px"></div>
 </div>
 <details class="dt"><summary>Como ler o satélite</summary><p class="sub" style="margin:0 0 8px">GOES-19, infravermelho, imagem nova de 10 em 10 minutos com cerca de meia hora de atraso. A cruz é você, o chão embaixo é imagem de satélite da NASA e os botões + e &minus; aproximam e afastam. As cores frias no meio da nuvem são topo alto, de célula carregada. <b>O satélite enxerga o topo da nuvem, não a chuva no chão</b>: serve para ver de onde o tempo vem, não para cravar a hora em que a chuva cai no seu talhão. A barra anda na última hora de imagem. <b>Para frente não existe imagem de satélite</b>: nenhum satélite fotografa o que ainda não aconteceu, então as horas seguintes vêm da previsão, em número, não em foto. Também não dá para dizer o rumo da nuvem pela imagem: aqui ela cresce e morre no lugar mais do que caminha, e medir o crescimento como se fosse movimento apontaria rumo errado.</p></details>
@@ -810,6 +815,8 @@ const relogio=()=>{const h=new Date().toTimeString().slice(0,5);if($("hora").tex
 relogio();setInterval(()=>{relogio();vdConfere()},5e3);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){relogio();vdConfere()}});
 if(window.IntersectionObserver)new IntersectionObserver(L=>$("vfix").classList.toggle("vis",!!CL&&!L[0].isIntersecting&&L[0].boundingClientRect.top<0)).observe($("vd"));
+// com a tela ampliada, a faixa acompanha o que está à vista
+if(window.visualViewport){const vv=visualViewport, f=()=>{$("vfix").style.transform=vv.scale>1.01?`translate(${vv.offsetLeft}px,${vv.offsetTop}px)`:""};vv.addEventListener("scroll",f);vv.addEventListener("resize",f)}
 $("vfix").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
 // Lavoura desenhada. voo: 2 aplicando, 1 no ar sem aplicar, 0 pousado
 function cena(q,voo,nuvem){
@@ -2693,18 +2700,38 @@ function mostraAviso(L){
 }
 // Satélite não fotografa o futuro. O que dá para mostrar adiante é
 // previsão, e ela vai como número, nunca como imagem.
+// Curva que passa pelos pontos sem inventar pico entre eles. v: 0 a 100
+function onda(v,W,A){
+ const p=v.map((y,i)=>[(i+.5)*W/v.length,A-4-y/100*(A-14)]), q=[[0,p[0][1]],...p,[W,p[p.length-1][1]]], n=q.length;
+ const d=q.slice(1).map((c,i)=>(c[1]-q[i][1])/(c[0]-q[i][0])), m=q.map((_,i)=>!i||i===n-1||d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]));
+ let s=`M0 ${q[0][1].toFixed(1)}`;
+ for(let i=1;i<n;i++){const t=(q[i][0]-q[i-1][0])/3;s+=`C${(q[i-1][0]+t).toFixed(1)} ${(q[i-1][1]+m[i-1]*t).toFixed(1)} ${(q[i][0]-t).toFixed(1)} ${(q[i][1]-m[i]*t).toFixed(1)} ${q[i][0].toFixed(1)} ${q[i][1].toFixed(1)}`}
+ return {s,p};
+}
+// Chuva na frente, nuvem atrás, as duas na mesma escala de 0 a 100%
+function ondas(H){
+ const W=396, A=112, N=H.map(x=>x.nu), P=H.map(x=>x.pr), num=v=>typeof v==="number", o=[];
+ const faz=(v,c)=>{if(!v.every(num))return null;const w=onda(v,W,A);o.push(`<path class="a${c}" d="${w.s}V${A}H0z"/><path class="l${c}" d="${w.s}"/>`);return w};
+ faz(N,"n");const w=faz(P,"c");
+ if(w)w.p.forEach((p,i)=>o.push(`<circle class="${H[i].molha?"mo":""}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5"/>`));
+ const l=(c,f)=>`<div class="ol ${c}">${H.map(x=>`<span class="${x.molha?"mo":""}">${f(x)}</span>`).join("")}</div>`;
+ return `<div class="oleg"><span><i class="c"></i>Chance de chuva</span><span><i class="n"></i>Nuvens no céu</span></div>`
+  +l("pc",x=>`${num(x.pr)?x.pr+"%":"—"}${x.molha&&x.mm>=.2?`<small>${fm(x.mm)} mm</small>`:""}`)
+  +`<svg viewBox="0 0 ${W} ${A}" aria-hidden="true">${o.join("")}</svg>`
+  +l("hr",x=>x.hr)+l("nu",x=>`<span class="so">nuvem </span>${num(x.nu)?x.nu+"%":"—"}`);
+}
 async function frente(la,lo){
  const d=await jget(`https://api.open-meteo.com/v1/forecast?latitude=${la.toFixed(4)}&longitude=${lo.toFixed(4)}`
   +`&hourly=cloud_cover,precipitation,precipitation_probability&forecast_days=2&timezone=auto`);
  const h=d.hourly, agora=Date.now();
  let k=h.time.findIndex(t=>Date.parse(t)>agora);
  if(k<0)return;
- const cx=$("sat-prev"); cx.innerHTML="";
+ const cx=$("sat-prev"), H=[];
  for(let i=k;i<Math.min(k+6,h.time.length);i++){
   const nu=h.cloud_cover[i], mm=h.precipitation[i], pr=h.precipitation_probability[i], tp=typeof pr==="number";
-  const molha=(typeof mm==="number"&&mm>=0.2)||(tp&&pr>=60);
-  cx.insertAdjacentHTML("beforeend",`<div class="hp${molha?" mo":""}"><b>${tp?pr+"%":"—"}</b><i aria-hidden="true"><u style="height:${tp?pr:0}%"></u></i><span>${hhmm(new Date(h.time[i]))}</span>${molha&&mm>=.2?fm(mm)+" mm<br>":""}${typeof nu==="number"?nu+"%<br>nuvem":""}</div>`);
+  H.push({nu,mm,pr,hr:hhmm(new Date(h.time[i])),molha:(typeof mm==="number"&&mm>=0.2)||(tp&&pr>=60)});
  }
+ cx.innerHTML=H.length?ondas(H):"";
  if(cx.children.length)$("sat-frente").hidden=false;
 }
 // A hora que o satélite ainda não varreu volta como imagem preta inteira, sem

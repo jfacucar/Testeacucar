@@ -270,7 +270,8 @@ Ordem na tela:
    inversão, sinal RTK, sol, gota e nuvens. Cor sempre com palavra e ícone
 4. Bloco **"Do seu trabalho"**: régua de gota e pílulas
 5. **"Por que esse veredito"**, do pior para o melhor
-6. Satélite com barra de tempo e chance de chuva nas próximas 6 horas
+6. Satélite com barra de tempo e as próximas 6 horas em onda (`ondas`): chuva
+   na frente, nuvem atrás, as duas na mesma escala de 0 a 100%
 
 A leitura vale 30 minutos (`VENCE`): depois a tela pede "Leia de novo". Isso é
 só desta tela; o clima do registro continua com a regra de `leituraVale`.
