@@ -107,7 +107,8 @@ ped.cemaden.gov.br com JWT de 4 h.
 ### INMET: medição das estações sem token (24/12/2026)
 
 O INMET respondeu ao pedido de token (e-mail de api@inmet.gov.br) sem mandar o token:
-disse que os dados são públicos. A investigação, feita com `diag-inmet.html` rodando no
+disse que os dados são públicos. A investigação, feita com a página de teste `diag-inmet.html` (já retirada do site; está no
+histórico, commit 490c17a) rodando no
 celular do dono (a rede desta máquina não alcança o INMET; os servidores aceitam a
 conexão e ficam mudos), mostrou:
 - `apitempo.inmet.gov.br/estacao/…` e `/estacao/dados/…` respondem **204 vazio** sem token;
