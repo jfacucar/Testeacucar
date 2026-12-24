@@ -147,6 +147,12 @@ No aparelho cada conta tem a sua gaveta (`voos.pulv.v1:uid`). `env` marca o que
 falta subir. `sincroniza` roda a cada 25 s, ao voltar para o app e ao salvar.
 Testado com o emulador do Firebase, incluindo tentativas de burlar as regras.
 
+### Atualização sozinha
+
+`vsVe` compara o `Last-Modified` do site com `document.lastModified` ao abrir, ao
+voltar para o app e a cada 5 minutos. Sem nada na tela a perder, recarrega; senão
+mostra a faixa "Tem versão nova do app".
+
 ### Mapa da área
 
 Tela cheia aberta na aba Relatório (`abreMapa`). Leaflet 1.9.4 vem do jsDelivr com

@@ -270,6 +270,8 @@ body.logado header h1{padding-right:104px}
 #relatorio .lugar{display:grid;gap:10px;margin-top:10px}
 #relatorio #b-print{width:100%;margin-top:10px}#pr-v{display:flex;align-items:center;gap:12px;margin-top:10px}#pr-v[hidden]{display:none}
 #relatorio #pr-m{padding:0;background:none;width:84px;height:112px;flex:none;border:1px solid var(--line);border-radius:10px;overflow:hidden}#pr-m img{width:100%;height:100%;object-fit:cover;display:block}
+#nova{position:fixed;z-index:45;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:460px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 16px;border-radius:14px;background:#0d1a15;color:#fff;font-size:14.5px;font-weight:500;box-shadow:0 8px 26px rgba(0,0,0,.35)}#nova[hidden]{display:none}
+#nova button{background:#c6f03c;color:#0d1a15;flex:none}
 #print{position:fixed;inset:0;z-index:60;background:#111;color:#fff;display:flex;flex-direction:column}#print[hidden]{display:none}
 #print .cab{display:flex;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px}#print .cab button{flex:1;background:#fff;color:#0d1a15}
 #pr-g{flex:1;overflow:auto;text-align:center;touch-action:pan-x pan-y pinch-zoom}#pr-g img{max-width:100%;height:auto;display:block;margin:0 auto}#pr-x{margin:0;padding:14px 18px;font-size:15px}#pr-x:empty{display:none}
@@ -338,6 +340,7 @@ body.logado header h1{padding-right:104px}
 </div>
 <button id="b-menu" aria-label="Abrir as abas" aria-expanded="false" aria-controls="menu">⋮</button>
 <div id="menu" hidden role="menu"></div>
+<div id="nova" role="status" hidden><span>Tem versão nova do app.</span><button id="nova-b" type="button">Atualizar</button></div>
 <div id="conta" hidden>
 <button id="ct-b" type="button" aria-label="Minha conta" aria-expanded="false" aria-controls="ct-p"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.500 20.500c.6-4 3.700-6.300 7.500-6.300s6.900 2.300 7.500 6.300"/></svg>Conta</button>
 <div id="ct-p" hidden><b>Minha conta</b><p id="ct-q"></p><p id="ct-n"></p>
@@ -1429,6 +1432,38 @@ MAPA=null;mpRasc=null;exMapa="";novoReg=false;PRT=null;prSt();mapaSt();CLV=null;
 // quem confirma a taxa na aba Calda volta a ter comparação com o planejado
 $("taxa").addEventListener("input",()=>{semPlano=false});
 ["data","hini","talhao"].forEach(i=>$(i).addEventListener("input",()=>{djiAtual="";djiNave=""}));
+
+// ---- Versão nova ----
+// Compara a data do arquivo no site com a da página aberta. Troca sozinho só
+// quando não há nada na tela a perder; senão mostra um aviso com botão.
+const VSN="pulv.nova.v1";let vsHora=0, vsNova="", vsDigitou=false;
+document.addEventListener("input",e=>{if(e.isTrusted)vsDigitou=true},true);
+async function vsTroca(){
+ try{sessionStorage.setItem(VSN,vsNova)}catch(e){}
+ try{await fetch(location.pathname,{cache:"reload"})}catch(e){return}
+ location.reload();
+}
+function vsLivre(){
+ const a=document.activeElement;
+ return !vsDigitou&&!CL&&!djiL.length&&!nvRoda&&$("mapa").hidden&&$("print").hidden&&$("eq-c").hidden&&!(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName));
+}
+async function vsVe(){
+ if(!/^https?:$/.test(location.protocol)||document.hidden||Date.now()-vsHora<6e4)return;
+ vsHora=Date.now();
+ let d;
+ try{const q=await fetch(location.pathname+"?v="+Date.now(),{method:"HEAD",cache:"no-store"});if(!q.ok)return;d=q.headers.get("last-modified")}catch(e){return}
+ const site=Date.parse(d||""), aqui=Date.parse(document.lastModified);
+ if(!isFinite(site)||!isFinite(aqui)||site-aqui<2000)return;
+ vsNova=d;
+ // já tentou esta versão e o navegador devolveu a antiga: não fica recarregando
+ let ja="";try{ja=sessionStorage.getItem(VSN)||""}catch(e){ja=d}
+ if(ja!==d&&vsLivre()){vsTroca();return}
+ $("nova").hidden=false;
+}
+$("nova-b").addEventListener("click",()=>{$("nova-b").disabled=true;vsTroca().finally(()=>{$("nova-b").disabled=false})});
+document.addEventListener("visibilitychange",vsVe);
+setInterval(vsVe,3e5);
+addEventListener("load",()=>setTimeout(vsVe,1500));
 
 // ---- Print do mapa ----
 // Imagem é grande para o localStorage: fica no IndexedDB, e na nuvem num
