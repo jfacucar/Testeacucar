@@ -181,7 +181,9 @@ Conta → Meus pilotos, com Copiar ID, Copiar link de convite e Gerar outro ID
 (campo `#lg-id`) ou depois, em Conta → Minha empresa (`ctEmpMostra`, `ctEmpManda`).
 `ped` não dá acesso a nada: a empresa acha quem pediu com uma consulta `ped == cod`
 (`leEquipe`, `quemTem`), e só o Aceitar dela grava `emp` e `ativo` (botões
-`data-aceita`/`data-nega`). Trocar o `cod` invalida o ID e o link antigos.
+`data-aceita`/`data-nega`). Trocar o `cod` invalida o ID e o link antigos. A empresa também pode **tirar o
+piloto dela** (botão `data-sai`, que apaga `emp` e limpa os voos dele do aparelho);
+a conta do piloto continua, e ele pode pedir entrada em outra empresa.
 
 O link é `…/#conv=CODIGO`: `convLe()` roda antes de tudo, guarda em `lgConv` e limpa o
 endereço (senão `abre()` trataria como aba); `convUsa()` preenche o campo depois do

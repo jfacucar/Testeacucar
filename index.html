@@ -1977,12 +1977,26 @@ function mostraEquipe(){
   if(p.pedido)return `<div class="pes espera">${ini(p)}<b>${esc(p.nome)}</b><span class="tag">${p.papel==="empresa"?"Empresa esperando liberação":"Esperando liberação"}</span>
   <div class="sub">${esc(p.email)}${p.resp?" · responsável: "+esc(p.resp):""}</div><div class="row"><button data-liga="${esc(p.uid)}">Liberar</button><button class="ghost" data-recusa="${esc(p.uid)}">Recusar</button></div></div>`;
   return `<div class="pes${p.ativo?"":" off"}">${ini(p)}<b>${esc(p.nome)}</b><span class="tag">${!p.ativo?"Desativada":PAPEL[p.papel]||"Piloto"}</span>
-  <div class="sub">${esc(p.email)}${p.resp?" · responsável: "+esc(p.resp):""}${eu?" · você":""}</div>${p.bloq&&dona?`<div class="sub">Desativado pelo administrador.</div>`:""}${!dona&&p.papel==="piloto"&&p.ativo?`<div class="em"><label for="em-${esc(p.uid)}">Empresa</label><select id="em-${esc(p.uid)}" data-em="${esc(p.uid)}"><option value="">Nenhuma</option>${donas().concat(p.emp&&!donas().some(q=>q.uid===p.emp)?[{uid:p.emp}]:[]).map(q=>`<option value="${esc(q.uid)}"${q.uid===p.emp?" selected":""}>${esc(nomeDona(q.uid))}</option>`).join("")}</select></div>`:""}${eu||p.bloq&&dona?"":`<div class="row"><button class="ghost" data-liga="${esc(p.uid)}">${p.ativo?"Desativar":"Ativar de novo"}</button><button class="ghost" data-link="${esc(p.uid)}">Mandar link de senha</button></div>`}</div>`}).join("");
+  <div class="sub">${esc(p.email)}${p.resp?" · responsável: "+esc(p.resp):""}${eu?" · você":""}</div>${p.bloq&&dona?`<div class="sub">Desativado pelo administrador.</div>`:""}${!dona&&p.papel==="piloto"&&p.ativo?`<div class="em"><label for="em-${esc(p.uid)}">Empresa</label><select id="em-${esc(p.uid)}" data-em="${esc(p.uid)}"><option value="">Nenhuma</option>${donas().concat(p.emp&&!donas().some(q=>q.uid===p.emp)?[{uid:p.emp}]:[]).map(q=>`<option value="${esc(q.uid)}"${q.uid===p.emp?" selected":""}>${esc(nomeDona(q.uid))}</option>`).join("")}</select></div>`:""}${eu||p.bloq&&dona?"":`<div class="row"><button class="ghost" data-liga="${esc(p.uid)}">${p.ativo?"Desativar":"Ativar de novo"}</button><button class="ghost" data-link="${esc(p.uid)}">Mandar link de senha</button>${dona&&p.papel==="piloto"&&p.emp===USU.uid?`<button class="ghost" data-sai="${esc(p.uid)}">Tirar da empresa</button>`:""}</div>`}</div>`}).join("");
  const q=$("quem").value;
  $("quem").innerHTML='<option value="">Todos</option>'+(USU.papel==="empresa"?`<option value="${esc(USU.uid)}">${esc(USU.nome)} (você)</option>`:"")+EQP.filter(p=>!p.cand).map(p=>`<option value="${esc(p.uid)}">${esc(p.nome)}</option>`).join("");
  $("quem").value=EQP.some(p=>p.uid===q)?q:"";
 }
 $("eq-l").addEventListener("click",async e=>{
+ const t=e.target.closest("[data-sai]");
+ if(t){
+  const q=EQP.find(x=>x.uid===t.dataset.sai);if(!q)return;
+  if(!confirm(`Tirar ${q.nome} da sua empresa? A conta dele continua, mas os relatórios dele param de sair com os seus dados e você deixa de ver os que ele salvar.`))return;
+  t.disabled=true;$("eq-st").textContent="";
+  try{
+   await fsGrava([["/usuarios/"+q.uid,fichaDe({nome:q.nome,email:q.email,papel:"piloto",ativo:q.ativo,resp:q.resp})]]);
+   const L=voos.filter(v=>v.uid===q.uid).map(v=>v.id);
+   if(L.length){voos=voos.filter(v=>v.uid!==q.uid);await vTira(L);tabela()}
+   $("eq-st").textContent=`${q.nome} saiu da sua empresa.`;
+   await leEquipe();
+  }catch(x){$("eq-st").textContent=x.x===403?REGRA:dizErro(x)}
+  t.disabled=false;return;
+ }
  const c=e.target.closest("[data-aceita],[data-nega]");
  if(c){
   const q=EQP.find(x=>x.uid===(c.dataset.aceita||c.dataset.nega));if(!q)return;

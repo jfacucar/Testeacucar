@@ -97,6 +97,18 @@ service cloud.firestore {
         && resource.data.get('bloq', false) == false
         && request.resource.data.papel == 'piloto' && request.resource.data.emp == request.auth.uid
         && request.resource.data.email == resource.data.email && !('bloq' in request.resource.data);
+      // a empresa tira o piloto dela: some o emp, e nada mais muda
+      allow update: if empresa() && fichaOk()
+        && resource.data.papel == 'piloto' && resource.data.emp == request.auth.uid
+        && resource.data.get('bloq', false) == false
+        && request.resource.data.papel == 'piloto'
+        && !('emp' in request.resource.data) && !('ped' in request.resource.data)
+        && !('bloq' in request.resource.data) && !('cod' in request.resource.data)
+        && request.resource.data.nome == resource.data.nome
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.ativo == resource.data.ativo
+        && request.resource.data.get('resp', '') == resource.data.get('resp', '')
+        && request.resource.data.get('pedido', false) == resource.data.get('pedido', false);
       // só o dono cria ou altera outro administrador
       allow create: if admin() && fichaOk() && (dono() || request.resource.data.papel in ['piloto', 'empresa']);
       // quem se cadastra sozinho só consegue pedir: fica desligado até o admin liberar
