@@ -635,8 +635,8 @@ section:not(#calda),#navb{touch-action:manipulation}
 <div class="l"><label for="receita">Receituário agronômico (nº)</label><input id="receita" type="text" placeholder="se for o caso" autocomplete="off"></div>
 <div class="l"><label for="piloto">Piloto remoto</label><input id="piloto" type="text" autocomplete="off"></div>
 <div class="l"><label for="anac">Identificação do drone na ANAC</label><input id="anac" type="text" placeholder="cadastro SISANT" autocomplete="off"></div>
-<div class="l"><label for="bicos">Quantos bicos</label><select id="bicos"><option value="2">2 bicos (padrão)</option><option value="4">4 bicos</option></select></div>
-<div class="l"><label for="ponta">Modelo do bico</label><select id="ponta"><option value="LX07550SX">LX07550SX (padrão)</option><option value="LX09550SX">LX09550SX (névoa)</option><option value="Outro">Outro</option></select></div>
+<div class="l"><label for="bicos">Quantos bicos</label><select id="bicos"></select></div>
+<div class="l"><label for="ponta">Modelo do bico</label><select id="ponta"></select></div>
 </div></div>
 <div class="cx">
 <h3><i>4</i>Resultado e o que falta</h3>
@@ -873,11 +873,12 @@ section:not(#calda),#navb{touch-action:manipulation}
 
 
 <script>{
-// tanque de cada um: páginas oficiais da DJI (T40: anúncio que repete a ficha). O limite
+// tanque e bicos de cada um: páginas oficiais da DJI. O limite
 // de vento é 6 m/s em todos; os outros números são os do T70P, os que o dono definiu
 const T70={id:"T70P",n:"Agras T70P",tk:70,q2:30,q4:40,w:[4,11],g:[50,500],
-  wind:21.6,windRec:10.8,vmax:72,vobst:49.7,t:[0,40],lv:"Agras T70P"};
-const D=[T70,...[["T100",100],["T55",50],["T50",40],["T40",40],["T30",30],["T25P",20],["T25",20],["T20P",20],["T10",8]].map(([id,tk])=>({...T70,id,tk,n:"Agras "+id,lv:"Agras "+id}))];
+  wind:21.6,windRec:10.8,vmax:72,vobst:49.7,t:[0,40],lv:"Agras T70P",bi:["LX07550SX","LX09550SX|névoa"],nb:[2,4]};
+// bicos: o padrão vem primeiro, depois os opcionais; nb é quantos vêm e quantos pode ter
+const LX8="LX8060SZ", D=[T70,...[["T100",100,["LX07550SX","LX09510DX|névoa"]],["T55",50,["LX09050DX","LX09510DX|névoa"]],["T50",40,[LX8]],["T40",40,[LX8]],["T30",30,["SX11001VS","SX110015VS|opcional","TX-VK4|fruteiras"],[16]],["T25P",20,["LX07550SX"]],["T25",20,[LX8]],["T20P",20,[LX8]],["T10",8,["XR11001VS","XR110015VS|opcional","XR11002VS|opcional"],[4]]].map(([id,tk,bi,nb=[2,4]])=>({...T70,id,tk,bi,nb,n:"Agras "+id,lv:"Agras "+id}))];
 // dose na unidade da bula; toda conta é feita em L ou kg
 const UNS={"L/ha":["L",1],"mL/ha":["L",.001],"kg/ha":["kg",1],"g/ha":["kg",.001]};
 const unB=()=>UNS[$("un").value]||UNS["L/ha"], doseB=()=>num("dose")*unB()[1];
@@ -899,7 +900,7 @@ document.addEventListener("click",e=>{
 const poForm=f=>/^(WG|WP|SG|SP|GR|DP|DS|WS|SS|WT|ST|TB|GB|RB|FG|MG|CG|WB|SB)$/.test(f);
 let MEQ={}; // equipamento da conta: dr (drone), nome e tk (quando é outro), mis (litros do misturador)
 const $=i=>document.getElementById(i), num=i=>parseFloat($(i).value), fm=(x,d=1)=>isFinite(x)?x.toFixed(d).replace(".",","):"—";
-const dr=()=>MEQ.dr==="outro"?{...T70,id:"outro",n:MEQ.nome||"Outro drone",tk:MEQ.tk>0?MEQ.tk:70}:D.find(d=>d.id===MEQ.dr)||T70;
+const dr=()=>MEQ.dr==="outro"?{...T70,id:"outro",bi:[],n:MEQ.nome||"Outro drone",tk:MEQ.tk>0?MEQ.tk:70}:D.find(d=>d.id===MEQ.dr)||T70;
 // dose pequena não pode virar 0,00
 const fd=x=>isFinite(x)?x.toLocaleString("pt-BR",{minimumFractionDigits:x<.1?0:2,maximumFractionDigits:4}):"—";
 
@@ -1451,6 +1452,20 @@ $("tb").addEventListener("click",async e=>{
 $("b-salvar").addEventListener("click",salvar);
 $("b-copiar").addEventListener("click",e=>copia(e.target,texto(),"Copiar registro"));
 // drone e bico mudam pouco: ficam lembrados no aparelho
+// a lista mostra primeiro os bicos do drone da conta. Os outros continuam nela, senão um
+// registro antigo, de outro drone, perderia o bico ao ser aberto
+function bicosPoe(troca){
+ const d=dr(), P=$("ponta"), N=$("bicos"), p=P.value, n=N.value, nm=x=>x.split("|")[0], meus=d.bi.map(nm), outro='<option value="Outro">Outro</option>';
+ const op=(x,i)=>`<option value="${nm(x)}">${nm(x)} (${x.split("|")[1]||"padrão"})</option>`, resto=[...new Set(D.flatMap(q=>q.bi.map(nm)))].filter(x=>!meus.includes(x)).map(x=>`<option>${x}</option>`).join("");
+ P.innerHTML=(meus.length?`<optgroup label="Do ${esc(d.n)}">${d.bi.map(op).join("")}</optgroup>`:"")+outro+`<optgroup label="De outros drones">${resto}</optgroup>`;
+ N.innerHTML=[...d.nb,...[2,4,16].filter(x=>!d.nb.includes(x))].map((x,i)=>`<option value="${x}">${x} bicos${!i&&meus.length?" (padrão)":""}</option>`).join("");
+ if(p)P.value=p;if(n)N.value=n;
+ // voo importado de outro drone ou registro já salvo não muda de bico sozinho
+ if(!troca||djiNave||regId)return;
+ if(P.value!=="Outro"&&!meus.includes(P.value)){P.selectedIndex=0;P.dispatchEvent(new Event("change",{bubbles:true}))}
+ if(meus.length&&!d.nb.includes(+N.value)){N.selectedIndex=0;N.dispatchEvent(new Event("change",{bubbles:true}))}
+}
+bicosPoe();
 const EQ="pulv.equip.v1", EQC=["anac","ponta","pd-pil"];
 const eqK=()=>USU?EQ+":"+USU.uid:EQ;
 function eqLe(){
@@ -2469,7 +2484,7 @@ function eqpLe(){
  const v=USU&&voos.find(x=>x.id===eqpId()&&!x.apag), e=v&&v.eqp&&typeof v.eqp==="object"?v.eqp:{};
  const q={dr:e.dr==="outro"||D.some(d=>d.id===e.dr)?e.dr:"",nome:typeof e.nome==="string"?e.nome.slice(0,40):"",tk:+e.tk>0?+e.tk:0,mis:+e.mis>0?+e.mis:0};
  if(JSON.stringify(q)===JSON.stringify(MEQ))return;
- MEQ=q;
+ const era=dr().n;MEQ=q;if(dr().n!==era)bicosPoe(true);
  if(!$("eqp").contains(document.activeElement)){
   $("ep-dr").value=q.dr;$("ep-nome").value=q.nome;$("ep-tk").value=q.tk||"";
   $("ep-mis").value=!q.mis?"":MIS.includes(q.mis)?q.mis:"outro";$("ep-ml").value=q.mis||"";eqpAbre();

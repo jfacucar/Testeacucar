@@ -173,7 +173,7 @@ inseticidas, fungicidas e outros. Cadastro antigo, sem tipo, é achado pelo nome
 
 Quadro na Conta: drone e misturador, um registro por pessoa (`eqp-<uid>`, campo `eqp`) na
 mesma coleção, sem regra nova. `dr()` devolve o drone escolhido, ou o T70P. Só o **tanque**
-muda de um drone para outro: vento (6 m/s, igual em todos nas páginas da DJI), temperatura
+e os **bicos** (`bi`, `nb`, `bicosPoe`) mudam de um drone para outro: vento (6 m/s, igual em todos nas páginas da DJI), temperatura
 e os demais limites continuam os do T70P. A Calda divide a mesma calda pelo misturador.
 
 ### Unidade da dose
