@@ -465,6 +465,18 @@ geolocalização -5,95 / -45,55, e contagem de erros de console (tem de dar zero
 - Ideia não discutida: gráfico de vento e Delta T ao longo do dia, para ver a
   janela boa de aplicação de relance.
 
+**Extras da conta de empresa que o dono pediu para deixar planejados** (ainda não
+feitos; conferir as fontes antes de fixar prazo no app):
+1. Fechamento mensal do MAPA: rascunho do relatório consolidado até o dia 15 do mês
+   seguinte (Portaria 298, art. 11), apontando o que falta em cada voo. O formato de
+   envio no SIPEAGRO não foi confirmado.
+2. Pacote de fiscalização: registros, mapas e receituários por período ou cliente
+   (guarda mínima de 2 anos, art. 19).
+3. Documentos com vencimento: registro no MAPA, AGED/MA, ART do agrônomo e cadastro
+   do drone, com aviso antes de vencer.
+4. Orçamento e fechamento por hectare com a tabela da própria empresa; o app não
+   sugere preço.
+
 ## 12. Hosts liberados na rede da sessão
 
 Se abrir sessão nova na nuvem, estes precisam ser liberados de novo:
