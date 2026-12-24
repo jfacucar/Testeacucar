@@ -1,0 +1,47 @@
+rules_version = '2';
+// Regras do Firestore. Antes de publicar no console do Firebase, troque
+// SEU-EMAIL-AQUI pelo e-mail do dono, em letras minúsculas.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function dono() {
+      return request.auth != null && request.auth.token.email == 'SEU-EMAIL-AQUI';
+    }
+    function caminho() { return /databases/$(db)/documents/usuarios/$(request.auth.uid); }
+    function ativo() {
+      return dono() || (request.auth != null && exists(caminho()) && get(caminho()).data.ativo == true);
+    }
+    function admin() { return dono() || (ativo() && get(caminho()).data.papel == 'admin'); }
+    function fichaOk() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['nome', 'email', 'papel', 'ativo', 'atualizado'])
+        && d.nome is string && d.nome.size() > 0 && d.nome.size() <= 80
+        && d.email is string && d.email.size() <= 200
+        && d.papel in ['admin', 'piloto'] && d.ativo is bool
+        && d.atualizado == request.time;
+    }
+    function dadosOk() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['dados', 'apagado', 'atualizado'])
+        && d.dados is string && d.dados.size() < 900000
+        && d.apagado is bool && d.atualizado == request.time;
+    }
+
+    match /usuarios/{uid} {
+      allow get: if request.auth != null && (request.auth.uid == uid || admin());
+      allow list: if admin();
+      // só o dono cria ou altera outro administrador
+      allow create: if admin() && fichaOk() && (dono() || request.resource.data.papel == 'piloto');
+      allow update: if admin() && fichaOk()
+        && (dono() || (request.resource.data.papel == 'piloto' && resource.data.papel == 'piloto'));
+
+      match /voos/{id} {
+        allow read: if admin() || (ativo() && request.auth.uid == uid);
+        allow create, update: if (admin() || (ativo() && request.auth.uid == uid)) && dadosOk();
+      }
+      match /conf/rascunho {
+        allow read: if ativo() && request.auth.uid == uid;
+        allow create, update: if ativo() && request.auth.uid == uid && dadosOk();
+      }
+    }
+  }
+}

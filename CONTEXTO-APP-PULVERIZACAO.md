@@ -117,6 +117,22 @@ Voo de outro dia não usa a leitura de agora: `climaVoo` busca o clima passado e
 `historical-forecast-api.open-meteo.com` e o registro diz que é modelo.
 Nunca pôr planilha real no repositório: tem nome de piloto e de propriedade.
 
+### Login e nuvem
+
+Firebase por REST, sem biblioteca: Authentication (e-mail e senha) e Firestore.
+`FB` no código guarda `apiKey` e `projectId`; não são segredo. Com `FB=null` o app
+roda sem login. Quem protege é `firebase/regras.rules`, colado no console com o
+e-mail do dono. Qualquer um consegue criar conta no Authentication, por isso só
+vale quem tem ficha ativa em `usuarios/{uid}`, criada pelo administrador.
+
+- `usuarios/{uid}`: nome, email, papel (`admin` ou `piloto`), ativo.
+- `usuarios/{uid}/voos/{id}`: a aplicação em texto JSON. Apagar só marca `apagado`.
+- `usuarios/{uid}/conf/rascunho`: o que está sendo digitado, vale o último.
+
+No aparelho cada conta tem a sua gaveta (`voos.pulv.v1:uid`). `env` marca o que
+falta subir. `sincroniza` roda a cada 25 s, ao voltar para o app e ao salvar.
+Testado com o emulador do Firebase, incluindo tentativas de burlar as regras.
+
 ### Mapa da área
 
 Tela cheia aberta na aba Relatório (`abreMapa`). Leaflet 1.9.4 vem do jsDelivr com

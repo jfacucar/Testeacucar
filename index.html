@@ -170,6 +170,18 @@ body.ceu header{display:none}
 body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 </style>
 <style>
+#login{position:fixed;inset:0;z-index:70;overflow:auto;background:var(--deep);display:grid;place-items:center;padding:24px 16px}#login[hidden]{display:none}
+#login form{width:100%;max-width:380px;background:var(--bg);color:var(--ink);border-radius:18px;padding:26px 20px;display:grid;gap:14px}
+#login h2{font-size:24px;margin:0}#login .sub{margin:0}
+#login button{width:100%;min-height:48px}#login .lk{background:none;color:var(--ink);text-decoration:underline;font-weight:500;min-height:44px;padding:4px}
+.erro{color:light-dark(#a32014,#ff9c8c);font-weight:600;font-size:14px;margin:0}.erro:empty,.aviso:empty{display:none}
+.aviso{font-size:14px;margin:0;font-weight:500}
+#equipe .pes{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}#equipe .pes b{font-size:16px}
+#equipe .pes .sub{margin:2px 0 0;overflow-wrap:anywhere}#equipe .pes.off{opacity:.72}
+#equipe .tag{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;margin-left:6px;background:var(--lime);color:#00332c}#equipe .off .tag{background:#ffe8c9;color:#6b3d00}
+:root[data-theme=dark] #equipe button.ghost{color:var(--lime);border-color:var(--lime)}
+@media(prefers-color-scheme:dark){#equipe button.ghost{color:#e6f5c8;border-color:#e6f5c8}#equipe .out button:not(.ghost){border:1px solid #e6f5c8}}
+#quem-w[hidden]{display:none}
 #mapa{--mb:env(safe-area-inset-bottom);--ml:calc(12px + env(safe-area-inset-left));--mr:calc(12px + env(safe-area-inset-right));--pe:calc(26px + var(--mb));--col:auto;
  position:fixed;inset:0;z-index:60;background:#26302b;color:#fff}#mapa[hidden]{display:none}
 #mapa::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:calc(150px + env(safe-area-inset-top));background:linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.5) 45%,transparent);pointer-events:none}
@@ -298,6 +310,15 @@ body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 </style>
 </head>
 <body>
+<div id="login" role="dialog" aria-modal="true" aria-label="Entrar" hidden>
+<form id="lg-f"><h2>Conferência de pulverização</h2>
+<p class="sub">Entre com a conta que o administrador criou para você.</p>
+<div><label for="lg-e">E-mail</label><input id="lg-e" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+<div><label for="lg-s">Senha</label><input id="lg-s" type="password" autocomplete="current-password" required></div>
+<p class="erro" id="lg-x" role="alert"></p>
+<button id="lg-b" type="submit">Entrar</button>
+<button class="lk" id="lg-r" type="button">Esqueci a senha</button></form>
+</div>
 <button id="b-menu" aria-label="Abrir as abas" aria-expanded="false" aria-controls="menu">⋮</button>
 <div id="menu" hidden role="menu"></div>
 <nav id="navb" aria-label="Abas"></nav>
@@ -506,13 +527,37 @@ body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 </div></div>
 <div class="cx">
 <h3>Diário de aplicações</h3>
-<p class="sub">O registro completo fica guardado só neste aparelho, neste navegador. A Portaria 298 manda guardar por 2 anos: copie cada registro para um lugar seguro, junto com o mapa da aplicação e o receituário.</p>
+<p class="sub" id="dia-t">O registro completo fica guardado só neste aparelho, neste navegador. A Portaria 298 manda guardar por 2 anos: copie cada registro para um lugar seguro, junto com o mapa da aplicação e o receituário.</p>
+<p class="aviso" id="nv-st" role="status" style="margin-bottom:12px"></p>
+<div id="quem-w" style="margin-bottom:12px" hidden><label for="quem">Mostrar aplicações de</label><select id="quem"><option value="">Todos</option></select></div>
 <div class="scroll"><table class="stack"><thead><tr><th>Data</th><th>Cultura</th><th>Talhão</th><th>Área</th><th>Taxa real</th><th>Dif.</th><th>Delta T</th><th>Vento</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+</div>
+<div class="cx" id="conta" hidden>
+<h3>Minha conta</h3>
+<p class="sub" id="ct-q"></p>
+<div class="row"><button class="ghost" id="ct-s" type="button">Trocar minha senha</button><button class="ghost" id="ct-x" type="button">Sair da conta</button></div>
 </div>
 </div></section>
 
 
 
+<section class="band" id="equipe" hidden><div class="wrap">
+<h2>Equipe</h2>
+<p class="sub">Só o administrador vê esta aba. Cada pessoa vê apenas as aplicações dela, e você vê as de todos.</p>
+<div class="out"><h3 style="margin:0 0 14px;font-size:18px">Criar conta</h3>
+<form id="eq-f"><div class="grid">
+<div><label for="eq-n">Nome</label><input id="eq-n" type="text" maxlength="80" autocomplete="off" required></div>
+<div><label for="eq-e">E-mail</label><input id="eq-e" type="email" autocomplete="off" autocapitalize="none" spellcheck="false" required></div>
+<div><label for="eq-s">Senha provisória (6 letras ou mais)</label><input id="eq-s" type="text" minlength="6" autocomplete="off" autocapitalize="none" spellcheck="false" required></div>
+<div id="eq-pw"><label for="eq-p">Acesso</label><select id="eq-p"><option value="piloto">Só usa o app</option><option value="admin">Administrador</option></select></div>
+</div>
+<div class="row"><button id="eq-b" type="submit">Criar conta</button><button class="ghost" id="eq-g" type="button">Sugerir senha</button></div></form>
+<p class="erro" id="eq-x" role="alert" style="margin-top:12px"></p><p class="aviso" id="eq-ok" role="status" style="margin-top:12px"></p>
+<button class="ghost" id="eq-c" type="button" style="margin-top:10px" hidden>Copiar convite</button></div>
+<h3 style="margin:26px 0 0;font-size:18px">Pessoas</h3>
+<p class="sub" id="eq-st" role="status" style="margin:4px 0 0"></p>
+<div id="eq-l"></div>
+</div></section>
 <div id="mapa" role="dialog" aria-modal="true" aria-label="Mapa da área" hidden>
 <div id="mapa-l"></div>
 <div class="topo"><div class="cab"><button class="red" id="mp-volta" type="button" aria-label="Voltar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span>Mapa da área</span></div>
@@ -775,6 +820,7 @@ function faltaReg(){
   .filter(x=>!x[0]).map(x=>x[1]);
 }
 function posvoo(){
+ rascMexeu();
  const f=faltaReg();
  $("n-pos").innerHTML=`<li class="${f.length?"falta":"pronto"}">`+(f.length?"Falta para o registro da Portaria 298: "+f.map(x=>`<span class="it">${x}</span>`).join('<span class="vg">, </span>')+'<span class="vg">.</span>':"Registro com todos os campos da Portaria 298.")+"</li>"
   +"<li>Anexe o mapa da aplicação e, se for o caso, o receituário. "+(vooDeHoje()?"O clima é o da última leitura do app: leia durante a aplicação.":"O voo não é de hoje, então a leitura de agora não entra no registro.")+"</li>";
@@ -815,18 +861,26 @@ function texto(){
 }
 
 const KEY="voos.pulv.v1";
-let voos=[];
-try{
- const cru=JSON.parse(localStorage.getItem(KEY)||"[]");
- // guardado pode vir nulo, string ou com buracos: só aproveita o que é registro
- voos=Array.isArray(cru)?cru.filter(v=>v&&typeof v==="object"):[];
-}catch(e){voos=[]}
+let voos=[], USU=null;
+// cada conta tem a sua gaveta no aparelho; sem conta vale a gaveta antiga
+const gaveta=()=>USU?KEY+":"+USU.uid:KEY;
+function leVoos(k){
+ try{
+  const cru=JSON.parse(localStorage.getItem(k)||"[]");
+  // guardado pode vir nulo, string ou com buracos: só aproveita o que é registro
+  return Array.isArray(cru)?cru.filter(v=>v&&typeof v==="object"):[];
+ }catch(e){return []}
+}
+voos=leVoos(KEY);
+const novoId=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,"0")).join("");
+function guarda(){try{localStorage.setItem(gaveta(),JSON.stringify(voos));return true}catch(e){return false}}
 function tabela(){
  const bt=(k,i,t)=>`<button class="ghost" data-${k}="${i}">${t}</button>`;
  const dia=d=>/^\d{4}-\d\d-\d\d$/.test(d)?d.split("-").reverse().join("/"):d;
  // no celular o cabeçalho some, então cada valor leva o próprio nome
- $("tb").innerHTML=voos.length?voos.map((v,i)=>"<tr>"+[["Data",dia(v.data)],["Cultura",v.cultura],["Talhão",v.talhao],
-   ["Área",v.area,"ha"],["Taxa real",v.taxa,"L/ha"],["Diferença",v.dif],["Delta T",v.dt],["Vento",v.vento,"km/h"]]
+ const de=USU&&USU.papel==="admin"?$("quem").value:"", ver=voos.map((v,i)=>[v,i]).filter(([v])=>!v.apag&&(!de||v.uid===de));
+ $("tb").innerHTML=ver.length?ver.map(([v,i])=>"<tr>"+[["Data",dia(v.data)],["Cultura",v.cultura],["Talhão",v.talhao],
+   ["Área",v.area,"ha"],["Taxa real",v.taxa,"L/ha"],["Diferença",v.dif],["Delta T",v.dt],["Vento",v.vento,"km/h"],...(USU&&USU.papel==="admin"&&v.quem?[["Registrado por",v.quem]]:[])]
    .map(([l,x,u])=>`<td data-l="${l}">${esc(x)}${u&&x!=null&&x!=="—"?" "+u:""}</td>`).join("")
   +`<td class="sem"><div class="bts">${v.reg?bt("c",i,"Copiar"):""}${temMapa(v.mapa)?bt("m",i,"Mapa"):""}${bt("i",i,"Apagar")}</div></td></tr>`).join("")
   :'<tr><td colspan="9" class="sem" style="color:var(--mut)">Nenhuma aplicação salva ainda.</td></tr>';
@@ -836,11 +890,11 @@ function salvar(){
  if(!(pos.a>0&&pos.vol>0)){setV($("v-pos"),"warn","Preencha área e calda gasta antes de salvar.");return}
  voos.unshift({data:$("data").value||new Date().toLocaleDateString("pt-BR"),cultura:$("cultura").value||"—",
   talhao:$("talhao").value||"—",area:fm(pos.a,2),taxa:fm(pos.tr,2),
-  dif:(isFinite(pos.dif)?(pos.dif>0?"+":"")+fm(pos.dif,0)+"%":"—"),dt:fm(climaReg().dt),vento:fm(climaReg().W),reg:texto(),dji:djiAtual||undefined,mapa:MAPA||undefined});
- try{localStorage.setItem(KEY,JSON.stringify(voos))}
- catch(e){voos.shift();setV($("v-pos"),"bad","Não deu para guardar neste aparelho. Copie o registro e guarde em outro lugar.");return}
+  dif:(isFinite(pos.dif)?(pos.dif>0?"+":"")+fm(pos.dif,0)+"%":"—"),dt:fm(climaReg().dt),vento:fm(climaReg().W),reg:texto(),dji:djiAtual||undefined,mapa:MAPA||undefined,
+  ...(USU?{id:novoId(),uid:USU.uid,quem:USU.nome,em:Date.now(),env:1}:{})});
+ if(!guarda()){voos.shift();setV($("v-pos"),"bad","Não deu para guardar neste aparelho. Copie o registro e guarde em outro lugar.");return}
  novoReg=true;
- tabela();
+ tabela();sincroniza();
  const f=faltaReg();
  setV($("v-pos"),f.length?"warn":"ok",f.length?"Salvo no diário, mas o registro está incompleto.":"Salvo no diário com o registro completo.");
  djiMostra();
@@ -853,7 +907,10 @@ $("tb").addEventListener("click",e=>{const c=e.target.closest("button[data-c]");
  const m=e.target.closest("button[data-m]");if(m){abreMapa(voos[+m.dataset.m].mapa);return}
  const b=e.target.closest("button[data-i]");if(!b)return;
  if(!confirm("Apagar este registro? A Portaria 298 manda guardar por 2 anos."))return;
- voos.splice(+b.dataset.i,1);try{localStorage.setItem(KEY,JSON.stringify(voos))}catch(e2){}tabela();djiMostra()});
+ const i=+b.dataset.i;
+ // com conta, o registro só sai de vez depois que a nuvem souber que foi apagado
+ if(USU&&voos[i].id){voos[i].apag=true;voos[i].env=(voos[i].env||0)+1}else voos.splice(i,1);
+ guarda();tabela();djiMostra();sincroniza()});
 $("b-salvar").addEventListener("click",salvar);
 $("b-copiar").addEventListener("click",e=>copia(e.target,texto(),"Copiar registro"));
 // drone e bico mudam pouco: ficam lembrados no aparelho
@@ -869,6 +926,265 @@ $("b-coord").addEventListener("click",e=>{
  navigator.geolocation.getCurrentPosition(p=>{$("coord").value=p.coords.latitude.toFixed(6)+", "+p.coords.longitude.toFixed(6);posvoo();diz("Pronto")},
   ()=>diz("Não deu para pegar"),{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
 });
+
+// ---- Conta e nuvem (Firebase, sem biblioteca) ----
+// Identificação do projeto. Não é segredo: quem protege os dados são o login e
+// as regras em firebase/regras.rules. Enquanto for null, o app roda sem login.
+const FB=null;
+const SES="pulv.sess.v1", RSC="pulv.rasc.v1:", CUR="pulv.curs.v1:";
+let fbT=null, fbAte=0, nvRoda=false, nvDeNovo=false, nvErro="", nvHora=null, EQP=[], eqConvite="";
+let rcPronto=false, rcSujo=false, rcVer="", rcUlt="", rcTimer=0;
+const falha=(c,x)=>Object.assign(new Error(c),{c,x});
+async function fbPede(u,corpo,tok,met){
+ let q;
+ try{q=await fetch(u,{method:met||(corpo?"POST":"GET"),headers:{...(corpo?{"Content-Type":"application/json"}:{}),...(tok?{Authorization:"Bearer "+tok}:{})},body:corpo?JSON.stringify(corpo):undefined})}
+ catch(e){throw falha("rede")}
+ let j=null;try{j=await q.json()}catch(e){}
+ if(!q.ok){const er=(Array.isArray(j)?j[0]:j)||{};throw falha(String(er.error&&(er.error.message||er.error)||"HTTP").split(" ")[0],q.status)}
+ return j;
+}
+const fbConta=(a,c)=>fbPede(`https://identitytoolkit.googleapis.com/v1/accounts:${a}?key=${FB.apiKey}`,c);
+async function fbTok(){
+ if(fbT&&Date.now()<fbAte)return fbT;
+ let j;
+ try{j=await fbPede("https://securetoken.googleapis.com/v1/token?key="+FB.apiKey,{grant_type:"refresh_token",refresh_token:USU.rt})}
+ catch(e){if(e.x===400||e.x===403){expulsa("Sua sessão terminou. Entre de novo.");}throw e}
+ fbT=j.id_token;fbAte=Date.now()+(+j.expires_in-90)*1e3;
+ if(j.refresh_token&&j.refresh_token!==USU.rt){USU.rt=j.refresh_token;guardaSessao()}
+ return fbT;
+}
+const fsRaiz=()=>`projects/${FB.projectId}/databases/(default)/documents`;
+const fs=async(cam,corpo)=>fbPede("https://firestore.googleapis.com/v1/"+fsRaiz()+cam,corpo,await fbTok());
+const deFs=d=>Object.fromEntries(Object.entries(d.fields||{}).map(([k,v])=>[k,v.stringValue??v.booleanValue??v.timestampValue??null]));
+const paraFs=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,typeof v==="boolean"?{booleanValue:v}:{stringValue:String(v)}]));
+// grava documentos; a hora é a do servidor, para os aparelhos concordarem
+const fsGrava=L=>fs(":commit",{writes:L.map(([cam,o])=>({update:{name:fsRaiz()+cam,fields:paraFs(o)},updateTransforms:[{fieldPath:"atualizado",setToServerValue:"REQUEST_TIME"}]}))});
+function guardaSessao(){try{localStorage.setItem(SES,JSON.stringify(USU))}catch(e){}}
+function expulsa(msg){
+ try{localStorage.removeItem(SES);sessionStorage.setItem("pulv.msg",msg)}catch(e){}
+ location.reload();
+}
+const ERROS={INVALID_LOGIN_CREDENTIALS:"E-mail ou senha errados.",INVALID_PASSWORD:"E-mail ou senha errados.",EMAIL_NOT_FOUND:"E-mail ou senha errados.",INVALID_EMAIL:"Esse e-mail não é válido.",USER_DISABLED:"Esta conta está desativada.",TOO_MANY_ATTEMPTS_TRY_LATER:"Muitas tentativas. Espere alguns minutos e tente de novo.",EMAIL_EXISTS:"Esse e-mail já tem conta.",WEAK_PASSWORD:"A senha precisa ter 6 letras ou mais.",rede:"Sem internet agora. Tente de novo quando o sinal voltar.",PERMISSION_DENIED:"Sua conta não tem permissão para isso.",SEM_LIBERACAO:"Esta conta ainda não foi liberada pelo administrador.",DESATIVADA:"Esta conta foi desativada pelo administrador."};
+const dizErro=e=>ERROS[e.c]||(e.x===403?ERROS.PERMISSION_DENIED:"Não deu certo agora. Tente de novo.");
+// ficha da pessoa; o dono ganha a dele no primeiro acesso, se as regras deixarem
+async function ficha(nome){
+ try{return deFs(await fs("/usuarios/"+USU.uid))}
+ catch(e){
+  if(e.x!==404)throw e;
+  const f={nome,email:USU.email,papel:"admin",ativo:true};
+  try{await fsGrava([["/usuarios/"+USU.uid,f]])}catch(x){throw x.x===403?falha("SEM_LIBERACAO",403):x}
+  return f;
+ }
+}
+$("lg-f").addEventListener("submit",async ev=>{
+ ev.preventDefault();
+ const em=$("lg-e").value.trim().toLowerCase();
+ $("lg-x").textContent="";$("lg-b").disabled=true;$("lg-b").textContent="Entrando…";
+ try{
+  const j=await fbConta("signInWithPassword",{email:em,password:$("lg-s").value,returnSecureToken:true});
+  USU={uid:j.localId,email:em,nome:em.split("@")[0],papel:"piloto",rt:j.refreshToken};
+  fbT=j.idToken;fbAte=Date.now()+(+j.expiresIn-90)*1e3;
+  const f=await ficha(USU.nome);
+  if(!f.ativo)throw falha("DESATIVADA");
+  USU.nome=f.nome;USU.papel=f.papel;$("lg-s").value="";
+  guardaSessao();comeca();
+ }catch(e){USU=null;fbT=null;$("lg-x").textContent=dizErro(e)}
+ $("lg-b").disabled=false;$("lg-b").textContent="Entrar";
+});
+const mandaLink=em=>fbConta("sendOobCode",{requestType:"PASSWORD_RESET",email:em});
+$("lg-r").addEventListener("click",async()=>{
+ const em=$("lg-e").value.trim().toLowerCase();
+ if(!em){$("lg-x").textContent="Escreva o seu e-mail e toque de novo em Esqueci a senha.";$("lg-e").focus();return}
+ try{await mandaLink(em)}catch(e){if(e.c!=="EMAIL_NOT_FOUND"){$("lg-x").textContent=dizErro(e);return}}
+ $("lg-x").textContent="Se esse e-mail tiver conta, vai chegar um link para criar outra senha. Olhe também o spam.";
+});
+async function trocaSenha(){
+ try{await mandaLink(USU.email);alert("Mandamos um link para "+USU.email+". Abra o e-mail e crie a senha nova. Olhe também o spam.")}
+ catch(e){alert(dizErro(e))}
+}
+function sair(){
+ const n=voos.filter(v=>v.env).length;
+ if(!confirm(n||rcSujo?"Há dados que ainda não subiram para a nuvem. Eles ficam neste aparelho e sobem quando você entrar de novo. Sair mesmo assim?":"Sair da conta neste aparelho?"))return;
+ try{if(!n&&!rcSujo)[KEY+":",RSC,CUR].forEach(k=>localStorage.removeItem(k+USU.uid));localStorage.removeItem(SES)}catch(e){}
+ location.reload();
+}
+$("ct-s").addEventListener("click",trocaSenha);
+$("ct-x").addEventListener("click",sair);
+// começa a usar a conta neste aparelho; funciona também sem sinal
+function comeca(){
+ $("login").hidden=true;document.body.style.overflow="";
+ voos=leVoos(gaveta());
+ const antigos=leVoos(KEY);
+ if(antigos.length&&confirm(`Este aparelho tem ${antigos.length} aplicaç${antigos.length>1?"ões":"ão"} de antes do login. Colocar na conta de ${USU.nome}?`)){
+  const era=voos;
+  voos=antigos.map((v,i)=>({...v,id:novoId(),uid:USU.uid,quem:USU.nome,em:Date.now()-i,env:1})).concat(voos);
+  if(guarda())try{localStorage.removeItem(KEY)}catch(e){} else voos=era;
+ }
+ $("dia-t").textContent="As aplicações ficam na sua conta e aparecem em todos os aparelhos em que você entrar. A Portaria 298 manda guardar por 2 anos: guarde junto o mapa da aplicação e o receituário.";
+ papel();
+ try{const q=JSON.parse(localStorage.getItem(RSC+USU.uid)||"null");if(q&&q.d){rcVer=q.ver||"";rascPoe(q.d);rcSujo=!!q.sujo}}catch(e){}
+ rcUlt=JSON.stringify(rascTira());rcPronto=true;
+ tabela();djiMostra();nvDiz();sincroniza();
+}
+function papel(){
+ const adm=USU.papel==="admin", i=ABAS.findIndex(a=>a[0]==="equipe"), aqui=ABAS.find(([x])=>!$(x).hidden);
+ if(adm&&i<0)ABAS.push(["equipe","Equipe"]);if(!adm&&i>=0)ABAS.splice(i,1);
+ montaAbas();$("quem-w").hidden=!adm;
+ $("conta").hidden=false;$("ct-q").textContent=USU.nome+" · "+USU.email+(adm?" · administrador":"");
+ abre(location.hash.slice(1)||(aqui&&aqui[0]),false);
+}
+function nvDiz(){
+ if(!USU){$("nv-st").textContent="";return}
+ const n=voos.filter(v=>v.env).length;
+ $("nv-st").textContent=n?`${n} aplicaç${n>1?"ões":"ão"} esperando para subir. ${nvErro||"Enviando…"}`:nvErro?nvErro:nvHora?"Tudo salvo na nuvem às "+hhmm(nvHora)+".":"Conferindo a nuvem…";
+}
+async function sincroniza(){
+ if(!FB||!USU)return;
+ if(nvRoda){nvDeNovo=true;return}
+ nvRoda=true;nvDiz();
+ try{
+  const f=await ficha(USU.nome);
+  if(!f.ativo){expulsa(ERROS.DESATIVADA);return}
+  if(f.papel!==USU.papel||f.nome!==USU.nome){USU.papel=f.papel;USU.nome=f.nome;guardaSessao();papel()}
+  // 1. sobe o que mudou aqui
+  for(let P;(P=voos.filter(v=>v.env&&!v.ruim).slice(0,8)).length;){
+   const marca=P.map(v=>v.env);
+   try{await fsGrava(P.map(v=>{const {id,uid,quem,env,apag,ruim,...d}=v;return ["/usuarios/"+uid+"/voos/"+id,{dados:JSON.stringify(apag?{em:v.em}:d),apagado:!!apag}]}))}
+   catch(e){if(e.x===400&&P.length)P.forEach(v=>{v.ruim=1});throw e}
+   P.forEach((v,i)=>{if(v.env===marca[i])delete v.env});
+   voos=voos.filter(v=>!(v.apag&&!v.env));guarda();
+  }
+  // 2. desce o que mudou nos outros aparelhos
+  if(USU.papel==="admin")await leEquipe();
+  const gente=USU.papel==="admin"?EQP:[{uid:USU.uid,nome:USU.nome}];
+  let cur={};try{cur=JSON.parse(localStorage.getItem(CUR+USU.uid)||"{}")||{}}catch(e){}
+  let mudou=false;
+  if(USU.papel!=="admin"&&voos.some(v=>v.uid!==USU.uid)){voos=voos.filter(v=>v.uid===USU.uid);mudou=true}
+  for(const g of gente){
+   for(;;){
+    const de=cur[g.uid]?new Date(Date.parse(cur[g.uid])-12e4).toISOString():"2020-01-01T00:00:00Z", ini=g.ult||de;
+    const R=(await fs("/usuarios/"+g.uid+":runQuery",{structuredQuery:{from:[{collectionId:"voos"}],where:{fieldFilter:{field:{fieldPath:"atualizado"},op:"GREATER_THAN_OR_EQUAL",value:{timestampValue:ini}}},orderBy:[{field:{fieldPath:"atualizado"}}],limit:200}})).filter(x=>x.document);
+    R.forEach(({document:d})=>{
+     const id=d.name.split("/").pop(), o=deFs(d), k=voos.findIndex(v=>v.id===id);
+     if(!cur[g.uid]||Date.parse(o.atualizado)>Date.parse(cur[g.uid]))cur[g.uid]=o.atualizado;
+     g.ult=o.atualizado;
+     if(k>=0&&voos[k].env)return; // mudou aqui também e ainda não subiu
+     if(o.apagado){if(k>=0){voos.splice(k,1);mudou=true}return}
+     let v;try{v=JSON.parse(o.dados)}catch(e){return}
+     if(!v||typeof v!=="object")return;
+     v={...v,id,uid:g.uid,quem:g.nome};
+     if(k<0){voos.push(v);mudou=true}else if(JSON.stringify(voos[k])!==JSON.stringify(v)){voos[k]=v;mudou=true}
+    });
+    if(R.length<200)break;
+   }
+   delete g.ult;
+  }
+  if(mudou)voos.sort((a,b)=>(b.em||0)-(a.em||0));
+  // se não couber tudo no aparelho, a nuvem continua completa e é relida na próxima vez
+  if(guarda())try{localStorage.setItem(CUR+USU.uid,JSON.stringify(cur))}catch(e){}
+  else try{localStorage.removeItem(CUR+USU.uid);localStorage.setItem(gaveta(),JSON.stringify(voos.filter(v=>v.env)))}catch(e){}
+  if(mudou){tabela();djiMostra()}
+  await rascTroca();
+  nvErro="";nvHora=new Date();
+ }catch(e){
+  nvErro=e.c==="rede"?"Sem internet: sobe sozinho quando o sinal voltar.":e.x===403||e.c==="SEM_LIBERACAO"?dizErro(e):"A nuvem não respondeu. O app tenta de novo sozinho.";
+ }
+ nvRoda=false;nvDiz();
+ if(nvDeNovo){nvDeNovo=false;if(!nvErro)sincroniza()}
+}
+setInterval(()=>{if(!document.hidden)sincroniza()},25e3);
+addEventListener("online",()=>sincroniza());
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)sincroniza()});
+$("quem").addEventListener("change",()=>tabela());
+// ---- Rascunho: o que está sendo digitado também passa de um aparelho para o outro
+const rcCampos=()=>[...document.querySelectorAll("#calda input[id],#calda select[id],#relatorio input[id],#relatorio select[id]")].filter(e=>e.type!=="file"&&e.id!=="quem");
+const rascTira=()=>({f:Object.fromEntries(rcCampos().map(e=>[e.id,e.value])),x:{MAPA,mpRasc,semPlano,djiAtual,exMapa,novoReg,CLV}});
+function rascPoe(d){
+ const era=rcPronto;rcPronto=false;
+ if(d.f&&typeof d.f==="object")rcCampos().forEach(e=>{if(typeof d.f[e.id]==="string")e.value=d.f[e.id]});
+ const x=d.x||{}, tx=v=>typeof v==="string"?v:"";
+ MAPA=temMapa(x.MAPA)?x.MAPA:null;mpRasc=x.mpRasc&&Array.isArray(x.mpRasc.p)&&Array.isArray(x.mpRasc.t)?x.mpRasc:null;
+ semPlano=!!x.semPlano;djiAtual=tx(x.djiAtual);exMapa=tx(x.exMapa);novoReg=!!x.novoReg;CLV=x.CLV&&typeof x.CLV==="object"?{...x.CLV,dir:x.CLV.dir??NaN}:null;clvMsg="";
+ tudo();mapaSt();rcPronto=era;
+}
+function rascGuarda(d){try{localStorage.setItem(RSC+USU.uid,JSON.stringify({d,sujo:rcSujo,ver:rcVer}))}catch(e){}}
+function rascMexeu(){
+ if(!rcPronto||!USU)return;
+ const d=rascTira(), t=JSON.stringify(d);if(t===rcUlt)return;
+ rcUlt=t;rcSujo=true;rascGuarda(d);
+ clearTimeout(rcTimer);rcTimer=setTimeout(()=>sincroniza(),2500);
+}
+async function rascTroca(){
+ const cam="/usuarios/"+USU.uid+"/conf/rascunho";
+ if(rcSujo){
+  const foi=rcUlt, w=await fsGrava([[cam,{dados:foi,apagado:false}]]);
+  rcVer=w.writeResults[0].transformResults[0].timestampValue;
+  if(rcUlt===foi)rcSujo=false;
+  rascGuarda(rascTira());return;
+ }
+ let o;try{o=deFs(await fs(cam))}catch(e){if(e.x===404)return;throw e}
+ // com o mapa aberto espera a próxima vez, para não trocar os dados por baixo
+ if(rcSujo||!$("mapa").hidden||Date.parse(o.atualizado)===Date.parse(rcVer||0))return;
+ let d;try{d=JSON.parse(o.dados)}catch(e){return}
+ rcVer=o.atualizado;rascPoe(d);const n=rascTira();rcUlt=JSON.stringify(n);rascGuarda(n);
+}
+// ---- Equipe (só administrador)
+async function leEquipe(){
+ let L=[],pg="";
+ do{const j=await fs("/usuarios?pageSize=100"+(pg?"&pageToken="+encodeURIComponent(pg):""));L=L.concat((j.documents||[]).map(d=>({uid:d.name.split("/").pop(),...deFs(d)})));pg=j.nextPageToken}while(pg);
+ L.sort((a,b)=>String(a.nome).localeCompare(String(b.nome),"pt-BR"));
+ const igual=JSON.stringify(L)===JSON.stringify(EQP);EQP=L;if(!igual||!$("eq-l").childElementCount)mostraEquipe();
+}
+function mostraEquipe(){
+ $("eq-st").textContent=EQP.length+(EQP.length===1?" conta":" contas");
+ $("eq-l").innerHTML=EQP.map(p=>{
+  const eu=p.uid===USU.uid;
+  return `<div class="pes${p.ativo?"":" off"}"><b>${esc(p.nome)}</b><span class="tag">${!p.ativo?"Desativada":p.papel==="admin"?"Administrador":"Usa o app"}</span>
+  <div class="sub">${esc(p.email)}${eu?" · você":""}</div>${eu?"":`<div class="row"><button class="ghost" data-liga="${esc(p.uid)}">${p.ativo?"Desativar":"Ativar de novo"}</button><button class="ghost" data-link="${esc(p.uid)}">Mandar link de senha</button></div>`}</div>`}).join("");
+ const q=$("quem").value;
+ $("quem").innerHTML='<option value="">Todos</option>'+EQP.map(p=>`<option value="${esc(p.uid)}">${esc(p.nome)}</option>`).join("");
+ $("quem").value=EQP.some(p=>p.uid===q)?q:"";
+}
+$("eq-l").addEventListener("click",async e=>{
+ const b=e.target.closest("button"), p=b&&EQP.find(x=>x.uid===(b.dataset.liga||b.dataset.link));if(!p)return;
+ $("eq-st").textContent="";
+ if(b.dataset.liga&&p.ativo&&!confirm(`Desativar a conta de ${p.nome}? A pessoa para de entrar, e as aplicações dela continuam guardadas.`))return;
+ b.disabled=true;
+ try{
+  if(b.dataset.link){await mandaLink(p.email);$("eq-st").textContent="Link de senha enviado para "+p.email+"."}
+  else{await fsGrava([["/usuarios/"+p.uid,{nome:p.nome,email:p.email,papel:p.papel,ativo:!p.ativo}]]);await leEquipe()}
+ }catch(x){$("eq-st").textContent=dizErro(x)}
+ b.disabled=false;
+});
+const senhaNova=()=>{const L="abcdefghjkmnpqrstuvwxyz23456789";return [...crypto.getRandomValues(new Uint32Array(10))].map(x=>L[x%L.length]).join("")};
+$("eq-g").addEventListener("click",()=>{$("eq-s").value=senhaNova()});
+$("eq-f").addEventListener("submit",async ev=>{
+ ev.preventDefault();
+ const nome=$("eq-n").value.trim(), em=$("eq-e").value.trim().toLowerCase(), se=$("eq-s").value;
+ $("eq-x").textContent="";$("eq-ok").textContent="";$("eq-c").hidden=true;
+ if(!nome){$("eq-x").textContent="Escreva o nome da pessoa.";return}
+ $("eq-b").disabled=true;
+ let nova=null;
+ try{
+  nova=await fbConta("signUp",{email:em,password:se,returnSecureToken:true});
+  await fsGrava([["/usuarios/"+nova.localId,{nome,email:em,papel:$("eq-p").value,ativo:true}]]);
+  eqConvite=`Seu acesso ao app de pulverização:\n${location.origin+location.pathname}\nE-mail: ${em}\nSenha provisória: ${se}\nDepois de entrar, vá ao fim da aba Relatório e toque em Trocar minha senha.`;
+  $("eq-f").reset();$("eq-ok").textContent=`Conta de ${nome} criada. Mande o convite para a pessoa.`;$("eq-c").hidden=false;
+  leEquipe().catch(()=>{});
+ }catch(x){
+  // conta criada pela metade não serve para nada: desfaz
+  if(nova)fbConta("delete",{idToken:nova.idToken}).catch(()=>{});
+  $("eq-x").textContent=dizErro(x);
+ }
+ $("eq-b").disabled=false;
+});
+$("eq-c").addEventListener("click",e=>copia(e.target,eqConvite,"Copiar convite"));
+function conta(){
+ if(!FB)return;
+ let q=null;try{q=JSON.parse(localStorage.getItem(SES)||"null");$("lg-x").textContent=sessionStorage.getItem("pulv.msg")||"";sessionStorage.removeItem("pulv.msg")}catch(e){}
+ if(q&&q.uid&&q.rt){USU=q;comeca();return}
+ $("login").hidden=false;document.body.style.overflow="hidden";
+}
 
 // ---- Clima do dia do voo ----
 const UFS={"Acre":"AC","Alagoas":"AL","Amapá":"AP","Amazonas":"AM","Bahia":"BA","Ceará":"CE","Distrito Federal":"DF","Espírito Santo":"ES","Goiás":"GO","Maranhão":"MA","Mato Grosso":"MT","Mato Grosso do Sul":"MS","Minas Gerais":"MG","Pará":"PA","Paraíba":"PB","Paraná":"PR","Pernambuco":"PE","Piauí":"PI","Rio de Janeiro":"RJ","Rio Grande do Norte":"RN","Rio Grande do Sul":"RS","Rondônia":"RO","Roraima":"RR","Santa Catarina":"SC","São Paulo":"SP","Sergipe":"SE","Tocantins":"TO"};
@@ -980,7 +1296,7 @@ function voosDJI(linhas){
 }
 function djiMostra(){
  $("dji-lista").innerHTML=djiL.map((g,i)=>`<div class="dji">
-  <b>${esc(g.talhao||"Talhão sem nome")}</b>${voos.some(v=>v.dji===g.id)?' <span class="sub">· já salvo no diário</span>':""}
+  <b>${esc(g.talhao||"Talhão sem nome")}</b>${voos.some(v=>v.dji===g.id&&!v.apag)?' <span class="sub">· já salvo no diário</span>':""}
   <div class="sub">${g.dia.split("-").reverse().join("/")}, ${g.hi} às ${g.hf} · ${g.n} voo${g.n>1?"s":""} · ${fm(g.area,2)} ha · ${fm(g.total,1)} L · ${fm(g.total/g.area,1)} L/ha</div>
   <button class="ghost largo" type="button" data-g="${i}">Preencher relatório</button></div>`).join("");
 }
@@ -1830,15 +2146,21 @@ const ABAS=[["condicoes","Condições no seu ponto"],["calda","Calda e tanque"],
 const NICO={condicoes:'<path d="M17.5 18A4.5 4.5 0 0 0 17 9.1a6 6 0 0 0-11.5 1.7A3.9 3.9 0 0 0 6.5 18Z"/>',
  calda:'<path d="M12 3c3.4 4.6 5.6 7.4 5.6 10.2a5.6 5.6 0 1 1-11.2 0C6.4 10.4 8.6 7.6 12 3Z"/>',
  relatorio:'<rect x="5" y="3" width="14" height="18" rx="2.4"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+ equipe:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6M16 5.2a3.2 3.2 0 0 1 0 5.6M18 14.6c1.9.8 3 2.7 3 5.4"/>',
  planejar:'<rect x="3.5" y="5" width="17" height="16" rx="2.4"/><path d="M3.5 10h17M8 3v4m8-4v4"/>'};
-const CURTO={condicoes:"Condições",calda:"Calda",relatorio:"Relatório",planejar:"Véspera"};
-$("navb").innerHTML=ABAS.map(([i])=>`<button data-ir="${i}"><span class="pill">`
- +`<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${NICO[i]||""}</svg>`
- +`</span>${CURTO[i]||i}</button>`).join("");
+const CURTO={condicoes:"Condições",calda:"Calda",relatorio:"Relatório",planejar:"Véspera",equipe:"Equipe"};
+function montaAbas(){
+ $("navb").style.gridTemplateColumns=`repeat(${ABAS.length},1fr)`;
+ $("navb").innerHTML=ABAS.map(([i])=>`<button data-ir="${i}"><span class="pill">`
+  +`<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${NICO[i]||""}</svg>`
+  +`</span>${CURTO[i]||i}</button>`).join("");
+ $("menu").innerHTML=ABAS.map(([i,t])=>`<button role="menuitem" data-ir="${i}">${t}</button>`).join("");
+}
+montaAbas();
 $("navb").addEventListener("click",e=>{const b=e.target.closest("button");if(b)abre(b.dataset.ir,true)});
-$("menu").innerHTML=ABAS.map(([i,t])=>`<button role="menuitem" data-ir="${i}">${t}</button>`).join("");
 function abre(id,comHash){
  if(!ABAS.some(([i])=>i===id))id=ABAS[0][0];
+ $("equipe").hidden=true;
  ABAS.forEach(([i])=>{$(i).hidden=i!==id});
  document.body.classList.toggle("ceu",id==="condicoes");
  $("menu").querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.ir===id));
@@ -1903,7 +2225,7 @@ function tudo(){plano();condicoes();calda();posvoo();
  });
 })();
 document.addEventListener("input",tudo);document.addEventListener("change",tudo);
-tabela();tudo();abre(location.hash.slice(1),false);
+tabela();tudo();abre(location.hash.slice(1),false);conta();
 }</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
