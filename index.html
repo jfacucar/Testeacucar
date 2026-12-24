@@ -397,7 +397,16 @@ section:not(#calda,#condicoes){padding-top:14px}section:not(#calda) .wrap>h2{dis
 #relatorio .cx>h3 .tg{margin-left:auto;font-family:Inter,sans-serif;letter-spacing:-.01em}#relatorio .cx>h3{flex-wrap:wrap}
 #relatorio .cx.falta1{box-shadow:0 0 0 2px light-dark(#b87400,#c79a3a),var(--som)}#relatorio .cx.cheio>h3 i{background:var(--tok)}
 #relatorio #b-novo{margin-top:14px}#dia-t{margin-bottom:14px!important}#relatorio .imp{background:light-dark(#e6f5c8,#1d4437)}#relatorio .parte{margin:26px 4px 0;font-size:22px;font-weight:700}#relatorio .parte+.sub{margin:4px 4px 0;font-size:15px}
-#relatorio .notes button.it{border:0;min-height:44px;border-radius:12px;font:600 15px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;background:light-dark(#fff,#13211a);color:light-dark(#3d2a00,#ffe9b8);padding:6px 11px}
+#relatorio .notes .falta{padding:14px 0 0!important;overflow:hidden}
+#relatorio .fh{display:block;padding:0 15px 12px;font-size:16px}#relatorio .fh small{display:block;margin-top:3px;font-size:14.5px;font-weight:500}
+#relatorio .fl{background:var(--pap)}
+#relatorio .notes button.it{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;margin:0;padding:8px 15px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;color:var(--ink);font:600 16px/1.3 Inter,sans-serif;text-align:left}
+#relatorio .it span{flex:none}#relatorio .it span::first-letter{text-transform:uppercase}#relatorio .it small{flex:1;min-width:0;text-align:right;font-size:14px;font-weight:500;color:var(--apo)}
+#relatorio .it::after{content:"";flex:none;width:8px;height:8px;border:solid var(--apo);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}#relatorio .notes button.it:focus-visible{outline-offset:-3px}
+/* no iPhone, campo de data e hora passa da borda se não for contido */
+#relatorio .campos>*{min-width:0}#relatorio :is(input,select){min-width:0;max-width:100%}
+#relatorio input:is([type=date],[type=time]){-webkit-appearance:none;appearance:none;width:100%;height:50px}#relatorio input::-webkit-date-and-time-value{text-align:left;margin:0}
+@media(max-width:374px){#relatorio .kpi div{padding-inline:8px}#relatorio .kpi div span{letter-spacing:-.03em}}
 #mini{display:block;width:100%;height:132px;border-radius:16px;margin-top:12px}#mini[hidden]{display:none}
 #relatorio .kpi div{background:var(--fun)}#relatorio .kpi div span,#relatorio .kpi .unit{font-size:14px;color:var(--ink)}
 #relatorio #cx-pdf .como summary{display:flex;align-items:center;gap:10px;font-size:17px;min-height:56px;padding:6px 0;list-style:none}#cx-pdf summary::-webkit-details-marker{display:none}
@@ -1091,7 +1100,7 @@ function posvoo(){
  const tr=ok?vol/a:NaN, dif=ok&&cal.taxa>0&&!semPlano?(tr/cal.taxa-1)*100:NaN, rr=a>0&&tmin>0?a/(tmin/60):NaN;
  pos={a,vol,tmin,tr,dif};
  const f=faltaReg();
- $("n-pos").innerHTML=`<li class="${f.length?"falta":"pronto"}">`+(f.length?"Falta para o registro da Portaria 298: "+f.map(x=>`<button type="button" class="it" data-fal="${x}">${x}</button>`).join('<span class="vg">, </span>')+'<span class="vg">.</span>':"Registro com todos os campos da Portaria 298.")+"</li>"
+ $("n-pos").innerHTML=`<li class="${f.length?"falta":"pronto"}">`+(f.length?`<span class="fh">Falta para o registro da Portaria 298<small>Toque em um item para ir até ele.</small></span><div class="fl">${f.map(x=>{const [,a,b]=x.match(/^(.*?)(?: \((?:leia na )?(.*)\))?$/);return `<button type="button" class="it" data-fal="${x}"><span>${a}</span><small>${b||""}</small></button>`}).join("")}</div>`:"Registro com todos os campos da Portaria 298.")+"</li>"
   +"<li>Se for o caso, guarde junto o receituário. "+(leituraVale()?"O clima é o da última leitura do app: leia durante a aplicação.":"O clima do registro precisa ser do horário do voo.")+"</li>"
   +(e=>e.length?`<li class="falta">Confira, parece errado: ${e.map(x=>`<span class="it">${esc(x.t)}</span>`).join(" ")}</li>`:"")(estranho());
  const cr=climaReg();clTexto();relVisual(f);
