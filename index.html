@@ -170,6 +170,13 @@ body.ceu header{display:none}
 body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 </style>
 <style>
+#conta{position:absolute;z-index:35;top:calc(12px + env(safe-area-inset-top));right:14px}#conta[hidden],#ct-p[hidden]{display:none}
+#ct-b{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 12px;border-radius:99px;background:#fff;color:#00463c;border:1px solid rgba(0,0,0,.14);box-shadow:0 2px 8px rgba(0,0,0,.16)}
+#ct-p{position:absolute;right:0;top:52px;width:min(290px,calc(100vw - 28px));padding:16px;border-radius:16px;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 14px 34px rgba(0,0,0,.28);display:grid;gap:10px}
+#ct-p p{margin:0;font-size:14px;line-height:1.45;color:var(--mut);overflow-wrap:anywhere;white-space:pre-line}#ct-p p:empty{display:none}#ct-p b{font-size:17px}
+#ct-p button{width:100%;min-height:46px;color:var(--ink);border-color:var(--mut)}
+#ct-b:focus-visible,#ct-p button:focus-visible{outline:3px solid #f2a33c;outline-offset:2px}
+body.logado header h1{padding-right:104px}
 #login{position:fixed;inset:0;z-index:70;overflow:auto;background:var(--deep);display:grid;place-items:center;padding:24px 16px}#login[hidden]{display:none}
 #login form{width:100%;max-width:380px;background:var(--bg);color:var(--ink);border-radius:18px;padding:26px 20px;display:grid;gap:14px}
 #login h2{font-size:24px;margin:0}#login .sub{margin:0}
@@ -325,6 +332,11 @@ body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 </div>
 <button id="b-menu" aria-label="Abrir as abas" aria-expanded="false" aria-controls="menu">⋮</button>
 <div id="menu" hidden role="menu"></div>
+<div id="conta" hidden>
+<button id="ct-b" type="button" aria-label="Minha conta" aria-expanded="false" aria-controls="ct-p"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.500 20.500c.6-4 3.700-6.300 7.500-6.300s6.900 2.300 7.500 6.300"/></svg>Conta</button>
+<div id="ct-p" hidden><b>Minha conta</b><p id="ct-q"></p><p id="ct-n"></p>
+<button class="ghost" id="ct-s" type="button">Trocar minha senha</button><button class="ghost" id="ct-x" type="button">Sair da conta</button></div>
+</div>
 <nav id="navb" aria-label="Abas"></nav>
 <header class="band"><div class="wrap">
 <h1>Conferência de pulverização</h1>
@@ -535,11 +547,6 @@ body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 <p class="aviso" id="nv-st" role="status" style="margin-bottom:12px"></p>
 <div id="quem-w" style="margin-bottom:12px" hidden><label for="quem">Mostrar aplicações de</label><select id="quem"><option value="">Todos</option></select></div>
 <div class="scroll"><table class="stack"><thead><tr><th>Data</th><th>Cultura</th><th>Talhão</th><th>Área</th><th>Taxa real</th><th>Dif.</th><th>Delta T</th><th>Vento</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
-</div>
-<div class="cx" id="conta" hidden>
-<h3>Minha conta</h3>
-<p class="sub" id="ct-q"></p>
-<div class="row"><button class="ghost" id="ct-s" type="button">Trocar minha senha</button><button class="ghost" id="ct-x" type="button">Sair da conta</button></div>
 </div>
 </div></section>
 
@@ -1042,8 +1049,12 @@ function sair(){
  try{if(!n&&!rcSujo)[KEY+":",RSC,CUR].forEach(k=>localStorage.removeItem(k+USU.uid));localStorage.removeItem(SES)}catch(e){}
  location.reload();
 }
-$("ct-s").addEventListener("click",trocaSenha);
-$("ct-x").addEventListener("click",sair);
+const ctAbre=on=>{$("ct-p").hidden=!on;$("ct-b").setAttribute("aria-expanded",on?"true":"false")};
+$("ct-b").addEventListener("click",()=>ctAbre($("ct-p").hidden));
+$("ct-s").addEventListener("click",()=>{ctAbre(false);trocaSenha()});
+$("ct-x").addEventListener("click",()=>{ctAbre(false);sair()});
+document.addEventListener("click",e=>{if(!e.target.closest("#conta"))ctAbre(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ct-p").hidden){ctAbre(false);$("ct-b").focus()}});
 // começa a usar a conta neste aparelho; funciona também sem sinal
 function comeca(){
  $("login").hidden=true;document.body.style.overflow="";
@@ -1064,13 +1075,14 @@ function papel(){
  const adm=USU.papel==="admin", i=ABAS.findIndex(a=>a[0]==="equipe"), aqui=ABAS.find(([x])=>!$(x).hidden);
  if(adm&&i<0)ABAS.push(["equipe","Equipe"]);if(!adm&&i>=0)ABAS.splice(i,1);
  montaAbas();$("quem-w").hidden=!adm;
- $("conta").hidden=false;$("ct-q").textContent=USU.nome+" · "+USU.email+(adm?" · administrador":"");
+ $("conta").hidden=false;document.body.classList.add("logado");$("ct-q").textContent=USU.nome+"\n"+USU.email+(adm?"\nAdministrador":"");
  abre(location.hash.slice(1)||(aqui&&aqui[0]),false);
 }
 function nvDiz(){
  if(!USU){$("nv-st").textContent="";return}
  const n=voos.filter(v=>v.env).length;
  $("nv-st").textContent=n?`${n} aplicaç${n>1?"ões":"ão"} esperando para subir. ${nvErro||"Enviando…"}`:nvErro?nvErro:nvHora?"Tudo salvo na nuvem às "+hhmm(nvHora)+".":"Conferindo a nuvem…";
+ $("ct-n").textContent=$("nv-st").textContent;
 }
 async function sincroniza(){
  if(!FB||!USU)return;
@@ -1211,7 +1223,7 @@ $("eq-f").addEventListener("submit",async ev=>{
  try{
   nova=await fbConta("signUp",{email:em,password:se,returnSecureToken:true});
   await fsGrava([["/usuarios/"+nova.localId,{nome,email:em,papel:$("eq-p").value,ativo:true}]]);
-  eqConvite=`Seu acesso ao app de pulverização:\n${location.origin+location.pathname}\nE-mail: ${em}\nSenha provisória: ${se}\nDepois de entrar, vá ao fim da aba Relatório e toque em Trocar minha senha.`;
+  eqConvite=`Seu acesso ao app de pulverização:\n${location.origin+location.pathname}\nE-mail: ${em}\nSenha provisória: ${se}\nDepois de entrar, toque em Conta, no alto, e em Trocar minha senha.`;
   $("eq-f").reset();$("eq-ok").textContent=`Conta de ${nome} criada. Mande o convite para a pessoa.`;$("eq-c").hidden=false;
   leEquipe().catch(()=>{});
  }catch(x){
@@ -2212,6 +2224,8 @@ function abre(id,comHash){
  $("passos").textContent=`Aba ${n+1} de ${ABAS.length} · ${ABAS[n][1]} · use a barra de baixo para trocar`;
  if(comHash&&location.hash.slice(1)!==id)location.hash=id;
  menu(false);window.scrollTo(0,0);
+ // o navegador pula sozinho para a seção do endereço; volta para o topo
+ requestAnimationFrame(()=>window.scrollTo(0,0));
 }
 function menu(abrir){
  $("menu").hidden=!abrir;$("b-menu").setAttribute("aria-expanded",abrir?"true":"false");
@@ -2269,6 +2283,8 @@ function tudo(){plano();condicoes();calda();posvoo();
 })();
 document.addEventListener("input",tudo);document.addEventListener("change",tudo);
 tabela();tudo();abre(location.hash.slice(1),false);conta();
+try{history.scrollRestoration="manual"}catch(e){}
+addEventListener("load",()=>setTimeout(()=>window.scrollTo(0,0),0));
 }</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
