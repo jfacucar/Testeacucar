@@ -143,15 +143,21 @@ vale quem tem ficha ativa em `usuarios/{uid}`, criada pelo administrador.
 - `config/chaves`: chave do Google e token do INMET, salvos pelo administrador na
   aba Equipe e usados por todas as contas (`cfgLe`, `cfgManda`).
 
-No aparelho cada conta tem a sua gaveta (`voos.pulv.v1:uid`). `env` marca o que
-falta subir. `sincroniza` roda a cada 25 s, ao voltar para o app e ao salvar.
+No aparelho os registros ficam no IndexedDB `pulv`, um por um (`vGrava`, `vLe`),
+numa gaveta por conta. `env` marca o que falta subir. `sincroniza` roda a cada
+45 s com a pessoa mexendo e a cada 5 min parada, por causa do limite de leituras
+do Firebase grátis, e busca só o que veio depois do último documento visto.
 Testado com o emulador do Firebase, incluindo tentativas de burlar as regras.
 
-### Atualização sozinha
+### Um voo não passa para o outro
 
-`vsVe` compara o `Last-Modified` do site com `document.lastModified` ao abrir, ao
-voltar para o app e a cada 5 minutos. Sem nada na tela a perder, recarrega; senão
-mostra a faixa "Tem versão nova do app".
+`regId` liga o formulário ao registro que ele salvou: salvar de novo corrige, não
+duplica. `limpaRel` zera tudo menos piloto, drone e bico, e roda em Novo
+relatório, ao importar e quando a pessoa diz que é outro voo. A assinatura guarda
+a marca dos dados assinados (`assBase`) e cai se algo mudar. A leitura do clima só
+vale perto do horário do voo (`leituraVale`).
+
+`sw.js` guarda uma cópia da página para abrir sem internet.
 
 ### Relatório operacional em PDF
 
@@ -173,7 +179,8 @@ com arquivo real da DJI. O que foi marcado e não usado fica em `mpRasc`.
 
 ## 6. Normas e cálculos agronômicos
 
-- **Delta T** pelo bulbo úmido de **Stull (2011)**.
+- **Delta T** pela equação do psicrômetro (Magnus, 1000 hPa), trocada a pedido do
+  dono: Stull errava até 0,8 °C e no calor dava verde onde era amarelo.
 - **Cores do Delta T** (decisão do dono, tabela do Grupo Coxilha/UFSM): verde de
   2 a 8, amarelo abaixo de 2 e de 8 a 10, vermelho acima de 10, sem exceção para
   gota grossa. Temperatura e umidade não têm limite isolado: o cartão de
@@ -293,8 +300,6 @@ geolocalização -5,95 / -45,55, e contagem de erros de console (tem de dar zero
 
 **Decisões que são do dono** (perguntei e não respondeu):
 
-- Trocar Stull pelo cálculo psicrométrico exato no Delta T? Ganho de 0,3 a 0,5,
-  sempre conservador.
 
 **Trabalho em aberto:**
 
