@@ -1829,7 +1829,7 @@ const ASQ={tec:"Técnico agrícola",pil:"Piloto",dono:"Proprietário ou preposto
 const tracoOk=t=>Array.isArray(t)&&t.length>0&&t.every(l=>Array.isArray(l)&&l.every(Number.isFinite));
 const assOk=a=>Object.fromEntries(Object.keys(ASQ).filter(k=>a&&a[k]&&tracoOk(a[k].t)&&typeof a[k].h==="string").map(k=>[k,a[k]]));
 // vale só para os dados que estavam na folha na hora de assinar
-const assBase=()=>{const {ci,cf,cm,...d}=relCampos();return dig(JSON.stringify([d,MAPA,PRT?PRT.id:prtFalta]))};
+const assBase=()=>{const {ci,cf,cm,...d}=relCampos();return dig(JSON.stringify([d,MAPA]))};
 const assVale=k=>!!ASS[k]&&ASS[k].h===assBase();
 let assUlt="";
 let asQ="", asT=[], asP=null;
@@ -1977,10 +1977,10 @@ async function pdfAbre(D){
   const L=[{d:c.toDataURL("image/jpeg",.88),w:c.width,h:c.height}];let p2="";
   if(im&&temMapa(D.mapa)){const k=document.createElement("canvas");k.width=1001*FE;k.height=1415*FE;const x=k.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,k.width,k.height);x.fillStyle="#1b2136";x.font="700 40px Inter,Arial,sans-serif";x.fillText("Mapa da aplicação (print do app da DJI)",70,100);const z=Math.min((k.width-140)/im.width,(k.height-210)/im.height);x.drawImage(im,(k.width-im.width*z)/2,140,im.width*z,im.height*z);p2=k.toDataURL("image/jpeg",.85);L.push({d:p2,w:k.width,h:k.height})}
   const nome=["relatorio",D.prop||D.loc,D.data].filter(Boolean).join("-").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9]+/g,"-").toLowerCase().slice(0,70);
-  prMostra(L[0].d,[foto?"":"A foto de satélite não carregou. Com internet, abra de novo antes de mandar.",D.pr&&!im?"O print do mapa não carregou.":""].filter(Boolean).join(" "),p2,new File([fazPDF(L)],nome+".pdf",{type:"application/pdf"}));
+  prMostra(L[0].d,[D.aviso||"",foto?"":"A foto de satélite não carregou. Com internet, abra de novo antes de mandar.",D.pr&&!im?"O print do mapa não carregou.":""].filter(Boolean).join(" "),p2,new File([fazPDF(L)],nome+".pdf",{type:"application/pdf"}));
  }catch(e){if(vez===prVez)prMostra("","Não consegui montar o relatório neste aparelho. Feche outras abas e tente de novo.")}
 }
-$("b-pdf").addEventListener("click",()=>pdfAbre({...relDados(),mapa:MAPA,pr:PRT?PRT.id:"",uid:USU?USU.uid:""}));
+$("b-pdf").addEventListener("click",()=>pdfAbre({...relDados(),mapa:MAPA,pr:PRT?PRT.id:prtFalta,uid:USU?USU.uid:"",aviso:(L=>L.length?`Os dados mudaram depois da assinatura de: ${L.join(", ")}. Peça para assinar de novo.`:"")(Object.keys(ASS).filter(k=>!assVale(k)).map(k=>ASQ[k].toLowerCase()))}));
 
 // ---- Mapa da área ----
 // p: cantos marcados no mapa; t: trajetos vindos do KML. Tudo em [lat, lon].
