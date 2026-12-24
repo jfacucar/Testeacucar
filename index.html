@@ -207,7 +207,7 @@ body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 <h3 class="sec3">Por que esse veredito</h3>
 <div class="motivos" id="n-cond"></div>
 <p class="sub" id="nota-inv" hidden style="margin:10px 0 0;padding:11px 13px;background:#f3f1e8;border-radius:12px;border-left:3px solid #c9a227">
-<b>Sobre o cartão do ar acima de 80 m.</b> A previsão só publica temperatura a 2 e a 80 metros, e a inversão daqui costuma
+<b>Sobre o cartão de inversão térmica.</b> A previsão só publica temperatura a 2 e a 80 metros, e a inversão daqui costuma
 terminar antes dos 80: em sondagens de balão desta região o topo dela ficou em 64 metros na metade dos casos.
 Em cinco noites com inversão medida na faixa de 4 a 20 metros, que é onde você voa, esse número não acusou nenhuma.
 Por isso ele vale quando aponta inversão, e <b>não vale como tranquilidade quando não aponta</b>. Para a sua altura, o
@@ -552,11 +552,11 @@ function desenha(lvl,cg,g){
   !isFinite(CL.chuva)?3:CL.chuva>0.2?2:0,"chuva"));
  c.push(card("Nuvens",isFinite(CL.nuvem)?u(fm(CL.nuvem,0),"%"):"—","cobertura do céu",3,"nuvem"));
  {const i=INV&&!INV.erro?INV:null;
-  c.push(card("Ar acima de 80 m",i?u(fm(i.dT,1),"°C"):"—",
+  c.push(card("Inversão térmica",i?u(fm(i.dT,1),"°C"):"—",
    !INV?"consultando":INV.erro?"não veio"
-    :i.nivel===2?"invertido lá em cima"
-    :i.nivel===1?"quase sem mistura"
-    :"nada visto acima; não cobre 4 a 20 m",
+    :i.nivel===2?"invertida acima de 80 m"
+    :i.nivel===1?"quase sem mistura acima de 80 m"
+    :"nada acima de 80 m; não cobre 4 a 20 m",
    !i?3:i.nivel===2?2:i.nivel===1?1:3,"sol"))}
  {const k=KP&&!KP.erro?KP.kp:NaN;
   c.push(card("Kp, sinal do RTK",isFinite(k)?fm(k,1):"—",
