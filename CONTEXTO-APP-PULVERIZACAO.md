@@ -261,11 +261,25 @@ deslocamento. **Não refazer sem resolver isso.**
 
 Ordem na tela:
 
-1. Cartões de condição (vento, temperatura, umidade, Delta T, Kp, inversão)
-2. Bloco **"Do seu trabalho"** — régua de gota + pílulas
-3. **"Por que esse veredito"**
-4. Satélite com barra de tempo
-5. Faixa de previsão de 6 horas
+1. Cena da lavoura (`cena`), com temperatura, vento e a hora de agora. O céu
+   segue `CL.momento`; o drone aplica no "bom", paira na ressalva e fica
+   pousado no "não"
+2. Veredito, com os dois piores motivos, a hora da leitura e o botão de ler.
+   Ao rolar a tela, ele continua numa faixa no topo (`#vfix`)
+3. Mostradores: vento e rajada (bússola), Delta T (arco), depois chuva,
+   inversão, sinal RTK, sol, gota e nuvens. Cor sempre com palavra e ícone
+4. Bloco **"Do seu trabalho"**: régua de gota e pílulas
+5. **"Por que esse veredito"**, do pior para o melhor
+6. Satélite com barra de tempo e chance de chuva nas próximas 6 horas
+
+A leitura vale 30 minutos (`VENCE`): depois a tela pede "Leia de novo". Isso é
+só desta tela; o clima do registro continua com a regra de `leituraVale`.
+Se a releitura falhar a menos de 5 km da anterior, a anterior segue valendo até
+vencer; em outro lugar, é apagada.
+
+O visual das outras abas fica no segundo `<style>`, que deixa a **Calda de fora
+de propósito**: o dono pediu para não mexer nela. A barra de baixo é comum a
+todas. No Relatório, item novo em `faltaReg` precisa entrar também em `FCAMPO`.
 
 ### Bloco da gota
 

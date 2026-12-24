@@ -332,6 +332,95 @@ body.logado header h1{padding-right:104px}
 }
 @media(max-width:345px){#relatorio #tb tr,#relatorio .kpi{grid-template-columns:1fr 1fr}}
 </style>
+<style>
+/* ===== Visual novo: Condições, Relatório, Véspera e Equipe. A Calda fica de fora de propósito ===== */
+:root{--pap:light-dark(#fff,#102c25);--fun:light-dark(#eef3ef,#071b14);--apo:light-dark(#3f544a,#a8c1b5);--aca:light-dark(#00463c,#e6f5c8);--sac:light-dark(#fff,#00332c);
+--bor:light-dark(#73897f,#6f9a8a);--tok:light-dark(#13602f,#8fe0ab);--tat:light-dark(#7a4c00,#ffd98a);--tno:light-dark(#9e1f13,#ffb3a8);--som:0 1px 2px rgba(13,26,21,.05),0 6px 18px rgba(13,26,21,.07)}
+body:not([data-aba=calda]){background:var(--fun)}
+#navb button{font-size:clamp(11.5px,3.1vw,13.5px);letter-spacing:-.02em}#navb button[aria-current=true]{color:var(--aca)}#navb button:focus-visible{outline:3px solid var(--aca);outline-offset:-3px}
+section:not(#calda){--mut:var(--apo);--line:light-dark(#d4ded8,#24463b)}
+section:not(#calda) .wrap{max-width:680px}#relatorio .wrap{max-width:900px}
+section:not(#calda) :is(button,a.bt):not(.satbt,.it,.pill,#pr-m){border-radius:28px;min-height:48px}
+section:not(#calda) button.ghost{color:var(--aca);border:2px solid var(--aca)}
+section:not(#calda) button:not(.ghost,.satbt,.pill,.it,#pr-m){background:var(--aca);color:var(--sac)}
+section:not(#calda) :is(input:not([type=range]),select){border:2px solid var(--bor);border-radius:12px;min-height:50px;background:var(--pap);font-size:17px}
+section:not(#calda) input::placeholder{color:var(--apo);opacity:1}
+section:not(#calda) :is(input,select,button,summary,a):focus-visible{outline:3px solid var(--aca);outline-offset:2px}
+section:not(#calda) label{font-size:14.5px;letter-spacing:-.01em;font-weight:600;color:var(--ink)}
+section:not(#calda) .out{background:var(--pap);border-radius:22px;box-shadow:var(--som)}
+section:not(#calda) .sec3{font:700 19px/1.2 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;text-transform:none;color:var(--ink);margin:24px 4px 11px}
+.tg{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:15px;line-height:1.2;white-space:nowrap}.tg svg{width:19px;height:19px;flex:none}
+.e0{color:var(--tok)}.e1{color:var(--tat)}.e2{color:var(--tno)}.e3{color:var(--apo)}.so{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* topo das abas */
+.hart{display:none}body:not([data-aba=calda]) header{position:relative;overflow:hidden;min-height:150px;padding-block:calc(26px + env(safe-area-inset-top)) 22px}
+body:not([data-aba=calda]) .hart{display:block;position:absolute;right:0;bottom:0;width:max(100%,430px);height:150px}
+body:not([data-aba=calda]) header .wrap{position:relative;max-width:680px}body[data-aba=relatorio] header .wrap{max-width:900px}
+body:not([data-aba=calda]) header h1{font-size:29px;line-height:1.1;padding:0;max-width:225px}body:not([data-aba=calda]) header p{font-size:16px;line-height:1.35;color:#e2efe9;max-width:225px;margin-top:7px}body:not([data-aba=calda]) #passos{display:none}
+section:not(#calda,#condicoes){padding-top:14px}section:not(#calda) .wrap>h2{display:none}
+/* Condições */
+#condicoes{padding-top:0}
+#condicoes .sky,body.ceu #condicoes .sky{height:auto;min-height:356px;margin:0 calc(-1*max(5vw,16px));border-radius:0;background:#0b5578}
+#condicoes .cena{position:absolute;inset:0;width:100%;height:100%}
+#condicoes .sky .txt{color:#fff;padding:calc(18px + env(safe-area-inset-top)) max(5vw,16px) 130px;text-shadow:none}
+#hora{position:absolute;z-index:2;right:max(5vw,16px);top:calc(62px + env(safe-area-inset-top));color:#fff;font:700 27px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+#condicoes .sky .loc{font-size:16px;max-width:calc(100% - 125px)}#condicoes .sky .tmp{font-size:62px;font-weight:700;line-height:1.05;margin-top:4px}#condicoes .sky .mt{color:#fff;font-size:16px;margin-top:2px}
+#vd{position:relative;margin:-84px -6px 0;border-radius:24px;padding:17px 18px;color:#fff;background:#2f3f3a;box-shadow:0 10px 26px rgba(13,26,21,.24)}
+#vd.bad{background:#a81f10}#vd.ok{background:#13602f}#vd.warn{background:#ffd84d;color:#2e1f00}
+#vd .v3{all:unset;display:block}#vd h1{display:flex;align-items:center;gap:10px;font-size:clamp(25px,7vw,30px);line-height:1.1;letter-spacing:-.03em;margin:0 0 9px}#vd h1 svg{width:34px;height:34px;flex:none}
+#vd p{margin:4px 0 0;font-size:16px;font-weight:500;line-height:1.35;opacity:1}
+#vd .pe{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}#vd .pe span{font-size:14.5px;font-weight:500;line-height:1.35}
+#condicoes #vd #b-geo{background:#fff;color:#0d1a15;flex:none;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px}#condicoes #vd #b-geo:focus-visible{outline-color:#f2a33c}
+#vd.nada .pe{display:block}#vd.nada #b-geo{width:100%;min-height:56px;font-size:18px}#vd.nada .pe span:not(:empty){display:block;margin-bottom:10px}
+#clima-st{margin:12px 4px 0!important;font-size:14.5px}
+#condicoes .outra{margin:2px 4px 0}#condicoes .outra summary{min-height:44px;display:flex;align-items:center;font-weight:600;font-size:15px;color:var(--aca);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#condicoes .outra>div{display:flex;gap:10px;padding-bottom:8px}#condicoes .outra input{flex:1}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px -6px 0}.gr,.tri{background:var(--pap);border-radius:22px;box-shadow:var(--som)}
+.gr{padding:13px 14px 14px;display:flex;flex-direction:column}.gr h4,.tri h4{margin:0;font-size:15px;font-weight:600;color:var(--apo)}.gr h4{font:700 18px "Inter Tight",Inter,sans-serif;color:var(--ink)}
+.gr svg.ins{display:block;width:100%;max-width:164px;margin:7px auto}.gr p{margin:0;font-size:14.5px;line-height:1.35;color:var(--apo)}.gr p b{font-size:17px;color:var(--ink)}.gr .tg{margin-top:4px}.gr hr{width:100%;border:0;border-top:1px solid var(--line);margin:10px 0}
+.ins .di{fill:light-dark(#edf4ef,#1b3f35)}.ins .mi2{fill:var(--pap)}.ins .tr{stroke:light-dark(#6d8278,#86a599)}.ins text{fill:var(--ink);font-family:"Inter Tight",Inter,sans-serif}.ins .ap{fill:var(--apo);font-family:Inter,sans-serif}.ins .pt{fill:var(--aca);stroke:var(--pap);stroke-width:2}.ins .ag{fill:var(--ink);stroke:var(--pap);stroke-width:2}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);margin:10px -6px 0;padding:14px 3px}.tri>div{padding:0 10px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:3px}.tri>div:first-child{border:0}.tri b{font:700 21px/1.15 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em}.tri .tg{font-size:14px;letter-spacing:-.02em;white-space:normal}.tri small{font-size:14px;line-height:1.3;color:var(--apo)}.tri .tg{margin-top:auto;padding-top:3px}
+#condicoes .cards{display:block;margin:0}#condicoes.vencida :is(.cards,.motivos){filter:grayscale(1);opacity:.6}
+#condicoes.vencida .cards .tg{display:none}#condicoes .out{margin-inline:-6px}.gotas{display:block;width:100%;height:36px;margin-bottom:-2px}.gotas path{fill:light-dark(#9fc2b8,#3f6a5d)}.gotas path.on{fill:var(--aca)}
+#condicoes .rot,#condicoes .escala{font-size:15px;color:var(--ink)}#condicoes .escala{font-size:14px;color:var(--apo)}#condicoes .rot span{opacity:1!important;color:var(--apo)}
+.gnumw input{color:var(--tok)!important;border:0!important;min-height:44px!important;font-size:30px!important;background:none!important}.gnumw em{font-size:15px}.marca{background:var(--ink)}
+.regua:has(input:focus-visible){outline:3px solid var(--aca);outline-offset:4px;border-radius:12px}
+.pills .pill{letter-spacing:-.015em;border:2px solid var(--bor);background:var(--pap);font-size:15px;font-weight:600;min-height:48px;padding:9px 12px}.pills .pill.on{background:var(--aca);border-color:var(--aca);color:var(--sac)}
+.motivos{background:var(--pap);border-radius:22px;margin-inline:-6px;box-shadow:var(--som)}.motivos .m .mt{font-size:15.5px}.motivos .mi svg{width:23px;height:23px}
+#sat-wrap{border-radius:22px!important}.satbt{width:48px!important;height:48px!important;padding:0;min-height:48px;display:grid;place-items:center;font-size:19px!important}#sat-hora,#sat-km{font-size:14px!important}#sat-bar{min-height:44px}
+#sat-prev{display:grid!important;grid-template-columns:repeat(6,1fr);gap:4px!important;background:var(--pap);border-radius:22px;padding:14px 8px;box-shadow:var(--som)}
+.hp{text-align:center;font-size:14px;color:var(--apo)}.hp b{display:block;font-size:17px;color:var(--ink)}.hp i{display:flex;align-items:flex-end;width:26px;height:62px;margin:5px auto;border-radius:9px;background:light-dark(#e3eef6,#1b3f4a);overflow:hidden}.hp i u{display:block;width:100%;background:light-dark(#2b6a99,#7cc3ef)}.hp.mo b{color:var(--tno)}.hp.mo i u{background:light-dark(#a81f10,#ff7a66)}.hp span{display:block;font-weight:700;color:var(--ink)}
+.dt summary{min-height:48px;display:flex;align-items:center;font-weight:600;font-size:15px;cursor:pointer;color:var(--aca);text-decoration:underline;text-underline-offset:3px}
+#vfix{position:fixed;z-index:34;top:0;left:0;right:0;display:none;align-items:center;gap:10px;min-height:54px;padding:env(safe-area-inset-top) 20px 0;border:0;border-radius:0;font:700 19px "Inter Tight",Inter,sans-serif;text-align:left;background:#2f3f3a;color:#fff}#vfix svg{width:25px;height:25px}
+#vfix.bad{background:#a81f10}#vfix.ok{background:#13602f}#vfix.warn{background:#ffd84d;color:#2e1f00}body.ceu #vfix.vis{display:flex}
+/* Relatório */
+#relatorio .cx{background:var(--pap);border:0;border-radius:22px;padding:17px 16px;margin-top:12px}#relatorio{--traco:var(--bor);--forte:var(--aca);--sobre:var(--sac)}
+#relatorio .cx>h3 .tg{margin-left:auto;font-family:Inter,sans-serif;letter-spacing:-.01em}#relatorio .cx>h3{flex-wrap:wrap}
+#relatorio .cx.falta1{box-shadow:0 0 0 2px light-dark(#b87400,#c79a3a),var(--som)}#relatorio .cx.cheio>h3 i{background:var(--tok)}
+#relatorio #b-novo{margin-top:14px}#dia-t{margin-bottom:14px!important}#relatorio .imp{background:light-dark(#e6f5c8,#1d4437)}#relatorio .parte{margin:26px 4px 0;font-size:22px;font-weight:700}#relatorio .parte+.sub{margin:4px 4px 0;font-size:15px}
+#relatorio .notes button.it{border:0;min-height:44px;border-radius:12px;font:600 15px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;background:light-dark(#fff,#13211a);color:light-dark(#3d2a00,#ffe9b8);padding:6px 11px}
+#mini{display:block;width:100%;height:132px;border-radius:16px;margin-top:12px}#mini[hidden]{display:none}
+#relatorio .kpi div{background:var(--fun)}#relatorio .kpi div span,#relatorio .kpi .unit{font-size:14px;color:var(--ink)}
+#relatorio #cx-pdf .como summary{display:flex;align-items:center;gap:10px;font-size:17px;min-height:56px;padding:6px 0;list-style:none}#cx-pdf summary::-webkit-details-marker{display:none}
+#cx-pdf summary::after{content:"";width:9px;height:9px;border:solid var(--apo);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:-5px 4px 0 0}#cx-pdf details[open]>summary::after{transform:rotate(225deg);margin-top:5px}
+#cx-pdf summary:not(:has(small))::after{margin-left:auto}#cx-pdf summary small{margin-left:auto;font-size:14.5px;font-weight:600;color:var(--apo)}#cx-pdf summary small.tem{color:var(--tok)}
+#relatorio fieldset.linha[hidden]{display:none}#relatorio .linha legend{font-size:16px}
+#relatorio .salva{position:sticky;z-index:20;bottom:calc(66px + env(safe-area-inset-bottom));margin-inline:-6px;padding:12px 14px;box-shadow:0 -4px 22px rgba(13,26,21,.18)}#relatorio .salva>h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#relatorio:has(:is(input,select):focus) .salva{position:static}#relatorio .salva .sv{margin-bottom:10px;padding:10px 13px;font-size:15px}
+#relatorio .salva .ln{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-size:15px;min-height:44px}#relatorio .salva button#sv-ver{all:unset;cursor:pointer;color:var(--aca);font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:flex;align-items:center}#relatorio #sv-ver[hidden]{display:none}#relatorio #sv-ver:focus-visible{outline:3px solid var(--aca)}
+#relatorio .salva .acoes{grid-template-columns:1.7fr 1fr}#relatorio .salva button{padding-inline:8px}
+#relatorio #tb tr{border:0!important;background:var(--fun);border-radius:18px!important}#relatorio #tb td{font-size:15px!important}#relatorio #tb td::before{font-size:14px!important;color:var(--apo)}
+#relatorio #tb .bts{align-items:flex-start;flex-wrap:wrap}.mais{flex:1 1 40%}.mais summary{list-style:none;display:grid;place-items:center;min-height:48px;border-radius:28px;font-weight:600;font-size:15px;color:var(--aca);cursor:pointer;background:var(--pap)}.mais summary::-webkit-details-marker{display:none}#relatorio #tb .bts>button{flex:1 1 40%}.mais[open]{flex-basis:100%}.mais[open]>div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+/* Véspera */
+#planejar .f4{display:flex;align-items:center;gap:13px;min-height:74px;padding:9px 0;color:inherit;text-decoration:none;border-top:1px solid var(--line)}#planejar .f4:first-child{border:0}#planejar .f4>span:nth-child(2){flex:1;min-width:0}#planejar .f4 b{font-size:17px}#planejar .f4 small{display:block;font-size:14.5px;line-height:1.35;color:var(--apo)}#planejar .f4 em{margin-left:auto;font-style:normal;font-weight:700;color:var(--aca);text-decoration:underline;text-underline-offset:3px}
+.av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:17px}
+.dec{display:flex;align-items:center;gap:16px;margin-top:16px;line-height:1.4}.dec>span{flex:none;width:50px;display:grid;grid-template-columns:22px 22px;gap:6px}.dec i{width:22px;height:22px;border-radius:50%;background:light-dark(#d5dfd9,#2a4d42)}.dec .g{background:#1f8a4c}.dec .y{background:#edae1c}.dec>span svg{width:48px;height:48px;color:var(--tno)}
+/* Equipe */
+#equipe details.out{padding:0 18px;margin-top:12px!important}#equipe details.out>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:66px;font:700 18px "Inter Tight",Inter,sans-serif;cursor:pointer}#equipe details.out>summary::-webkit-details-marker{display:none}#equipe details.out>summary::after{content:"";flex:none;width:10px;height:10px;border:solid var(--aca);border-width:0 3px 3px 0;transform:rotate(45deg);margin-top:-5px}#equipe details.out[open]>summary::after{transform:rotate(225deg);margin-top:5px}#equipe details.out[open]{padding-bottom:18px}
+#equipe .pes{position:relative;background:var(--pap);border-color:transparent;border-radius:22px;padding:15px 16px 15px 76px;box-shadow:var(--som)}#equipe .pes .av{position:absolute;left:16px;top:15px}#equipe .pes .row{margin-left:-60px}#equipe .pes .row button{flex:1 1 40%}#equipe .espera{border-color:#b87400}#equipe .tag{font-size:14px}#equipe .out button:not(.ghost){border:0!important}
+#assina button,#print button,#nova button{border-radius:24px}
+@media(max-width:374px){.duo{gap:8px}.gr{padding-inline:9px}.tri>div{padding:0 6px}.tri b{font-size:18px}#vd .pe{flex-wrap:wrap}}
+@media(min-width:760px){#condicoes .sky{border-radius:0 0 28px 28px!important;margin-inline:0!important}}
+</style>
 </head>
 <body>
 <div id="login" role="dialog" aria-modal="true" aria-label="Entrar" hidden>
@@ -353,41 +442,32 @@ body.logado header h1{padding-right:104px}
 <div id="ct-p" hidden><b>Minha conta</b><p id="ct-q"></p><p id="ct-n"></p>
 <button class="ghost" id="ct-s" type="button">Trocar minha senha</button><button class="ghost" id="ct-x" type="button">Sair da conta</button></div>
 </div>
+<button id="vfix" type="button" aria-hidden="true" tabindex="-1"></button>
 <nav id="navb" aria-label="Abas"></nav>
-<header class="band"><div class="wrap">
-<h1>Conferência de pulverização</h1>
-<p>Antes de levantar voo: o tempo está bom para aplicar e o tanque dá para a área. Depois do voo: o que saiu bate com o que foi planejado.</p>
+<header class="band"><svg class="hart" viewBox="0 0 430 150" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M0 40Q215 22 430 40V150H0z" fill="#0a4f43"/><path d="M303 20L-55 150h14z" fill="#0f5a4b"/><path d="M306 20L-13 150h14z" fill="#0f5a4b"/><path d="M309 20L29 150h14z" fill="#0f5a4b"/><path d="M312 20L71 150h14z" fill="#0f5a4b"/><path d="M315 20L113 150h14z" fill="#0f5a4b"/><path d="M318 20L155 150h14z" fill="#0f5a4b"/><path d="M321 20L197 150h14z" fill="#0f5a4b"/><path d="M324 20L239 150h14z" fill="#0f5a4b"/><path d="M327 20L281 150h14z" fill="#0f5a4b"/><path d="M330 20L323 150h14z" fill="#0f5a4b"/><path d="M333 20L365 150h14z" fill="#0f5a4b"/><path d="M336 20L407 150h14z" fill="#0f5a4b"/><path d="M339 20L449 150h14z" fill="#0f5a4b"/><path d="M342 20L491 150h14z" fill="#0f5a4b"/><path d="M345 20L533 150h14z" fill="#0f5a4b"/><path d="M348 20L575 150h14z" fill="#0f5a4b"/><path d="M351 20L617 150h14z" fill="#0f5a4b"/><path d="M354 20L659 150h14z" fill="#0f5a4b"/><path d="M357 20L701 150h14z" fill="#0f5a4b"/><g transform="translate(338 102) scale(.6)"><g fill="none" stroke="#d5e6dc" stroke-width="5" stroke-linecap="round"><path d="M-20-6-74-16M20-6 74-16M-16 14-27 34M16 14 27 34M-36 34h18M18 34h18"/></g><path d="M-74-28v24M74-28v24" stroke="#d5e6dc" stroke-width="9" stroke-linecap="round"/><g fill="#d5e6dc" opacity=".55"><ellipse cx="-74" cy="-31" rx="44" ry="3.600"/><ellipse cx="-74" cy="-1" rx="44" ry="3.600"/><ellipse cx="74" cy="-31" rx="44" ry="3.600"/><ellipse cx="74" cy="-1" rx="44" ry="3.600"/></g><path d="M-25-18q0-9 9-9h32q9 0 9 9l-4 27q-1 8-9 8h-24q-8 0-9-8z" fill="#f3f6f4"/><path d="M-23-6h46l-2 15q-1 8-9 8h-24q-8 0-9-8z" fill="#9fc2b0"/></g></svg><div class="wrap">
+<h1 id="tit">Conferência de pulverização</h1>
+<p id="tit-p">Antes de levantar voo: o tempo está bom para aplicar e o tanque dá para a área. Depois do voo: o que saiu bate com o que foi planejado.</p>
 <p id="passos"></p>
 </div></header>
 
 
 <section class="band" id="condicoes"><div class="wrap">
 <div class="sky" id="sky">
- <svg class="art" viewBox="0 0 430 206" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <defs><radialGradient id="sg"><stop offset="0" stop-color="#fff6c9"/><stop offset=".55" stop-color="#ffd84a"/><stop offset="1" stop-color="#ffc117"/></radialGradient>
-  <linearGradient id="cl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e8f2f8"/></linearGradient>
-  <filter id="sf" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter></defs>
-  <circle id="halo" cx="340" cy="60" r="46" fill="#ffe489" filter="url(#sf)" opacity=".85"/>
-  <circle id="sol" cx="340" cy="60" r="31" fill="url(#sg)"/>
-  <g id="nuv" fill="url(#cl)" opacity=".95"><ellipse cx="312" cy="96" rx="40" ry="25"/><ellipse cx="345" cy="88" rx="32" ry="24"/>
-   <ellipse cx="372" cy="100" rx="34" ry="20"/><rect x="305" y="96" width="78" height="22" rx="11"/></g>
-  <g fill="#fff" opacity=".4"><ellipse cx="78" cy="150" rx="54" ry="16"/><ellipse cx="120" cy="144" rx="40" ry="14"/><ellipse cx="205" cy="168" rx="62" ry="14"/></g>
- </svg>
+ <div id="cena"></div>
+ <time id="hora" aria-label="Hora de agora"></time>
  <div class="txt">
   <div class="loc"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><span id="sky-loc">Condições no seu ponto</span></div>
   <div class="tmp" id="sky-t">--<span>°C</span></div>
   <div class="mt" id="sky-m">Toque em ler o clima daqui</div>
  </div>
 </div>
-<div class="row" style="margin-top:16px;margin-bottom:10px">
-<button id="b-geo">Ler o clima daqui</button>
-<input id="cidade" type="text" placeholder="ou digite a cidade" autocomplete="off" style="flex:1 1 170px;width:auto">
-<button class="ghost" id="b-cid">Buscar</button>
-</div>
-<p class="sub" id="clima-st" style="margin-bottom:4px">Toque em ler o clima daqui e autorize a localização no aparelho.</p>
-<div id="v-cond" class="v3 ok"><div></div></div>
+<div id="vd" class="nada"><div id="v-cond" class="v3 ok"><div></div></div>
+<div class="pe"><span id="vd-h"></span><button id="b-geo" type="button">Ler o clima daqui</button></div></div>
+<p class="so" id="v-diz" role="status"></p>
+<p class="sub" id="clima-st" role="status">Autorize a localização quando o aparelho pedir.</p>
+<details class="outra"><summary>Ver o clima de uma cidade</summary><div><input id="cidade" type="text" placeholder="nome da cidade" aria-label="Nome da cidade" autocomplete="off"><button class="ghost" id="b-cid" type="button">Buscar</button></div></details>
 <div id="aviso-box" style="display:none;border-radius:14px;padding:14px 16px;margin:0 0 12px;border:2px solid"></div>
-<h3 class="sec3" id="sec-cards" hidden>O que o céu está fazendo</h3>
+<h3 class="so" id="sec-cards" hidden>O que o céu está fazendo</h3>
 <div class="cards" id="cards"></div>
 <div class="out" style="margin-top:16px">
 <h3 style="margin:0 0 12px;font-size:17px">Do seu trabalho</h3>
@@ -397,6 +477,7 @@ body.logado header h1{padding-right:104px}
  <div><div class="rot" style="margin:0">Tamanho de gota</div><div class="gnome" id="gnome">Média</div></div>
  <div class="gnumw"><input id="gota" type="number" inputmode="numeric" min="50" max="500" step="1" value="200" aria-label="Tamanho de gota em micrômetros"><em>µm</em></div>
 </div>
+<svg class="gotas" id="gotas" viewBox="0 0 360 36" preserveAspectRatio="none" aria-hidden="true"></svg>
 <div class="regua">
  <div class="barras"><span class="fx0"></span><span class="fx1"></span><span class="fx2"></span><span class="fx3"></span><span class="fx4"></span><span class="fx5"></span></div>
  <div class="marca" id="gmarca"></div>
@@ -405,17 +486,17 @@ body.logado header h1{padding-right:104px}
 <div class="escala"><span>50</span><span>fina</span><span>média</span><span>grossa</span><span>500</span></div>
 
 <div class="rot">Tipo de produto <span style="font-weight:400;opacity:.75">(muda o limite de vento)</span></div>
-<div class="pills" id="p-tipo">
- <button type="button" class="pill" data-v="hs">Herbicida sistêmico</button>
- <button type="button" class="pill" data-v="hc">Herbicida de contato</button>
- <button type="button" class="pill" data-v="fi">Fungicida ou inseticida</button>
- <button type="button" class="pill" data-v="des">Dessecação</button>
+<div class="pills" id="p-tipo" role="group" aria-label="Tipo de produto">
+ <button type="button" class="pill" aria-pressed="false" data-v="hs">Herbicida sistêmico</button>
+ <button type="button" class="pill" aria-pressed="false" data-v="hc">Herbicida de contato</button>
+ <button type="button" class="pill" aria-pressed="false" data-v="fi">Fungicida ou inseticida</button>
+ <button type="button" class="pill" aria-pressed="false" data-v="des">Dessecação</button>
 </div>
 
 <div class="rot" style="margin-top:17px">Sensível a favor do vento</div>
-<div class="pills" id="p-alvo">
- <button type="button" class="pill on" data-v="0">Nada por perto</button>
- <button type="button" class="pill" data-v="1">Lavoura, apiário ou casa</button>
+<div class="pills" id="p-alvo" role="group" aria-label="Sensível a favor do vento">
+ <button type="button" class="pill on" aria-pressed="true" data-v="0">Nada por perto</button>
+ <button type="button" class="pill" aria-pressed="false" data-v="1">Lavoura, apiário ou casa</button>
 </div>
 <input type="hidden" id="tipo" value="0"><input type="hidden" id="alvo" value="0">
 </div>
@@ -442,10 +523,10 @@ body.logado header h1{padding-right:104px}
  <input id="sat-bar" type="range" min="0" max="6" value="6" step="1" style="flex:1;accent-color:#2e9e78" aria-label="Momento da imagem">
 </div>
 <div id="sat-frente" hidden style="margin-top:12px">
- <div class="sub" style="font-weight:700;color:#0f3d2e;margin-bottom:7px">O que vem pela frente</div>
+ <h3 class="sec3">Chance de chuva nas próximas horas</h3>
  <div id="sat-prev" style="display:flex;gap:5px"></div>
 </div>
-<p class="sub" style="margin:9px 0 0">GOES-19, infravermelho, imagem nova de 10 em 10 minutos com cerca de meia hora de atraso. A cruz é você, o chão embaixo é imagem de satélite da NASA e os botões + e &minus; aproximam e afastam. As cores frias no meio da nuvem são topo alto, de célula carregada. <b>O satélite enxerga o topo da nuvem, não a chuva no chão</b>: serve para ver de onde o tempo vem, não para cravar a hora em que a chuva cai no seu talhão. A barra anda na última hora de imagem. <b>Para frente não existe imagem de satélite</b>: nenhum satélite fotografa o que ainda não aconteceu, então as horas seguintes vêm da previsão, em número, não em foto. Também não dá para dizer o rumo da nuvem pela imagem: aqui ela cresce e morre no lugar mais do que caminha, e medir o crescimento como se fosse movimento apontaria rumo errado.</p>
+<details class="dt"><summary>Como ler o satélite</summary><p class="sub" style="margin:0 0 8px">GOES-19, infravermelho, imagem nova de 10 em 10 minutos com cerca de meia hora de atraso. A cruz é você, o chão embaixo é imagem de satélite da NASA e os botões + e &minus; aproximam e afastam. As cores frias no meio da nuvem são topo alto, de célula carregada. <b>O satélite enxerga o topo da nuvem, não a chuva no chão</b>: serve para ver de onde o tempo vem, não para cravar a hora em que a chuva cai no seu talhão. A barra anda na última hora de imagem. <b>Para frente não existe imagem de satélite</b>: nenhum satélite fotografa o que ainda não aconteceu, então as horas seguintes vêm da previsão, em número, não em foto. Também não dá para dizer o rumo da nuvem pela imagem: aqui ela cresce e morre no lugar mais do que caminha, e medir o crescimento como se fosse movimento apontaria rumo errado.</p></details>
 </div>
 <div class="out" id="reais-box" style="margin-top:14px;display:none">
 <h3 style="margin:0 0 10px;font-size:17px">Medição real mais perto de você</h3>
@@ -481,7 +562,7 @@ body.logado header h1{padding-right:104px}
 <h2>Relatório de voo</h2>
 <p class="sub">Digite o que o drone executou. O app calcula a taxa real e a diferença para o planejado, e monta o registro com os campos exigidos pela Portaria 298.</p>
 <button class="ghost largo" id="b-novo" type="button">Novo relatório</button>
-<div class="cx">
+<div class="cx imp">
 <h3><i>1</i>Importar da DJI</h3>
 <input id="dji-arq" type="file" hidden accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
 <a id="a-dji" class="bt largo" href="https://www.djiag.com/br/login" target="_blank" rel="noopener noreferrer">Buscar meus voos na DJI</a>
@@ -492,8 +573,9 @@ body.logado header h1{padding-right:104px}
 <p class="sub">O botão abre o site da DJI em outra aba. Entre com a sua conta, marque os voos no histórico e baixe a planilha. Depois volte para esta tela, toque em <b>Já baixei a planilha</b> e escolha o arquivo: os voos do mesmo talhão são somados num relatório só. A planilha é lida neste aparelho e não é enviada para lugar nenhum.</p>
 </details>
 </div>
+<h3 class="parte">Registro do voo</h3>
 <div class="cx" id="r-onde">
-<h3><i>2</i>Onde e quando</h3>
+<h3><i>2</i>Onde e quando<span id="ch-onde"></span></h3>
 <div class="campos">
 <div class="l"><label for="data">Data</label><input id="data" type="date"></div>
 <div><label for="hini">Hora de início</label><input id="hini" type="time"></div>
@@ -503,14 +585,14 @@ body.logado header h1{padding-right:104px}
 <div><label for="talhao">Talhão</label><input id="talhao" type="text" autocomplete="off"></div>
 <div class="t"><label for="coord">Coordenadas da área</label><input id="coord" type="text" placeholder="latitude, longitude" autocomplete="off">
 <div class="lugar"><button id="b-mapa" type="button"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Abrir mapa da área</button><button class="ghost" id="b-coord" type="button">Pegar daqui</button></div>
-<p class="sub" id="mapa-st"></p>
+<p class="sub" id="mapa-st"></p><svg id="mini" viewBox="0 0 330 132" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Desenho da área marcada" hidden></svg>
 <input id="pr-arq" type="file" hidden accept="image/*">
 <button class="ghost" id="b-print" type="button">Anexar print do mapa da DJI</button>
 <div id="pr-v" hidden><button id="pr-m" type="button" aria-label="Ver o print"><img id="pr-i" alt="Print do mapa anexado"></button><button class="ghost" id="pr-t" type="button">Tirar o print</button></div>
 <p class="sub" id="pr-st" role="status"></p></div>
 </div></div>
-<div class="cx">
-<h3><i>3</i>Drone e aplicação</h3>
+<div class="cx" id="r-drone">
+<h3><i>3</i>Drone e aplicação<span id="ch-drone"></span></h3>
 <p class="resumo" id="r-pos"></p>
 <div class="campos">
 <div><label for="exarea">Área aplicada (ha)</label><input id="exarea" type="number" inputmode="decimal" step="0.01"></div>
@@ -538,8 +620,9 @@ body.logado header h1{padding-right:104px}
 </div>
 <div id="v-pos" class="verdict ok">Preencha área e calda gasta.</div>
 </div>
+<h3 class="parte">Folha em PDF</h3>
 <div class="cx" id="cx-pdf">
-<h3><i>5</i>Relatório operacional (PDF)</h3>
+<h3><i>5</i>Relatório operacional</h3>
 <p class="sub">O que você já preencheu acima entra sozinho. Aqui ficam só os dados que faltam na folha.</p>
 <details class="como"><summary>Propriedade e proprietário</summary><div class="campos">
 <div class="l"><label for="pd-prop">Propriedade</label><input id="pd-prop" type="text" autocomplete="off"></div>
@@ -549,27 +632,27 @@ body.logado header h1{padding-right:104px}
 <details class="como"><summary>Produtos</summary><p class="sub">O produto 1 e a dose vêm da aba Calda.</p>
 <fieldset class="linha"><legend>Produto 1</legend><div class="campos"><div><label for="p1f">Formulação</label><input id="p1f" type="text" placeholder="ex.: SC" autocomplete="off"></div>
 <div><label for="p1c">Classe tox.</label><select id="p1c"><option value="">—</option><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option><option>Não classificado</option></select></div><div class="l"><label for="p1a">Adjuvante</label><input id="p1a" type="text" autocomplete="off"></div></div></fieldset>
-<fieldset class="linha"><legend>Produto 2</legend><div class="campos">
+<fieldset class="linha" id="fs-p2" hidden><legend>Produto 2</legend><div class="campos">
 <div class="l"><label for="p2n">Produto</label><input id="p2n" type="text" autocomplete="off"></div>
 <div><label for="p2d">Dosagem</label><input id="p2d" type="text" placeholder="ex.: 1,5 L/ha" autocomplete="off"></div>
 <div><label for="p2f">Formulação</label><input id="p2f" type="text" placeholder="ex.: SC" autocomplete="off"></div>
 <div><label for="p2c">Classe tox.</label><select id="p2c"><option value="">—</option><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option><option>Não classificado</option></select></div>
-<div><label for="p2a">Adjuvante</label><input id="p2a" type="text" autocomplete="off"></div></div></fieldset><fieldset class="linha"><legend>Produto 3</legend><div class="campos">
+<div><label for="p2a">Adjuvante</label><input id="p2a" type="text" autocomplete="off"></div></div></fieldset><fieldset class="linha" id="fs-p3" hidden><legend>Produto 3</legend><div class="campos">
 <div class="l"><label for="p3n">Produto</label><input id="p3n" type="text" autocomplete="off"></div>
 <div><label for="p3d">Dosagem</label><input id="p3d" type="text" placeholder="ex.: 1,5 L/ha" autocomplete="off"></div>
 <div><label for="p3f">Formulação</label><input id="p3f" type="text" placeholder="ex.: SC" autocomplete="off"></div>
 <div><label for="p3c">Classe tox.</label><select id="p3c"><option value="">—</option><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option><option>Não classificado</option></select></div>
-<div><label for="p3a">Adjuvante</label><input id="p3a" type="text" autocomplete="off"></div></div></fieldset><fieldset class="linha"><legend>Produto 4</legend><div class="campos">
+<div><label for="p3a">Adjuvante</label><input id="p3a" type="text" autocomplete="off"></div></div></fieldset><fieldset class="linha" id="fs-p4" hidden><legend>Produto 4</legend><div class="campos">
 <div class="l"><label for="p4n">Produto</label><input id="p4n" type="text" autocomplete="off"></div>
 <div><label for="p4d">Dosagem</label><input id="p4d" type="text" placeholder="ex.: 1,5 L/ha" autocomplete="off"></div>
 <div><label for="p4f">Formulação</label><input id="p4f" type="text" placeholder="ex.: SC" autocomplete="off"></div>
 <div><label for="p4c">Classe tox.</label><select id="p4c"><option value="">—</option><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option><option>Não classificado</option></select></div>
-<div><label for="p4a">Adjuvante</label><input id="p4a" type="text" autocomplete="off"></div></div></fieldset><fieldset class="linha"><legend>Produto 5</legend><div class="campos">
+<div><label for="p4a">Adjuvante</label><input id="p4a" type="text" autocomplete="off"></div></div></fieldset><fieldset class="linha" id="fs-p5" hidden><legend>Produto 5</legend><div class="campos">
 <div class="l"><label for="p5n">Produto</label><input id="p5n" type="text" autocomplete="off"></div>
 <div><label for="p5d">Dosagem</label><input id="p5d" type="text" placeholder="ex.: 1,5 L/ha" autocomplete="off"></div>
 <div><label for="p5f">Formulação</label><input id="p5f" type="text" placeholder="ex.: SC" autocomplete="off"></div>
 <div><label for="p5c">Classe tox.</label><select id="p5c"><option value="">—</option><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option><option>Não classificado</option></select></div>
-<div><label for="p5a">Adjuvante</label><input id="p5a" type="text" autocomplete="off"></div></div></fieldset></details>
+<div><label for="p5a">Adjuvante</label><input id="p5a" type="text" autocomplete="off"></div></div></fieldset><button class="ghost largo" id="b-mais-p" type="button">Adicionar produto</button></details>
 <details class="como"><summary>Receituários</summary><p class="sub">O número do receituário 1 é o que está no cartão 3.</p><div class="campos">
 <div class="l"><label for="r1e">Receituário 1, emitido em</label><input id="r1e" type="date"></div><div><label for="r2n">Receituário 2 (nº)</label><input id="r2n" type="text" autocomplete="off"></div><div><label for="r2e">Emitido em</label><input id="r2e" type="date"></div><div><label for="r3n">Receituário 3 (nº)</label><input id="r3n" type="text" autocomplete="off"></div><div><label for="r3e">Emitido em</label><input id="r3e" type="date"></div><div><label for="r4n">Receituário 4 (nº)</label><input id="r4n" type="text" autocomplete="off"></div><div><label for="r4e">Emitido em</label><input id="r4e" type="date"></div></div></details>
 <details class="como"><summary>Voo e observações</summary><div class="campos">
@@ -583,8 +666,9 @@ body.logado header h1{padding-right:104px}
 <button class="largo" id="b-pdf" type="button" style="margin-top:16px">Ver o relatório em PDF</button>
 <p class="sub" id="pdf-st" role="status" style="margin:10px 0 0"></p>
 </div>
-<div class="cx">
-<h3><i>6</i>Salvar</h3>
+<div class="cx salva">
+<h3>Salvar</h3>
+<div class="ln"><span class="tg" id="sv-fal"></span><button id="sv-ver" type="button" hidden>Ir para o que falta</button></div>
 <p class="aviso sv" id="sv-st" role="status"></p>
 <div class="acoes">
 <button id="b-salvar">Salvar no diário</button>
@@ -604,7 +688,10 @@ body.logado header h1{padding-right:104px}
 <section class="band" id="equipe" hidden><div class="wrap">
 <h2>Equipe</h2>
 <p class="sub">Só o administrador vê esta aba. Cada pessoa vê apenas as aplicações dela, e você vê as de todos.</p>
-<div class="out"><h3 style="margin:0 0 14px;font-size:18px">Criar conta</h3>
+<h3 style="margin:18px 4px 0;font-size:20px">Pessoas</h3>
+<p class="sub" id="eq-st" role="status" style="margin:4px 0 0"></p>
+<div id="eq-l"></div>
+<details class="out"><summary>Criar conta para alguém</summary>
 <form id="eq-f"><div class="grid">
 <div><label for="eq-n">Nome</label><input id="eq-n" type="text" maxlength="80" autocomplete="off" required></div>
 <div><label for="eq-e">E-mail</label><input id="eq-e" type="email" autocomplete="off" autocapitalize="none" spellcheck="false" required></div>
@@ -613,19 +700,16 @@ body.logado header h1{padding-right:104px}
 </div>
 <div class="row"><button id="eq-b" type="submit">Criar conta</button><button class="ghost" id="eq-g" type="button">Sugerir senha</button></div></form>
 <p class="erro" id="eq-x" role="alert" style="margin-top:12px"></p><p class="aviso" id="eq-ok" role="status" style="margin-top:12px"></p>
-<button class="ghost" id="eq-c" type="button" style="margin-top:10px" hidden>Copiar convite</button></div>
-<h3 style="margin:26px 0 0;font-size:18px">Pessoas</h3>
-<p class="sub" id="eq-st" role="status" style="margin:4px 0 0"></p>
-<div id="eq-l"></div>
-<div class="out" style="margin-top:26px"><h3 style="margin:0 0 8px;font-size:18px">Dados da empresa no PDF</h3>
+<button class="ghost" id="eq-c" type="button" style="margin-top:10px" hidden>Copiar convite</button></details>
+<details class="out" style="margin-top:26px"><summary>Dados da empresa no PDF</summary>
 <p class="sub" style="margin:0 0 14px">Saem na folha de todos os relatórios. Você preenche uma vez, e vale para todas as contas.</p>
 <div class="grid"><div><label for="em-reg">Registro MAPA</label><input id="em-reg" type="text" autocomplete="off"></div>
 <div><label for="em-an">Engenheiro agrônomo</label><input id="em-an" type="text" autocomplete="off"></div><div><label for="em-ac">CREA</label><input id="em-ac" type="text" autocomplete="off"></div><div><label for="em-ad">CPF do agrônomo</label><input id="em-ad" type="text" autocomplete="off"></div>
 <div><label for="em-tn">Técnico agrícola executor</label><input id="em-tn" type="text" autocomplete="off"></div><div><label for="em-tc">CFTA</label><input id="em-tc" type="text" autocomplete="off"></div>
 <div><label for="em-t">Temperatura máxima (°C)</label><input id="em-t" type="number" inputmode="decimal" value="30"></div><div><label for="em-u">Umidade mínima (%)</label><input id="em-u" type="number" inputmode="decimal" value="55"></div><div><label for="em-v">Vento máximo (km/h)</label><input id="em-v" type="number" inputmode="decimal" value="10"></div></div>
 <div class="row"><button class="ghost" id="em-lb" type="button">Escolher o logo</button><input id="em-la" type="file" hidden accept="image/*"><img id="em-li" alt="Logo da empresa" style="max-height:54px;max-width:190px;background:#fff;border-radius:8px;padding:4px" hidden></div>
-<div class="row"><button id="em-b" type="button">Salvar para todos</button></div><p class="sub" id="em-st" role="status" style="margin:10px 0 0"></p></div>
-<div class="out" id="cfg-g" style="margin-top:26px"><h3 style="margin:0 0 8px;font-size:18px">Clima do Google para todos</h3>
+<div class="row"><button id="em-b" type="button">Salvar para todos</button></div><p class="sub" id="em-st" role="status" style="margin:10px 0 0"></p></details>
+<details class="out" id="cfg-g" style="margin-top:26px"><summary>Chaves do clima</summary>
 <p class="sub" style="margin:0 0 14px">Cole aqui a chave da Weather API do Google. Ao salvar, ela passa a valer em todas as contas, sem ninguém precisar digitar nada. As consultas do dia são divididas entre todos; quando acabam, o app usa os outros três modelos sozinho.</p>
 <label for="gkey">Chave do Google</label>
 <div class="row" style="margin-top:0"><input id="gkey" type="text" placeholder="começa com AIza" autocomplete="off" autocapitalize="none" spellcheck="false" style="flex:1 1 200px;width:auto"><button id="b-gkey" type="button">Salvar para todos</button></div>
@@ -633,7 +717,7 @@ body.logado header h1{padding-right:104px}
 <label for="ikey">Token do INMET (se tiver)</label>
 <div class="row" style="margin-top:0"><input id="ikey" type="text" placeholder="cole o token do INMET aqui" autocomplete="off" autocapitalize="none" spellcheck="false" style="flex:1 1 200px;width:auto"><button class="ghost" id="b-ikey" type="button">Salvar para todos</button></div>
 <p class="sub" id="ikey-st" role="status" style="margin:10px 0 0"></p>
-<p class="sub" id="metodo" style="margin:16px 0 0"></p></div>
+<p class="sub" id="metodo" style="margin:16px 0 0"></p></details>
 </div></section>
 <div id="assina" role="dialog" aria-modal="true" aria-labelledby="as-t" hidden><b id="as-t"></b><canvas id="as-c"></canvas><div class="ln"><button class="ghost" id="as-v" type="button">Cancelar</button><button class="ghost" id="as-l" type="button">Limpar</button><button id="as-ok" type="button">Pronto</button></div></div>
 <div id="print" role="dialog" aria-modal="true" aria-label="Print do mapa" hidden>
@@ -660,11 +744,9 @@ body.logado header h1{padding-right:104px}
 </div>
 <div class="out" style="margin-top:14px">
 <h3 style="margin:0 0 10px;font-size:17px">Como decidir</h3>
-<ul style="margin:0;padding-left:20px;line-height:1.6">
-<li><b>3 ou 4 concordam:</b> pode planejar.</li>
-<li><b>2 a 2:</b> tenha plano B e confira de novo na véspera.</li>
-<li><b>Aviso do INMET ativo:</b> pesa mais que os outros. Adie a pulverização e o voo.</li>
-</ul>
+<div class="dec"><span aria-hidden="true"><i class="g"></i><i class="g"></i><i class="g"></i><i></i></span><div><b>3 ou 4 concordam</b><br>Pode planejar.</div></div>
+<div class="dec"><span aria-hidden="true"><i class="y"></i><i class="y"></i><i></i><i></i></span><div><b>2 a 2</b><br>Tenha plano B e confira de novo na véspera.</div></div>
+<div class="dec"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8zM12 7.500v5.500M12 16.500h.01"/></svg></span><div><b>Aviso do INMET ativo</b><br>Pesa mais que os outros. Adie a pulverização e o voo.</div></div>
 <p class="sub" style="margin:12px 0 0">O INMET serve sobretudo para os avisos. Não ter aviso ativo não quer dizer que não vai chover: quer dizer só que não há alerta oficial de evento severo. O app já busca esses avisos sozinho e mostra no topo das condições quando algum cobre o seu ponto.</p>
 </div>
 </div></section>
@@ -705,6 +787,39 @@ const ALVO={hs:[250,"herbicida sistêmico"],hc:[200,"herbicida de contato"],fi:[
 function classe(g){return !isFinite(g)?"—":g<150?"Muito fina":g<197?"Fina":g<272?"Média":g<353?"Grossa":g<487?"Muito grossa":"Extrem. grossa"}
 // diz só o que foi medido: ar mais quente em cima, ou camada de mistura rasa
 const invTx=()=>(INV.quente?`a 80 m faz ${fm(INV.dT,1)} °C a mais que a 2 m`:"")+(isFinite(INV.clh)?(INV.quente?", e a":"a")+` camada de mistura está em ${fm(INV.clh,0)} m`:"");
+// A leitura vale meia hora. Depois disso o app não repete o veredito: pede outra.
+// Vale só para esta tela; o clima do registro tem regra própria (leituraVale).
+const VENCE=18e5, velha=()=>!!CL&&Date.now()-CL.em>VENCE;
+let vdUlt="", veUlt=false, lidoEm=[0,0]; // ponto da última leitura
+function veredito(cl,t,h,bt){
+ $("vd").className=cl;$("vd-h").textContent=h;$("b-geo").innerHTML=(CL?ICO.volta.replace('width="25" height="25"','width="20" height="20"'):"")+bt;
+ $("vfix").className=cl+($("vfix").classList.contains("vis")?" vis":"");$("vfix").innerHTML=$("v-cond").querySelector("svg")?.outerHTML||"";$("vfix").append(t);
+ const d=t+". "+h;if(CL&&d!==vdUlt)$("v-diz").textContent=d;vdUlt=d;veUlt=velha();
+}
+const vdConfere=()=>{if(CL&&velha()!==veUlt)condicoes()};
+const relogio=()=>{const h=new Date().toTimeString().slice(0,5);if($("hora").textContent!==h)$("hora").textContent=h};
+relogio();setInterval(()=>{relogio();vdConfere()},5e3);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){relogio();vdConfere()}});
+if(window.IntersectionObserver)new IntersectionObserver(L=>$("vfix").classList.toggle("vis",!!CL&&!L[0].isIntersecting&&L[0].boundingClientRect.top<0)).observe($("vd"));
+$("vfix").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+// Lavoura desenhada. voo: 2 aplicando, 1 no ar sem aplicar, 0 pousado
+function cena(q,voo,nuvem){
+ const [c1,c2,c3,m1,m2,m3,l]={noite:["#0d2236","#1c4257","#5d8288","#24504f","#173f39","#0f3029","#2b5a48"],cedo:["#1f3a56","#4b6480","#eebf96","#5c7a78","#2e5c50","#1f4a3c","#4f8462"],
+  tarde:["#33405f","#765a6c","#f0b98a","#6d6f66","#45614a","#2c4c36","#7c8d4c"],velha:["#3c4c50","#566669","#a7b0ac","#7d8b86","#5f6f69","#4d5d57","#76867e"]}[q]||["#0b5578","#2a7390","#f3dca6","#5c9180","#2f7352","#1d5f3b","#6fae55"];
+ let s=`<defs><linearGradient id="cn1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${c1}"/><stop offset=".6" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></linearGradient><linearGradient id="cn2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient><clipPath id="cn3"><path d="M0 250Q215 236 430 250V390H0z"/></clipPath></defs><path d="M0 0h430v262H0z" fill="url(#cn1)"/>`;
+ if(q==="noite"){for(let i=0;i<26;i++)s+=`<circle cx="${(236+i*i*17.3%188).toFixed(0)}" cy="${(66+i*47.7%104).toFixed(0)}" r="${[.8,1.1,1.6][i%3]}" fill="#fff" opacity=".7"/>`;s+='<path d="M352 104a25 25 0 1 0 28 35 21 21 0 0 1-28-35z" fill="#f7ebc4"/>'}
+ else if(q!=="velha"){const y=q==="dia"?142:206;s+=`<circle cx="338" cy="${y}" r="${q==="dia"?46:66}" fill="#fff0bd" opacity=".35"/><circle cx="338" cy="${y}" r="${q==="dia"?27:36}" fill="#fff3c9"/>`}
+ if(nuvem>=15)s+=`<g fill="#fff" opacity="${Math.min(.85,.25+nuvem/160).toFixed(2)}"><path d="M268 178a14 14 0 0 1 3-27 22 22 0 0 1 41-7 17 17 0 0 1 24 15 10 10 0 0 1-1 19z"/>${nuvem>=45?'<path d="M352 208a12 12 0 0 1 2-23 19 19 0 0 1 35-6 14 14 0 0 1 21 13 9 9 0 0 1-1 16z"/>':""}${nuvem>=80?'<path d="M196 214a11 11 0 0 1 2-21 17 17 0 0 1 32-6 13 13 0 0 1 19 12 8 8 0 0 1-1 15z"/>':""}</g>`;
+ s+=`<path d="M0 226q60-34 130-14t120-8 100 2 80-14v70H0z" fill="${m1}"/><path d="M0 244q70-22 150-8t140-8 140 6v30H0z" fill="${m2}"/><g clip-path="url(#cn3)"><path d="M0 230h430v160H0z" fill="${m3}"/>`;
+ for(let i=-14;i<15;i++)s+=`<path d="M${215+i*5} 238L${215+i*46-9} 390h18z" fill="${l}"/>`;
+ s+="</g>";
+ if(q==="noite"||q==="cedo")s+='<path d="M0 252q110-13 215-3t215-4v16q-100 10-215 2T0 268z" fill="#e2ecea" opacity=".3"/>';
+ const k="#10201b", h=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="${voo?44:40}" ry="${voo?3.6:1.8}" opacity="${voo?.45:.95}"/>`;
+ s+=`<g transform="translate(${voo?"112 206":"118 236"}) scale(.72)">`+(voo===2?'<path d="M-46 14-88 74H-12L-38 14zM46 14 88 74H12L38 14z" fill="url(#cn2)"/>':"")
+  +`<path d="M-20-6-74-16M20-6 74-16M-16 14-27 34M16 14 27 34M-36 34h18M18 34h18" fill="none" stroke="${k}" stroke-width="5" stroke-linecap="round"/><path d="M-74-28v24M74-28v24" stroke="${k}" stroke-width="9" stroke-linecap="round"/><g fill="${k}">${h(-74,-31)+h(-74,-1)+h(74,-31)+h(74,-1)}</g>`
+  +`<path d="M-25-18q0-9 9-9h32q9 0 9 9l-4 27q-1 8-9 8h-24q-8 0-9-8z" fill="#f3f6f4"/><path d="M-23-6h46l-2 15q-1 8-9 8h-24q-8 0-9-8z" fill="#9fc2b0"/><path d="M-14-27h28v7h-28z" fill="${k}"/><circle cy="-12" r="3" fill="#ff6f59"/></g>`;
+ return `<svg class="cena" viewBox="0 0 430 356" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${s}</svg>`;
+}
 function condicoes(){
  const d=dr(), g=num("gota"), tipo=$("tipo").value, cg=classe(g);
  const n=[];let lvl=0;
@@ -716,7 +831,8 @@ function condicoes(){
   :"Aviso do INMET de perigo potencial no seu ponto: o tempo pode virar. Trabalhe com janela curta e olho no céu.");
  if(!CL){cond={T:NaN,RH:NaN,W:NaN,dt:NaN,g};
   $("v-cond").className="v3 nada";
-  $("v-cond").innerHTML='<div><h1>Sem leitura ainda</h1><p>Toque em ler o clima daqui. Sem leitura o app não tem o que dizer.</p></div>';
+  $("v-cond").innerHTML='<h1>Sem leitura ainda</h1><p>Sem leitura o app não tem o que dizer.</p>';
+  veredito("nada","Sem leitura ainda","","Ler o clima daqui");$("condicoes").classList.remove("vencida");$("cena").innerHTML=cena("dia",0,40);
   $("cards").innerHTML="";$("n-cond").innerHTML="";return}
  const T=CL.T,RH=CL.RH,W=CL.W,G=CL.G,dt=CL.dt,hora=CL.momento;
  cond={T,RH,W,dt,g};
@@ -784,13 +900,20 @@ function condicoes(){
  if(falta.length)push(1,`A fonte não trouxe ${falta.join(", ")}. O app não pode dizer que está bom o que não conseguiu ler: meça no talhão antes de decidir.`);
  if(!n.length)n.push({l:0,t:"Temperatura, umidade, Delta T, vento, rajada e gota dentro das faixas recomendadas."});
  desenha(lvl,cg,g);
- const vt=lvl===2?"Não é bom para voar":lvl===1?"Dá para voar com ressalva":"Bom para voar";
- const ve=$("v-cond");ve.className="v3 "+(lvl===2?"bad":lvl===1?"warn":"ok");
- ve.innerHTML=`<span style="flex:0 0 auto;margin-top:1px">${lvl?ICO.alerta.replace('width="25" height="25"','width="30" height="30"'):ICO.ok.replace('width="25" height="25"','width="30" height="30"')}</span>`
-  +`<div><h1>${vt}</h1><p>${esc(CL.local)} · leitura das ${CL.quando} · ${CL.chefe?"Google WeatherNext":`média de ${CL.fontes.length} modelo${CL.fontes.length>1?"s":""}`}</p></div>`;
+ const vl=velha(), cid=CL.local!=="Sua posição";
+ const vt=vl?"Leia de novo":lvl===2?"Não é bom para voar":lvl===1?"Dá para voar com ressalva":"Bom para voar";
+ // o pior vem primeiro, e a primeira frase dele já aparece no veredito
+ n.sort((a,b)=>b.l-a.l);
+ const frase=t=>(t.match(/^.*?\.(?=\s|$)/)||[t])[0], top=n.filter(o=>o.l===lvl).slice(0,lvl?2:1), resto=lvl?n.filter(o=>o.l===lvl).length-top.length:0;
+ const cl=vl?"nada":lvl===2?"bad":lvl===1?"warn":"ok";
+ $("v-cond").className="v3 "+cl;
+ $("v-cond").innerHTML=`<h1>${vl?ICO.volta:[ICO.ok,ICO.alerta,ICO.pare][lvl]}${vt}</h1>`+(vl?`<p>A leitura das ${CL.quando} passou de ${VENCE/6e4} minutos. O tempo pode ter mudado.</p>`
+  :top.map(o=>`<p>${frase(o.t)}</p>`).join("")+(resto?`<p>E mais ${resto} motivo${resto>1?"s":""} abaixo.</p>`:""));
+ veredito(cl,vt,vl?(cid?"Era a leitura de uma cidade: busque de novo abaixo, ou leia daqui.":""):`Lido às ${CL.quando}, vale até ${hhmm(new Date(CL.em+VENCE))}`,vl||cid?"Ler o clima daqui":"Ler de novo");
+ $("condicoes").classList.toggle("vencida",vl);
+ $("cena").innerHTML=cena(vl?"velha":CL.momento,vl?0:2-lvl,CL.nuvem);
  $("n-cond").innerHTML=n.map(o=>{
-  const cor=o.l===2?"#c42a1c":o.l===1?"#b87400":"#1f8a4c";
-  return `<div class="m"><span class="mi" style="color:${cor}">${(o.l?ICO.alerta:ICO.ok).replace('width="25" height="25"','width="22" height="22"')}</span><span class="mt">${o.t}</span></div>`;
+  return `<div class="m"><span class="mi e${o.l}">${[ICO.ok,ICO.alerta,ICO.pare][o.l]}</span><span class="mt">${o.t}</span></div>`;
  }).join("");
 }
 const SV=(d,extra="")=>`<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${d}${extra}</svg>`;
@@ -806,51 +929,46 @@ const ICO={
  nuvem:SV('<path d="M17.5 19A4.5 4.5 0 0 0 17 10.1a6 6 0 0 0-11.5 1.7A3.9 3.9 0 0 0 6.5 19Z"/>'),
  alerta:SV('<path d="M10.3 3.9 1.9 18.3A1.9 1.9 0 0 0 3.5 21h17a1.9 1.9 0 0 0 1.6-2.7L13.7 3.9a1.9 1.9 0 0 0-3.4 0Z"/><path d="M12 9v4.5M12 17.2h.01"/>'),
  sat:SV('<path d="M5.5 11 3 8.5l3-3L8.5 8"/><path d="m13 18.5 2.5 2.5 3-3-2.5-2.5"/><path d="m8.2 7.8 8 8"/><path d="M11 5.4 13.6 2.8a2 2 0 0 1 2.8 0l4.8 4.8a2 2 0 0 1 0 2.8L18.6 13"/><path d="M5.4 11 2.8 13.6a2 2 0 0 0 0 2.8l4.8 4.8a2 2 0 0 0 2.8 0L13 18.6"/>'),
+ pare:SV('<path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z"/><path d="M12 7.500v5.500M12 16.500h.01"/>'),
+ volta:SV('<path d="M20 11a8 8 0 1 0-2 6.300M20 5v6h-6"/>'),
  ok:SV('<circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16 9.7"/>')
 };
-function card(t,v,f,n,ic){return `<div class="card ${n===0?"c-ok":n===1?"c-at":n===2?"c-no":"c-nt"}">`
- +`<div class="ic">${ICO[ic]||""}</div><h4>${t}</h4><div class="v">${v}</div><div class="f">${f}</div></div>`}
-
-function seta(deg){const r=(deg+180)%360;
- return `<svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" style="vertical-align:middle">
- <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".45"/>
- <text x="20" y="8.5" font-size="7" text-anchor="middle" fill="currentColor" opacity=".7">N</text>
- <g transform="rotate(${r} 20 20)"><path d="M20 7 L20 31 M20 31 L15 24 M20 31 L25 24" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`}
+// n: 0 bom, 1 atenção, 2 não, 3 sem julgamento. A palavra vai junto da cor.
+const selo=(n,t)=>n>2?"":`<span class="tg e${n}">${[ICO.ok,ICO.alerta,ICO.pare][n]}${["Bom","Atenção",t||"Não aplique"][n]}</span>`;
+const noArco=(r,a)=>{const x=(a-90)*Math.PI/180;return `${(82+r*Math.cos(x)).toFixed(1)} ${(82+r*Math.sin(x)).toFixed(1)}`};
+function bussola(W,dir){
+ let s='<circle class="di" cx="82" cy="82" r="76"/><circle class="mi2" cx="82" cy="82" r="52"/>';
+ for(let a=0;a<360;a+=15)if(a%90)s+=`<path class="tr" d="M${noArco(73,a)}L${noArco(a%45?66:62,a)}" stroke-width="${a%45?1.4:2.4}"/>`;
+ [["N",0],["L",90],["S",180],["O",270]].forEach(([t,a])=>{const [x,y]=noArco(65,a).split(" ");s+=`<text x="${x}" y="${+y+5}" text-anchor="middle" font-size="15" font-weight="700">${t}</text>`});
+ // a seta entra pelo lado de onde o vento vem
+ if(isFinite(dir))s+=`<path class="pt" transform="rotate(${Math.round(dir)} 82 82)" d="M82 34 70 5q12 6 24 0z"/>`;
+ return `<svg class="ins" viewBox="0 0 164 164" aria-hidden="true">${s}<text x="82" y="90" text-anchor="middle" font-size="35" font-weight="700" letter-spacing="-1">${fm(W)}</text><text class="ap" x="82" y="109" text-anchor="middle" font-size="14">km/h</text></svg>`;
+}
+// mostrador de 0 a 14, com as mesmas faixas de zonaDT
+function mostrador(dt){
+ const A=x=>-120+240*Math.min(14,Math.max(0,x))/14;let s="";
+ [[0,2,"#edae1c"],[2,8,"#1f8a4c"],[8,10,"#edae1c"],[10,14,"#c42a1c"]].forEach(([a,b,c])=>{s+=`<path d="M${noArco(68,A(a)+1.4)}A68 68 0 0 1 ${noArco(68,A(b)-1.4)}" fill="none" stroke="${c}" stroke-width="14"/>`});
+ [2,8,10].forEach(x=>{const [a,b]=noArco(50,A(x)).split(" ");s+=`<text class="ap" x="${a}" y="${+b+5}" text-anchor="middle" font-size="14">${x}</text>`});
+ if(isFinite(dt))s+=`<path class="ag" transform="rotate(${A(dt).toFixed(1)} 82 82)" d="M82 29 73 3h18z"/>`;
+ return `<svg class="ins" viewBox="0 0 164 164" aria-hidden="true">${s}<text x="82" y="97" text-anchor="middle" font-size="42" font-weight="700" letter-spacing="-1.500">${fm(dt)}</text></svg>`;
+}
+const card=(t,v,f,n,no)=>`<div><h4>${t}</h4><b>${v}</b><small>${f}</small>${selo(n,no)}</div>`;
 function desenha(lvl,cg,g){
- const d=dr(),c=[],T=CL.T,RH=CL.RH,W=CL.W,G=CL.G,dt=CL.dt;
- const u=(x,un)=>`${x}<small>${un}</small>`;
- c.push(card("Temperatura",u(fm(T),"°C"),`UR ${fm(RH,0)}%`,
-  !isFinite(T)?3:(T<d.t[0]||T>d.t[1])?2:zonaDT(dt),"temp"));
- c.push(card("Delta T",fm(dt),
-  ["dentro de 2 a 8",dt>5?"entre 8 e 10: cautela":"abaixo de 2: ar quase saturado","acima de 10: não aplique","sem leitura"][zonaDT(dt)],
-  zonaDT(dt),"dt"));
- c.push(card("Vento",u(fm(W),"km/h"),`limite do voo ${fm(d.wind)}`,
-  !isFinite(W)?3:(W>=d.wind||W>15||(W>10.8&&["hs","hc","fi","des"].includes($("tipo").value)))?2:(W>10||W<4)?1:0,"vento"));
- c.push(card("Rajadas",isFinite(G)?u(fm(G),"km/h"):"—",
-  isFinite(G)?"máxima em 3 s":"sem rajada nesta fonte",
-  !isFinite(G)?3:(G>=d.wind||G>20)?2:0,"raj"));
- c.push(card("Direção",`<span style="font-size:20px">${esc(rosa(CL.dir))}</span>`,
-  `vem de ${Math.round(CL.dir)}°`,3,"dir"));
- c.push(card("Sol",`<span style="font-size:20px">${CL.nascer}<br>${CL.por}</span>`,
-  CL.momento==="dia"?"dia claro, sem inversão":CL.momento==="noite"?"noite: inversão provável":CL.momento==="cedo"?"amanhecer: inversão provável":"inversão se formando",
-  CL.momento==="dia"?0:CL.momento==="tarde"?1:2,"sol"));
- c.push(card("Gota",`<span style="font-size:22px">${esc(cg)}</span>`,`${fm(g,0)} µm no DV0.5`,
-  !isFinite(g)?3:(g<150)?1:(g>353)?1:0,"gota"));
- c.push(card("Chuva",isFinite(CL.chuva)?u(fm(CL.chuva),"mm"):"—",isFinite(CL.prev)?`última hora · próxima: ${fm(CL.prev)} mm`:"última hora",
-  CL.chuva>0.2||CL.prev>0.2?2:!isFinite(CL.chuva)?3:0,"chuva"));
- c.push(card("Nuvens",isFinite(CL.nuvem)?u(fm(CL.nuvem,0),"%"):"—","cobertura do céu",3,"nuvem"));
- {const i=INV&&!INV.erro?INV:null;
-  c.push(card("Inversão térmica",i?u(fm(i.dT,1),"°C"):"—",
-   !INV?"consultando":INV.erro?"não veio"
-    :i.nivel===2&&!i.quente?"ar parado: mistura rasa":i.nivel===2?"mais quente a 80 m que a 2 m"
-    :i.nivel===1?"quase sem mistura acima de 80 m"
-    :"nada acima de 80 m; não cobre 4 a 20 m",
-   !i?3:i.nivel===2?(CL.momento==="dia"||W>=11?1:2):i.nivel===1?1:3,"sol"))}
- {const k=KP&&!KP.erro?KP.kp:NaN;
-  c.push(card("Kp, sinal do RTK",isFinite(k)?fm(k,1):"—",
-   !KP?"consultando o NOAA":KP.erro?"NOAA fora do ar":isFinite(k)&&k>=5?escalaG(k):isFinite(k)&&k>=4?"agitado, sem tempestade":"sem tempestade solar",
-   !isFinite(k)?3:k>=7?2:k>=5?1:0,"sat"))}
- $("cards").innerHTML=c.join("");
+ const d=dr(),T=CL.T,RH=CL.RH,W=CL.W,G=CL.G,dt=CL.dt;
+ const nW=!isFinite(W)?3:(W>=d.wind||W>15||(W>10.8&&["hs","hc","fi","des"].includes($("tipo").value)))?2:(W>10||W<4)?1:0;
+ const nG=!isFinite(G)?3:(G>=d.wind||G>20)?2:0, fora=T<d.t[0]||T>d.t[1];
+ let h=`<div class="duo"><div class="gr"><h4>Vento</h4>${bussola(W,CL.dir)}<span class="so">${fm(W)} km/h</span><p>${isFinite(CL.dir)?`vem de ${esc(rosa(CL.dir))}, ${Math.round(CL.dir)}°`:"sem direção"}<br>limite do voo ${fm(d.wind)}</p>${selo(nW,W>=d.wind?"Não voe":"")}<hr>
+  <p>Rajada <b>${isFinite(G)?fm(G):"—"}</b> ${isFinite(G)?"km/h":"sem leitura"}</p>${selo(nG,"Não voe")}</div>`
+  +`<div class="gr"><h4>Delta T</h4>${mostrador(dt)}<span class="so">${fm(dt)}</span><p>${["dentro de 2 a 8",dt>5?"entre 8 e 10: cautela":"abaixo de 2: ar quase saturado","acima de 10: não aplique","sem leitura"][zonaDT(dt)]}</p>${selo(zonaDT(dt))}<hr><p><b>${fm(T)}</b> °C<br>umidade <b>${fm(RH,0)}</b>%</p>${fora?selo(2,"Não voe"):""}</div></div>`;
+ const i=INV&&!INV.erro?INV:null, k=KP&&!KP.erro?KP.kp:NaN;
+ h+='<div class="tri">'+card("Chuva",isFinite(CL.chuva)?fm(CL.chuva)+" mm":"—",isFinite(CL.prev)?`última hora. Próxima: ${fm(CL.prev)} mm`:"última hora",CL.chuva>0.2||CL.prev>0.2?2:!isFinite(CL.chuva)?3:0)
+  +card("Inversão",i?fm(i.dT,1)+" °C":"—",!INV?"consultando":INV.erro?"não veio":i.nivel===2&&!i.quente?"ar parado: mistura rasa":i.nivel===2?"mais quente a 80 m que a 2 m":i.nivel===1?"quase sem mistura acima de 80 m":"nada acima de 80 m; não cobre 4 a 20 m",
+   !i?3:i.nivel===2?(CL.momento==="dia"||W>=11?1:2):i.nivel===1?1:3)
+  +card("Sinal RTK",isFinite(k)?"Kp "+fm(k,1):"—",!KP?"consultando o NOAA":KP.erro?"NOAA fora do ar":isFinite(k)&&k>=5?escalaG(k):isFinite(k)&&k>=4?"agitado, sem tempestade":"sem tempestade solar",!isFinite(k)?3:k>=7?2:k>=5?1:0)+"</div>";
+ h+='<div class="tri">'+card("Sol",`${CL.nascer}<br>${CL.por}`,CL.momento==="dia"?"dia claro, sem inversão":CL.momento==="noite"?"noite: inversão provável":CL.momento==="cedo"?"amanhecer: inversão provável":"inversão se formando",CL.momento==="dia"?0:CL.momento==="tarde"?1:2)
+  +card("Gota",esc(cg),`${fm(g,0)} µm no DV0.5`,!isFinite(g)?3:(g<150||g>353)?1:0)
+  +card("Nuvens",isFinite(CL.nuvem)?fm(CL.nuvem,0)+"%":"—","cobertura do céu",3)+"</div>";
+ $("cards").innerHTML=h;
  $("sec-cards").hidden=false;
  ceu();
 }
@@ -861,15 +979,6 @@ function ceu(){
  const nb=isFinite(CL.nuvem)?(CL.nuvem<15?"Céu limpo":CL.nuvem<45?"Poucas nuvens":CL.nuvem<80?"Parcialmente nublado":"Nublado"):"";
  $("sky-m").innerHTML=(nb?esc(nb)+" &nbsp;·&nbsp; ":"")
   +(isFinite(CL.W)?`<b>${esc(rosa(CL.dir))} ${fm(CL.W)} km/h</b>`:"");
- const noite=CL.momento==="noite";
- $("sky").classList.toggle("noite",noite||CL.momento==="cedo");
- $("sky").style.background=noite
-  ?"linear-gradient(170deg,#24405c 0%,#3a5f80 45%,#8aa6bd 80%,var(--bg) 100%)"
-  :CL.momento==="tarde"?"linear-gradient(170deg,#6fb0e0 0%,#b9cfe2 38%,#f3d9b8 74%,var(--bg) 100%)"
-  :"linear-gradient(170deg,#7cc3ef 0%,#a8d8f2 42%,#d8ecf7 78%,var(--bg) 100%)";
- $("sol").style.opacity=noite?".18":"1";
- $("halo").style.opacity=noite?".10":".85";
- $("nuv").style.opacity=isFinite(CL.nuvem)?Math.max(.25,Math.min(1,CL.nuvem/55)).toFixed(2):".95";
 }
 
 
@@ -925,6 +1034,47 @@ function estranho(){
  return L;
 }
 // O que o art. 10 da Portaria MAPA 298/2021 pede e ainda não foi informado
+// ---- Relatório: o que falta em cada parte, produtos extras e desenho da área
+const FCAMPO={"data":"data","hora de início":"hini","hora de término":"hfim","coordenadas":"coord","cultura":"cultura","área aplicada":"exarea","calda gasta":"exvol","nome do produto (aba Calda)":"prod","dose (aba Calda)":"dose",
+ "altura de voo":"alt","clima (leia na aba Condições)":"b-geo","clima do dia do voo":"b-clv","identificação do drone":"anac","mapa da aplicação (print ou área no mapa)":"b-mapa"};
+let prodN=1, relF=[];
+function vaiFalta(t){
+ let e=$(FCAMPO[t]);if(!e)return;if(e.hidden)e=$("hini");
+ const a=e.closest("section");if(a.hidden)abre(a.id,true);
+ setTimeout(()=>{e.scrollIntoView({block:"center"});e.focus({preventScroll:true})},60);
+}
+$("n-pos").addEventListener("click",e=>{const b=e.target.closest("[data-fal]");if(b)vaiFalta(b.dataset.fal)});
+$("sv-ver").addEventListener("click",()=>{if(relF.length)vaiFalta(relF[0])});
+$("b-mais-p").addEventListener("click",()=>{prodN=Math.min(5,prodN+1);prodMostra();$(`p${prodN}n`).focus()});
+function prodMostra(){
+ for(let k=5;k>1;k--){if([..."ndfca"].some(c=>$(`p${k}${c}`).value.trim()))prodN=Math.max(prodN,k);$("fs-p"+k).hidden=k>prodN}
+ $("b-mais-p").hidden=prodN>4;
+}
+function relVisual(f){
+ relF=f;
+ [["r-onde","ch-onde"],["r-drone","ch-drone"]].forEach(([c,s])=>{
+  const n=f.filter(t=>$(c).contains($(FCAMPO[t]))).length;
+  $(c).classList.toggle("falta1",n>0);$(c).classList.toggle("cheio",!n);
+  $(s).className="tg e"+(n?1:0);$(s).innerHTML=(n?ICO.alerta:ICO.ok)+(n?`Falta${n>1?"m":""} ${n}`:"Completo");
+ });
+ $("sv-fal").className="tg e"+(f.length?1:0);$("sv-fal").innerHTML=(f.length?ICO.alerta:ICO.ok)+(f.length?`Falta${f.length>1?"m":""} ${f.length} no registro`:"Registro completo");
+ $("sv-ver").hidden=!f.length;
+ prodMostra();
+ document.querySelectorAll("#cx-pdf details").forEach(d=>{
+  const c=[...d.querySelectorAll("input,select")], as=d.querySelector("#ass-l");if(!c.length&&!as)return;
+  const n=as?Object.keys(ASQ).filter(assVale).length:c.filter(e=>e.value.trim()&&e.value!==padrao(e)).length;
+  let m=d.querySelector("summary small");if(!m)d.querySelector("summary").append(m=document.createElement("small"));
+  m.className=n?"tem":"";m.textContent=as?`${n} de ${Object.keys(ASQ).length}`:n?`${n} preenchido${n>1?"s":""}`:"vazio";
+ });
+}
+function mini(){
+ const p=temMapa(MAPA)&&MAPA.p.length>2?MAPA.p:null;$("mini").toggleAttribute("hidden",!p);if(!p)return;
+ const m=emMetros(p), X=m.map(q=>q[0]), Y=m.map(q=>q[1]), x0=Math.min(...X), x1=Math.max(...X), y0=Math.min(...Y), y1=Math.max(...Y), k=Math.min(290/(x1-x0||1),104/(y1-y0||1));
+ let s='<path d="M0 0h330v132H0z" fill="#1d5f3b"/>';for(let i=-4;i<24;i++)s+=`<path d="M${i*16} 132l40-132h7l-40 132z" fill="#2f7352"/>`;
+ s+=`<path d="M${m.map(q=>`${(165+(q[0]-(x0+x1)/2)*k).toFixed(1)} ${(66-(q[1]-(y0+y1)/2)*k).toFixed(1)}`).join("L")}Z" fill="#e6f5c8" fill-opacity=".4" stroke="#e6f5c8" stroke-width="3" stroke-linejoin="round"/>`
+  +`<rect x="10" y="96" width="98" height="28" rx="9" fill="#0d1a15"/><text x="59" y="116" text-anchor="middle" fill="#fff" font-size="16" font-weight="700" font-family="Inter,sans-serif">${fm(medeArea(MAPA.p).ha,2)} ha</text>`;
+ $("mini").innerHTML=s;
+}
 function faltaReg(){
  const v=i=>$(i).value.trim();
  return [[v("data"),"data"],[v("hini"),"hora de início"],[v("hfim"),"hora de término"],[coordOk(v("coord")),"coordenadas"],
@@ -941,10 +1091,10 @@ function posvoo(){
  const tr=ok?vol/a:NaN, dif=ok&&cal.taxa>0&&!semPlano?(tr/cal.taxa-1)*100:NaN, rr=a>0&&tmin>0?a/(tmin/60):NaN;
  pos={a,vol,tmin,tr,dif};
  const f=faltaReg();
- $("n-pos").innerHTML=`<li class="${f.length?"falta":"pronto"}">`+(f.length?"Falta para o registro da Portaria 298: "+f.map(x=>`<span class="it">${x}</span>`).join('<span class="vg">, </span>')+'<span class="vg">.</span>':"Registro com todos os campos da Portaria 298.")+"</li>"
+ $("n-pos").innerHTML=`<li class="${f.length?"falta":"pronto"}">`+(f.length?"Falta para o registro da Portaria 298: "+f.map(x=>`<button type="button" class="it" data-fal="${x}">${x}</button>`).join('<span class="vg">, </span>')+'<span class="vg">.</span>':"Registro com todos os campos da Portaria 298.")+"</li>"
   +"<li>Se for o caso, guarde junto o receituário. "+(leituraVale()?"O clima é o da última leitura do app: leia durante a aplicação.":"O clima do registro precisa ser do horário do voo.")+"</li>"
   +(e=>e.length?`<li class="falta">Confira, parece errado: ${e.map(x=>`<span class="it">${esc(x.t)}</span>`).join(" ")}</li>`:"")(estranho());
- const cr=climaReg();clTexto();
+ const cr=climaReg();clTexto();relVisual(f);
  $("b-clv").hidden=vooDeHoje()&&(leituraVale()||!$("hini").value||!$("hfim").value);
  {const e=JSON.stringify(Object.keys(ASQ).map(k=>assVale(k)?2:ASS[k]?1:0));if(e!==assUlt){assUlt=e;assMostra()}}
  if(regId&&!svRoda&&$("sv-st").textContent&&regMudou()){$("sv-st").className="aviso sv warn";$("sv-st").textContent="Mudou depois de salvo. Toque em Salvar no diário para guardar a correção."}
@@ -1045,10 +1195,11 @@ function tabela(){
  const bt=(k,i,t)=>`<button class="ghost" data-${k}="${i}">${t}</button>`;
  // no celular o cabeçalho some, então cada valor leva o próprio nome
  const de=USU&&USU.papel==="admin"?$("quem").value:"", ver=voos.map((v,i)=>[v,i]).filter(([v])=>!v.apag&&(!de||v.uid===de));
+ const abertos=[...document.querySelectorAll("#tb .mais[open]")].map(d=>d.closest("tr").dataset.id);
  $("tb").innerHTML=ver.length?ver.map(([v,i])=>`<tr data-id="${esc(v.id)}">`+[["Data",dataBonita(v.data)],["Cultura",v.cultura],["Talhão",v.talhao],
    ["Área",v.area,"ha"],["Taxa real",v.taxa,"L/ha"],["Diferença",v.dif],["Delta T",v.dt],["Vento",v.vento,"km/h"],...(USU&&USU.papel==="admin"&&v.quem?[["Registrado por",v.quem]]:[])]
    .map(([l,x,u])=>`<td data-l="${l}">${esc(x)}${u&&x!=null&&x!=="—"?" "+u:""}</td>`).join("")
-  +`<td class="sem"><div class="bts">${v.reg?bt("c",i,"Copiar"):""}${temMapa(v.mapa)?bt("m",i,"Mapa"):""}${v.rel?bt("r",i,"PDF"):""}${v.pr?bt("p",i,"Print"):""}${bt("i",i,"Apagar")}</div></td></tr>`).join("")
+  +`<td class="sem"><div class="bts">${v.rel?bt("r",i,"Ver PDF"):v.reg?bt("c",i,"Copiar"):""}<details class="mais"${abertos.includes(v.id)?" open":""}><summary>Mais opções</summary><div>${v.rel&&v.reg?bt("c",i,"Copiar"):""}${temMapa(v.mapa)?bt("m",i,"Mapa"):""}${v.pr?bt("p",i,"Print"):""}${bt("i",i,"Apagar")}</div></details></div></td></tr>`).join("")
   :'<tr><td colspan="9" class="sem" style="color:var(--mut)">Nenhuma aplicação salva ainda.</td></tr>';
 }
 function esc(s){return String(s??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -1087,7 +1238,7 @@ function limpaRel(calda){
  rcCampos().forEach(e=>{if(!calda&&e.closest("#calda"))return;if(FICA.includes(e.id)&&!(doDji&&["vel","alt","faixa"].includes(e.id)))return;e.value=padrao(e)});
  if($("ponta").value==="Outro")$("ponta").selectedIndex=0;
  if(PRT)prDescarta(PRT.id);
- MAPA=null;mpRasc=null;exMapa="";PRT=null;prtFalta="";ASS={};CLT=null;CLV=null;clvMsg="";semPlano=false;djiAtual="";djiNave="";novoReg=false;regId="";regSel="";idPerg="";
+ MAPA=null;mpRasc=null;exMapa="";PRT=null;prtFalta="";ASS={};CLT=null;CLV=null;clvMsg="";semPlano=false;djiAtual="";djiNave="";novoReg=false;regId="";regSel="";idPerg="";prodN=1;
  $("sv-st").textContent="";$("sv-st").className="aviso sv";$("dji-st").textContent="";prSt();mapaSt();rcPronto=era;
 }
 $("b-novo").addEventListener("click",()=>{
@@ -1449,15 +1600,16 @@ function mostraEspera(){
  b.querySelector(".cont")?.remove();
  if(n)b.insertAdjacentHTML("beforeend",`<span class="cont" aria-label="${n} esperando">${n}</span>`);
 }
+const ini=p=>`<span class="av" aria-hidden="true" style="background:${p.pedido?"#7a4c00":p.papel==="admin"?"#00463c":"#2b6a99"}">${esc(String(p.nome||"?").trim().split(/\s+/).filter((x,i,L)=>!i||i===L.length-1).map(x=>x[0]).join("").toUpperCase())}</span>`;
 function mostraEquipe(){
  const esp=EQP.filter(p=>p.pedido).length;
  $("eq-st").textContent=EQP.length+(EQP.length===1?" conta":" contas")+(esp?`, ${esp} esperando você liberar`:"");
  mostraEspera();
  $("eq-l").innerHTML=EQP.map(p=>{
   const eu=p.uid===USU.uid;
-  if(p.pedido)return `<div class="pes espera"><b>${esc(p.nome)}</b><span class="tag">Esperando liberação</span>
+  if(p.pedido)return `<div class="pes espera">${ini(p)}<b>${esc(p.nome)}</b><span class="tag">Esperando liberação</span>
   <div class="sub">${esc(p.email)}</div><div class="row"><button data-liga="${esc(p.uid)}">Liberar</button><button class="ghost" data-recusa="${esc(p.uid)}">Recusar</button></div></div>`;
-  return `<div class="pes${p.ativo?"":" off"}"><b>${esc(p.nome)}</b><span class="tag">${!p.ativo?"Desativada":p.papel==="admin"?"Administrador":"Usa o app"}</span>
+  return `<div class="pes${p.ativo?"":" off"}">${ini(p)}<b>${esc(p.nome)}</b><span class="tag">${!p.ativo?"Desativada":p.papel==="admin"?"Administrador":"Usa o app"}</span>
   <div class="sub">${esc(p.email)}${eu?" · você":""}</div>${eu?"":`<div class="row"><button class="ghost" data-liga="${esc(p.uid)}">${p.ativo?"Desativar":"Ativar de novo"}</button><button class="ghost" data-link="${esc(p.uid)}">Mandar link de senha</button></div>`}</div>`}).join("");
  const q=$("quem").value;
  $("quem").innerHTML='<option value="">Todos</option>'+EQP.map(p=>`<option value="${esc(p.uid)}">${esc(p.nome)}</option>`).join("");
@@ -2020,6 +2172,7 @@ function cruza(p){
 }
 const mt=x=>x>=1e4?fm(x/1e3,2)+" km":fm(x,x<1000?1:0)+" m";
 function mapaSt(){
+ mini();
  if(mpRasc){$("mapa-st").textContent="Há marcação no mapa ainda fora do relatório. Abra o mapa e toque em Usar no relatório.";return}
  if(!temMapa(MAPA)){$("mapa-st").textContent="";return}
  const a=medeArea(MAPA.p).ha, ap=num("exarea");
@@ -2539,17 +2692,9 @@ async function frente(la,lo){
  if(k<0)return;
  const cx=$("sat-prev"); cx.innerHTML="";
  for(let i=k;i<Math.min(k+6,h.time.length);i++){
-  const nu=h.cloud_cover[i], mm=h.precipitation[i], pr=h.precipitation_probability[i];
-  const molha=(typeof mm==="number"&&mm>=0.2)||(typeof pr==="number"&&pr>=60);
-  const el=document.createElement("div");
-  el.style.cssText="flex:1;min-width:0;border-radius:11px;padding:8px 4px;text-align:center;"
-   +(molha?"background:#fde8e4":"background:#eef4f1");
-  el.innerHTML=`<div style="font-size:11.5px;color:#5a6b63;font-weight:600">${hhmm(new Date(h.time[i]))}</div>`
-   +`<div style="font-size:16px;font-weight:700;color:${molha?"#b3321f":"#0f3d2e"};margin-top:3px">`
-   +`${typeof pr==="number"?pr+"%":"—"}</div>`
-   +`<div style="font-size:10px;color:#5a6b63;line-height:1.2">chance<br>de chuva</div>`
-   +`<div style="font-size:11px;color:#5a6b63;margin-top:4px">${typeof nu==="number"?nu+"% nuvem":""}</div>`;
-  cx.appendChild(el);
+  const nu=h.cloud_cover[i], mm=h.precipitation[i], pr=h.precipitation_probability[i], tp=typeof pr==="number";
+  const molha=(typeof mm==="number"&&mm>=0.2)||(tp&&pr>=60);
+  cx.insertAdjacentHTML("beforeend",`<div class="hp${molha?" mo":""}"><b>${tp?pr+"%":"—"}</b><i aria-hidden="true"><u style="height:${tp?pr:0}%"></u></i><span>${hhmm(new Date(h.time[i]))}</span>${molha&&mm>=.2?fm(mm)+" mm<br>":""}${typeof nu==="number"?nu+"%<br>nuvem":""}</div>`);
  }
  if(cx.children.length)$("sat-frente").hidden=false;
 }
@@ -2674,9 +2819,7 @@ function links4(la,lo,cidade){
   ["Agrolink Agrotempo","voltado ao campo, com indicação de condição para aplicar defensivos","https://www.agrolink.com.br/agroclima/previsao-do-tempo"]
  ];
  $("links4").innerHTML=L.map((x,i)=>
-  `<div style="padding:11px 0;${i?"border-top:1px solid var(--line)":""}">
-   <a href="${x[2]}" target="_blank" rel="noopener" style="font-weight:600;font-size:15px">${esc(x[0])}</a>
-   <div class="sub" style="margin:2px 0 0">${esc(x[1])}</div></div>`).join("")
+  `<a class="f4" href="${x[2]}" target="_blank" rel="noopener"><span class="av" style="background:${["#a81f10","#2b6a99","#13602f","#7a4c00"][i]}" aria-hidden="true">${x[0][0]}</span><span><b>${esc(x[0])}</b><small>${esc(x[1])}</small></span><em>Abrir</em></a>`).join("")
   +(cidade?`<p class="sub" style="margin:12px 0 0">Cidade de referência: <b>${esc(cidade)}</b>, a estação do INMET mais perto de você.</p>`:"");
 }
 async function fonteGoogle(la,lo){
@@ -2750,7 +2893,8 @@ async function clima(la,lo,nome){
  if(!ok.length){
   const m=rs.map(r=>r.reason&&String(r.reason.message||r.reason)).filter(Boolean)[0]||"";
   st("Nenhum dos três centros respondeu. "+(/429/.test(m)?"O limite diário gratuito desta rede foi atingido; costuma liberar no dia seguinte.":"Confira a internet e tente de novo."),1);
-  CL=null;tudo();return}
+  if(CL&&CL.local===nome&&dkm(la,lo,...lidoEm)<5)$("clima-st").textContent+=` Continua valendo a leitura das ${CL.quando}, até vencer.`;else CL=null;
+  tudo();return}
  const G=ok.find(x=>x.chefe), mod=ok.filter(x=>!x.chefe);
  const prim=G?[G]:mod;
  const num=v=>typeof v==="number"&&Number.isFinite(v);
@@ -2772,6 +2916,7 @@ async function clima(la,lo,nome){
  for(const b of BASES){const k=dkm(la,lo,b.la,b.lo);if(k<bd){bd=k;base=b}}
  // chuva não se tira média: um modelo com 2 mm e outro com 0 não é "0,7 mm"
  const pior=k=>{const v=ok.map(x=>x[k]).filter(num);return v.length?Math.max(...v):NaN};
+ lidoEm=[la,lo];
  CL={T,RH,W:med("W"),G:med("G"),dir,nuvem:med("nuvem"),em:Date.now(),chuva:pior("chuva"),prev:pior("prev"),
   dt:(isFinite(T)&&RH>0&&RH<=100)?T-tw(T,RH):NaN,
   divT:amp("T"),divW:amp("W"),divD,
@@ -2828,11 +2973,15 @@ function montaAbas(){
 }
 montaAbas();
 $("navb").addEventListener("click",e=>{const b=e.target.closest("button");if(b)abre(b.dataset.ir,true)});
+const TOPO={calda:[$("tit").textContent,$("tit-p").textContent],relatorio:["Relatório de voo","Registro da Portaria 298 e folha em PDF"],
+ planejar:["Planejar na véspera","Para decidir amanhã ou depois"],equipe:["Equipe","Contas, empresa e chaves do clima"]};
 function abre(id,comHash){
  if(!ABAS.some(([i])=>i===id))id=ABAS[0][0];
  $("equipe").hidden=true;
  ABAS.forEach(([i])=>{$(i).hidden=i!==id});
  document.body.classList.toggle("ceu",id==="condicoes");
+ // cada aba tem o seu título no topo; a Calda fica com o texto de sempre
+ document.body.dataset.aba=id;{const t=TOPO[id]||TOPO.calda;$("tit").textContent=t[0];$("tit-p").textContent=t[1]}
  if(id==="equipe"&&USU&&Date.now()-nvCheia>3e4)sincroniza(true);
  $("menu").querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.ir===id));
  $("navb").querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.ir===id));
@@ -2864,6 +3013,7 @@ function tudo(){plano();condicoes();calda();posvoo();
  if(!gn||!gb)return;
  const lim=g=>Math.min(500,Math.max(50,Math.round(g)));
  const pinta=g=>{
+  $("gotas").innerHTML=[75,123,172,234,312,420].map((x,i,L)=>{const X=(x-50)/450*360,q=4+i*1.300,on=classe(x)===classe(g);return `<path class="${on?"on":""}" d="M${X} ${34-q*3}q${q*1.100} ${q*1.100} ${q} ${q*1.900}a${q} ${q} 0 0 1-${2*q} 0q0-${q*.8} ${q}-${q*1.900}z"/>`}).join("");
   gm.style.left=((g-50)/450*100)+"%";
   gnm.textContent=classe(g);
  };
@@ -2891,7 +3041,7 @@ function tudo(){plano();condicoes();calda();posvoo();
   if(!c||!e)return;
   c.addEventListener("click",ev=>{
    const b=ev.target.closest(".pill"); if(!b)return;
-   c.querySelectorAll(".pill").forEach(x=>x.classList.toggle("on",x===b));
+   c.querySelectorAll(".pill").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});
    e.value=b.dataset.v;
    e.dispatchEvent(new Event("change",{bubbles:true}));
   });
