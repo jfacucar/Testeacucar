@@ -153,6 +153,15 @@ Testado com o emulador do Firebase, incluindo tentativas de burlar as regras.
 voltar para o app e a cada 5 minutos. Sem nada na tela a perder, recarrega; senão
 mostra a faixa "Tem versão nova do app".
 
+### Relatório operacional em PDF
+
+`folha` desenha a folha A4 num canvas, no modelo da empresa, e `fazPDF` embrulha
+a imagem num PDF, sem biblioteca. `relDados` tira a foto dos campos e vai em `rel`
+na aplicação, para refazer o PDF depois. Mapa vai no croqui; print vai na página 2.
+Dados da empresa (registro, agrônomo, técnico, logo) ficam em `config/chaves`,
+campo `emp`, salvos na aba Equipe. Nunca pôr nome, CPF ou CREA no código: o
+repositório é público. Só há um turno.
+
 ### Mapa da área
 
 Tela cheia aberta na aba Relatório (`abreMapa`). Leaflet 1.9.4 vem do jsDelivr com

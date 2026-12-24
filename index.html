@@ -280,6 +280,12 @@ body.logado header h1{padding-right:104px}
 #relatorio #dji-st:not(:empty),#relatorio #clv-st:not(:empty){margin-top:12px;color:var(--ink)}
 #relatorio #b-clv{margin-top:10px}
 #relatorio .como{margin:4px 0 -10px}
+#relatorio #cx-pdf .como{margin:0;border-top:1px solid var(--line)}#relatorio #cx-pdf .como[open]{padding-bottom:16px}#relatorio #cx-pdf .como summary{font-size:15.5px;padding:13px 0}
+#relatorio .linha{border:0;padding:0;margin:0 0 18px}#relatorio .linha legend{font-weight:700;font-size:14px;padding:0;margin-bottom:8px}
+#assina{position:fixed;inset:0;z-index:65;background:#f4f8f5;color:#0d1a15;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));gap:12px}#assina[hidden]{display:none}
+#assina b{font-size:18px}#assina canvas{flex:1;min-height:0;width:100%;background:#fff;border:2px dashed #7a8a82;border-radius:14px;touch-action:none}
+#assina .ln{display:flex;gap:10px}#assina .ln button{flex:1}#assina .ghost{color:#00463c;border-color:#00463c}
+#pr-g img+img{margin-top:12px}
 #relatorio .como summary{cursor:pointer;font-weight:600;font-size:14px;padding:11px 0;min-height:44px}
 #relatorio .como p{margin-bottom:12px}
 #relatorio .dji{border-top:1px solid var(--line);padding:14px 0;margin-top:14px}
@@ -530,8 +536,53 @@ body.logado header h1{padding-right:104px}
 </div>
 <div id="v-pos" class="verdict ok">Preencha área e calda gasta.</div>
 </div>
+<div class="cx" id="cx-pdf">
+<h3><i>5</i>Relatório para o cliente (PDF)</h3>
+<p class="sub">O que você já preencheu acima entra sozinho. Aqui ficam só os dados que faltam na folha.</p>
+<details class="como"><summary>Propriedade e proprietário</summary><div class="campos">
+<div class="l"><label for="pd-prop">Propriedade</label><input id="pd-prop" type="text" autocomplete="off"></div>
+<div class="l"><label for="pd-loc">Localização</label><input id="pd-loc" type="text" autocomplete="off"></div>
+<div class="l"><label for="pd-dono">Proprietário</label><input id="pd-dono" type="text" autocomplete="off"></div>
+<div class="l"><label for="pd-doc">CPF ou CNPJ</label><input id="pd-doc" type="text" inputmode="numeric" autocomplete="off"></div></div></details>
+<details class="como"><summary>Produtos</summary><p class="sub">O produto 1 e a dose vêm da aba Calda.</p>
+<fieldset class="linha"><legend>Produto 1</legend><div class="campos"><div><label for="p1f">Formulação</label><input id="p1f" type="text" placeholder="ex.: SC" autocomplete="off"></div>
+<div><label for="p1c">Classe tox.</label><select id="p1c"><option value="">—</option><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option><option>Não classificado</option></select></div><div class="l"><label for="p1a">Adjuvante</label><input id="p1a" type="text" autocomplete="off"></div></div></fieldset>
+<fieldset class="linha"><legend>Produto 2</legend><div class="campos">
+<div class="l"><label for="p2n">Produto</label><input id="p2n" type="text" autocomplete="off"></div>
+<div><label for="p2d">Dosagem</label><input id="p2d" type="text" placeholder="ex.: 1,5 L/ha" autocomplete="off"></div>
+<div><label for="p2f">Formulação</label><input id="p2f" type="text" placeholder="ex.: SC" autocomplete="off"></div>
+<div><label for="p2c">Classe tox.</label><select id="p2c"><option value="">—</option><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option><option>Não classificado</option></select></div>
+<div><label for="p2a">Adjuvante</label><input id="p2a" type="text" autocomplete="off"></div></div></fieldset><fieldset class="linha"><legend>Produto 3</legend><div class="campos">
+<div class="l"><label for="p3n">Produto</label><input id="p3n" type="text" autocomplete="off"></div>
+<div><label for="p3d">Dosagem</label><input id="p3d" type="text" placeholder="ex.: 1,5 L/ha" autocomplete="off"></div>
+<div><label for="p3f">Formulação</label><input id="p3f" type="text" placeholder="ex.: SC" autocomplete="off"></div>
+<div><label for="p3c">Classe tox.</label><select id="p3c"><option value="">—</option><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option><option>Não classificado</option></select></div>
+<div><label for="p3a">Adjuvante</label><input id="p3a" type="text" autocomplete="off"></div></div></fieldset><fieldset class="linha"><legend>Produto 4</legend><div class="campos">
+<div class="l"><label for="p4n">Produto</label><input id="p4n" type="text" autocomplete="off"></div>
+<div><label for="p4d">Dosagem</label><input id="p4d" type="text" placeholder="ex.: 1,5 L/ha" autocomplete="off"></div>
+<div><label for="p4f">Formulação</label><input id="p4f" type="text" placeholder="ex.: SC" autocomplete="off"></div>
+<div><label for="p4c">Classe tox.</label><select id="p4c"><option value="">—</option><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option><option>Não classificado</option></select></div>
+<div><label for="p4a">Adjuvante</label><input id="p4a" type="text" autocomplete="off"></div></div></fieldset><fieldset class="linha"><legend>Produto 5</legend><div class="campos">
+<div class="l"><label for="p5n">Produto</label><input id="p5n" type="text" autocomplete="off"></div>
+<div><label for="p5d">Dosagem</label><input id="p5d" type="text" placeholder="ex.: 1,5 L/ha" autocomplete="off"></div>
+<div><label for="p5f">Formulação</label><input id="p5f" type="text" placeholder="ex.: SC" autocomplete="off"></div>
+<div><label for="p5c">Classe tox.</label><select id="p5c"><option value="">—</option><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option><option>Não classificado</option></select></div>
+<div><label for="p5a">Adjuvante</label><input id="p5a" type="text" autocomplete="off"></div></div></fieldset></details>
+<details class="como"><summary>Receituários</summary><p class="sub">O número do receituário 1 é o que está no cartão 3.</p><div class="campos">
+<div class="l"><label for="r1e">Receituário 1, emitido em</label><input id="r1e" type="date"></div><div><label for="r2n">Receituário 2 (nº)</label><input id="r2n" type="text" autocomplete="off"></div><div><label for="r2e">Emitido em</label><input id="r2e" type="date"></div><div><label for="r3n">Receituário 3 (nº)</label><input id="r3n" type="text" autocomplete="off"></div><div><label for="r3e">Emitido em</label><input id="r3e" type="date"></div><div><label for="r4n">Receituário 4 (nº)</label><input id="r4n" type="text" autocomplete="off"></div><div><label for="r4e">Emitido em</label><input id="r4e" type="date"></div></div></details>
+<details class="como"><summary>Voo e observações</summary><div class="campos">
+<div><label for="pd-tiro">Direção dos tiros</label><select id="pd-tiro"><option value="">—</option><option value="0">Norte - Sul</option><option value="45">Nordeste - Sudoeste</option><option value="90">Leste - Oeste</option><option value="135">Sudeste - Noroeste</option></select></div>
+<div><label for="pd-ang">Ângulo</label><input id="pd-ang" type="number" inputmode="numeric" value="90"></div>
+<div class="l"><label for="pd-pil">Registro ANAC do piloto</label><input id="pd-pil" type="text" autocomplete="off"></div>
+<div class="l"><label for="pd-out">Outros</label><input id="pd-out" type="text" autocomplete="off"></div>
+<div class="t"><label for="pd-obs">Observações</label><input id="pd-obs" type="text" maxlength="300" autocomplete="off"></div></div></details>
+<details class="como"><summary>Clima do início e do fim</summary><p class="sub" id="cl-t"></p><div class="acoes"><button class="ghost" id="b-ci" type="button">Guardar clima do início</button><button class="ghost" id="b-cf" type="button">Guardar clima do fim</button></div></details>
+<details class="como"><summary>Assinaturas</summary><div class="acoes" id="ass-l"></div></details>
+<button class="largo" id="b-pdf" type="button" style="margin-top:16px">Ver o relatório em PDF</button>
+<p class="sub" id="pdf-st" role="status" style="margin:10px 0 0"></p>
+</div>
 <div class="cx">
-<h3><i>5</i>Salvar</h3>
+<h3><i>6</i>Salvar</h3>
 <div class="acoes">
 <button id="b-salvar">Salvar no diário</button>
 <button class="ghost" id="b-copiar">Copiar registro</button>
@@ -563,6 +614,14 @@ body.logado header h1{padding-right:104px}
 <h3 style="margin:26px 0 0;font-size:18px">Pessoas</h3>
 <p class="sub" id="eq-st" role="status" style="margin:4px 0 0"></p>
 <div id="eq-l"></div>
+<div class="out" style="margin-top:26px"><h3 style="margin:0 0 8px;font-size:18px">Dados da empresa no PDF</h3>
+<p class="sub" style="margin:0 0 14px">Saem na folha de todos os relatórios. Você preenche uma vez, e vale para todas as contas.</p>
+<div class="grid"><div><label for="em-reg">Registro MAPA</label><input id="em-reg" type="text" autocomplete="off"></div>
+<div><label for="em-an">Engenheiro agrônomo</label><input id="em-an" type="text" autocomplete="off"></div><div><label for="em-ac">CREA</label><input id="em-ac" type="text" autocomplete="off"></div><div><label for="em-ad">CPF do agrônomo</label><input id="em-ad" type="text" autocomplete="off"></div>
+<div><label for="em-tn">Técnico agrícola executor</label><input id="em-tn" type="text" autocomplete="off"></div><div><label for="em-tc">CFTA</label><input id="em-tc" type="text" autocomplete="off"></div>
+<div><label for="em-t">Temperatura máxima (°C)</label><input id="em-t" type="number" inputmode="decimal" value="30"></div><div><label for="em-u">Umidade mínima (%)</label><input id="em-u" type="number" inputmode="decimal" value="55"></div><div><label for="em-v">Vento máximo (km/h)</label><input id="em-v" type="number" inputmode="decimal" value="10"></div></div>
+<div class="row"><button class="ghost" id="em-lb" type="button">Escolher o logo</button><input id="em-la" type="file" hidden accept="image/*"><img id="em-li" alt="Logo da empresa" style="max-height:54px;max-width:190px;background:#fff;border-radius:8px;padding:4px" hidden></div>
+<div class="row"><button id="em-b" type="button">Salvar para todos</button></div><p class="sub" id="em-st" role="status" style="margin:10px 0 0"></p></div>
 <div class="out" id="cfg-g" style="margin-top:26px"><h3 style="margin:0 0 8px;font-size:18px">Clima do Google para todos</h3>
 <p class="sub" style="margin:0 0 14px">Cole aqui a chave da Weather API do Google. Ao salvar, ela passa a valer em todas as contas, sem ninguém precisar digitar nada. As consultas do dia são divididas entre todos; quando acabam, o app usa os outros três modelos sozinho.</p>
 <label for="gkey">Chave do Google</label>
@@ -573,9 +632,10 @@ body.logado header h1{padding-right:104px}
 <p class="sub" id="ikey-st" role="status" style="margin:10px 0 0"></p>
 <p class="sub" id="metodo" style="margin:16px 0 0"></p></div>
 </div></section>
+<div id="assina" role="dialog" aria-modal="true" aria-labelledby="as-t" hidden><b id="as-t"></b><canvas id="as-c"></canvas><div class="ln"><button class="ghost" id="as-v" type="button">Cancelar</button><button class="ghost" id="as-l" type="button">Limpar</button><button id="as-ok" type="button">Pronto</button></div></div>
 <div id="print" role="dialog" aria-modal="true" aria-label="Print do mapa" hidden>
 <div class="cab"><button id="pr-f" type="button">Voltar</button><button id="pr-c" type="button">Mandar ou guardar</button></div>
-<p id="pr-x" role="status"></p><div id="pr-g"><img id="pr-z" alt="Print do mapa da aplicação" hidden></div></div>
+<p id="pr-x" role="status"></p><div id="pr-g"><img id="pr-z" alt="Print do mapa da aplicação" hidden><img id="pr-z2" alt="Segunda página" hidden></div></div>
 <div id="mapa" role="dialog" aria-modal="true" aria-label="Mapa da área" hidden>
 <div id="mapa-l"></div>
 <div class="topo"><div class="cab"><button class="red" id="mp-volta" type="button" aria-label="Voltar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span>Mapa da área</span></div>
@@ -820,7 +880,7 @@ function calda(){
 let pos={};
 // Clima que vai para o registro. A leitura de agora só serve para voo de hoje;
 // para outro dia vale o clima buscado para aquela data e horário.
-let PRT=null, CLV=null, clvMsg="", semPlano=false, djiAtual="", djiNave="", djiL=[];
+let ASS={}, CLT=null, PRT=null, CLV=null, clvMsg="", semPlano=false, djiAtual="", djiNave="", djiL=[];
 const diaLocal=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
 const chaveVoo=()=>["data","hini","hfim","coord","munic"].map(i=>$(i).value.trim()).join("|");
 function vooDeHoje(){const d=$("data").value;return !d||d===diaLocal()}
@@ -842,7 +902,7 @@ function posvoo(){
  const f=faltaReg();
  $("n-pos").innerHTML=`<li class="${f.length?"falta":"pronto"}">`+(f.length?"Falta para o registro da Portaria 298: "+f.map(x=>`<span class="it">${x}</span>`).join('<span class="vg">, </span>')+'<span class="vg">.</span>':"Registro com todos os campos da Portaria 298.")+"</li>"
   +"<li>Se for o caso, guarde junto o receituário. "+(vooDeHoje()?"O clima é o da última leitura do app: leia durante a aplicação.":"O voo não é de hoje, então a leitura de agora não entra no registro.")+"</li>";
- const cr=climaReg();
+ const cr=climaReg();clTexto();
  $("b-clv").hidden=vooDeHoje();
  $("clv-st").textContent=vooDeHoje()?"":clvMsg||(isFinite(cr.T)?`Clima do voo: ${fm(cr.T)} °C, ${fm(cr.RH,0)}% de umidade, Delta T ${fm(cr.dt)}, vento ${fm(cr.W)} km/h de ${rosa(cr.dir)}. Fonte: ${cr.fonte}.`:"");
  const a=num("exarea"),vol=num("exvol"),tmin=num("extempo");
@@ -900,7 +960,7 @@ function tabela(){
  $("tb").innerHTML=ver.length?ver.map(([v,i])=>"<tr>"+[["Data",dia(v.data)],["Cultura",v.cultura],["Talhão",v.talhao],
    ["Área",v.area,"ha"],["Taxa real",v.taxa,"L/ha"],["Diferença",v.dif],["Delta T",v.dt],["Vento",v.vento,"km/h"],...(USU&&USU.papel==="admin"&&v.quem?[["Registrado por",v.quem]]:[])]
    .map(([l,x,u])=>`<td data-l="${l}">${esc(x)}${u&&x!=null&&x!=="—"?" "+u:""}</td>`).join("")
-  +`<td class="sem"><div class="bts">${v.reg?bt("c",i,"Copiar"):""}${temMapa(v.mapa)?bt("m",i,"Mapa"):""}${v.pr?bt("p",i,"Print"):""}${bt("i",i,"Apagar")}</div></td></tr>`).join("")
+  +`<td class="sem"><div class="bts">${v.reg?bt("c",i,"Copiar"):""}${temMapa(v.mapa)?bt("m",i,"Mapa"):""}${v.rel?bt("r",i,"PDF"):""}${v.pr?bt("p",i,"Print"):""}${bt("i",i,"Apagar")}</div></td></tr>`).join("")
   :'<tr><td colspan="9" class="sem" style="color:var(--mut)">Nenhuma aplicação salva ainda.</td></tr>';
 }
 function esc(s){return String(s??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -908,7 +968,7 @@ function salvar(){
  if(!(pos.a>0&&pos.vol>0)){setV($("v-pos"),"warn","Preencha área e calda gasta antes de salvar.");return}
  voos.unshift({data:$("data").value||new Date().toLocaleDateString("pt-BR"),cultura:$("cultura").value||"—",
   talhao:$("talhao").value||"—",area:fm(pos.a,2),taxa:fm(pos.tr,2),
-  dif:(isFinite(pos.dif)?(pos.dif>0?"+":"")+fm(pos.dif,0)+"%":"—"),dt:fm(climaReg().dt),vento:fm(climaReg().W),reg:texto(),dji:djiAtual||undefined,mapa:MAPA||undefined,pr:PRT?PRT.id:undefined,
+  dif:(isFinite(pos.dif)?(pos.dif>0?"+":"")+fm(pos.dif,0)+"%":"—"),dt:fm(climaReg().dt),vento:fm(climaReg().W),reg:texto(),dji:djiAtual||undefined,rel:relDados(),mapa:MAPA||undefined,pr:PRT?PRT.id:undefined,
   ...(USU?{id:novoId(),uid:USU.uid,quem:USU.nome,em:Date.now(),env:1}:{})});
  if(!guarda()){voos.shift();setV($("v-pos"),"bad","Não deu para guardar neste aparelho. Copie o registro e guarde em outro lugar.");return}
  if(PRT)prPoe({...PRT,uid:USU?USU.uid:"",env:USU?1:0}).then(()=>sincroniza());
@@ -923,6 +983,7 @@ async function copia(b,t,rotulo){
  setTimeout(()=>b.textContent=rotulo,1800);
 }
 $("tb").addEventListener("click",e=>{const c=e.target.closest("button[data-c]");if(c){copia(c,voos[+c.dataset.c].reg,"Copiar");return}
+ const rb=e.target.closest("button[data-r]");if(rb){const v=voos[+rb.dataset.r];pdfAbre({...v.rel,mapa:v.mapa,pr:v.pr,uid:v.uid});return}
  const pb=e.target.closest("button[data-p]");if(pb){prAbre(voos[+pb.dataset.p]);return}
  const m=e.target.closest("button[data-m]");if(m){abreMapa(voos[+m.dataset.m].mapa);return}
  const b=e.target.closest("button[data-i]");if(!b)return;
@@ -935,7 +996,7 @@ $("tb").addEventListener("click",e=>{const c=e.target.closest("button[data-c]");
 $("b-salvar").addEventListener("click",salvar);
 $("b-copiar").addEventListener("click",e=>copia(e.target,texto(),"Copiar registro"));
 // drone e bico mudam pouco: ficam lembrados no aparelho
-const EQ="pulv.equip.v1", EQC=["anac","ponta"];
+const EQ="pulv.equip.v1", EQC=["anac","ponta","pd-pil"];
 try{const q=JSON.parse(localStorage.getItem(EQ)||"{}")||{};
  EQC.forEach(i=>{if(typeof q[i]==="string"&&q[i])$(i).value=q[i]});
  if(!$("ponta").value)$("ponta").selectedIndex=0}catch(e){}
@@ -1058,7 +1119,7 @@ async function sair(){
  if(!confirm(n||rcSujo?"Há dados que ainda não subiram para a nuvem. Eles ficam neste aparelho e sobem quando você entrar de novo. Sair mesmo assim?":"Sair da conta neste aparelho?"))return;
  try{if(!n&&!rcSujo)[KEY+":",RSC,CUR].forEach(k=>localStorage.removeItem(k+USU.uid));localStorage.removeItem(SES)}catch(e){}
  if(!n&&!rcSujo)await prLimpa(USU.uid);
- if(cfgNuvem){cfgNuvem=false;cfgPoe("","")}
+ if(cfgNuvem){cfgNuvem=false;cfgPoe("","");try{localStorage.removeItem("pulv.emp.v1")}catch(e){}}
  location.reload();
 }
 const ctAbre=on=>{$("ct-p").hidden=!on;$("ct-b").setAttribute("aria-expanded",on?"true":"false")};
@@ -1167,13 +1228,13 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)sincroniza
 $("quem").addEventListener("change",()=>tabela());
 // ---- Rascunho: o que está sendo digitado também passa de um aparelho para o outro
 const rcCampos=()=>[...document.querySelectorAll("#calda input[id],#calda select[id],#relatorio input[id],#relatorio select[id]")].filter(e=>e.type!=="file"&&e.id!=="quem");
-const rascTira=()=>({f:Object.fromEntries(rcCampos().map(e=>[e.id,e.value])),x:{MAPA,mpRasc,semPlano,djiAtual,djiNave,exMapa,novoReg,CLV,prt:PRT?PRT.id:""}});
+const rascTira=()=>({f:Object.fromEntries(rcCampos().map(e=>[e.id,e.value])),x:{MAPA,mpRasc,semPlano,djiAtual,djiNave,exMapa,novoReg,CLV,ASS,CLT,prt:PRT?PRT.id:""}});
 function rascPoe(d){
  const era=rcPronto;rcPronto=false;
  if(d.f&&typeof d.f==="object")rcCampos().forEach(e=>{if(typeof d.f[e.id]==="string")e.value=d.f[e.id]});
  const x=d.x||{}, tx=v=>typeof v==="string"?v:"";
  MAPA=temMapa(x.MAPA)?x.MAPA:null;mpRasc=x.mpRasc&&Array.isArray(x.mpRasc.p)&&Array.isArray(x.mpRasc.t)?x.mpRasc:null;
- semPlano=!!x.semPlano;djiAtual=tx(x.djiAtual);djiNave=tx(x.djiNave);exMapa=tx(x.exMapa);novoReg=!!x.novoReg;CLV=x.CLV&&typeof x.CLV==="object"?{...x.CLV,dir:x.CLV.dir??NaN}:null;clvMsg="";
+ semPlano=!!x.semPlano;djiAtual=tx(x.djiAtual);djiNave=tx(x.djiNave);ASS=assOk(x.ASS);CLT=x.CLT&&typeof x.CLT==="object"?x.CLT:null;assMostra();exMapa=tx(x.exMapa);novoReg=!!x.novoReg;CLV=x.CLV&&typeof x.CLV==="object"?{...x.CLV,dir:x.CLV.dir??NaN}:null;clvMsg="";
  const pid=tx(x.prt);
  if(!PRT||PRT.id!==pid){
   PRT=null;prSt();
@@ -1301,7 +1362,8 @@ async function climaVoo(){
   let x=0,y=0;k.forEach(i=>{const g=H.wind_direction_10m[i],w=H.wind_speed_10m[i];if(typeof g==="number"){x+=w*Math.sin(g*R);y+=w*Math.cos(g*R)}});
   // se a pessoa mudou data, hora ou lugar enquanto buscava, a resposta não vale mais
   if(chave!==chaveVoo()){diz("Os dados do voo mudaram. Toque em buscar de novo.");return}
-  CLV={chave,T,RH,W,dt:T-tw(T,RH),dir:(Math.atan2(x,y)/R+360)%360,fonte:"modelo Open-Meteo "+p.nome+", média do horário do voo, não é medição"};
+  const em1=m=>{const i=Math.min(H.time.length-1,Math.round(m/60)),x=c=>typeof H[c][i]==="number"?H[c][i]:null;return {T:x("temperature_2m"),RH:x("relative_humidity_2m"),W:x("wind_speed_10m"),dir:x("wind_direction_10m")}};
+  CLV={chave,i:em1(a),f:em1(b),T,RH,W,dt:T-tw(T,RH),dir:(Math.atan2(x,y)/R+360)%360,fonte:"modelo Open-Meteo "+p.nome+", média do horário do voo, não é medição"};
   diz("");
  }catch(e){
   if(chave===chaveVoo())diz(/^(Preencha|Não)/.test(e.message)?e.message:"Não deu para buscar o clima agora. Confira a internet e toque de novo.");
@@ -1425,7 +1487,7 @@ $("dji-lista").addEventListener("click",e=>{
  semPlano=true;djiAtual=g.id;djiNave=ehT70(g.nave)?"":g.nave;
  if(djiNave)$("ponta").value="Outro";else if($("ponta").value==="Outro")$("ponta").selectedIndex=0;
  $("dji-st").textContent=djiNave?`Este voo é do drone ${djiNave}. Confira os bicos: os limites do app são os do T70P.`:"";
-MAPA=null;mpRasc=null;exMapa="";novoReg=false;PRT=null;prSt();mapaSt();CLV=null;clvMsg="";
+MAPA=null;mpRasc=null;exMapa="";novoReg=false;PRT=null;prSt();ASS={};CLT=null;assMostra();mapaSt();CLV=null;clvMsg="";
  tudo();$("r-onde").scrollIntoView({block:"start"});
  climaVoo();
 });
@@ -1528,7 +1590,17 @@ $("pr-arq").addEventListener("change",async e=>{
 });
 $("pr-t").addEventListener("click",()=>{const id=PRT&&PRT.id;PRT=null;if(id&&!voos.some(v=>v.pr===id))prTira(id);prSt();posvoo();$("b-print").focus()});
 let prVez=0;
-function prMostra(img,msg){
+async function prBusca(v){
+ let q=await prPega(v.pr);
+ if(!q&&USU&&v.uid){
+  const img=JSON.parse(deFs(await fs("/usuarios/"+v.uid+"/voos/"+v.pr)).dados);
+  if(typeof img==="string"&&/^data:image\/jpeg;base64,/.test(img)){q={id:v.pr,img,uid:USU.uid,env:0};prPoe(q)}
+ }
+ return q;
+}
+let prEnvio=null;
+function prMostra(img,msg,img2,arq){
+ prEnvio=arq||null;$("pr-z2").hidden=!img2;if(img2)$("pr-z2").src=img2;else $("pr-z2").removeAttribute("src");
  $("print").hidden=false;document.body.style.overflow="hidden";$("pr-x").textContent=msg||"";
  $("pr-z").hidden=!img;$("pr-c").disabled=!img;if(img)$("pr-z").src=img;else $("pr-z").removeAttribute("src");
 }
@@ -1537,11 +1609,9 @@ async function prAbre(v){
  const vez=++prVez;
  if($("print").hidden)history.pushState({print:1},"");
  prMostra("","Abrindo o print…");$("pr-f").focus();
- let q=v.img?v:await prPega(v.pr);
- if(!q&&USU&&v.uid)try{
-  const img=JSON.parse(deFs(await fs("/usuarios/"+v.uid+"/voos/"+v.pr)).dados);
-  if(typeof img==="string"&&/^data:image\/jpeg;base64,/.test(img)){q={id:v.pr,img,uid:USU.uid,env:0};prPoe(q)}
- }catch(e){if(vez===prVez)prMostra("",e.x===404?"O print ainda não subiu do aparelho de quem registrou.":dizErro(e));return}
+ let q;
+ try{q=v.img?v:await prBusca(v)}
+ catch(e){if(vez===prVez)prMostra("",e.x===404?"O print ainda não subiu do aparelho de quem registrou.":dizErro(e));return}
  if(vez!==prVez)return;
  prMostra(q&&q.img,q?"":"O print não está neste aparelho.");
 }
@@ -1550,11 +1620,178 @@ $("pr-f").addEventListener("click",prFecha);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")prFecha()});
 addEventListener("popstate",()=>{if(!voltando&&!$("print").hidden){prVez++;$("print").hidden=true;document.body.style.overflow=""}});
 $("pr-c").addEventListener("click",async()=>{
- const d=$("pr-z").src, b=atob(d.split(",")[1]), u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
- const f=new File([u],"mapa-da-aplicacao.jpg",{type:"image/jpeg"});
+ let f=prEnvio;
+ if(!f){const b=atob($("pr-z").src.split(",")[1]), u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);f=new File([u],"mapa-da-aplicacao.jpg",{type:"image/jpeg"})}
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}return}
- const a=document.createElement("a");a.href=d;a.download=f.name;a.click();
+ const a=document.createElement("a"), l=URL.createObjectURL(f);a.href=l;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(l),6e4);
 });
+
+// ---- Dados da empresa: ficam junto das chaves, salvos pelo administrador
+const EMK="pulv.emp.v1", EMC={reg:"em-reg",an:"em-an",ac:"em-ac",ad:"em-ad",tn:"em-tn",tc:"em-tc",t:"em-t",u:"em-u",v:"em-v"};
+let EMP=(()=>{try{const q=JSON.parse(localStorage.getItem(EMK)||"{}");return q&&typeof q==="object"?q:{}}catch(e){return {}}})();
+const logoOk=x=>typeof x==="string"&&/^data:image\/(png|jpeg);base64,/.test(x);
+function empGuarda(){try{localStorage.setItem(EMK,JSON.stringify(EMP))}catch(e){}}
+function empMostra(){Object.entries(EMC).forEach(([k,i])=>{if(EMP[k]!=null)$(i).value=EMP[k]});const l=logoOk(EMP.logo);$("em-li").hidden=!l;if(l)$("em-li").src=EMP.logo}
+let emLogo="";
+$("em-lb").addEventListener("click",()=>$("em-la").click());
+$("em-la").addEventListener("change",async e=>{
+ const f=e.target.files[0];e.target.value="";if(!f)return;const u=URL.createObjectURL(f);
+ try{const im=new Image();im.src=u;await im.decode();let l=900,d="";
+  for(let k=0;k<6;k++){const z=Math.min(1,l/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=Math.max(1,im.naturalWidth*z|0);c.height=Math.max(1,im.naturalHeight*z|0);c.getContext("2d").drawImage(im,0,0,c.width,c.height);d=c.toDataURL("image/png");if(d.length<250000)break;l*=.7}
+  emLogo=d;$("em-li").src=d;$("em-li").hidden=false;$("em-st").textContent="Toque em Salvar para todos para valer.";
+ }catch(x){$("em-st").textContent="Não consegui abrir essa imagem."}finally{URL.revokeObjectURL(u)}
+});
+$("em-b").addEventListener("click",async()=>{
+ const era=EMP, b=$("em-b");EMP=Object.fromEntries(Object.entries(EMC).map(([k,i])=>[k,$(i).value.trim()]));EMP.logo=emLogo||era.logo||"";
+ b.disabled=true;$("em-st").textContent="Salvando…";
+ const e=await cfgManda(gkey(),ikey());if(e)EMP=era;else{emLogo="";empGuarda()}
+ $("em-st").textContent=e||"Salvo para todas as contas.";b.disabled=false;
+});
+empMostra();
+// ---- Assinaturas: guardadas como traço, de 0 a 1000 nos dois lados
+const ASQ={tec:"Técnico agrícola",pil:"Piloto",dono:"Proprietário ou preposto",agr:"Engenheiro agrônomo"};
+const assOk=a=>Object.fromEntries(Object.keys(ASQ).filter(k=>a&&Array.isArray(a[k])&&a[k].length&&a[k].every(t=>Array.isArray(t)&&t.every(Number.isFinite))).map(k=>[k,a[k]]));
+let asQ="", asT=[], asP=null;
+function assMostra(){$("ass-l").innerHTML=Object.entries(ASQ).map(([k,n])=>`<button class="ghost" type="button" data-as="${k}">${ASS[k]?"✓ ":""}${n}</button>`).join("")}
+function assTraca(x,T,X,Y,W,H,g){x.lineWidth=g;x.lineCap=x.lineJoin="round";x.strokeStyle="#14265e";T.forEach(t=>{x.beginPath();for(let i=0;i<t.length;i+=2){const a=X+t[i]/1000*W,b=Y+t[i+1]/1000*H;i?x.lineTo(a,b):x.moveTo(a,b)}if(t.length===2)x.lineTo(X+t[0]/1000*W+.1,Y+t[1]/1000*H);x.stroke()})}
+function asPinta(){const c=$("as-c"),q=c.getBoundingClientRect(),z=Math.min(3,devicePixelRatio||1);c.width=q.width*z;c.height=q.height*z;const x=c.getContext("2d");
+ // quadro com a mesma proporção do espaço na folha
+ const w=Math.min(c.width*.96,c.height*.96*3.4),h=w/3.4;asP={x:(c.width-w)/2,y:(c.height-h)/2,w,h,z};x.fillStyle="#eef3f0";x.fillRect(asP.x,asP.y,w,h);assTraca(x,asT,asP.x,asP.y,w,h,3*z)}
+$("ass-l").addEventListener("click",e=>{const b=e.target.closest("button[data-as]");if(!b)return;asQ=b.dataset.as;asT=(ASS[asQ]||[]).map(t=>t.slice());$("as-t").textContent="Assine no quadro: "+ASQ[asQ];$("assina").hidden=false;document.body.style.overflow="hidden";asPinta()});
+{const c=$("as-c");let t=null;const pt=e=>{const q=c.getBoundingClientRect();return [Math.round(((e.clientX-q.left)*asP.z-asP.x)/asP.w*1000),Math.round(((e.clientY-q.top)*asP.z-asP.y)/asP.h*1000)].map(v=>Math.max(0,Math.min(1000,v)))};
+ c.addEventListener("pointerdown",e=>{c.setPointerCapture(e.pointerId);t=pt(e);asT.push(t);asPinta()});
+ c.addEventListener("pointermove",e=>{if(!t)return;const p=pt(e),n=t.length;if(Math.abs(p[0]-t[n-2])*3.4+Math.abs(p[1]-t[n-1])<14)return;t.push(...p);asPinta()});
+ ["pointerup","pointercancel"].forEach(k=>c.addEventListener(k,()=>{t=null}))}
+const asFecha=()=>{$("assina").hidden=true;document.body.style.overflow=""};
+$("as-v").addEventListener("click",asFecha);
+$("as-l").addEventListener("click",()=>{asT=[];asPinta()});
+$("as-ok").addEventListener("click",()=>{if(asT.length)ASS={...ASS,[asQ]:asT};else{ASS={...ASS};delete ASS[asQ]}asFecha();assMostra();posvoo()});
+addEventListener("resize",()=>{if(!$("assina").hidden)asPinta()});
+assMostra();
+// ---- Clima das duas pontas do voo
+const clAgora=()=>CL&&isFinite(CL.T)?{T:CL.T,RH:CL.RH,W:CL.W,dir:isFinite(CL.dir)?CL.dir:null,h:CL.quando}:null;
+function clPontas(){
+ if(!vooDeHoje()){const c=climaReg();return {i:c.i||null,f:c.f||null,m:c.fonte?"modelo Open-Meteo, não é medição":""}}
+ const c=CLT&&CLT.d===diaLocal()?CLT:{};return {i:c.i||clAgora(),f:c.f||null,m:""};
+}
+const clDiz=c=>c&&c.T!=null?`${fm(c.T)} °C, ${fm(c.RH,0)}%, vento ${fm(c.W)} km/h${c.dir!=null?" de "+rosa(c.dir):""}`:"falta";
+function clTexto(){const c=clPontas(),h=vooDeHoje();$("cl-t").textContent=`Início: ${clDiz(c.i)}. Fim: ${clDiz(c.f)}.`+(h?" Leia o clima na aba Condições no começo e no fim, e guarde cada um aqui.":"");$("b-ci").hidden=$("b-cf").hidden=!h}
+[["b-ci","i"],["b-cf","f"]].forEach(([b,k])=>$(b).addEventListener("click",()=>{const c=clAgora();if(!c){$("cl-t").textContent="Antes, toque em Ler o clima daqui, na aba Condições.";return}CLT={...(CLT&&CLT.d===diaLocal()?CLT:{d:diaLocal()}),[k]:c};posvoo()}));
+// ---- Folha do relatório
+function relDados(){
+ const v=i=>$(i).value.trim(), c=clPontas(), u=$("un").value, P=[{n:v("prod"),d:v("prod")&&num("dose")>0?fm(num("dose"),2)+" "+u:"",f:v("p1f"),c:v("p1c"),a:v("p1a")}];
+ for(let i=2;i<6;i++)P.push({n:v(`p${i}n`),d:v(`p${i}d`),f:v(`p${i}f`),c:v(`p${i}c`),a:v(`p${i}a`)});
+ const [mu,uf]=v("munic").split(/[,/]| - /).map(x=>x.trim());
+ return {prop:v("pd-prop"),loc:v("pd-loc")||v("talhao"),mu:mu||"",uf:uf||"",dono:v("pd-dono"),doc:v("pd-doc"),cult:v("cultura"),area:pos.a>0?fm(pos.a,2):"",taxa:fm(isFinite(pos.tr)?pos.tr:cal.taxa,1),calda:pos.vol>0?fm(pos.vol,1):"",out:v("pd-out"),ativ:$("ativ").value.replace(/^Aplicação de /,""),
+  mod:djiNave||dr().n,tipo:v("ponta"),ang:v("pd-ang"),alt:cal.alt>0?fm(cal.alt):"",fx:cal.faixa>0?fm(cal.faixa):"",vel:cal.v>0?fm(cal.v):"",P,R:[1,2,3,4].map(i=>({n:i===1?v("receita"):v(`r${i}n`),e:v(`r${i}e`)})),
+  coord:v("coord"),obs:v("pd-obs"),tiro:v("pd-tiro"),data:v("data"),hi:v("hini"),hf:v("hfim"),ci:c.i,cf:c.f,cm:c.m,anac:v("anac"),pil:v("piloto"),pan:v("pd-pil"),ass:ASS};
+}
+const dBR=d=>/^\d{4}-\d\d-\d\d$/.test(d||"")?d.split("-").reverse().join("/"):d||"";
+const imgDe=(u,cors)=>new Promise(ok=>{const i=new Image();if(cors)i.crossOrigin="anonymous";const t=setTimeout(()=>ok(null),9000);i.onload=()=>{clearTimeout(t);ok(i)};i.onerror=()=>{clearTimeout(t);ok(null)};i.src=u});
+// foto de satélite com a área e o trajeto, no retângulo pedido; diz se a foto veio
+async function folhaMapa(x,m,X,Y,W,H){
+ const T=[...m.p,...m.t.flat()], w=p=>{const f=Math.sin(p[0]*Math.PI/180);return [(p[1]+180)/360,.5-Math.log((1+f)/(1-f))/(4*Math.PI)]};
+ const q=T.map(w), b=[0,1].map(k=>q.reduce((a,p)=>[Math.min(a[0],p[k]),Math.max(a[1],p[k])],[9,-9]));
+ const E=Math.min((W-150)/Math.max(b[0][1]-b[0][0],1e-7),(H-90)/Math.max(b[1][1]-b[1][0],1e-7),256*2**18), cx=(b[0][0]+b[0][1])/2, cy=(b[1][0]+b[1][1])/2;
+ const px=p=>{const a=w(p);return [X+W/2+(a[0]-cx)*E,Y+H/2+(a[1]-cy)*E]};
+ const z=Math.max(3,Math.min(17,Math.round(Math.log2(E*2/256)))), n=2**z, t=E/n, x0=cx-W/2/E, y0=cy-H/2/E;
+ const L=[];for(let i=Math.floor(x0*n);i<=Math.floor((x0+W/E)*n);i++)for(let j=Math.floor(y0*n);j<=Math.floor((y0+H/E)*n);j++)L.push([i,j]);
+ const I=L.length<=80?await Promise.all(L.map(([i,j])=>imgDe(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${j}/${i}`,1))):[];
+ x.save();x.beginPath();x.rect(X,Y,W,H);x.clip();
+ I.forEach((im,k)=>{if(im)x.drawImage(im,X+(L[k][0]/n-x0)*E,Y+(L[k][1]/n-y0)*E,t+.6,t+.6)});
+ const li=(p,c,g)=>{x.strokeStyle=c;x.lineWidth=g;x.lineJoin="round";x.beginPath();p.map(px).forEach((a,i)=>i?x.lineTo(a[0],a[1]):x.moveTo(a[0],a[1]));x.stroke()};
+ if(m.p.length>2){x.fillStyle="rgba(0,0,0,.3)";x.beginPath();m.p.map(px).forEach((a,i)=>i?x.lineTo(a[0],a[1]):x.moveTo(a[0],a[1]));x.fill()}
+ m.t.forEach(l=>li(l,"#c6f03c",1.4));
+ if(m.p.length>2){li([...m.p,m.p[0],m.p[1]],"#fff",2.6);const c=px([ (Math.min(...m.p.map(a=>a[0]))+Math.max(...m.p.map(a=>a[0])))/2,(Math.min(...m.p.map(a=>a[1]))+Math.max(...m.p.map(a=>a[1])))/2]);x.font="700 15px Inter,sans-serif";x.textAlign="center";x.textBaseline="middle";x.lineWidth=4;x.strokeStyle="#000";const s=fm(medeArea(m.p).ha,2)+" ha";x.strokeText(s,c[0],c[1]);x.fillStyle="#fff";x.fillText(s,c[0],c[1])}
+ const ok=I.some(Boolean);
+ x.font="8px Inter,sans-serif";x.textAlign="right";x.textBaseline="alphabetic";const s=ok?"Imagem: Esri, Maxar, Earthstar Geographics":"Sem foto de satélite: faltou internet";x.fillStyle="rgba(0,0,0,.6)";x.fillRect(X+W-x.measureText(s).width-10,Y+H-14,400,14);x.fillStyle="#fff";x.fillText(s,X+W-5,Y+H-4);
+ x.restore();return ok;
+}
+const FE=2;
+async function folha(D,print){
+ const c=document.createElement("canvas");c.width=1001*FE;c.height=1415*FE;const x=c.getContext("2d");x.scale(FE,FE);x.fillStyle="#fff";x.fillRect(0,0,1001,1415);
+ try{await Promise.all(["400 12px Inter","600 12px Inter","700 12px Inter"].map(f=>document.fonts.load(f)))}catch(e){}
+ const AZ="#233a86", PR="#1b2136", LN="#d5dae6", E=EMP;
+ // escreve sem passar da largura: diminui a letra e, no limite, corta
+ const tx=(t,X,Y,o={})=>{t=String(t??"");let k=o.k||10;const f=()=>{x.font=`${o.i?"italic ":""}${o.b?700:400} ${k}px Inter,Arial,sans-serif`};f();if(o.w){while(k>6.5&&x.measureText(t).width>o.w){k-=.5;f()}while(t.length>1&&x.measureText(t).width>o.w)t=t.slice(0,-2)+"…"}x.fillStyle=o.c||PR;x.textAlign=o.a||"left";x.textBaseline="middle";x.fillText(t,X,Y)};
+ const cx=(X,Y,W,H,f)=>{if(f){x.fillStyle=f;x.fillRect(X,Y,W,H)}x.strokeStyle=PR;x.lineWidth=1.3;x.strokeRect(X,Y,W,H)}, li=(a,b,c2,d,g=1,cor=LN)=>{x.strokeStyle=cor;x.lineWidth=g;x.beginPath();x.moveTo(a,b);x.lineTo(c2,d);x.stroke()};
+ // coluna da esquerda
+ li(262,24,262,1388);cx(25,24,226,160);
+ const lg=logoOk(E.logo)?await imgDe(E.logo):null;
+ if(lg){const z=Math.min(196/lg.width,130/lg.height);x.drawImage(lg,138-lg.width*z/2,104-lg.height*z/2,lg.width*z,lg.height*z)}
+ cx(25,195,226,28,"#f7f9fc");tx("REGISTRO MAPA: "+(E.reg||""),31,209.5,{b:1,w:214});
+ let y=233;
+ const tab=(t,L)=>{cx(25,y,226,22,AZ);tx(t,138,y+11.5,{b:1,a:"center",c:"#fff",k:10});y+=22;const y0=y;L.forEach(([a,b],i)=>{x.fillStyle="#f1f5fb";x.fillRect(25,y,112,21);if(i)li(25,y,251,y);tx(a,31,y+11,{b:1,w:103});tx(b,143,y+11,{w:104});y+=21});li(137,y0,137,y);cx(25,y0,226,y-y0);y+=11};
+ tab("TIPO DE SERVIÇO",[["Cultura:",D.cult],["Área (ha):",D.area],["Vol (L/ha):",D.taxa==="—"?"":D.taxa],["Calda (L):",D.calda],["Atividade:",D.ativ],["Outros:",D.out||"-"]]);
+ tab("PARÂMETROS BÁSICOS",[["Temp Max:",(E.t||"30")+" ºC"],["Umid Min:",(E.u||"55")+" %"],["Vento Max:",(E.v||"10")+" km/h"]]);
+ tab("EQUIPAMENTO",[["Modelo:",D.mod],["Tipo:",D.tipo],["Ângulo:",D.ang],["Altura:",D.alt&&D.alt+" m"],["Faixa:",D.fx&&D.fx+" m"],["Velocidade:",D.vel&&D.vel+" km/h"]]);
+ li(25,1306,251,1306,2,PR);tx("Data: "+dBR(D.data),25,1321,{b:1});
+ if(D.ass&&D.ass.tec)assTraca(x,D.ass.tec,68,1329,136,40,1.4);
+ li(25,1369,251,1369,1.3,PR);tx([E.tn,E.tc&&"CFTA "+E.tc].filter(Boolean).join(" - ")||"Nome, assinatura e CFTA do profissional",138,1382,{b:1,a:"center",k:9,w:222});
+ // coluna da direita
+ cx(273,24,704,58,AZ);tx("RELATÓRIO OPERACIONAL",625,54,{b:1,a:"center",c:"#fff",k:23});
+ cx(273,92,704,181);
+ [["Propriedade:",D.prop],["Localização:",D.loc],["Município:",D.mu],["Proprietário:",D.dono],["CPF/CNPJ:",D.doc],["Registro MAPA:",E.reg]].forEach(([a,b],i)=>{const Y=112+i*28.4;if(i)li(284,Y-14,966,Y-14);tx(a,284,Y,{b:1,k:11.5});x.font="700 11.5px Inter,Arial,sans-serif";const w=x.measureText(a).width;tx(b,284+w+8,Y,{k:11.5,w:(i===2?560:674)-w});if(i===2){tx("UF:",865,Y,{b:1,k:11.5});tx(D.uf,888,Y,{k:11.5,w:78})}});
+ cx(273,284,704,153.5);x.fillStyle=AZ;x.fillRect(273,284,704,26);
+ const C=[[273,234],[507,117],[624,117],[741,117],[858,119]];["PRODUTO","DOSAGEM","FORMULAÇÃO","C.TOX.","ADJUVANTE"].forEach((t,i)=>tx(t,C[i][0]+C[i][1]/2,298,{b:1,a:"center",c:"#fff"}));
+ (D.P||[]).slice(0,5).forEach((p,i)=>{const Y=310+i*25.5;if(i)li(273,Y,977,Y);[p.n,p.d,p.f,p.c,p.a].forEach((t,k)=>tx(t,k?C[k][0]+C[k][1]/2:281,Y+13,{a:k?"center":"left",w:C[k][1]-14}))});
+ cx(273,448,704,69);
+ {const R=D.R||[], tem=R.some(q=>q.n);[0,1,2,3].forEach(i=>{const X=279+(i%2)*356, Y=462+(i>>1)*22, q=R[i]||{};tx("Receituário Agronômico nº: "+(q.n||""),X,Y,{w:218});tx("Emitido em: "+dBR(q.e),X+336,Y,{a:"right",w:112});li(X,Y+11,X+336,Y+11)});if(!tem)tx("Sem receituário vinculado",447,505,{a:"center",i:1,c:"#8d96ab"})}
+ // croqui
+ cx(273,528,704,23,AZ);tx("CROQUI DA ÁREA COM INDICADOR DA DIREÇÃO DOS TIROS E VENTO.",284,540,{b:1,c:"#fff",k:11.5});
+ x.font="400 10px Inter,Arial,sans-serif";const O=[];("Obs.: "+(D.obs||"")).split(" ").forEach(p=>{const t=O.length?O[O.length-1]+" "+p:p;if(O.length&&x.measureText(t).width<=690)O[O.length-1]=t;else O.push(p)});
+ const ob=O.slice(0,4), base=1096-43-(ob.length-1)*14;let foto=true;
+ x.fillStyle="#f7f9fc";x.fillRect(273,551,704,base-551);
+ if(temMapa(D.mapa))foto=await folhaMapa(x,D.mapa,273,551,704,base-551);
+ else if(print){const z=Math.min(704/print.width,(base-551)/print.height);x.drawImage(print,625-print.width*z/2,551+(base-551-print.height*z)/2,print.width*z,print.height*z)}
+ cx(273,551,704,base-551);
+ cx(949,557,22,18,"#fff");tx("N",960,566.5,{b:1,a:"center",k:11});li(960,592,960,579,1.6,"#fff");
+ const seta=(X,Y,g,cor)=>{x.save();x.translate(X,Y);x.fillStyle="#fff";x.strokeStyle=LN;x.lineWidth=1;x.beginPath();x.arc(0,0,21,0,7);x.fill();x.stroke();x.rotate(g*Math.PI/180);x.strokeStyle=cor;x.lineWidth=4;x.lineCap=x.lineJoin="round";x.beginPath();x.moveTo(0,12);x.lineTo(0,-12);x.moveTo(-8,-4);x.lineTo(0,-12);x.lineTo(8,-4);x.stroke();x.restore()};
+ const vd=D.ci&&D.ci.dir!=null?D.ci.dir:D.cf&&D.cf.dir!=null?D.cf.dir:null, S=[];
+ if(vd!=null)S.push([(vd+180)%360,"#3d66e0","Vento de "+rosa(vd)]);if(D.tiro!==""&&D.tiro!=null)S.push([+D.tiro,"#cc4238","Tiro"]);
+ S.forEach((q,i)=>seta(302+i*50,580,q[0],q[1]));
+ if(S.length){const h=10+S.length*17;cx(284,base-12-h,122,h,"#fff");S.forEach((q,i)=>{const Y=base-12-h+13+i*17;x.fillStyle=q[1];x.fillRect(291,Y-4,8,8);tx(q[2],305,Y,{b:1,k:9,w:96})})}
+ cx(273,base,704,1096-base);tx("Coordenadas Geográficas: "+(D.coord||""),279,base+13,{w:690});ob.forEach((t,i)=>tx(t,279,base+28+i*14-(1),{w:690}));
+ // clima
+ cx(273,1106,704,21,AZ);tx("Condições Meteorológicas na Aplicação"+(D.cm?" ("+D.cm+")":""),625,1117,{b:1,a:"center",c:"#fff",w:690});cx(273,1127,704,16,"#dfe3ec");tx("TURNO 1",625,1135.5,{b:1,a:"center",k:9.5});
+ const cl=(c2,h,d)=>[(d?"Data: "+dBR(d):"Data:")+(h?"  "+h:""),"Temp: "+(c2&&c2.T!=null?fm(c2.T):"")+" ºC","Umid: "+(c2&&c2.RH!=null?fm(c2.RH,0):"")+" %","Vento: "+(c2&&c2.W!=null?fm(c2.W)+" km/h"+(c2.dir!=null?" de "+rosa(c2.dir):""):"")];
+ let fd=D.data;if(D.hi&&D.hf&&D.hf<D.hi&&/^\d{4}-/.test(D.data)){const q=new Date(D.data+"T12:00");q.setDate(q.getDate()+1);fd=diaLocal(q)}
+ [["Inicial",cl(D.ci,D.hi,D.data),449],["Final",cl(D.cf,D.hf,fd),801]].forEach(([t,L,X])=>{tx(t,X,1151,{b:1,a:"center"});L.forEach((q,i)=>tx(q,X,1168+i*17,{a:"center",w:335}))});
+ [1143,1160,1177,1194,1211,1228].forEach(Y=>li(273,Y,977,Y));li(625,1143,625,1228);tx("Aeronave: "+(D.anac||""),625,1237.5,{b:1,a:"center",w:690});cx(273,1106,704,140);
+ // assinaturas
+ cx(273,1257,704,131);
+ [["tec",[E.tn,E.tc&&"CFTA: "+E.tc],"NOME - CFTA:","TÉCNICO AGRÍCOLA EXECUTOR"],["pil",[D.pil,D.pan&&"ANAC: "+D.pan],"NOME - ANAC:","PILOTO AGRÍCOLA"],["dono",[D.dono],"NOME, ASSINATURA","PROPRIETÁRIO OU PREPOSTO"],["agr",[E.an&&E.an+(E.ac?" - CREA:":""),[E.ac,E.ad&&"CPF: "+E.ad].filter(Boolean).join(" - ")],"NOME - CREA:","ENGº. AGRÔNOMO"]].forEach(([k,N,vz,cg],i)=>{
+  const X=279+i*175.7, m2=X+82.5;if(D.ass&&D.ass[k])assTraca(x,D.ass[k],X+2,1264,161,47,1.5);else tx("Assinatura Pendente",m2,1289,{i:1,a:"center",c:"#c3c9d6",k:9.5});
+  li(X,1314,X+165,1314,1.2,PR);const T=N.filter(Boolean);(T.length?T:[vz]).forEach((t,j)=>tx(t,m2,1324+j*11,{b:1,a:"center",k:8,w:163}));tx(cg,m2,1324+Math.max(1,T.length)*11.5,{a:"center",k:7.5,c:"#717a90",w:163})});
+ return {c,foto};
+}
+// PDF feito à mão: cada página é uma imagem JPEG do tamanho do A4
+function fazPDF(L){
+ const te=new TextEncoder(), B=[], pos2=[];let n=0;const poe=b=>{b=typeof b==="string"?te.encode(b):b;B.push(b);n+=b.length}, ob=(i,f)=>{pos2[i]=n;poe(i+" 0 obj\n");f();poe("\nendobj\n")};
+ poe("%PDF-1.4\n%\u00e2\u00e3\n");const N=L.length;
+ ob(1,()=>poe("<</Type/Catalog/Pages 2 0 R>>"));ob(2,()=>poe(`<</Type/Pages/Count ${N}/Kids[${L.map((_,i)=>3+i*3+" 0 R").join(" ")}]>>`));
+ L.forEach((p,i)=>{const a=3+i*3, d=Uint8Array.from(atob(p.d.split(",")[1]),q=>q.charCodeAt(0)), z=Math.min(595.28/p.w,841.89/p.h), w=p.w*z, h=p.h*z, t=`q ${w.toFixed(2)} 0 0 ${h.toFixed(2)} ${((595.28-w)/2).toFixed(2)} ${((841.89-h)/2).toFixed(2)} cm /I Do Q`;
+  ob(a,()=>poe(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I ${a+1} 0 R>>>>/Contents ${a+2} 0 R>>`));
+  ob(a+1,()=>{poe(`<</Type/XObject/Subtype/Image/Width ${p.w}/Height ${p.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${d.length}>>stream\n`);poe(d);poe("\nendstream")});
+  ob(a+2,()=>poe(`<</Length ${t.length}>>stream\n${t}\nendstream`))});
+ const x=n, q=3+N*3;poe(`xref\n0 ${q}\n0000000000 65535 f \n`+Array.from({length:q-1},(_,i)=>String(pos2[i+1]).padStart(10,"0")+" 00000 n \n").join("")+`trailer<</Size ${q}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
+ return new Blob(B,{type:"application/pdf"});
+}
+async function pdfAbre(D){
+ const vez=++prVez;
+ if($("print").hidden)history.pushState({print:1},"");
+ prMostra("","Montando o relatório…");$("pr-f").focus();
+ try{
+  let im=null;
+  if(D.pr){const q=PRT&&PRT.id===D.pr?PRT:await prBusca(D).catch(()=>null);if(q)im=await imgDe(q.img)}
+  const {c,foto}=await folha(D,im);if(vez!==prVez)return;
+  const L=[{d:c.toDataURL("image/jpeg",.88),w:c.width,h:c.height}];let p2="";
+  if(im&&temMapa(D.mapa)){const k=document.createElement("canvas");k.width=1001*FE;k.height=1415*FE;const x=k.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,k.width,k.height);x.fillStyle="#1b2136";x.font="700 40px Inter,Arial,sans-serif";x.fillText("Mapa da aplicação (print do app da DJI)",70,100);const z=Math.min((k.width-140)/im.width,(k.height-210)/im.height);x.drawImage(im,(k.width-im.width*z)/2,140,im.width*z,im.height*z);p2=k.toDataURL("image/jpeg",.85);L.push({d:p2,w:k.width,h:k.height})}
+  const nome=["relatorio",D.prop||D.loc,D.data].filter(Boolean).join("-").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9]+/g,"-").toLowerCase().slice(0,70);
+  prMostra(L[0].d,[foto?"":"A foto de satélite não carregou. Com internet, abra de novo antes de mandar.",D.pr&&!im?"O print do mapa não carregou.":""].filter(Boolean).join(" "),p2,new File([fazPDF(L)],nome+".pdf",{type:"application/pdf"}));
+ }catch(e){if(vez===prVez)prMostra("","Não consegui montar o relatório neste aparelho. Feche outras abas e tente de novo.")}
+}
+$("b-pdf").addEventListener("click",()=>pdfAbre({...relDados(),mapa:MAPA,pr:PRT?PRT.id:"",uid:USU?USU.uid:""}));
 
 // ---- Mapa da área ----
 // p: cantos marcados no mapa; t: trajetos vindos do KML. Tudo em [lat, lon].
@@ -1873,6 +2110,7 @@ async function cfgLe(){
  cfgHora=Date.now();
  let d;try{d=JSON.parse(o.dados)}catch(e){return}
  const tx=v=>typeof v==="string"?v:"", g=tx(d&&d.g), i=tx(d&&d.i);
+ if(d&&d.emp&&typeof d.emp==="object"){const t=JSON.stringify(d.emp);if(t!==JSON.stringify(EMP)){EMP=d.emp;empGuarda();if(!$("em-b").closest(".out").contains(document.activeElement))empMostra()}}
  if(cfgNuvem&&g===gkey()&&i===ikey())return;
  const digita=["gkey","ikey"].includes((document.activeElement||{}).id);
  cfgNuvem=true;cfgPoe(g,i);if(!digita){mostraChave();mostraToken()}metodo();
@@ -1880,7 +2118,7 @@ async function cfgLe(){
 // devolve "" se deu certo, ou o motivo
 async function cfgManda(g,i){
  if(!USU)return "Entre na sua conta para salvar.";
- try{await fsGrava([["/config/chaves",{dados:JSON.stringify({g,i}),apagado:false}]])}
+ try{await fsGrava([["/config/chaves",{dados:JSON.stringify({g,i,emp:EMP}),apagado:false}]])}
  catch(e){return e.x===403?"O Firebase não deixou salvar. Falta colar as regras novas no Firestore.":dizErro(e)}
  cfgNuvem=true;cfgHora=Date.now();cfgPoe(g,i);return "";
 }
