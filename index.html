@@ -170,13 +170,7 @@ body.ceu header{display:none}
 body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 </style>
 <style>
-#conta{position:absolute;z-index:35;top:calc(12px + env(safe-area-inset-top));right:14px}#conta[hidden],#ct-p[hidden]{display:none}
-#ct-b{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 12px;border-radius:99px;background:#fff;color:#00463c;border:1px solid rgba(0,0,0,.14);box-shadow:0 2px 8px rgba(0,0,0,.16)}
-#ct-p{position:absolute;right:0;top:52px;width:min(290px,calc(100vw - 28px));padding:16px;border-radius:16px;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 14px 34px rgba(0,0,0,.28);display:grid;gap:10px}
-#ct-p p{margin:0;font-size:14px;line-height:1.45;color:var(--mut);overflow-wrap:anywhere;white-space:pre-line}#ct-p p:empty{display:none}#ct-p b{font-size:17px}
-#ct-p button{width:100%;min-height:46px;color:var(--ink);border-color:var(--mut)}
-#ct-b:focus-visible,#ct-p button:focus-visible{outline:3px solid #f2a33c;outline-offset:2px}
-body.logado header h1{padding-right:104px}
+#conta[hidden]{display:none}#conta .eu{display:flex;align-items:center;gap:14px;margin-bottom:16px}#conta .eu>div{min-width:0}#conta .eu b{font-size:19px;overflow-wrap:anywhere}#conta .eu p{margin:2px 0 0;font-size:15px;color:var(--mut);overflow-wrap:anywhere}#conta .eu p:empty{display:none}#conta .cx{margin-top:18px;padding:20px 18px;border-radius:22px;background:var(--pap);box-shadow:var(--som)}#conta .largo{display:block;width:100%;min-height:50px;margin-top:12px}
 #login{position:fixed;inset:0;z-index:70;overflow:auto;background:var(--deep);display:grid;place-items:center;padding:24px 16px}#login[hidden]{display:none}
 #login form{width:100%;max-width:380px;background:var(--bg);color:var(--ink);border-radius:18px;padding:26px 20px;display:grid;gap:14px}
 #login h2{font-size:24px;margin:0}#login .sub{margin:0}
@@ -338,7 +332,7 @@ body.logado header h1{padding-right:104px}
 :root{--pap:light-dark(#fff,#102c25);--fun:light-dark(#eef3ef,#071b14);--apo:light-dark(#3f544a,#a8c1b5);--aca:light-dark(#00463c,#e6f5c8);--sac:light-dark(#fff,#00332c);
 --bor:light-dark(#73897f,#6f9a8a);--tok:light-dark(#13602f,#8fe0ab);--tat:light-dark(#7a4c00,#ffd98a);--tno:light-dark(#9e1f13,#ffb3a8);--som:0 1px 2px rgba(13,26,21,.05),0 6px 18px rgba(13,26,21,.07)}
 body:not([data-aba=calda]){background:var(--fun)}
-#navb button{font-size:clamp(11.5px,3.1vw,13.5px);letter-spacing:-.02em}#navb button[aria-current=true]{color:var(--aca)}#navb button:focus-visible{outline:3px solid var(--aca);outline-offset:-3px}
+#navb button{font-size:clamp(11.5px,3.1vw,13.5px);letter-spacing:-.02em}@media(max-width:374px){#navb button:nth-child(n+1):nth-last-child(n+1){font-size:10.5px;letter-spacing:-.03em}}#navb button[aria-current=true]{color:var(--aca)}#navb button:focus-visible{outline:3px solid var(--aca);outline-offset:-3px}
 section:not(#calda){--mut:var(--apo);--line:light-dark(#d4ded8,#24463b)}
 section:not(#calda) .wrap{max-width:680px}#relatorio .wrap{max-width:900px}
 section:not(#calda) :is(button,a.bt):not(.satbt,.it,.pill,#pr-m){border-radius:28px;min-height:48px}
@@ -452,11 +446,6 @@ section:not(#calda),#navb{touch-action:manipulation}
 <button id="b-menu" aria-label="Abrir as abas" aria-expanded="false" aria-controls="menu">⋮</button>
 <div id="menu" hidden role="menu"></div>
 <div id="nova" role="status" hidden><span>Tem versão nova do app.</span><button id="nova-b" type="button">Atualizar</button></div>
-<div id="conta" hidden>
-<button id="ct-b" type="button" aria-label="Minha conta" aria-expanded="false" aria-controls="ct-p"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.500 20.500c.6-4 3.700-6.300 7.500-6.300s6.900 2.300 7.500 6.300"/></svg>Conta</button>
-<div id="ct-p" hidden><b>Minha conta</b><p id="ct-q"></p><p id="ct-n"></p>
-<button class="ghost" id="ct-s" type="button">Trocar minha senha</button><button class="ghost" id="ct-x" type="button">Sair da conta</button></div>
-</div>
 <button id="vfix" type="button" aria-hidden="true" tabindex="-1"></button>
 <nav id="navb" aria-label="Abas"></nav>
 <header class="band"><svg class="hart" viewBox="0 0 430 150" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M0 40Q215 22 430 40V150H0z" fill="#0a4f43"/><path d="M303 20L-55 150h14z" fill="#0f5a4b"/><path d="M306 20L-13 150h14z" fill="#0f5a4b"/><path d="M309 20L29 150h14z" fill="#0f5a4b"/><path d="M312 20L71 150h14z" fill="#0f5a4b"/><path d="M315 20L113 150h14z" fill="#0f5a4b"/><path d="M318 20L155 150h14z" fill="#0f5a4b"/><path d="M321 20L197 150h14z" fill="#0f5a4b"/><path d="M324 20L239 150h14z" fill="#0f5a4b"/><path d="M327 20L281 150h14z" fill="#0f5a4b"/><path d="M330 20L323 150h14z" fill="#0f5a4b"/><path d="M333 20L365 150h14z" fill="#0f5a4b"/><path d="M336 20L407 150h14z" fill="#0f5a4b"/><path d="M339 20L449 150h14z" fill="#0f5a4b"/><path d="M342 20L491 150h14z" fill="#0f5a4b"/><path d="M345 20L533 150h14z" fill="#0f5a4b"/><path d="M348 20L575 150h14z" fill="#0f5a4b"/><path d="M351 20L617 150h14z" fill="#0f5a4b"/><path d="M354 20L659 150h14z" fill="#0f5a4b"/><path d="M357 20L701 150h14z" fill="#0f5a4b"/><g transform="translate(338 102) scale(.6)"><g fill="none" stroke="#d5e6dc" stroke-width="5" stroke-linecap="round"><path d="M-20-6-74-16M20-6 74-16M-16 14-27 34M16 14 27 34M-36 34h18M18 34h18"/></g><path d="M-74-28v24M74-28v24" stroke="#d5e6dc" stroke-width="9" stroke-linecap="round"/><g fill="#d5e6dc" opacity=".55"><ellipse cx="-74" cy="-31" rx="44" ry="3.600"/><ellipse cx="-74" cy="-1" rx="44" ry="3.600"/><ellipse cx="74" cy="-31" rx="44" ry="3.600"/><ellipse cx="74" cy="-1" rx="44" ry="3.600"/></g><path d="M-25-18q0-9 9-9h32q9 0 9 9l-4 27q-1 8-9 8h-24q-8 0-9-8z" fill="#f3f6f4"/><path d="M-23-6h46l-2 15q-1 8-9 8h-24q-8 0-9-8z" fill="#9fc2b0"/></g></svg><div class="wrap">
@@ -714,6 +703,13 @@ section:not(#calda),#navb{touch-action:manipulation}
 
 
 
+<section class="band" id="conta" hidden><div class="wrap">
+<h2>Minha conta</h2>
+<div class="cx"><div class="eu"><span id="ct-a"></span><div><b id="ct-q"></b><p id="ct-e"></p><p id="ct-pp"></p></div></div>
+<p class="aviso" id="ct-n" role="status"></p>
+<button class="ghost largo" id="ct-s" type="button">Trocar minha senha</button>
+<button class="ghost largo" id="ct-x" type="button">Sair da conta</button></div>
+</div></section>
 <section class="band" id="equipe" hidden><div class="wrap">
 <h2>Equipe</h2>
 <p class="sub">Só o administrador vê esta aba. Cada pessoa vê apenas as aplicações dela, e você vê as de todos.</p>
@@ -1462,12 +1458,8 @@ async function sair(){
  if(cfgNuvem){cfgNuvem=false;cfgPoe("","");try{localStorage.removeItem("pulv.emp.v1")}catch(e){}}
  location.reload();
 }
-const ctAbre=on=>{$("ct-p").hidden=!on;$("ct-b").setAttribute("aria-expanded",on?"true":"false")};
-$("ct-b").addEventListener("click",()=>ctAbre($("ct-p").hidden));
-$("ct-s").addEventListener("click",()=>{ctAbre(false);trocaSenha()});
-$("ct-x").addEventListener("click",()=>{ctAbre(false);sair()});
-document.addEventListener("click",e=>{if(!e.target.closest("#conta"))ctAbre(false)});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ct-p").hidden){ctAbre(false);$("ct-b").focus()}});
+$("ct-s").addEventListener("click",trocaSenha);
+$("ct-x").addEventListener("click",sair);
 // começa a usar a conta neste aparelho; funciona também sem sinal
 async function comeca(){
  $("login").hidden=true;document.body.style.overflow="";
@@ -1492,10 +1484,11 @@ async function comeca(){
  tabela();djiMostra();nvDiz();sincroniza(true);
 }
 function papel(){
- const adm=USU.papel==="admin", i=ABAS.findIndex(a=>a[0]==="equipe"), aqui=ABAS.find(([x])=>!$(x).hidden);
- if(adm&&i<0)ABAS.push(["equipe","Equipe"]);if(!adm&&i>=0)ABAS.splice(i,1);
+ const adm=USU.papel==="admin", aqui=ABAS.find(([x])=>!$(x).hidden);
+ // Equipe só para o administrador; Conta é sempre a última
+ ABAS.splice(4);if(adm)ABAS.push(["equipe","Equipe"]);ABAS.push(["conta","Minha conta"]);
  montaAbas();$("quem-w").hidden=!adm;
- $("conta").hidden=false;document.body.classList.add("logado");$("ct-q").textContent=USU.nome+"\n"+USU.email+(adm?"\nAdministrador":"");
+ document.body.classList.add("logado");$("ct-a").innerHTML=ini(USU);$("ct-q").textContent=USU.nome;$("ct-e").textContent=USU.email;$("ct-pp").textContent=adm?"Administrador":"Piloto";
  abre(location.hash.slice(1)||(aqui&&aqui[0]),false);
 }
 function nvDiz(){
@@ -1687,7 +1680,7 @@ $("eq-f").addEventListener("submit",async ev=>{
  try{
   nova=await fbConta("signUp",{email:em,password:se,returnSecureToken:true});
   await fsGrava([["/usuarios/"+nova.localId,{nome,email:em,papel:$("eq-p").value,ativo:true}]]);
-  eqConvite=`Seu acesso ao app de pulverização:\n${location.origin+location.pathname}\nE-mail: ${em}\nSenha provisória: ${se}\nDepois de entrar, toque em Conta, no alto, e em Trocar minha senha.`;
+  eqConvite=`Seu acesso ao app de pulverização:\n${location.origin+location.pathname}\nE-mail: ${em}\nSenha provisória: ${se}\nDepois de entrar, toque em Conta, na barra de baixo, e em Trocar minha senha.`;
   $("eq-f").reset();$("eq-ok").textContent=`Conta de ${nome} criada. Mande o convite para a pessoa.`;$("eq-c").hidden=false;
   leEquipe().catch(()=>{});
  }catch(x){
@@ -3042,9 +3035,10 @@ const ABAS=[["condicoes","Condições no seu ponto"],["calda","Calda e tanque"],
 const NICO={condicoes:'<path d="M17.5 18A4.5 4.5 0 0 0 17 9.1a6 6 0 0 0-11.5 1.7A3.9 3.9 0 0 0 6.5 18Z"/>',
  calda:'<path d="M12 3c3.4 4.6 5.6 7.4 5.6 10.2a5.6 5.6 0 1 1-11.2 0C6.4 10.4 8.6 7.6 12 3Z"/>',
  relatorio:'<rect x="5" y="3" width="14" height="18" rx="2.4"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+ conta:'<circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.6-4 3.7-6.300 7.500-6.300s6.900 2.300 7.500 6.300"/>',
  equipe:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6M16 5.2a3.2 3.2 0 0 1 0 5.6M18 14.6c1.9.8 3 2.7 3 5.4"/>',
  planejar:'<rect x="3.5" y="5" width="17" height="16" rx="2.4"/><path d="M3.5 10h17M8 3v4m8-4v4"/>'};
-const CURTO={condicoes:"Condições",calda:"Calda",relatorio:"Relatório",planejar:"Véspera",equipe:"Equipe"};
+const CURTO={condicoes:"Condições",calda:"Calda",relatorio:"Relatório",planejar:"Véspera",equipe:"Equipe",conta:"Conta"};
 function montaAbas(){
  $("navb").style.gridTemplateColumns=`repeat(${ABAS.length},1fr)`;
  $("navb").innerHTML=ABAS.map(([i])=>`<button data-ir="${i}"><span class="pill">`
@@ -3055,10 +3049,10 @@ function montaAbas(){
 montaAbas();
 $("navb").addEventListener("click",e=>{const b=e.target.closest("button");if(b)abre(b.dataset.ir,true)});
 const TOPO={calda:[$("tit").textContent,$("tit-p").textContent],relatorio:["Relatório de voo","Registro da Portaria 298 e folha em PDF"],
- planejar:["Planejar na véspera","Para decidir amanhã ou depois"],equipe:["Equipe","Contas, empresa e chaves do clima"]};
+ planejar:["Planejar na véspera","Para decidir amanhã ou depois"],equipe:["Equipe","Contas, empresa e chaves do clima"],conta:["Minha conta","Seus dados, senha e saída"]};
 function abre(id,comHash){
  if(!ABAS.some(([i])=>i===id))id=ABAS[0][0];
- $("equipe").hidden=true;
+ $("equipe").hidden=$("conta").hidden=true;
  ABAS.forEach(([i])=>{$(i).hidden=i!==id});
  document.body.classList.toggle("ceu",id==="condicoes");
  // cada aba tem o seu título no topo; a Calda fica com o texto de sempre

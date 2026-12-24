@@ -145,6 +145,9 @@ vale quem tem ficha ativa em `usuarios/{uid}`, criada pelo administrador.
 - `config/chaves`: chave do Google e token do INMET, salvos pelo administrador na
   aba Equipe e usados por todas as contas (`cfgLe`, `cfgManda`).
 
+Com login aparece a aba Conta, sempre a última da barra de baixo (`papel`): nome,
+e-mail, situação da nuvem, trocar senha e sair. Não há mais botão de conta no topo.
+
 No aparelho os registros ficam no IndexedDB `pulv`, um por um (`vGrava`, `vLe`),
 numa gaveta por conta. `env` marca o que falta subir. `sincroniza` roda a cada
 45 s com a pessoa mexendo e a cada 5 min parada, por causa do limite de leituras
