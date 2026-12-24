@@ -206,6 +206,12 @@ body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 <div class="cards" id="cards"></div>
 <h3 class="sec3">Por que esse veredito</h3>
 <div class="motivos" id="n-cond"></div>
+<p class="sub" id="nota-inv" hidden style="margin:10px 0 0;padding:11px 13px;background:#f3f1e8;border-radius:12px;border-left:3px solid #c9a227">
+<b>Sobre o cartão do ar acima de 80 m.</b> A previsão só publica temperatura a 2 e a 80 metros, e a inversão daqui costuma
+terminar antes dos 80: em sondagens de balão desta região o topo dela ficou em 64 metros na metade dos casos.
+Em cinco noites com inversão medida na faixa de 4 a 20 metros, que é onde você voa, esse número não acusou nenhuma.
+Por isso ele vale quando aponta inversão, e <b>não vale como tranquilidade quando não aponta</b>. Para a sua altura, o
+teste que funciona é o da fumaça: se ela espalha para os lados em vez de subir, o ar está preso.</p>
 <div id="sat-sec" hidden style="margin-top:18px">
 <h3 class="sec3" style="margin-bottom:10px">Nuvem chegando</h3>
 <div id="sat-wrap" style="position:relative;width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#0d1b17">
@@ -446,18 +452,19 @@ function condicoes(){
   else if(isFinite(W)&&G>W*2.2&&G>12)push(1,"A rajada passa do dobro do vento médio: ar instável, a deriva vira loteria.");
  }
  const im=(INV&&!INV.erro)?INV.nivel:-1;
+ {const nt=$("nota-inv"); if(nt)nt.hidden=(im<0);}
  // o relógio e o ar medido somam: vale o pior dos dois
  if(im>=1&&hora==="dia"&&(!isFinite(W)||W<11)){
   push(im===2?1:0,im===2
    ?`O relógio diz que é hora boa, mas o ar está invertido agora: a 80 m faz ${fm(INV.dT,1)} °C a mais que a 2 m${isFinite(INV.clh)?`, e a camada de mistura está em ${fm(INV.clh,0)} m`:""}. A inversão chegou mais cedo que o costume, e a gota fina vai ficar suspensa. Olhe a fumaça antes de aplicar.`
-   :`O ar começa a estratificar fora de hora: a diferença entre 80 m e 2 m está em ${fm(INV.dT,1)} °C${isFinite(INV.clh)?` e a camada de mistura em ${fm(INV.clh,0)} m`:""}. Ainda não é inversão, mas a tarde pode fechar antes do previsto.`);
+   :`O ar começa a estratificar fora de hora: a diferença entre 80 m e 2 m está em ${fm(INV.dT,1)} °C${isFinite(INV.clh)?` e a camada de mistura em ${fm(INV.clh,0)} m`:""}. Ainda não é inversão lá em cima, mas a tarde pode fechar antes do previsto.`);
  }
  if(hora!=="dia"){
   const noite=hora==="noite"||hora==="cedo";
   if(!isFinite(W)||W<11)push(noite?2:1,
    noite?"Aplicação de madrugada ou no amanhecer com vento abaixo de 11 km/h: inversão térmica provável. Não aplique."
         :"Fim de tarde com vento abaixo de 11 km/h: a inversão começa a se formar perto do pôr do sol. Encerre a aplicação."
-        +(im===2?` O ar confirma: a 80 m faz ${fm(INV.dT,1)} °C a mais que a 2 m.`:im===0?" O ar ainda não mostra inversão, mas isso muda rápido no fim do dia.":""));
+        +(im===2?` O ar confirma: a 80 m faz ${fm(INV.dT,1)} °C a mais que a 2 m.`:im===0?" O ar acima não mostra inversão, mas essa medida não alcança a altura em que você voa.":""));
   else if(im===2)push(1,`Vento de ${fm(W)} km/h costuma desmanchar a inversão, mas o ar está invertido mesmo assim: a 80 m faz ${fm(INV.dT,1)} °C a mais que a 2 m. Confirme no campo antes de aplicar.`);
   push(0,"Sinais de inversão no campo: orvalho, neblina, fumaça ou poeira parada caminhando de lado rente ao chão, sons distantes mais nítidos, cheiro mais forte. Considere a inversão desfeita só depois que a temperatura subir mais de 5 °C acima da mínima e o vento passar de 7 km/h por 45 minutos.");
  }
@@ -545,9 +552,12 @@ function desenha(lvl,cg,g){
   !isFinite(CL.chuva)?3:CL.chuva>0.2?2:0,"chuva"));
  c.push(card("Nuvens",isFinite(CL.nuvem)?u(fm(CL.nuvem,0),"%"):"—","cobertura do céu",3,"nuvem"));
  {const i=INV&&!INV.erro?INV:null;
-  c.push(card("Ar em camadas",i?u(fm(i.dT,1),"°C"):"—",
-   !INV?"consultando":INV.erro?"não veio":i.nivel===2?"invertido: quente em cima":i.nivel===1?"quase sem mistura":"mistura normal",
-   !i?3:i.nivel===2?2:i.nivel===1?1:0,"sol"))}
+  c.push(card("Ar acima de 80 m",i?u(fm(i.dT,1),"°C"):"—",
+   !INV?"consultando":INV.erro?"não veio"
+    :i.nivel===2?"invertido lá em cima"
+    :i.nivel===1?"quase sem mistura"
+    :"nada visto acima; não cobre 4 a 20 m",
+   !i?3:i.nivel===2?2:i.nivel===1?1:3,"sol"))}
  {const k=KP&&!KP.erro?KP.kp:NaN;
   c.push(card("Kp, sinal do RTK",isFinite(k)?fm(k,1):"—",
    !KP?"consultando o NOAA":KP.erro?"NOAA fora do ar":isFinite(k)&&k>=5?escalaG(k):"sem tempestade solar",
