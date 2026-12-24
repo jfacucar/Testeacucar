@@ -103,6 +103,8 @@ body{padding-bottom:86px}
 .v3.ok{background:#e6f6ec;color:#0d3f22;border:1.5px solid #b9e3c8}
 .v3.warn{background:#ffd84d;color:#3d2a00;border:1.5px solid #f0c227}
 .v3.bad{background:#e8402c;color:#fff;border:1.5px solid #c92d1b}
+.satq{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .18s;
+ mix-blend-mode:screen;filter:brightness(.74) contrast(1.06)}
 .v3.nada{background:light-dark(#eef3f6,#16342c);color:var(--mut);border:1.5px solid var(--line)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
 .card{background:light-dark(#fff,#13302a);border-radius:19px;padding:12px 11px 13px;position:relative;overflow:hidden;
@@ -202,16 +204,17 @@ body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 <div id="sat-sec" hidden style="margin-top:18px">
 <h3 class="sec3" style="margin-bottom:10px">Nuvem chegando</h3>
 <div id="sat-wrap" style="position:relative;width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#0d1b17">
- <img id="sat0" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .18s">
- <img id="sat1" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .18s">
- <img id="sat2" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .18s">
+ <img id="sat-base" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+ <img id="sat0" alt="" class="satq" style="opacity:0">
+ <img id="sat1" alt="" class="satq" style="opacity:0">
+ <img id="sat2" alt="" class="satq" style="opacity:0">
  <svg viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">
   <circle cx="50" cy="50" r="2.6" fill="none" stroke="#ff2fd0" stroke-width="1.1"/>
   <path d="M50 44.4v2.6M50 53v2.6M44.4 50H47m6 0h2.6" stroke="#ff2fd0" stroke-width="1.1"/>
  </svg>
  <div id="sat-hora" style="position:absolute;left:10px;bottom:9px;color:#fff;font-size:13px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.9)"></div>
 </div>
-<p class="sub" style="margin:9px 0 0">GOES-19, infravermelho, imagem nova de 10 em 10 minutos com cerca de meia hora de atraso. A cruz é você, e o quadro cobre uns 280 km de lado. As cores frias no meio da nuvem são topo alto, de célula carregada. <b>O satélite enxerga o topo da nuvem, não a chuva no chão</b>: serve para ver de onde o tempo vem, não para cravar a hora em que a chuva cai no seu talhão.</p>
+<p class="sub" style="margin:9px 0 0">GOES-19, infravermelho, imagem nova de 10 em 10 minutos com cerca de meia hora de atraso. A cruz é você, o chão embaixo é imagem de satélite da NASA e o quadro cobre uns 280 km de lado. As cores frias no meio da nuvem são topo alto, de célula carregada. <b>O satélite enxerga o topo da nuvem, não a chuva no chão</b>: serve para ver de onde o tempo vem, não para cravar a hora em que a chuva cai no seu talhão.</p>
 </div>
 <div class="out" id="reais-box" style="margin-top:14px;display:none">
 <h3 style="margin:0 0 10px;font-size:17px">Medição real mais perto de você</h3>
@@ -899,6 +902,10 @@ function satelite(la,lo){
  // desce ao múltiplo de 10 minutos, que é o passo da varredura.
  const base=Math.floor((Date.now()-35*60000)/6e5)*6e5;
  const im=[$("sat0"),$("sat1"),$("sat2")], hs=[];
+ const bs=$("sat-base");
+ bs.src="https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap"
+  +"&VERSION=1.1.1&LAYERS=BlueMarble_ShadedRelief_Bathymetry&STYLES=&SRS=EPSG:4326"
+  +"&BBOX="+bb+"&WIDTH=420&HEIGHT=420&FORMAT=image/jpeg";
  let vivos=0, carregou=0;
  im.forEach((el,i)=>{
   const t=new Date(base-(2-i)*6e5);
