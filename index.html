@@ -103,6 +103,11 @@ body{padding-bottom:86px}
 .v3.ok{background:#e6f6ec;color:#0d3f22;border:1.5px solid #b9e3c8}
 .v3.warn{background:#ffd84d;color:#3d2a00;border:1.5px solid #f0c227}
 .v3.bad{background:#e8402c;color:#fff;border:1.5px solid #c92d1b}
+.satbt{width:38px;height:38px;border-radius:11px;border:0;background:rgba(10,22,18,.72);
+ color:#fff;font-size:21px;font-weight:600;line-height:1;cursor:pointer;backdrop-filter:blur(7px);
+ -webkit-backdrop-filter:blur(7px);box-shadow:0 1px 6px rgba(0,0,0,.35);touch-action:manipulation}
+.satbt:active{background:rgba(10,22,18,.92)}
+.satbt[disabled]{opacity:.35}
 .satq{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .18s;
  mix-blend-mode:screen;filter:brightness(.74) contrast(1.06)}
 .v3.nada{background:light-dark(#eef3f6,#16342c);color:var(--mut);border:1.5px solid var(--line)}
@@ -213,8 +218,13 @@ body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
   <path d="M50 44.4v2.6M50 53v2.6M44.4 50H47m6 0h2.6" stroke="#ff2fd0" stroke-width="1.1"/>
  </svg>
  <div id="sat-hora" style="position:absolute;left:10px;bottom:9px;color:#fff;font-size:13px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.9)"></div>
+ <div style="position:absolute;right:9px;top:9px;display:flex;flex-direction:column;gap:6px">
+  <button id="sat-mais" type="button" class="satbt" aria-label="Aproximar">+</button>
+  <button id="sat-menos" type="button" class="satbt" aria-label="Afastar">&minus;</button>
+ </div>
+ <div id="sat-km" style="position:absolute;right:9px;bottom:9px;color:#fff;font-size:12px;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.9)"></div>
 </div>
-<p class="sub" style="margin:9px 0 0">GOES-19, infravermelho, imagem nova de 10 em 10 minutos com cerca de meia hora de atraso. A cruz é você, o chão embaixo é imagem de satélite da NASA e o quadro cobre uns 280 km de lado. As cores frias no meio da nuvem são topo alto, de célula carregada. <b>O satélite enxerga o topo da nuvem, não a chuva no chão</b>: serve para ver de onde o tempo vem, não para cravar a hora em que a chuva cai no seu talhão.</p>
+<p class="sub" style="margin:9px 0 0">GOES-19, infravermelho, imagem nova de 10 em 10 minutos com cerca de meia hora de atraso. A cruz é você, o chão embaixo é imagem de satélite da NASA e os botões + e &minus; aproximam e afastam. As cores frias no meio da nuvem são topo alto, de célula carregada. <b>O satélite enxerga o topo da nuvem, não a chuva no chão</b>: serve para ver de onde o tempo vem, não para cravar a hora em que a chuva cai no seu talhão.</p>
 </div>
 <div class="out" id="reais-box" style="margin-top:14px;display:none">
 <h3 style="margin:0 0 10px;font-size:17px">Medição real mais perto de você</h3>
@@ -894,10 +904,14 @@ function mostraAviso(L){
   +`<div style="margin-top:8px;font-size:13px"><b>Regra do app:</b> aviso oficial pesa mais que previsão. ${b.dataset.nivel==="2"?"Adie a pulverização e o voo.":"Trate o dia com cautela redobrada."}</div>`;
 }
 let satT=null;
+// meio-lado do quadro em graus; 1 grau de latitude são uns 111 km
+const SATZ=[0.65,1.25,2.5,5,9];
+let satN=2, satLa=null, satLo=null;
 function satelite(la,lo){
  clearTimeout(satT);
  const sec=$("sat-sec"); if(!sec)return;
- const d=2.5, bb=[(lo-d).toFixed(2),(la-d).toFixed(2),(lo+d).toFixed(2),(la+d).toFixed(2)].join(",");
+ satLa=la; satLo=lo;
+ const d=SATZ[satN], bb=[(lo-d).toFixed(2),(la-d).toFixed(2),(lo+d).toFixed(2),(la+d).toFixed(2)].join(",");
  // O GOES publica com cerca de meia hora de atraso, então recua 35 min e
  // desce ao múltiplo de 10 minutos, que é o passo da varredura.
  const base=Math.floor((Date.now()-35*60000)/6e5)*6e5;
@@ -910,7 +924,7 @@ function satelite(la,lo){
  im.forEach((el,i)=>{
   const t=new Date(base-(2-i)*6e5);
   hs.push(hhmm(t));
-  el.style.opacity=0;
+  el.dataset.ruim="";
   el.onload=()=>{carregou++;if(carregou===1){sec.hidden=false;el.style.opacity=1}};
   el.onerror=()=>{el.dataset.ruim="1"};
   el.src="https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap"
@@ -921,6 +935,22 @@ function satelite(la,lo){
  });
  // passa os quadros na ordem do relógio e segura no último, para a vista
  // voltar ao começo sem parecer que pulou para trás
+ // liga uma vez só: a função roda de novo a cada zoom
+ if(!sec.dataset.zoom){
+  sec.dataset.zoom="1";
+  const muda=n=>{
+   const novo=satN+n;
+   if(novo<0||novo>=SATZ.length||satLa===null)return;
+   satN=novo;
+   satelite(satLa,satLo);
+  };
+  $("sat-mais").addEventListener("click",()=>muda(-1));
+  $("sat-menos").addEventListener("click",()=>muda(1));
+ }
+ const km=Math.round(d*2*111/10)*10;
+ $("sat-km").textContent=km+" km de lado";
+ $("sat-mais").disabled=satN<=0;
+ $("sat-menos").disabled=satN>=SATZ.length-1;
  let k=0;
  const passo=()=>{
   const bons=im.map((e,i)=>i).filter(i=>!im[i].dataset.ruim&&im[i].complete&&im[i].naturalWidth>0);
