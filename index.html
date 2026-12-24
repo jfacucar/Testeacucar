@@ -698,6 +698,10 @@ section:not(#calda),#navb{touch-action:manipulation}
 <div><label for="taxa" id="taxa-l">Vazão (L/ha)</label><input id="taxa" type="number" inputmode="decimal" step="0.5" value="15"></div>
 </div>
 <h3 class="cdh">2. Produtos da calda</h3>
+<div class="pc" id="cd-xad"><b class="pc-t">Adjuvante</b>
+<div><label for="adn">Produto</label><input id="adn" type="text" list="dl-ad" placeholder="ex.: espalhante adesivo" autocomplete="off"><datalist id="dl-ad"></datalist></div>
+<div class="cd-dose"><div><label for="add">Dose</label><input id="add" type="number" inputmode="decimal" step="any" placeholder="da bula"></div>
+<div><label for="adu">Unidade</label><select id="adu"><option>L/ha</option><option>mL/ha</option><option>% v/v</option></select></div></div></div>
 <div class="pc" id="cd-r1">
 <div class="pc-h"><label for="prod">Produto</label><button class="ghost" data-mol="1" type="button">Procurar produto</button></div>
 <div class="escw" hidden><label for="pdt-e0">Meus produtos</label><select class="esc" id="pdt-e0" data-pe="0"></select></div><p class="sub" id="mol-c" role="status"></p>
@@ -744,13 +748,8 @@ section:not(#calda),#navb{touch-action:manipulation}
 <div><label for="c5r">Função na mistura</label><select id="c5r"><option value="">Automático (pela formulação)</option><option value="cond">Condicionador, antiespumante ou redutor de deriva</option><option value="adj">Adjuvante ou óleo</option><option value="fol">Fertilizante foliar</option></select></div></div>
 <p class="sub" id="c5x"></p></details></div>
 <button class="ghost largo" id="cd-mais" type="button">+ Adicionar produto</button>
-<h3 class="cdh">Adjuvante e óleo mineral</h3>
-<div class="pc" id="cd-xad"><b class="pc-t">Adjuvante</b>
-<div><label for="adn">Produto</label><input id="adn" type="text" placeholder="ex.: espalhante adesivo" autocomplete="off"></div>
-<div class="cd-dose"><div><label for="add">Dose</label><input id="add" type="number" inputmode="decimal" step="any" placeholder="da bula"></div>
-<div><label for="adu">Unidade</label><select id="adu"><option>L/ha</option><option>mL/ha</option><option>% v/v</option></select></div></div></div>
 <div class="pc" id="cd-xol"><b class="pc-t">Óleo mineral</b>
-<div><label for="oln">Produto</label><input id="oln" type="text" placeholder="ex.: óleo mineral" autocomplete="off"></div>
+<div><label for="oln">Produto</label><input id="oln" type="text" list="dl-ol" placeholder="ex.: óleo mineral" autocomplete="off"><datalist id="dl-ol"></datalist><p class="sub" id="ol-f"></p></div>
 <div class="cd-dose"><div><label for="old">Dose</label><input id="old" type="number" inputmode="decimal" step="any" placeholder="da bula"></div>
 <div><label for="olu">Unidade</label><select id="olu"><option>L/ha</option><option>mL/ha</option><option>% v/v</option></select></div></div></div>
 <div class="out">
@@ -1382,6 +1381,16 @@ function prodsCalda(){
  }
  return L;
 }
+// sugestões: óleo mineral com registro no Agrofit; adjuvante dos "Meus produtos" (adjuvante puro é de venda livre, sem registro no MAPA)
+let olOk=false, olFoco=false;
+$("oln").addEventListener("focus",()=>{olFoco=true;cdListas()},{once:true});
+function cdListas(){
+ const o=(t,v)=>`<option value="${esc(v)}">`;
+ $("dl-ad").innerHTML=pdtTodos().filter(x=>pdtTipo(x.pdt)==="Adjuvante").map(x=>o(0,semNome(x.pdt)||x.pdt.nome)).join("");
+ if(!olFoco||olOk)return;olOk=true;
+ molLe().then(d=>{const i=d.m.indexOf("Óleo mineral"),n=[...new Set(d.P.filter(p=>p.m===i).map(p=>p.n))].sort((a,b)=>a.localeCompare(b,"pt"));
+  $("dl-ol").innerHTML=n.map(v=>o(0,v)).join("");$("ol-f").textContent=`Sugestões: ${n.length} óleos minerais com registro no Agrofit (Ministério da Agricultura). Você também pode digitar outro nome.`}).catch(()=>{olOk=false});
+}
 // posição na ordem da Embrapa (Doc. 437): 3 condicionadores, 4 WP, 5 WG/SG, 6 SC, 7 SL, 8 EC, 9 adjuvantes, 10 foliares
 function grupoMis(p){
  if(p.papel==="cond")return 3;
@@ -1391,7 +1400,7 @@ function grupoMis(p){
 }
 const NOTA_MIS={3:"Condicionador, antiespumante, redutor de deriva ou agente de compatibilidade entram antes dos produtos.",4:"Pó molhável.",5:"Granulado: a Embrapa recomenda fazer a pré-mistura indicada na bula.",6:"Suspensão concentrada.",7:"Concentrado solúvel.",8:"Concentrado emulsionável.",9:"Adjuvante ou óleo entram depois dos produtos.",10:"Fertilizante foliar entra depois dos adjuvantes."};
 function calda(){
- cdEspelha();
+ cdEspelha();cdListas();
  const area=num("area"),taxa=cal.taxa,tk=cal.tk,ok=area>0&&taxa>0;
  const total=ok?area*taxa:NaN, voos=ok?Math.ceil(total/tk):NaN;
  $("o-calda").textContent=ok?Math.round(total):"—";
