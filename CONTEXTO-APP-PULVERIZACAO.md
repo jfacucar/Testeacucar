@@ -125,7 +125,9 @@ roda sem login. Quem protege é `firebase/regras.rules`, colado no console com o
 e-mail do dono. Qualquer um consegue criar conta no Authentication, por isso só
 vale quem tem ficha ativa em `usuarios/{uid}`, criada pelo administrador.
 
-- `usuarios/{uid}`: nome, email, papel (`admin` ou `piloto`), ativo.
+- `usuarios/{uid}`: nome, email, papel (`admin` ou `piloto`), ativo. Quem usa
+  Criar conta na entrada grava a ficha com `ativo=false` e `pedido=true`, e só
+  entra depois que o administrador libera na aba Equipe.
 - `usuarios/{uid}/voos/{id}`: a aplicação em texto JSON. Apagar só marca `apagado`.
 - `usuarios/{uid}/conf/rascunho`: o que está sendo digitado, vale o último.
 

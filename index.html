@@ -173,12 +173,14 @@ body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 #login{position:fixed;inset:0;z-index:70;overflow:auto;background:var(--deep);display:grid;place-items:center;padding:24px 16px}#login[hidden]{display:none}
 #login form{width:100%;max-width:380px;background:var(--bg);color:var(--ink);border-radius:18px;padding:26px 20px;display:grid;gap:14px}
 #login h2{font-size:24px;margin:0}#login .sub{margin:0}
-#login button{width:100%;min-height:48px}#login .lk{background:none;color:var(--ink);text-decoration:underline;font-weight:500;min-height:44px;padding:4px}
+#login button{width:100%;min-height:48px}#login .seg{background:transparent;color:var(--ink);border:1px solid var(--mut)}
+#login .lk{background:none;color:var(--ink);text-decoration:underline;font-weight:500;min-height:44px;padding:4px}
 .erro{color:light-dark(#a32014,#ff9c8c);font-weight:600;font-size:14px;margin:0}.erro:empty,.aviso:empty{display:none}
 .aviso{font-size:14px;margin:0;font-weight:500}
 #equipe .pes{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}#equipe .pes b{font-size:16px}
 #equipe .pes .sub{margin:2px 0 0;overflow-wrap:anywhere}#equipe .pes.off{opacity:.72}
-#equipe .tag{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;margin-left:6px;background:var(--lime);color:#00332c}#equipe .off .tag{background:#ffe8c9;color:#6b3d00}
+#equipe .tag{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;margin-left:6px;background:var(--lime);color:#00332c}#navb .cont{position:absolute;margin:-12px 0 0 26px;min-width:18px;height:18px;border-radius:99px;background:#c42a1c;color:#fff;font:700 11px/18px Inter,sans-serif;text-align:center;padding:0 4px}
+#equipe .espera{border-color:#b87400;border-width:2px}#equipe .espera .tag,#equipe .off .tag{background:#ffe8c9;color:#6b3d00}
 :root[data-theme=dark] #equipe button.ghost{color:var(--lime);border-color:var(--lime)}
 @media(prefers-color-scheme:dark){#equipe button.ghost{color:#e6f5c8;border-color:#e6f5c8}#equipe .out button:not(.ghost){border:1px solid #e6f5c8}}
 #quem-w[hidden]{display:none}
@@ -312,11 +314,13 @@ body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 <body>
 <div id="login" role="dialog" aria-modal="true" aria-label="Entrar" hidden>
 <form id="lg-f"><h2>Conferência de pulverização</h2>
-<p class="sub">Entre com a conta que o administrador criou para você.</p>
+<p class="sub" id="lg-t">Entre com a sua conta.</p>
+<div id="lg-nw" hidden><label for="lg-n">Seu nome</label><input id="lg-n" type="text" maxlength="80" autocomplete="name"></div>
 <div><label for="lg-e">E-mail</label><input id="lg-e" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
 <div><label for="lg-s">Senha</label><input id="lg-s" type="password" autocomplete="current-password" required></div>
-<p class="erro" id="lg-x" role="alert"></p>
+<p class="erro" id="lg-x" role="alert"></p><p class="aviso" id="lg-ok" role="status"></p>
 <button id="lg-b" type="submit">Entrar</button>
+<button class="seg" id="lg-c" type="button">Criar conta</button>
 <button class="lk" id="lg-r" type="button">Esqueci a senha</button></form>
 </div>
 <button id="b-menu" aria-label="Abrir as abas" aria-expanded="false" aria-controls="menu">⋮</button>
@@ -954,17 +958,17 @@ async function fbTok(){
  return fbT;
 }
 const fsRaiz=()=>`projects/${FB.projectId}/databases/(default)/documents`;
-const fs=async(cam,corpo)=>fbPede("https://firestore.googleapis.com/v1/"+fsRaiz()+cam,corpo,await fbTok());
+const fs=async(cam,corpo,tok)=>fbPede("https://firestore.googleapis.com/v1/"+fsRaiz()+cam,corpo,tok||await fbTok());
 const deFs=d=>Object.fromEntries(Object.entries(d.fields||{}).map(([k,v])=>[k,v.stringValue??v.booleanValue??v.timestampValue??null]));
 const paraFs=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,typeof v==="boolean"?{booleanValue:v}:{stringValue:String(v)}]));
 // grava documentos; a hora é a do servidor, para os aparelhos concordarem
-const fsGrava=L=>fs(":commit",{writes:L.map(([cam,o])=>({update:{name:fsRaiz()+cam,fields:paraFs(o)},updateTransforms:[{fieldPath:"atualizado",setToServerValue:"REQUEST_TIME"}]}))});
+const fsGrava=(L,tok)=>fs(":commit",{writes:L.map(([cam,o])=>({update:{name:fsRaiz()+cam,fields:paraFs(o)},updateTransforms:[{fieldPath:"atualizado",setToServerValue:"REQUEST_TIME"}]}))},tok);
 function guardaSessao(){try{localStorage.setItem(SES,JSON.stringify(USU))}catch(e){}}
 function expulsa(msg){
  try{localStorage.removeItem(SES);sessionStorage.setItem("pulv.msg",msg)}catch(e){}
  location.reload();
 }
-const ERROS={INVALID_LOGIN_CREDENTIALS:"E-mail ou senha errados.",INVALID_PASSWORD:"E-mail ou senha errados.",EMAIL_NOT_FOUND:"E-mail ou senha errados.",INVALID_EMAIL:"Esse e-mail não é válido.",USER_DISABLED:"Esta conta está desativada.",TOO_MANY_ATTEMPTS_TRY_LATER:"Muitas tentativas. Espere alguns minutos e tente de novo.",EMAIL_EXISTS:"Esse e-mail já tem conta.",WEAK_PASSWORD:"A senha precisa ter 6 letras ou mais.",rede:"Sem internet agora. Tente de novo quando o sinal voltar.",PERMISSION_DENIED:"Sua conta não tem permissão para isso.",SEM_LIBERACAO:"Esta conta ainda não foi liberada pelo administrador.",DESATIVADA:"Esta conta foi desativada pelo administrador."};
+const ERROS={INVALID_LOGIN_CREDENTIALS:"E-mail ou senha errados.",INVALID_PASSWORD:"E-mail ou senha errados.",EMAIL_NOT_FOUND:"E-mail ou senha errados.",INVALID_EMAIL:"Esse e-mail não é válido.",USER_DISABLED:"Esta conta está desativada.",TOO_MANY_ATTEMPTS_TRY_LATER:"Muitas tentativas. Espere alguns minutos e tente de novo.",EMAIL_EXISTS:"Esse e-mail já tem conta.",WEAK_PASSWORD:"A senha precisa ter 6 letras ou mais.",rede:"Sem internet agora. Tente de novo quando o sinal voltar.",PERMISSION_DENIED:"Sua conta não tem permissão para isso.",SEM_LIBERACAO:"Esta conta ainda não foi liberada pelo administrador.",ESPERANDO:"Sua conta está esperando o administrador liberar. Tente entrar de novo depois que ele avisar.",DESATIVADA:"Esta conta foi desativada pelo administrador."};
 const dizErro=e=>ERROS[e.c]||(e.x===403?ERROS.PERMISSION_DENIED:"Não deu certo agora. Tente de novo.");
 // ficha da pessoa; o dono ganha a dele no primeiro acesso, se as regras deixarem
 async function ficha(nome){
@@ -979,18 +983,48 @@ async function ficha(nome){
 $("lg-f").addEventListener("submit",async ev=>{
  ev.preventDefault();
  const em=$("lg-e").value.trim().toLowerCase();
- $("lg-x").textContent="";$("lg-b").disabled=true;$("lg-b").textContent="Entrando…";
+ $("lg-x").textContent="";$("lg-ok").textContent="";
+ if(lgNova){pedeConta(em);return}
+ $("lg-b").disabled=true;$("lg-b").textContent="Entrando…";
  try{
   const j=await fbConta("signInWithPassword",{email:em,password:$("lg-s").value,returnSecureToken:true});
   USU={uid:j.localId,email:em,nome:em.split("@")[0],papel:"piloto",rt:j.refreshToken};
   fbT=j.idToken;fbAte=Date.now()+(+j.expiresIn-90)*1e3;
   const f=await ficha(USU.nome);
-  if(!f.ativo)throw falha("DESATIVADA");
+  if(!f.ativo)throw falha(f.pedido?"ESPERANDO":"DESATIVADA");
   USU.nome=f.nome;USU.papel=f.papel;$("lg-s").value="";
   guardaSessao();comeca();
  }catch(e){USU=null;fbT=null;$("lg-x").textContent=dizErro(e)}
  $("lg-b").disabled=false;$("lg-b").textContent="Entrar";
 });
+// quem chega sem conta faz o pedido; só entra depois que o administrador liberar
+let lgNova=false;
+function lgModo(nova){
+ lgNova=nova;$("lg-nw").hidden=!nova;$("lg-n").required=nova;$("lg-r").hidden=nova;
+ $("lg-b").textContent=nova?"Criar minha conta":"Entrar";$("lg-c").textContent=nova?"Já tenho conta":"Criar conta";
+ $("lg-t").textContent=nova?"Preencha os seus dados. O administrador precisa liberar a conta antes do primeiro acesso.":"Entre com a sua conta.";
+ $("lg-s").autocomplete=nova?"new-password":"current-password";$("lg-x").textContent="";$("lg-ok").textContent="";
+}
+$("lg-c").addEventListener("click",()=>{lgModo(!lgNova);$(lgNova?"lg-n":"lg-e").focus()});
+async function pedeConta(em){
+ const nome=$("lg-n").value.trim(), se=$("lg-s").value;
+ if(!nome){$("lg-x").textContent="Escreva o seu nome.";return}
+ if(se.length<6){$("lg-x").textContent=ERROS.WEAK_PASSWORD;return}
+ $("lg-b").disabled=true;$("lg-b").textContent="Criando…";
+ let c=null,erro="";
+ try{
+  c=await fbConta("signUp",{email:em,password:se,returnSecureToken:true});
+  await fsGrava([["/usuarios/"+c.localId,{nome,email:em,papel:"piloto",ativo:false,pedido:true}]],c.idToken);
+ }catch(e){
+  // sem o pedido gravado a conta não serve: desfaz para a pessoa poder tentar de novo
+  if(c)await fbConta("delete",{idToken:c.idToken}).catch(()=>{});
+  erro=e.c==="EMAIL_EXISTS"?"Esse e-mail já tem conta. Toque em Já tenho conta para entrar.":e.x===403?"O cadastro não está liberado agora. Fale com o administrador.":dizErro(e);
+ }
+ $("lg-b").disabled=false;
+ if(erro){$("lg-b").textContent="Criar minha conta";$("lg-x").textContent=erro;return}
+ $("lg-s").value="";$("lg-n").value="";lgModo(false);
+ $("lg-ok").textContent="Conta criada. Avise o administrador para liberar, e depois entre com o mesmo e-mail e senha.";
+}
 const mandaLink=em=>fbConta("sendOobCode",{requestType:"PASSWORD_RESET",email:em});
 $("lg-r").addEventListener("click",async()=>{
  const em=$("lg-e").value.trim().toLowerCase();
@@ -1132,13 +1166,22 @@ async function rascTroca(){
 async function leEquipe(){
  let L=[],pg="";
  do{const j=await fs("/usuarios?pageSize=100"+(pg?"&pageToken="+encodeURIComponent(pg):""));L=L.concat((j.documents||[]).map(d=>({uid:d.name.split("/").pop(),...deFs(d)})));pg=j.nextPageToken}while(pg);
- L.sort((a,b)=>String(a.nome).localeCompare(String(b.nome),"pt-BR"));
+ L.sort((a,b)=>(b.pedido?1:0)-(a.pedido?1:0)||String(a.nome).localeCompare(String(b.nome),"pt-BR"));
  const igual=JSON.stringify(L)===JSON.stringify(EQP);EQP=L;if(!igual||!$("eq-l").childElementCount)mostraEquipe();
 }
+function mostraEspera(){
+ const b=$("navb").querySelector('[data-ir="equipe"] .pill'), n=EQP.filter(p=>p.pedido).length;if(!b)return;
+ b.querySelector(".cont")?.remove();
+ if(n)b.insertAdjacentHTML("beforeend",`<span class="cont" aria-label="${n} esperando">${n}</span>`);
+}
 function mostraEquipe(){
- $("eq-st").textContent=EQP.length+(EQP.length===1?" conta":" contas");
+ const esp=EQP.filter(p=>p.pedido).length;
+ $("eq-st").textContent=EQP.length+(EQP.length===1?" conta":" contas")+(esp?`, ${esp} esperando você liberar`:"");
+ mostraEspera();
  $("eq-l").innerHTML=EQP.map(p=>{
   const eu=p.uid===USU.uid;
+  if(p.pedido)return `<div class="pes espera"><b>${esc(p.nome)}</b><span class="tag">Esperando liberação</span>
+  <div class="sub">${esc(p.email)}</div><div class="row"><button data-liga="${esc(p.uid)}">Liberar</button><button class="ghost" data-recusa="${esc(p.uid)}">Recusar</button></div></div>`;
   return `<div class="pes${p.ativo?"":" off"}"><b>${esc(p.nome)}</b><span class="tag">${!p.ativo?"Desativada":p.papel==="admin"?"Administrador":"Usa o app"}</span>
   <div class="sub">${esc(p.email)}${eu?" · você":""}</div>${eu?"":`<div class="row"><button class="ghost" data-liga="${esc(p.uid)}">${p.ativo?"Desativar":"Ativar de novo"}</button><button class="ghost" data-link="${esc(p.uid)}">Mandar link de senha</button></div>`}</div>`}).join("");
  const q=$("quem").value;
@@ -1146,13 +1189,13 @@ function mostraEquipe(){
  $("quem").value=EQP.some(p=>p.uid===q)?q:"";
 }
 $("eq-l").addEventListener("click",async e=>{
- const b=e.target.closest("button"), p=b&&EQP.find(x=>x.uid===(b.dataset.liga||b.dataset.link));if(!p)return;
+ const b=e.target.closest("button"), p=b&&EQP.find(x=>x.uid===(b.dataset.liga||b.dataset.link||b.dataset.recusa));if(!p)return;
  $("eq-st").textContent="";
  if(b.dataset.liga&&p.ativo&&!confirm(`Desativar a conta de ${p.nome}? A pessoa para de entrar, e as aplicações dela continuam guardadas.`))return;
  b.disabled=true;
  try{
   if(b.dataset.link){await mandaLink(p.email);$("eq-st").textContent="Link de senha enviado para "+p.email+"."}
-  else{await fsGrava([["/usuarios/"+p.uid,{nome:p.nome,email:p.email,papel:p.papel,ativo:!p.ativo}]]);await leEquipe()}
+  else{await fsGrava([["/usuarios/"+p.uid,{nome:p.nome,email:p.email,papel:p.papel,ativo:b.dataset.recusa?false:!p.ativo}]]);await leEquipe()}
  }catch(x){$("eq-st").textContent=dizErro(x)}
  b.disabled=false;
 });
