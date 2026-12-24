@@ -494,7 +494,7 @@ function condicoes(){
  }
  if(isFinite(G)){
   if(G>=d.wind)push(2,`Rajada de ${fm(G)} km/h alcança o limite de voo do ${d.n}. Uma rajada só já derruba a faixa e joga a gota fora do alvo.`);
-  else if(G>20)push(1,`Rajada de ${fm(G)} km/h: a faixa abre e fecha a cada lufada. Trabalhe com gota grossa e encurte a passada.`);
+  else if(G>20)push(2,`Rajada de ${fm(G)} km/h, colada no limite de voo do ${d.n}, que é ${fm(d.wind)} km/h. A faixa abre e fecha a cada lufada. Não voe: espere baixar de 20 km/h.`);
   else if(isFinite(W)&&G>W*2.2&&G>12)push(1,"A rajada passa do dobro do vento médio: ar instável, a deriva vira loteria.");
  }
  const im=(INV&&!INV.erro)?INV.nivel:-1;
@@ -586,7 +586,7 @@ function desenha(lvl,cg,g){
   !isFinite(W)?3:(W>=d.wind||W>15)?2:(W>10||W<4)?1:0,"vento"));
  c.push(card("Rajadas",isFinite(G)?u(fm(G),"km/h"):"—",
   isFinite(G)?"máxima em 3 s":"sem rajada nesta fonte",
-  !isFinite(G)?3:(G>=d.wind)?2:(G>20)?1:0,"raj"));
+  !isFinite(G)?3:(G>=d.wind||G>20)?2:0,"raj"));
  c.push(card("Direção",`<span style="font-size:20px">${esc(rosa(CL.dir))}</span>`,
   `vem de ${Math.round(CL.dir)}°`,3,"dir"));
  c.push(card("Sol",`<span style="font-size:20px">${CL.nascer}<br>${CL.por}</span>`,

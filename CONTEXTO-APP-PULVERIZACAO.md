@@ -107,6 +107,8 @@ ped.cemaden.gov.br com JWT de 4 h.
   2 a 8, amarelo abaixo de 2 e de 8 a 10, vermelho acima de 10, sem exceção para
   gota grossa. Temperatura e umidade não têm limite isolado: o cartão de
   temperatura usa a cor do cruzamento, salvo fora de 0 a 40 °C. Função `zonaDT`.
+- **Rajada** acima de 20 km/h é vermelho, não voar (decisão do dono, que pediu
+  21,4 km/h como não voar; o limite da DJI é 21,6).
 - **Classes de gota**: ASABE S572.3 / ISO 25358. A DJI **não** publica classes —
   só "Droplet Size 50–500 μm". A divisão fina/média/grossa vem da norma
   internacional, não do fabricante. Isso foi verificado no site oficial e no
@@ -215,7 +217,6 @@ geolocalização -5,95 / -45,55, e contagem de erros de console (tem de dar zero
 
 **Decisões que são do dono** (perguntei e não respondeu):
 
-- Rajada de 21,4 km/h ainda é "voar com ressalva"?
 - Trocar Stull pelo cálculo psicrométrico exato no Delta T? Ganho de 0,3 a 0,5,
   sempre conservador.
 
