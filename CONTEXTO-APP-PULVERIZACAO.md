@@ -104,19 +104,29 @@ adianta pedir token. **Lição: sempre conferir o VALOR do cabeçalho CORS, não
 a presença.** Além disso não é token fixo, é login com e-mail e senha em
 ped.cemaden.gov.br com JWT de 4 h.
 
-### INMET: estações sem token (24/12/2026)
+### INMET: medição das estações sem token (24/12/2026)
 
 O INMET respondeu ao pedido de token (e-mail de api@inmet.gov.br) sem mandar o token:
-disse que os dados são públicos e gratuitos pelo portal e que dados antigos saem pelo
-BDMEP. O dono entendeu que o uso foi liberado. Por isso `reaisInmet` agora, **sem token**,
-tenta o endereço aberto `apitempo.inmet.gov.br/estacao/<ini>/<fim>/<estação>`; com token
-segue no `/token/estacao/…`. **Não foi testado contra o servidor real**: a rede da sessão
-não alcança o INMET, e não se sabe se ele manda os cabeçalhos CORS que o navegador exige.
-Falha é silenciosa (a estação some da lista). Os servidores do INMET não respondem
-a esta máquina (conectam e ficam mudos, provável bloqueio de fora do Brasil), então
-`diag-inmet.html` (página solta, fora do app) roda no aparelho do dono e mostra, para
-cada endereço, se leu, se alcançou mas o navegador barrou (CORS) ou se não alcançou. Conferir no celular e, se não funcionar,
-voltar a pedir o token ao INMET.
+disse que os dados são públicos. A investigação, feita com `diag-inmet.html` rodando no
+celular do dono (a rede desta máquina não alcança o INMET; os servidores aceitam a
+conexão e ficam mudos), mostrou:
+- `apitempo.inmet.gov.br/estacao/…` e `/estacao/dados/…` respondem **204 vazio** sem token;
+  `/token/estacao/…/<chave falsa>` responde "CHAVE INVÁLIDA!". Ali só com token.
+- `apitempo.inmet.gov.br/estacoes/T` (lista de estações) abre, mas não traz medição.
+- **`apiprevmet3.inmet.gov.br/estacao/proxima/<código IBGE da cidade>` é aberto, tem CORS
+  e entrega a estação operante mais próxima daquela cidade com a medição**:
+  `{estacao:{NOME,CODIGO,LATITUDE,LONGITUDE,DISTANCIA_EM_KM,GEOCODE}, dados:{TEM_INS,
+  UMD_INS, VEN_VEL (m/s), VEN_RAJ, VEN_DIR, DT_MEDICAO, HR_MEDICAO (UTC), CD_ESTACAO…}}`.
+  Vários campos vêm `null` (a A221 de Barra do Corda veio sem vento às 14h).
+- A lista de cidades do IBGE (`servicodados.ibge.gov.br/api/v1/localidades/estados/<UF>/
+  municipios`) abre no navegador.
+
+`reaisInmet` pega as 4 estações de `BASES` mais perto, acha o código IBGE de cada cidade
+pelo nome (`munIbge`, `semAc`, lista guardada 30 dias em `pulv.mun.v1:<UF>`) e chama
+`inmetAberto`. Só vale medição com vento, de menos de 3h30 e sem repetir estação
+(`inmetBoas`); a distância mostrada é daqui até a estação que respondeu. Com token salvo
+pelo administrador, `inmetToken` tem prioridade. Falha é silenciosa. Estações cujo nome
+difere do nome da cidade no IBGE ficam de fora.
 
 ### Planilha do DJI SmartFarm
 

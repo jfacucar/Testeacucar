@@ -3326,32 +3326,67 @@ async function reais(la,lo){
    .map(e=>Object.assign(e,{km:dkm(la,lo,e.la,e.lo)}))
    .sort((a,b)=>a.km-b.km).slice(0,3);
 }
-async function reaisInmet(la,lo){
- // com token usa o endereço do token; sem token tenta o endereço aberto, que o INMET diz ser público
- const k=ikey();
- const perto=BASES.map(b=>Object.assign({},b,{km:dkm(la,lo,b.la,b.lo)}))
-  .sort((a,b)=>a.km-b.km).slice(0,4);
+// Medição real das estações do INMET.
+// O endereço com token (apitempo) só entrega com chave. Sem ela, usa o servidor de previsão que o
+// próprio portal do INMET usa: estacao/proxima/<código IBGE da cidade>, aberto e legível pelo navegador.
+const semAc=t=>String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const MUNK="pulv.mun.v1:";
+// lista de cidades do estado, do IBGE; guardada 30 dias, porque quase nunca muda
+async function munIbge(uf){
+ try{const q=JSON.parse(localStorage.getItem(MUNK+uf)||"null");if(q&&Array.isArray(q.l)&&q.l.length&&Date.now()-q.t<30*864e5)return q.l}catch(e){}
+ const d=await jget("https://servicodados.ibge.gov.br/api/v1/localidades/estados/"+encodeURIComponent(uf)+"/municipios");
+ if(!Array.isArray(d)||!d.length)throw new Error("ibge");
+ const l=d.map(m=>[m.id,semAc(m.nome)]);
+ try{localStorage.setItem(MUNK+uf,JSON.stringify({t:Date.now(),l}))}catch(e){}
+ return l;
+}
+// uma medição vira a linha que a tela mostra
+function inmetLinha(q,nome,cod,km){
+ const T=nn(q.TEM_INS),RH=nn(q.UMD_INS);
+ const hh=String(q.HR_MEDICAO||"0000").padStart(4,"0");
+ const t=Date.parse(`${q.DT_MEDICAO}T${hh.slice(0,2)}:${hh.slice(2)}:00Z`);
+ return {nome:String(nome||"").toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase()),cod,km,T,RH,
+  W:nn(q.VEN_VEL)*3.6,G:isFinite(nn(q.VEN_RAJ))?nn(q.VEN_RAJ)*3.6:NaN,
+  dir:nn(q.VEN_DIR),t,idade:(Date.now()-t)/36e5,
+  dt:(isFinite(T)&&RH>0&&RH<=100)?T-tw(T,RH):NaN,inmet:true};
+}
+// só vale medição com vento, de menos de 3h30, sem repetir a mesma estação
+function inmetBoas(L){
+ const vistos=new Set();
+ return L.filter(e=>isFinite(e.W)&&isFinite(e.T)&&isFinite(e.idade)&&e.idade<3.5&&!vistos.has(e.cod)&&vistos.add(e.cod))
+  .sort((a,b)=>a.km-b.km);
+}
+async function inmetToken(la,perto,k){
  const hoje=new Date(),d=t=>t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
  const ont=new Date(hoje.getTime()-864e5);
  const out=await Promise.allSettled(perto.map(async b=>{
-  const u=k?`https://apitempo.inmet.gov.br/token/estacao/${d(ont)}/${d(hoje)}/${b.cd}/${encodeURIComponent(k)}`:`https://apitempo.inmet.gov.br/estacao/${d(ont)}/${d(hoje)}/${b.cd}`;
-  const r=await fetch(u), txt=await r.text();
+  const r=await fetch(`https://apitempo.inmet.gov.br/token/estacao/${d(ont)}/${d(hoje)}/${b.cd}/${encodeURIComponent(k)}`), txt=await r.text();
   if(/CHAVE\s+INV/i.test(txt))throw new Error("token");
   let arr=null;try{arr=JSON.parse(txt)}catch(e){}
   if(!Array.isArray(arr)||!arr.length)throw new Error("vazio");
   const bons=arr.filter(q=>isFinite(nn(q.VEN_VEL))&&isFinite(nn(q.TEM_INS)));
   if(!bons.length)throw new Error("sem vento");
-  const u2=bons[bons.length-1];
-  const T=nn(u2.TEM_INS),RH=nn(u2.UMD_INS);
-  const hh=String(u2.HR_MEDICAO||"0000").padStart(4,"0");
-  const t=Date.parse(`${u2.DT_MEDICAO}T${hh.slice(0,2)}:${hh.slice(2)}:00Z`);
-  return {nome:(b.n||"").replace(/\b\w/g,c=>c.toUpperCase()),cod:b.cd,km:b.km,T,RH,
-   W:nn(u2.VEN_VEL)*3.6,G:isFinite(nn(u2.VEN_RAJ))?nn(u2.VEN_RAJ)*3.6:NaN,
-   dir:nn(u2.VEN_DIR),t,idade:(Date.now()-t)/36e5,
-   dt:(isFinite(T)&&RH>0&&RH<=100)?T-tw(T,RH):NaN,inmet:true};
+  return inmetLinha(bons[bons.length-1],b.n,b.cd,b.km);
  }));
- return out.filter(x=>x.status==="fulfilled").map(x=>x.value)
-  .filter(e=>isFinite(e.W)&&isFinite(e.idade)&&e.idade<3.5);
+ return inmetBoas(out.filter(x=>x.status==="fulfilled").map(x=>x.value));
+}
+async function inmetAberto(la,lo,perto){
+ const out=await Promise.allSettled(perto.map(async b=>{
+  const m=(await munIbge(b.uf)).find(x=>x[1]===semAc(b.n));if(!m)throw new Error("cidade");
+  const j=await jget("https://apiprevmet3.inmet.gov.br/estacao/proxima/"+m[0]);
+  const e=j&&j.estacao, q=j&&j.dados;if(!e||!q||!q.DT_MEDICAO)throw new Error("vazio");
+  // a estação que responde pode não ser a da cidade: a distância é a daqui até ela
+  const km=(isFinite(+e.LATITUDE)&&isFinite(+e.LONGITUDE))?dkm(la,lo,+e.LATITUDE,+e.LONGITUDE):b.km;
+  return inmetLinha(q,e.NOME,e.CODIGO||q.CD_ESTACAO,km);
+ }));
+ return inmetBoas(out.filter(x=>x.status==="fulfilled").map(x=>x.value));
+}
+async function reaisInmet(la,lo){
+ const perto=BASES.map(b=>Object.assign({},b,{km:dkm(la,lo,b.la,b.lo)})).sort((a,b)=>a.km-b.km).slice(0,4);
+ const k=ikey();
+ let L=k?await inmetToken(la,perto,k).catch(()=>[]):[];
+ if(!L.length)L=await inmetAberto(la,lo,perto).catch(()=>[]);
+ return L;
 }
 function mostraReais(L){
  const box=$("reais-box");
