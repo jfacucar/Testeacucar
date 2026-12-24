@@ -345,7 +345,7 @@ mais, continua sendo Usar no relatório.
   de voos, porque a guarda é de 2 anos.
 
 ### Aba Calda (refeita)
-Cinco partes: 1) hectares, vazão (L/min), velocidade e faixa (espelhos de `vel`/`faixa` do Relatório) e taxa; 2) até 5 produtos
+Cinco partes: 1) hectares, vazão (L/min) e taxa (velocidade e faixa vêm só do Relatório, não aparecem aqui); 2) até 5 produtos
 (1 = `prod/un/dose`, 2–5 = `c{k}n/d/u/f/r`, espelhados em `p{k}n/d/f` do Relatório; `prodN` controla quantos aparecem); 3) quanto de
 cada produto na área, por tanque e por misturador, e a água (= volume − líquidos; sólidos não contam); 4) ordem de mistura; 5) cuidados.
 - Vazão preenchida manda na taxa: taxa = vazão × 600 ÷ (velocidade × faixa) (Corteva). Sem vazão a taxa é livre. Alerta de vazão acima da

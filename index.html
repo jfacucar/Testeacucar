@@ -574,16 +574,14 @@ section:not(#calda),#navb{touch-action:manipulation}
 
 <section class="band" id="calda"><div class="wrap">
 <h2>Calda e tanque</h2>
-<p class="sub">Diga quantos hectares, a vazão do drone e os produtos. O app calcula a calda, quanto vai de cada produto, a ordem de mistura e os cuidados.</p>
+<p class="sub">Diga quantos hectares, a vazão e os produtos. O app calcula a calda, quanto vai de cada produto, a ordem de mistura e os cuidados.</p>
 <p class="aviso warn" id="cal-sem" hidden>O relatório está em Semeadura: a conta de calda não vale para semente. Aqui, use só a quantidade por hectare.</p>
 <p class="resumo" id="r-calda" hidden></p>
 <button class="ghost largo" id="cal-eq" type="button" data-cad="conta" hidden>Escolher drone e misturador</button>
 <h3 class="cdh">1. Quanto vai aplicar</h3>
 <div class="grid">
 <div><label for="area">Quantos hectares vão ser aplicados</label><input id="area" type="number" inputmode="decimal" step="0.1" value="50"></div>
-<div class="l cd3"><div><label for="vaz">Vazão (L/min)</label><input id="vaz" type="number" inputmode="decimal" step="0.1" placeholder="ex.: 6"></div>
-<div><label for="cvel">Velocidade (km/h)</label><input id="cvel" type="number" inputmode="decimal" step="0.5"></div>
-<div><label for="cfx">Faixa (m)</label><input id="cfx" type="number" inputmode="decimal" step="0.1"></div></div>
+<div class="l"><label for="vaz">Vazão (L/min)</label><input id="vaz" type="number" inputmode="decimal" step="0.1" placeholder="ex.: 6"></div>
 <div class="l"><label for="taxa" id="taxa-l">Taxa de aplicação (L/ha)</label><input id="taxa" type="number" inputmode="decimal" step="0.5" value="15"></div>
 </div>
 <ul class="notes" id="n-vaz"></ul>
@@ -1220,7 +1218,7 @@ function cdEspelha(){
  const set=(id,v)=>{const e=$(id);if(e&&document.activeElement!==e&&e.value!==v)e.value=v};
  const fSel=(id,v)=>{const e=$(id);v=String(v||"").trim().toUpperCase();if(v&&![...e.options].some(o=>o.value===v))e.add(new Option(v,v));set(id,v)};
  prodMostra();
- set("cvel",$("vel").value);set("cfx",$("faixa").value);fSel("c1f",$("p1f").value);
+ fSel("c1f",$("p1f").value);
  for(let k=2;k<=5;k++){
   set(`c${k}n`,$(`p${k}n`).value);fSel(`c${k}f`,$(`p${k}f`).value);
   const t=$(`p${k}d`).value.trim(), q=doseTx(t);
@@ -1230,7 +1228,6 @@ function cdEspelha(){
  }
  $("cd-mais").hidden=prodN>4;
 }
-[["cvel","vel"],["cfx","faixa"]].forEach(([a,b])=>$(a).addEventListener("input",()=>{$(b).value=$(a).value;evIn($(b))}));
 // a escolha precisa ir para o Relatório já no "input", antes de o recálculo reler os campos
 ["input","change"].forEach(t=>$("c1f").addEventListener(t,()=>{$("p1f").value=$("c1f").value;evIn($("p1f"))}));
 for(let k=2;k<=5;k++){
@@ -1282,9 +1279,6 @@ function calda(){
  const n=[], un=unB()[0];
  PL.forEach(p=>{const d=p.dose*(UNS[p.u]||UNS["L/ha"])[1];if(d>=20)n.push(`<b>Confira a dose${PL.length>1&&p.nome?" de "+esc(p.nome):""}:</b> ${fd(d)} ${UNS[p.u][0]} por hectare é muito. Se a bula fala em ${UNS[p.u][0]==="kg"?"gramas":"mL"}, troque a unidade.`)});
  if(ok){
-  const ult=total-(voos-1)*tk;
-  n.push(`${voos} tanque${voos>1?"s":""} de ${tk} L; o último leva ${fm(ult)} L.`);
-  if(cal.rend>0)n.push(`Tempo de voo estimado para a área: ${fm(area/cal.rend)} h, sem contar abastecimento e troca de bateria.`);
  } else n.push("Preencha a área e a taxa de aplicação.");
  $("n-calda").innerHTML=n.map(t=>"<li>"+t+"</li>").join("");
  // ---- quanto de cada coisa ----
@@ -1299,7 +1293,7 @@ function calda(){
   const cab=esc(p.nome||(p.k===1?"Produto 1":"Produto "+p.k)), sub=[p.f&&p.f,isFinite(p.dose)?limpo(fm(p.dose,4))+" "+p.u:"sem dose"].filter(Boolean).join(" · ");
   h+=`<div class="cdl"><h4>${cab} <small>${esc(sub)}</small></h4>`;
   h+=linha(`Na área toda (${fm(area)} ha)`,p,total,"o-ptot","u1",2);
-  h+=linha(`Em cada tanque cheio (${q(tk)} L, ${fm(cal.hatk)} ha)`,p,tk,"o-ptk","u2",2);
+  h+=linha(`Em cada tanque cheio (${fm(cal.hatk)} ha)`,p,tk,"o-ptk","u2",2);
   if(M)h+=linha(`Em cada misturador cheio (${p.k===1?'<span id="o-ml">'+q(M)+"</span>":q(M)} L)`,p,M,"o-mp","u3",2);
   h+="</div>";
  });
