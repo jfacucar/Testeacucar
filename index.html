@@ -744,6 +744,15 @@ section:not(#calda),#navb{touch-action:manipulation}
 <div><label for="c5r">Função na mistura</label><select id="c5r"><option value="">Automático (pela formulação)</option><option value="cond">Condicionador, antiespumante ou redutor de deriva</option><option value="adj">Adjuvante ou óleo</option><option value="fol">Fertilizante foliar</option></select></div></div>
 <p class="sub" id="c5x"></p></details></div>
 <button class="ghost largo" id="cd-mais" type="button">+ Adicionar produto</button>
+<h3 class="cdh">Adjuvante e óleo mineral</h3>
+<div class="pc" id="cd-xad"><b class="pc-t">Adjuvante</b>
+<div><label for="adn">Produto</label><input id="adn" type="text" placeholder="ex.: espalhante adesivo" autocomplete="off"></div>
+<div class="cd-dose"><div><label for="add">Dose</label><input id="add" type="number" inputmode="decimal" step="any" placeholder="da bula"></div>
+<div><label for="adu">Unidade</label><select id="adu"><option>L/ha</option><option>mL/ha</option><option>% v/v</option></select></div></div></div>
+<div class="pc" id="cd-xol"><b class="pc-t">Óleo mineral</b>
+<div><label for="oln">Produto</label><input id="oln" type="text" placeholder="ex.: óleo mineral" autocomplete="off"></div>
+<div class="cd-dose"><div><label for="old">Dose</label><input id="old" type="number" inputmode="decimal" step="any" placeholder="da bula"></div>
+<div><label for="olu">Unidade</label><select id="olu"><option>L/ha</option><option>mL/ha</option><option>% v/v</option></select></div></div></div>
 <div class="out">
 <div class="kpi">
 <div><span>Calda total</span><b class="big" id="o-calda">—</b><span class="unit">L</span></div>
@@ -1364,6 +1373,13 @@ function prodsCalda(){
   L.push({k,nome,dose,u,txt,f:String($(`p${k}f`).value||"").trim().toUpperCase(),papel:$(`c${k}r`).value,
    tipo:v?pdtTipo(v.pdt):(molTipo[n]||""),mol:(v&&v.pdt.mol)||molVem[n]||""});
  }
+ // adjuvante e óleo mineral: cartões à parte, fora dos 5 produtos
+ for(const [k,id,rot] of [[6,"ad","Adjuvante"],[7,"ol","Óleo mineral"]]){
+  const nome=$(id+"n").value.trim(), dv=num(id+"d"), u=$(id+"u").value;
+  if(!nome&&!(dv>0))continue;
+  const pct=u==="% v/v";
+  L.push({k,nome:nome||rot,dose:pct?num("taxa")*dv/100:dv,u:pct?"L/ha":u,txt:"",f:"",papel:"adj",tipo:rot,mol:"",rot:pct?`${limpo(fm(dv,2))} % v/v`:""});
+ }
  return L;
 }
 // posição na ordem da Embrapa (Doc. 437): 3 condicionadores, 4 WP, 5 WG/SG, 6 SC, 7 SL, 8 EC, 9 adjuvantes, 10 foliares
@@ -1396,7 +1412,7 @@ function calda(){
  const linha=(rot,p,V,a,b,d)=>{const [t,m]=qtdU(por(p,V),d,p.u);const x=p.k===1&&a?`<span id="${a}">${t}</span> <span id="${b}">${m}</span>`:`${t} ${m}`;return `<div class="lin"><span>${rot}</span><b>${x}</b></div>`};
  let h="";
  itens.forEach(p=>{
-  const cab=esc(p.nome||(p.k===1?"Produto 1":"Produto "+p.k)), sub=[p.f&&p.f,isFinite(p.dose)?limpo(fm(p.dose,4))+" "+p.u:"sem dose"].filter(Boolean).join(" · ");
+  const cab=esc(p.nome||(p.k===1?"Produto 1":"Produto "+p.k)), sub=[p.f&&p.f,p.rot||(isFinite(p.dose)?limpo(fm(p.dose,4))+" "+p.u:"sem dose")].filter(Boolean).join(" · ");
   h+=`<div class="cdl"><h4>${cab} <small>${esc(sub)}</small></h4>`;
   h+=linha(`Área toda · ${fm(area)} ha`,p,total,"o-ptot","u1",2);
   h+=linha(`Cada tanque · ${fm(cal.hatk)} ha`,p,tk,"o-ptk","u2",2);
