@@ -147,6 +147,9 @@ Resultado com a amostra completa:
 Isso confirma o conhecimento de campo do dono: **entre 7h e 17h a inversão é
 praticamente nula.**
 
+A nota "Sobre o cartão de inversão térmica" saiu da tela a pedido do dono. Não
+recolocar. Os números da validação ficam só aqui.
+
 **Postura obrigatória do cartão:** serve de **alarme, não de garantia**. Nunca
 dá sinal verde, nunca conta como condição boa. O teste que alcança a altura real
 de voo é o da fumaça — se espalha para os lados em vez de subir, o ar está preso.

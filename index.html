@@ -261,13 +261,6 @@ body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 </div>
 <h3 class="sec3">Por que esse veredito</h3>
 <div class="motivos" id="n-cond"></div>
-<p class="sub" id="nota-inv" hidden style="margin:10px 0 0;padding:11px 13px;background:#f3f1e8;border-radius:12px;border-left:3px solid #c9a227">
-<b>Sobre o cartão de inversão térmica.</b> A previsão só publica temperatura a 2 e a 80 metros, e você voa entre 4 e 20.
-Conferi 180 sondagens de balão desta região contra o que o modelo previu na mesma hora e no mesmo ponto. Quando o cartão
-acusa inversão, quase sempre há: ele erra para mais em 1 noite limpa a cada 10. E pega 3 de cada 5 das inversões que
-havia na faixa de voo. O ponto fraco é o silêncio dele: das noites em que disse que não havia nada acima de 80 metros,
-<b>7 em cada 100 tinham inversão na faixa de 4 a 20 metros</b>. Por isso ele serve de alarme, e não de garantia. O teste
-que alcança a sua altura é o da fumaça: se ela espalha para os lados em vez de subir, o ar está preso.</p>
 <div id="sat-sec" hidden style="margin-top:18px">
 <h3 class="sec3" style="margin-bottom:10px">Nuvem chegando</h3>
 <div id="sat-wrap" style="position:relative;width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#0d1b17">
@@ -498,7 +491,6 @@ function condicoes(){
   else if(isFinite(W)&&G>W*2.2&&G>12)push(1,"A rajada passa do dobro do vento médio: ar instável, a deriva vira loteria.");
  }
  const im=(INV&&!INV.erro)?INV.nivel:-1;
- {const nt=$("nota-inv"); if(nt)nt.hidden=(im<0);}
  // o relógio e o ar medido somam: vale o pior dos dois
  if(im>=1&&hora==="dia"&&(!isFinite(W)||W<11)){
   push(im===2?1:0,im===2
