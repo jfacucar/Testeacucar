@@ -104,6 +104,17 @@ adianta pedir token. **Lição: sempre conferir o VALOR do cabeçalho CORS, não
 a presença.** Além disso não é token fixo, é login com e-mail e senha em
 ped.cemaden.gov.br com JWT de 4 h.
 
+### INMET: estações sem token (24/12/2026)
+
+O INMET respondeu ao pedido de token (e-mail de api@inmet.gov.br) sem mandar o token:
+disse que os dados são públicos e gratuitos pelo portal e que dados antigos saem pelo
+BDMEP. O dono entendeu que o uso foi liberado. Por isso `reaisInmet` agora, **sem token**,
+tenta o endereço aberto `apitempo.inmet.gov.br/estacao/<ini>/<fim>/<estação>`; com token
+segue no `/token/estacao/…`. **Não foi testado contra o servidor real**: a rede da sessão
+não alcança o INMET, e não se sabe se ele manda os cabeçalhos CORS que o navegador exige.
+Falha é silenciosa (a estação some da lista). Conferir no celular e, se não funcionar,
+voltar a pedir o token ao INMET.
+
 ### Planilha do DJI SmartFarm
 
 Não há API pública para Agras. O dono baixa o histórico em `.xlsx` e o app lê no

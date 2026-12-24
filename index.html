@@ -3327,13 +3327,14 @@ async function reais(la,lo){
    .sort((a,b)=>a.km-b.km).slice(0,3);
 }
 async function reaisInmet(la,lo){
- const k=ikey();if(!k)return [];
+ // com token usa o endereço do token; sem token tenta o endereço aberto, que o INMET diz ser público
+ const k=ikey();
  const perto=BASES.map(b=>Object.assign({},b,{km:dkm(la,lo,b.la,b.lo)}))
   .sort((a,b)=>a.km-b.km).slice(0,4);
  const hoje=new Date(),d=t=>t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
  const ont=new Date(hoje.getTime()-864e5);
  const out=await Promise.allSettled(perto.map(async b=>{
-  const u=`https://apitempo.inmet.gov.br/token/estacao/${d(ont)}/${d(hoje)}/${b.cd}/${encodeURIComponent(k)}`;
+  const u=k?`https://apitempo.inmet.gov.br/token/estacao/${d(ont)}/${d(hoje)}/${b.cd}/${encodeURIComponent(k)}`:`https://apitempo.inmet.gov.br/estacao/${d(ont)}/${d(hoje)}/${b.cd}`;
   const r=await fetch(u), txt=await r.text();
   if(/CHAVE\s+INV/i.test(txt))throw new Error("token");
   let arr=null;try{arr=JSON.parse(txt)}catch(e){}
