@@ -31,6 +31,7 @@ EXPLICA = {
     "Chaves de localStorage": ["salvar", "tabela", "mostraChave", "mostraToken"],
     "5. Fontes de dados": ["fonteOM", "fonteGoogle", "satelite", "kp", "avisos"],
     "Planilha do DJI SmartFarm": ["lePlanilha", "voosDJI", "climaVoo", "climaReg"],
+    "Mapa da área": ["abreMapa", "medeArea", "leKML", "fechaMapa"],
     "6. Normas e cálculos": ["tw", "zonaDT", "classe", "condicoes"],
     "7. Inversão térmica": ["inversao", "condicoes"],
     "8. Satélite": ["satelite", "vazia", "frente"],

@@ -117,6 +117,15 @@ Voo de outro dia não usa a leitura de agora: `climaVoo` busca o clima passado e
 `historical-forecast-api.open-meteo.com` e o registro diz que é modelo.
 Nunca pôr planilha real no repositório: tem nome de piloto e de propriedade.
 
+### Mapa da área
+
+Tela cheia aberta na aba Relatório (`abreMapa`). Leaflet 1.9.4 vem do jsDelivr com
+verificação de integridade, só quando o mapa abre. A imagem é Esri World Imagery;
+o crédito na tela é obrigatório e acima do zoom 17 a região não tem foto. A área
+(`medeArea`) foi conferida com pyproj. A planilha da DJI não traz coordenadas: o
+mapa abre no município, e o trajeto entra pelo KML (`leKML`), ainda não testado
+com arquivo real da DJI. O que foi marcado e não usado fica em `mpRasc`.
+
 ## 6. Normas e cálculos agronômicos
 
 - **Delta T** pelo bulbo úmido de **Stull (2011)**.
