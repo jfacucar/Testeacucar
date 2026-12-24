@@ -3311,7 +3311,7 @@ function links4(la,lo,cidade){
   ["Windy","compara ECMWF e GFS no mapa, com vento e chuva",`https://www.windy.com/?${la.toFixed(3)},${lo.toFixed(3)},9`],
   ["Climatempo","previsão por cidade, hora a hora","https://www.climatempo.com.br/busca?termo="+c],
   ["Avisos do INMET","alertas oficiais de chuva forte e vendaval","https://alertas2.inmet.gov.br/"],
-  ["Agrolink Agrotempo","voltado ao campo, com indicação de condição para aplicar defensivos","https://www.agrolink.com.br/agroclima/previsao-do-tempo"]
+  ["Agrolink Agrotempo","voltado ao campo, com indicação de condição para aplicar defensivos","https://www.agrolink.com.br/agrotempo"]
  ];
  $("links4").innerHTML=L.map((x,i)=>
   `<a class="f4" href="${x[2]}" target="_blank" rel="noopener"><span class="av" style="background:${["#a81f10","#2b6a99","#13602f","#7a4c00"][i]}" aria-hidden="true">${x[0][0]}</span><span><b>${esc(x[0])}</b><small>${esc(x[1])}</small></span><em>Abrir</em></a>`).join("")
