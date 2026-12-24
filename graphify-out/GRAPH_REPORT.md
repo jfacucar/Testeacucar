@@ -1,11 +1,11 @@
 # Graph Report - Testeacucar  (2026-12-24)
 
 ## Corpus Check
-- 3 files · ~20,410 words
+- 3 files · ~20,450 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 245 nodes · 734 edges · 8 communities (7 shown, 1 thin omitted)
+- 245 nodes · 735 edges · 8 communities (7 shown, 1 thin omitted)
 - Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 65 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 

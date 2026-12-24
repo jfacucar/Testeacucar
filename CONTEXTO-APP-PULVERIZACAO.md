@@ -160,7 +160,9 @@ Testado com o emulador do Firebase, incluindo tentativas de burlar as regras.
 
 ### Contas de empresa
 
-A empresa é uma conta com papel `empresa`. Ela preenche os Dados da empresa uma vez
+A empresa é uma conta com papel `empresa`. Ao criar a conta ela escreve também o
+**nome do responsável** (campo `resp` da ficha, aceito pelas regras), que aparece na
+lista do administrador. Ela preenche os Dados da empresa uma vez
 e adiciona pilotos em Conta → Meus pilotos (a mesma seção `#equipe`, com outro texto;
 `papel()` troca os rótulos). O piloto da empresa não edita os dados da empresa: o app
 copia os dela (`emprLe`, `EMPR`, chave `pulv.empr.v1:<uid>`) e usa no PDF. Quem liga o

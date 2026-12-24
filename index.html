@@ -458,7 +458,8 @@ section:not(#calda),#navb{touch-action:manipulation}
 <div id="login" role="dialog" aria-modal="true" aria-label="Entrar" hidden>
 <form id="lg-f"><h2>Conferência de pulverização</h2>
 <p class="sub" id="lg-t">Entre com a sua conta.</p>
-<div id="lg-nw" hidden><div class="pills" id="lg-k" role="group" aria-label="Tipo de conta"><button type="button" class="pill on" data-k="piloto" aria-pressed="true">Sou piloto</button><button type="button" class="pill" data-k="empresa" aria-pressed="false">Sou empresa</button></div><label for="lg-n" id="lg-nl">Seu nome</label><input id="lg-n" type="text" maxlength="80" autocomplete="name"></div>
+<div id="lg-nw" hidden><div class="pills" id="lg-k" role="group" aria-label="Tipo de conta"><button type="button" class="pill on" data-k="piloto" aria-pressed="true">Sou piloto</button><button type="button" class="pill" data-k="empresa" aria-pressed="false">Sou empresa</button></div><label for="lg-n" id="lg-nl">Seu nome</label><input id="lg-n" type="text" maxlength="80" autocomplete="name">
+<div id="lg-rw" hidden style="margin-top:14px"><label for="lg-rp">Nome do responsável</label><input id="lg-rp" type="text" maxlength="80" autocomplete="name" placeholder="quem cuida da conta"></div></div>
 <div><label for="lg-e">E-mail</label><input id="lg-e" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
 <div><label for="lg-s">Senha</label><input id="lg-s" type="password" autocomplete="current-password" required></div>
 <p class="erro" id="lg-x" role="alert"></p><p class="aviso" id="lg-ok" role="status"></p>
@@ -828,6 +829,7 @@ section:not(#calda),#navb{touch-action:manipulation}
 <div><label for="eq-s">Senha provisória (6 letras ou mais)</label><input id="eq-s" type="text" minlength="6" autocomplete="off" autocapitalize="none" spellcheck="false" required></div>
 <div id="eq-pw"><label for="eq-p">Acesso</label><select id="eq-p"><option value="piloto">Piloto</option><option value="empresa">Empresa</option><option value="admin">Administrador</option></select></div>
 <div id="eq-mw" hidden><label for="eq-m">Empresa do piloto</label><select id="eq-m"></select></div>
+<div id="eq-rw" hidden><label for="eq-r">Nome do responsável</label><input id="eq-r" type="text" maxlength="80" autocomplete="off"></div>
 </div>
 <div class="row"><button id="eq-b" type="submit">Criar conta</button><button class="ghost" id="eq-g" type="button">Sugerir senha</button></div></form>
 <p class="erro" id="eq-x" role="alert" style="margin-top:12px"></p><p class="aviso" id="eq-ok" role="status" style="margin-top:12px"></p>
@@ -1601,24 +1603,25 @@ $("lg-f").addEventListener("submit",async ev=>{
 });
 // quem chega sem conta faz o pedido; só entra depois que o administrador liberar
 let lgNova=false, lgTipo="piloto";
-function lgKind(k){lgTipo=k;$("lg-k").querySelectorAll("button").forEach(b=>{const o=b.dataset.k===k;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)});$("lg-nl").textContent=k==="empresa"?"Nome da empresa":"Seu nome";$("lg-n").autocomplete=k==="empresa"?"organization":"name"}
+function lgKind(k){lgTipo=k;$("lg-k").querySelectorAll("button").forEach(b=>{const o=b.dataset.k===k;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)});$("lg-nl").textContent=k==="empresa"?"Nome da empresa":"Seu nome";$("lg-n").autocomplete=k==="empresa"?"organization":"name";$("lg-rw").hidden=k!=="empresa"}
 $("lg-k").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)lgKind(b.dataset.k)});
 function lgModo(nova){
- lgNova=nova;$("lg-nw").hidden=!nova;$("lg-n").required=nova;$("lg-r").hidden=nova;
+ lgNova=nova;$("lg-nw").hidden=!nova;if(!nova)$("lg-rw").hidden=true;else lgKind(lgTipo);$("lg-n").required=nova;$("lg-r").hidden=nova;
  $("lg-b").textContent=nova?"Criar minha conta":"Entrar";$("lg-c").textContent=nova?"Já tenho conta":"Criar conta";
  $("lg-t").textContent=nova?"Preencha os seus dados. O administrador precisa liberar a conta antes do primeiro acesso.":"Entre com a sua conta.";
  $("lg-s").autocomplete=nova?"new-password":"current-password";$("lg-x").textContent="";$("lg-ok").textContent="";
 }
 $("lg-c").addEventListener("click",()=>{lgModo(!lgNova);$(lgNova?"lg-n":"lg-e").focus()});
 async function pedeConta(em){
- const nome=$("lg-n").value.trim(), se=$("lg-s").value;
+ const nome=$("lg-n").value.trim(), se=$("lg-s").value, resp=lgTipo==="empresa"?$("lg-rp").value.trim():"";
  if(!nome){$("lg-x").textContent=lgTipo==="empresa"?"Escreva o nome da empresa.":"Escreva o seu nome.";return}
+ if(lgTipo==="empresa"&&!resp){$("lg-x").textContent="Escreva o nome do responsável pela empresa.";$("lg-rp").focus();return}
  if(se.length<6){$("lg-x").textContent=ERROS.WEAK_PASSWORD;return}
  $("lg-b").disabled=true;$("lg-b").textContent="Criando…";
  let c=null,erro="";
  try{
   c=await fbConta("signUp",{email:em,password:se,returnSecureToken:true});
-  await fsGrava([["/usuarios/"+c.localId,{nome,email:em,papel:lgTipo,ativo:false,pedido:true}]],c.idToken);
+  await fsGrava([["/usuarios/"+c.localId,{nome,email:em,papel:lgTipo,ativo:false,pedido:true,...(resp?{resp}:{})}]],c.idToken);
  }catch(e){
   // sem o pedido gravado a conta não serve: desfaz para a pessoa poder tentar de novo
   if(c)await fbConta("delete",{idToken:c.idToken}).catch(()=>{});
@@ -1626,7 +1629,7 @@ async function pedeConta(em){
  }
  $("lg-b").disabled=false;
  if(erro){$("lg-b").textContent="Criar minha conta";$("lg-x").textContent=erro;return}
- $("lg-s").value="";$("lg-n").value="";lgModo(false);lgKind("piloto");
+ $("lg-s").value="";$("lg-n").value="";$("lg-rp").value="";lgModo(false);lgKind("piloto");
  $("lg-ok").textContent="Conta criada. Avise o administrador para liberar, e depois entre com o mesmo e-mail e senha.";
 }
 const mandaLink=em=>fbConta("sendOobCode",{requestType:"PASSWORD_RESET",email:em});
@@ -1860,11 +1863,11 @@ async function rascTroca(){
  rcVer=o.atualizado;rascPoe(d);const n=rascTira();rcUlt=JSON.stringify(n);rascGuarda(n);
 }
 // ---- Contas: o administrador vê todas; a empresa, só os pilotos dela
-const fichaDe=(p,m={})=>{const q={...p,...m}, o={nome:q.nome,email:q.email,papel:q.papel,ativo:!!q.ativo};if(q.emp&&q.papel==="piloto")o.emp=q.emp;if(q.bloq&&!o.ativo)o.bloq=true;return o};
+const fichaDe=(p,m={})=>{const q={...p,...m}, o={nome:q.nome,email:q.email,papel:q.papel,ativo:!!q.ativo};if(q.resp)o.resp=String(q.resp).slice(0,80);if(q.emp&&q.papel==="piloto")o.emp=q.emp;if(q.bloq&&!o.ativo)o.bloq=true;return o};
 const donas=()=>EQP.filter(p=>p.papel!=="piloto"&&p.ativo);
 const nomeDona=u=>{const p=EQP.find(x=>x.uid===u);return p?p.uid===USU.uid?p.nome+" (você)":p.nome:"empresa removida"};
 function eqEmp(){
- $("eq-mw").hidden=USU.papel!=="admin"||$("eq-p").value!=="piloto";const v=$("eq-m").value;
+ $("eq-mw").hidden=USU.papel!=="admin"||$("eq-p").value!=="piloto";$("eq-rw").hidden=USU.papel!=="admin"||$("eq-p").value!=="empresa";const v=$("eq-m").value;
  $("eq-m").innerHTML='<option value="">Nenhuma</option>'+donas().map(p=>`<option value="${esc(p.uid)}">${esc(nomeDona(p.uid))}</option>`).join("");$("eq-m").value=donas().some(p=>p.uid===v)?v:"";
 }
 $("eq-p").addEventListener("change",eqEmp);
@@ -1890,9 +1893,9 @@ function mostraEquipe(){
  $("eq-l").innerHTML=EQP.map(p=>{
   const eu=p.uid===USU.uid;
   if(p.pedido)return `<div class="pes espera">${ini(p)}<b>${esc(p.nome)}</b><span class="tag">${p.papel==="empresa"?"Empresa esperando liberação":"Esperando liberação"}</span>
-  <div class="sub">${esc(p.email)}</div><div class="row"><button data-liga="${esc(p.uid)}">Liberar</button><button class="ghost" data-recusa="${esc(p.uid)}">Recusar</button></div></div>`;
+  <div class="sub">${esc(p.email)}${p.resp?" · responsável: "+esc(p.resp):""}</div><div class="row"><button data-liga="${esc(p.uid)}">Liberar</button><button class="ghost" data-recusa="${esc(p.uid)}">Recusar</button></div></div>`;
   return `<div class="pes${p.ativo?"":" off"}">${ini(p)}<b>${esc(p.nome)}</b><span class="tag">${!p.ativo?"Desativada":PAPEL[p.papel]||"Piloto"}</span>
-  <div class="sub">${esc(p.email)}${eu?" · você":""}</div>${p.bloq&&dona?`<div class="sub">Desativado pelo administrador.</div>`:""}${!dona&&p.papel==="piloto"&&p.ativo?`<div class="em"><label for="em-${esc(p.uid)}">Empresa</label><select id="em-${esc(p.uid)}" data-em="${esc(p.uid)}"><option value="">Nenhuma</option>${donas().concat(p.emp&&!donas().some(q=>q.uid===p.emp)?[{uid:p.emp}]:[]).map(q=>`<option value="${esc(q.uid)}"${q.uid===p.emp?" selected":""}>${esc(nomeDona(q.uid))}</option>`).join("")}</select></div>`:""}${eu||p.bloq&&dona?"":`<div class="row"><button class="ghost" data-liga="${esc(p.uid)}">${p.ativo?"Desativar":"Ativar de novo"}</button><button class="ghost" data-link="${esc(p.uid)}">Mandar link de senha</button></div>`}</div>`}).join("");
+  <div class="sub">${esc(p.email)}${p.resp?" · responsável: "+esc(p.resp):""}${eu?" · você":""}</div>${p.bloq&&dona?`<div class="sub">Desativado pelo administrador.</div>`:""}${!dona&&p.papel==="piloto"&&p.ativo?`<div class="em"><label for="em-${esc(p.uid)}">Empresa</label><select id="em-${esc(p.uid)}" data-em="${esc(p.uid)}"><option value="">Nenhuma</option>${donas().concat(p.emp&&!donas().some(q=>q.uid===p.emp)?[{uid:p.emp}]:[]).map(q=>`<option value="${esc(q.uid)}"${q.uid===p.emp?" selected":""}>${esc(nomeDona(q.uid))}</option>`).join("")}</select></div>`:""}${eu||p.bloq&&dona?"":`<div class="row"><button class="ghost" data-liga="${esc(p.uid)}">${p.ativo?"Desativar":"Ativar de novo"}</button><button class="ghost" data-link="${esc(p.uid)}">Mandar link de senha</button></div>`}</div>`}).join("");
  const q=$("quem").value;
  $("quem").innerHTML='<option value="">Todos</option>'+EQP.map(p=>`<option value="${esc(p.uid)}">${esc(p.nome)}</option>`).join("");
  $("quem").value=EQP.some(p=>p.uid===q)?q:"";
@@ -1932,7 +1935,7 @@ $("eq-f").addEventListener("submit",async ev=>{
  let nova=null;
  try{
   nova=await fbConta("signUp",{email:em,password:se,returnSecureToken:true});
-  await fsGrava([["/usuarios/"+nova.localId,fichaDe({nome,email:em,papel:USU.papel==="empresa"?"piloto":$("eq-p").value,ativo:true,emp:USU.papel==="empresa"?USU.uid:$("eq-m").value})]]);
+  await fsGrava([["/usuarios/"+nova.localId,fichaDe({nome,email:em,papel:USU.papel==="empresa"?"piloto":$("eq-p").value,ativo:true,emp:USU.papel==="empresa"?USU.uid:$("eq-m").value,resp:$("eq-r").value.trim()})]]);
   eqConvite=`Seu acesso ao app de pulverização:\n${location.origin+location.pathname}\nE-mail: ${em}\nSenha provisória: ${se}\nDepois de entrar, toque em Conta, na barra de baixo, e em Trocar minha senha.`;
   $("eq-f").reset();eqEmp();$("eq-ok").textContent=`Conta de ${nome} criada. Mande o convite para a pessoa.`;$("eq-c").hidden=false;
   leEquipe().catch(()=>{});
