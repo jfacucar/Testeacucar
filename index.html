@@ -426,11 +426,20 @@ function condicoes(){
   else if(G>20)push(1,`Rajada de ${fm(G)} km/h: a faixa abre e fecha a cada lufada. Trabalhe com gota grossa e encurte a passada.`);
   else if(isFinite(W)&&G>W*2.2&&G>12)push(1,"A rajada passa do dobro do vento médio: ar instável, a deriva vira loteria.");
  }
+ const im=(INV&&!INV.erro)?INV.nivel:-1;
+ // o relógio e o ar medido somam: vale o pior dos dois
+ if(im>=1&&hora==="dia"&&(!isFinite(W)||W<11)){
+  push(im===2?1:0,im===2
+   ?`O relógio diz que é hora boa, mas o ar está invertido agora: a 80 m faz ${fm(INV.dT,1)} °C a mais que a 2 m${isFinite(INV.clh)?`, e a camada de mistura está em ${fm(INV.clh,0)} m`:""}. A inversão chegou mais cedo que o costume, e a gota fina vai ficar suspensa. Olhe a fumaça antes de aplicar.`
+   :`O ar começa a estratificar fora de hora: a diferença entre 80 m e 2 m está em ${fm(INV.dT,1)} °C${isFinite(INV.clh)?` e a camada de mistura em ${fm(INV.clh,0)} m`:""}. Ainda não é inversão, mas a tarde pode fechar antes do previsto.`);
+ }
  if(hora!=="dia"){
   const noite=hora==="noite"||hora==="cedo";
   if(!isFinite(W)||W<11)push(noite?2:1,
    noite?"Aplicação de madrugada ou no amanhecer com vento abaixo de 11 km/h: inversão térmica provável. Não aplique."
-        :"Fim de tarde com vento abaixo de 11 km/h: a inversão começa a se formar perto do pôr do sol. Encerre a aplicação.");
+        :"Fim de tarde com vento abaixo de 11 km/h: a inversão começa a se formar perto do pôr do sol. Encerre a aplicação."
+        +(im===2?` O ar confirma: a 80 m faz ${fm(INV.dT,1)} °C a mais que a 2 m.`:im===0?" O ar ainda não mostra inversão, mas isso muda rápido no fim do dia.":""));
+  else if(im===2)push(1,`Vento de ${fm(W)} km/h costuma desmanchar a inversão, mas o ar está invertido mesmo assim: a 80 m faz ${fm(INV.dT,1)} °C a mais que a 2 m. Confirme no campo antes de aplicar.`);
   push(0,"Sinais de inversão no campo: orvalho, neblina, fumaça ou poeira parada caminhando de lado rente ao chão, sons distantes mais nítidos, cheiro mais forte. Considere a inversão desfeita só depois que a temperatura subir mais de 5 °C acima da mínima e o vento passar de 7 km/h por 45 minutos.");
  }
  if(isFinite(CL.chuva)&&CL.chuva>0.2)push(2,`Choveu ${fm(CL.chuva)} mm na última hora. Folha molhada escorre a calda, e chuva perto da aplicação lava o produto: respeite o período sem chuva da bula.`);
@@ -516,6 +525,10 @@ function desenha(lvl,cg,g){
  c.push(card("Chuva",isFinite(CL.chuva)?u(fm(CL.chuva),"mm"):"—","caiu na última hora",
   !isFinite(CL.chuva)?3:CL.chuva>0.2?2:0,"chuva"));
  c.push(card("Nuvens",isFinite(CL.nuvem)?u(fm(CL.nuvem,0),"%"):"—","cobertura do céu",3,"nuvem"));
+ {const i=INV&&!INV.erro?INV:null;
+  c.push(card("Ar em camadas",i?u(fm(i.dT,1),"°C"):"—",
+   !INV?"consultando":INV.erro?"não veio":i.nivel===2?"invertido: quente em cima":i.nivel===1?"quase sem mistura":"mistura normal",
+   !i?3:i.nivel===2?2:i.nivel===1?1:0,"sol"))}
  {const k=KP&&!KP.erro?KP.kp:NaN;
   c.push(card("Kp, sinal do RTK",isFinite(k)?fm(k,1):"—",
    !KP?"consultando o NOAA":KP.erro?"NOAA fora do ar":isFinite(k)&&k>=5?escalaG(k):"sem tempestade solar",
@@ -954,6 +967,29 @@ async function fonteOM(la,lo,modelo,nome){
  return {nome,T:c.temperature_2m,RH:c.relative_humidity_2m,W:c.wind_speed_10m,G:c.wind_gusts_10m,
   dir:c.wind_direction_10m,nuvem:c.cloud_cover,chuva:c.precipitation,quando:c.time};
 }
+// Inversão medida, não deduzida do relógio. Um único modelo na chamada:
+// misturar 2 m de um com 80 m de outro inventa diferença que não existe.
+let INV=null;
+async function inversao(la,lo){
+ const d=await jget(`https://api.open-meteo.com/v1/forecast?latitude=${la.toFixed(4)}&longitude=${lo.toFixed(4)}`
+  +`&current=temperature_2m,temperature_80m&hourly=boundary_layer_height`
+  +`&forecast_days=1&timezone=auto&models=gfs_seamless`);
+ const c=d.current||{};
+ const T2=c.temperature_2m, T80=c.temperature_80m;
+ if(!(typeof T2==="number"&&typeof T80==="number"))throw new Error("sem perfil");
+ let clh=NaN;
+ try{
+  const h=d.hourly, agora=Date.now();
+  let melhor=1e18, k=-1;
+  h.time.forEach((t,i)=>{const dt=Math.abs(Date.parse(t)-agora);if(dt<melhor){melhor=dt;k=i}});
+  if(k>=0&&typeof h.boundary_layer_height[k]==="number")clh=h.boundary_layer_height[k];
+ }catch(e){}
+ const dT=T80-T2;
+ // Limiares escolhidos aqui, sem norma que os sustente: ar mais quente em
+ // cima é inversão, e camada limite rasa é ar parado.
+ const n=(dT>0||clh<100)?2:(dT>-0.5||clh<200)?1:0;
+ return {dT,clh,nivel:n};
+}
 async function clima(la,lo,nome){
  try{satelite(la,lo)}catch(e){}
  try{const b=BASES.map(x=>Object.assign({},x,{km:dkm(la,lo,x.la,x.lo)})).sort((p,q)=>p.km-q.km)[0];
@@ -961,6 +997,7 @@ async function clima(la,lo,nome){
 
  st("Consultando os três centros meteorológicos…");
  const pa=avisos(la,lo).then(L=>{mostraAviso(L);condicoes()}).catch(()=>mostraAviso(null));
+ const pi=inversao(la,lo).then(r=>{INV=r;condicoes()}).catch(()=>{INV={erro:true};condicoes()});
  const pk=kp().then(r=>{KP=r;condicoes()}).catch(()=>{KP={erro:true};condicoes()});
  const pr=Promise.allSettled([reais(la,lo),reaisInmet(la,lo)]).then(rr=>{
   const todas=rr.flatMap(x=>x.status==="fulfilled"?x.value:[]);
@@ -1007,7 +1044,7 @@ async function clima(la,lo,nome){
   : `Média de ${ok.length} modelo${ok.length>1?"s":""}: ${ok.map(x=>x.nome).join(", ")}. `
     +`Para previsão mais fina, ligue o Google no fim desta aba. Vento a 10 m: confirme com anemômetro.`);
  tudo();
- await Promise.allSettled([pr,pa,pk]);
+ await Promise.allSettled([pr,pa,pk,pi]);
 }
 function geo(){
  if(!navigator.geolocation){st("Este aparelho não informa a localização. Digite a cidade.",1);return}
