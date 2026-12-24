@@ -38,7 +38,7 @@ EXPLICA = {
     "6. Normas e cálculos": ["tw", "zonaDT", "classe", "condicoes"],
     "7. Inversão térmica": ["inversao", "condicoes"],
     "8. Satélite": ["satelite", "vazia", "frente"],
-    "9. Layout da aba Condições": ["condicoes", "desenha", "card"],
+    "9. Layout da aba Condições": ["condicoes", "desenha", "cena", "veredito"],
 }
 
 html = (RAIZ / "index.html").read_text(encoding="utf-8")
