@@ -345,11 +345,9 @@ mais, continua sendo Usar no relatório.
   de voos, porque a guarda é de 2 anos.
 
 ### Aba Calda (refeita)
-Cinco partes: 1) hectares, vazão (L/min) e taxa (velocidade e faixa vêm só do Relatório, não aparecem aqui); 2) até 5 produtos
+Cinco partes: 1) hectares e vazão em L/ha (campo `taxa`; o dono não quer L/min, velocidade nem faixa nesta aba); 2) até 5 produtos
 (1 = `prod/un/dose`, 2–5 = `c{k}n/d/u/f/r`, espelhados em `p{k}n/d/f` do Relatório; `prodN` controla quantos aparecem); 3) quanto de
 cada produto na área, por tanque e por misturador, e a água (= volume − líquidos; sólidos não contam); 4) ordem de mistura; 5) cuidados.
-- Vazão preenchida manda na taxa: taxa = vazão × 600 ÷ (velocidade × faixa) (Corteva). Sem vazão a taxa é livre. Alerta de vazão acima da
-  bomba só onde a DJI publica (`VZ`: T70P/T100 30 e 40, T50 e T25 16 e 24, T25P 16 L/min; demais sem limite).
 - Ordem (Embrapa Soja, Documentos 437, 2021, p.16–17): água até 2/3, agitação, condicionadores/antiespumante, WP, WG/SG, SC, SL, EC,
   adjuvantes, foliares, completar. Siglas que a fonte não posiciona (SE, ME, EW, OD, CS, DF, SP, GR…) ficam depois dos EC e o app diz que
   a posição não está confirmada; sem formulação, pede para informar. Outras fontes divergem: a bula manda.

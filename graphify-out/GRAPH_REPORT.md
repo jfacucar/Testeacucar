@@ -1,11 +1,11 @@
 # Graph Report - Testeacucar  (2026-12-24)
 
 ## Corpus Check
-- 3 files · ~23,163 words
+- 3 files · ~22,993 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 265 nodes · 793 edges · 9 communities (8 shown, 1 thin omitted)
+- 263 nodes · 785 edges · 8 communities (7 shown, 1 thin omitted)
 - Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 65 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
@@ -14,14 +14,13 @@
 - Em torno de clima()
 - Em torno de Aba relatorio: Relatório de voo
 - Em torno de 5. Fontes de dados
-- Em torno de esc()
+- Em torno de fs()
 - Em torno de sincroniza()
 - Em torno de abreMapa()
-- Em torno de prBusca()
 - Em torno de README.md
 
 ## God Nodes (most connected - your core abstractions)
-1. `Aba relatorio: Relatório de voo` - 48 edges
+1. `Aba relatorio: Relatório de voo` - 45 edges
 2. `sincroniza()` - 28 edges
 3. `clima()` - 25 edges
 4. `posvoo()` - 20 edges
@@ -30,7 +29,7 @@
 7. `tabela()` - 16 edges
 8. `salvar()` - 16 edges
 9. `comeca()` - 16 edges
-10. `Aba calda: Calda e tanque` - 15 edges
+10. `Estado voos: diário de aplicações` - 15 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Limites do T70P (objeto D no código)` --rationale_for--> `plano()`  [INFERRED]
@@ -47,39 +46,35 @@
 ## Import Cycles
 - None detected.
 
-## Communities (9 total, 1 thin omitted)
+## Communities (8 total, 1 thin omitted)
 
 ### Community 0 - "Em torno de index.html"
 Cohesion: 0.07
-Nodes (43): Aba clientes: Meus clientes, Aba produtos: Meus produtos, Planilha do DJI SmartFarm, Fonte apiprevmet3.inmet.gov.br, Fonte apitempo.inmet.gov.br, Fonte servicodados.ibge.gov.br, abreZip(), asPinta() (+35 more)
+Nodes (47): Aba clientes: Meus clientes, Aba produtos: Meus produtos, Relatório operacional em PDF, Fonte apiprevmet3.inmet.gov.br, Fonte apitempo.inmet.gov.br, Fonte servicodados.ibge.gov.br, abreZip(), asPinta() (+39 more)
 
 ### Community 1 - "Em torno de clima()"
-Cohesion: 0.08
-Nodes (47): Aba condicoes: Condições no seu ponto, Aba planejar: Planejar a aplicação, 6. Normas e cálculos agronômicos, 8. Satélite — o que foi aprendido, 9. Layout da aba Condições (aprovado, não mexer sem pedir), Aba Calda (refeita), Bloco da gota, Planejar (era Véspera) (+39 more)
+Cohesion: 0.09
+Nodes (49): Aba condicoes: Condições no seu ponto, Aba planejar: Planejar a aplicação, 6. Normas e cálculos agronômicos, 7. Inversão térmica — leia antes de mexer, 9. Layout da aba Condições (aprovado, não mexer sem pedir), Aba Calda (refeita), Bloco da gota, Estado CL: clima atual (+41 more)
 
 ### Community 2 - "Em torno de Aba relatorio: Relatório de voo"
-Cohesion: 0.13
-Nodes (37): Aba calda: Calda e tanque, Aba relatorio: Relatório de voo, Estado cal: valores planejados do voo, Fonte geocoding-api.open-meteo.com, assMostra(), calda(), cdEspelha(), cliGuardaVe() (+29 more)
+Cohesion: 0.12
+Nodes (43): Aba calda: Calda e tanque, Aba relatorio: Relatório de voo, Planilha do DJI SmartFarm, Um voo não passa para o outro, Estado cal: valores planejados do voo, Fonte geocoding-api.open-meteo.com, assMostra(), calda() (+35 more)
 
 ### Community 3 - "Em torno de 5. Fontes de dados"
 Cohesion: 0.07
-Nodes (36): 10. Testes Playwright, 11. Pendências, 12. Hosts liberados na rede da sessão, 13. Avisos para quem continuar, 1. O que é, 2. Onde está, 3. Regras de trabalho combinadas, 4. Estrutura do app (+28 more)
+Nodes (32): 10. Testes Playwright, 11. Pendências, 12. Hosts liberados na rede da sessão, 13. Avisos para quem continuar, 1. O que é, 2. Onde está, 3. Regras de trabalho combinadas, 4. Estrutura do app (+24 more)
 
-### Community 4 - "Em torno de esc()"
-Cohesion: 0.09
-Nodes (35): Aba conta: Minha conta, Aba equipe: Condições no seu ponto, Chaves de localStorage, Fonte firestore.googleapis.com, Fonte securetoken.googleapis.com, abre(), bicosPoe(), ceu() (+27 more)
+### Community 4 - "Em torno de fs()"
+Cohesion: 0.10
+Nodes (32): Aba conta: Minha conta, Aba equipe: Condições no seu ponto, Chaves de localStorage, Fonte firestore.googleapis.com, Fonte securetoken.googleapis.com, abre(), cfgLe(), cfgManda() (+24 more)
 
 ### Community 5 - "Em torno de sincroniza()"
-Cohesion: 0.17
-Nodes (31): Cadastros: clientes e produtos, Login e nuvem, Estado voos: diário de aplicações, cadGrava(), cliMostra(), comeca(), conta(), djiMostra() (+23 more)
+Cohesion: 0.15
+Nodes (32): Cadastros: clientes e produtos, Login e nuvem, Estado voos: diário de aplicações, cadGrava(), cliMostra(), comeca(), conta(), diaBt() (+24 more)
 
 ### Community 6 - "Em torno de abreMapa()"
 Cohesion: 0.18
 Nodes (19): Mapa da área, Fonte cdn.jsdelivr.net, Fonte server.arcgisonline.com, abreMapa(), carregaLeaflet(), cruza(), emMetros(), fechaMapa() (+11 more)
-
-### Community 7 - "Em torno de prBusca()"
-Cohesion: 0.36
-Nodes (8): Relatório operacional em PDF, fazPDF(), folha(), pdfAbre(), prAbre(), prBusca(), prMostra(), prPega()
 
 ## Knowledge Gaps
 - **29 isolated node(s):** `Fonte securetoken.googleapis.com`, `Fonte firestore.googleapis.com`, `Fonte geocoding-api.open-meteo.com`, `Fonte cdn.jsdelivr.net`, `Fonte mesonet.agron.iastate.edu` (+24 more)
@@ -89,17 +84,17 @@ Nodes (8): Relatório operacional em PDF, fazPDF(), folha(), pdfAbre(), prAbre()
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `sincroniza()` connect `Em torno de sincroniza()` to `Em torno de Aba relatorio: Relatório de voo`, `Em torno de esc()`?**
+- **Why does `sincroniza()` connect `Em torno de sincroniza()` to `Em torno de Aba relatorio: Relatório de voo`, `Em torno de fs()`?**
   _High betweenness centrality (0.031) - this node is a cross-community bridge._
 - **Are the 5 inferred relationships involving `5. Fontes de dados` (e.g. with `avisos()` and `fonteGoogle()`) actually correct?**
   _`5. Fontes de dados` has 5 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Fonte securetoken.googleapis.com`, `Fonte firestore.googleapis.com`, `Fonte geocoding-api.open-meteo.com` to the rest of the system?**
   _29 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Em torno de index.html` be split into smaller, more focused modules?**
-  _Cohesion score 0.06802721088435375 - nodes in this community are weakly interconnected._
-- **Why does `posvoo()` connect `Em torno de Aba relatorio: Relatório de voo` to `Em torno de clima()`, `Em torno de esc()`, `Em torno de sincroniza()`?**
+  _Cohesion score 0.06748911465892599 - nodes in this community are weakly interconnected._
+- **Why does `posvoo()` connect `Em torno de Aba relatorio: Relatório de voo` to `Em torno de clima()`?**
   _High betweenness centrality (0.019) - this node is a cross-community bridge._
 - **Should `Em torno de clima()` be split into smaller, more focused modules?**
-  _Cohesion score 0.08233117483811286 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.0858843537414966 - nodes in this community are weakly interconnected._
 - **Why does `tudo()` connect `Em torno de Aba relatorio: Relatório de voo` to `Em torno de index.html`, `Em torno de clima()`?**
-  _High betweenness centrality (0.019) - this node is a cross-community bridge._
+  _High betweenness centrality (0.018) - this node is a cross-community bridge._
