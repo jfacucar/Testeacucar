@@ -166,6 +166,22 @@ o administrador vê todos. `cliUsa` preenche o relatório, que guarda a própria
 editar ou apagar o cliente não muda relatório salvo. Produto é igual, no campo `pdt`
 (`pdtMostra`): escolher um troca nome, dose, formulação, classe e adjuvante juntos.
 
+Os produtos têm `tipo`, e Meus produtos tem uma página para cada (`PAGS`): herbicidas,
+inseticidas, fungicidas e outros. Cadastro antigo, sem tipo, é achado pelo nome no Agrofit.
+
+### Equipamentos
+
+Quadro na Conta: drone e misturador, um registro por pessoa (`eqp-<uid>`, campo `eqp`) na
+mesma coleção, sem regra nova. `dr()` devolve o drone escolhido, ou o T70P. Só o **tanque**
+muda de um drone para outro: vento (6 m/s, igual em todos nas páginas da DJI), temperatura
+e os demais limites continuam os do T70P. A Calda divide a mesma calda pelo misturador.
+
+### Unidade da dose
+
+Líquido em L ou mL, pó em kg ou g (`UNS`). Toda conta usa `doseB()`, já em L ou kg; nunca
+multiplicar `num("dose")` direto. `qtd()` escreve o resultado. De 20 L ou kg por hectare
+para cima a tela pergunta se não era mL ou g.
+
 ### Procurar pela molécula
 
 `agrofit.json` tem os produtos de pulverizar com registro ativo, por combinação de
