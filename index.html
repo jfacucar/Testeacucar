@@ -210,9 +210,7 @@ body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 <h3 class="sec3" style="margin-bottom:10px">Nuvem chegando</h3>
 <div id="sat-wrap" style="position:relative;width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#0d1b17">
  <img id="sat-base" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
- <img id="sat0" alt="" class="satq" style="opacity:0">
- <img id="sat1" alt="" class="satq" style="opacity:0">
- <img id="sat2" alt="" class="satq" style="opacity:0">
+ <div id="sat-quadros"></div>
  <svg viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">
   <circle cx="50" cy="50" r="2.6" fill="none" stroke="#ff2fd0" stroke-width="1.1"/>
   <path d="M50 44.4v2.6M50 53v2.6M44.4 50H47m6 0h2.6" stroke="#ff2fd0" stroke-width="1.1"/>
@@ -224,7 +222,15 @@ body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
  </div>
  <div id="sat-km" style="position:absolute;right:9px;bottom:9px;color:#fff;font-size:12px;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.9)"></div>
 </div>
-<p class="sub" style="margin:9px 0 0">GOES-19, infravermelho, imagem nova de 10 em 10 minutos com cerca de meia hora de atraso. A cruz é você, o chão embaixo é imagem de satélite da NASA e os botões + e &minus; aproximam e afastam. As cores frias no meio da nuvem são topo alto, de célula carregada. <b>O satélite enxerga o topo da nuvem, não a chuva no chão</b>: serve para ver de onde o tempo vem, não para cravar a hora em que a chuva cai no seu talhão.</p>
+<div style="display:flex;align-items:center;gap:10px;margin-top:10px">
+ <button id="sat-play" type="button" class="satbt" style="width:34px;height:34px;font-size:15px" aria-label="Pausar">&#10073;&#10073;</button>
+ <input id="sat-bar" type="range" min="0" max="6" value="6" step="1" style="flex:1;accent-color:#2e9e78" aria-label="Momento da imagem">
+</div>
+<div id="sat-frente" hidden style="margin-top:12px">
+ <div class="sub" style="font-weight:700;color:#0f3d2e;margin-bottom:7px">O que vem pela frente</div>
+ <div id="sat-prev" style="display:flex;gap:7px"></div>
+</div>
+<p class="sub" style="margin:9px 0 0">GOES-19, infravermelho, imagem nova de 10 em 10 minutos com cerca de meia hora de atraso. A cruz é você, o chão embaixo é imagem de satélite da NASA e os botões + e &minus; aproximam e afastam. As cores frias no meio da nuvem são topo alto, de célula carregada. <b>O satélite enxerga o topo da nuvem, não a chuva no chão</b>: serve para ver de onde o tempo vem, não para cravar a hora em que a chuva cai no seu talhão. A barra anda na última hora de imagem. <b>Para frente não existe imagem de satélite</b>: nenhum satélite fotografa o que ainda não aconteceu, então as horas seguintes vêm da previsão, em número, não em foto.</p>
 </div>
 <div class="out" id="reais-box" style="margin-top:14px;display:none">
 <h3 style="margin:0 0 10px;font-size:17px">Medição real mais perto de você</h3>
@@ -903,10 +909,34 @@ function mostraAviso(L){
   +(L.length>1?`<div style="margin-top:8px;font-size:13px;opacity:.8">Mais ${L.length-1} aviso${L.length>2?"s":""} ativo${L.length>2?"s":""} aqui.</div>`:"")
   +`<div style="margin-top:8px;font-size:13px"><b>Regra do app:</b> aviso oficial pesa mais que previsão. ${b.dataset.nivel==="2"?"Adie a pulverização e o voo.":"Trate o dia com cautela redobrada."}</div>`;
 }
+// Satélite não fotografa o futuro. O que dá para mostrar adiante é
+// previsão, e ela vai como número, nunca como imagem.
+async function frente(la,lo){
+ const d=await jget(`https://api.open-meteo.com/v1/forecast?latitude=${la.toFixed(4)}&longitude=${lo.toFixed(4)}`
+  +`&hourly=cloud_cover,precipitation,precipitation_probability&forecast_days=2&timezone=auto`);
+ const h=d.hourly, agora=Date.now();
+ let k=h.time.findIndex(t=>Date.parse(t)>agora);
+ if(k<0)return;
+ const cx=$("sat-prev"); cx.innerHTML="";
+ for(let i=k;i<Math.min(k+3,h.time.length);i++){
+  const nu=h.cloud_cover[i], mm=h.precipitation[i], pr=h.precipitation_probability[i];
+  const molha=(typeof mm==="number"&&mm>=0.2)||(typeof pr==="number"&&pr>=60);
+  const el=document.createElement("div");
+  el.style.cssText="flex:1;border-radius:12px;padding:9px 7px;text-align:center;"
+   +(molha?"background:#fde8e4":"background:#eef4f1");
+  el.innerHTML=`<div style="font-size:12px;color:#5a6b63;font-weight:600">${hhmm(new Date(h.time[i]))}</div>`
+   +`<div style="font-size:17px;font-weight:700;color:#0f3d2e;margin-top:2px">${typeof nu==="number"?nu+"%":"—"}</div>`
+   +`<div style="font-size:11px;color:#5a6b63">nuvem</div>`
+   +`<div style="font-size:13px;font-weight:600;margin-top:4px;color:${molha?"#b3321f":"#0f3d2e"}">`
+   +`${typeof mm==="number"?fm(mm,1)+" mm":"—"}</div>`;
+  cx.appendChild(el);
+ }
+ if(cx.children.length)$("sat-frente").hidden=false;
+}
 let satT=null;
 // meio-lado do quadro em graus; 1 grau de latitude são uns 111 km
 const SATZ=[0.65,1.25,2.5,5,9];
-let satN=2, satLa=null, satLo=null;
+let satN=2, satLa=null, satLo=null, satRoda=true, satMostra=()=>{}, satPasso=()=>{};
 function satelite(la,lo){
  clearTimeout(satT);
  const sec=$("sat-sec"); if(!sec)return;
@@ -915,14 +945,19 @@ function satelite(la,lo){
  // O GOES publica com cerca de meia hora de atraso, então recua 35 min e
  // desce ao múltiplo de 10 minutos, que é o passo da varredura.
  const base=Math.floor((Date.now()-35*60000)/6e5)*6e5;
- const im=[$("sat0"),$("sat1"),$("sat2")], hs=[];
+ // uma hora de imagem real, de 10 em 10 minutos
+ const N=7;
+ const cx=$("sat-quadros");
+ cx.innerHTML="";
+ const im=[], hs=[];
+ for(let i=0;i<N;i++){const e=document.createElement("img");e.className="satq";e.style.opacity=0;e.alt="";cx.appendChild(e);im.push(e)}
  const bs=$("sat-base");
  bs.src="https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap"
   +"&VERSION=1.1.1&LAYERS=BlueMarble_ShadedRelief_Bathymetry&STYLES=&SRS=EPSG:4326"
   +"&BBOX="+bb+"&WIDTH=420&HEIGHT=420&FORMAT=image/jpeg";
  let vivos=0, carregou=0;
  im.forEach((el,i)=>{
-  const t=new Date(base-(2-i)*6e5);
+  const t=new Date(base-(N-1-i)*6e5);
   hs.push(hhmm(t));
   el.dataset.ruim="";
   el.onload=()=>{carregou++;if(carregou===1){sec.hidden=false;el.style.opacity=1}};
@@ -951,11 +986,35 @@ function satelite(la,lo){
  $("sat-km").textContent=km+" km de lado";
  $("sat-mais").disabled=satN<=0;
  $("sat-menos").disabled=satN>=SATZ.length-1;
+ const bar=$("sat-bar"), play=$("sat-play");
+ bar.max=N-1;
+ const mostra=j=>{
+  im.forEach(e=>e.style.opacity=0);
+  if(im[j]){im[j].style.opacity=1;$("sat-hora").textContent=hs[j]}
+ };
+ if(!sec.dataset.bar){
+  sec.dataset.bar="1";
+  bar.addEventListener("input",()=>{      // mexeu na barra: para e obedece
+   satRoda=false; clearTimeout(satT);
+   play.innerHTML="&#9654;"; play.setAttribute("aria-label","Rodar");
+   satMostra(+bar.value);
+  });
+  play.addEventListener("click",()=>{
+   satRoda=!satRoda;
+   play.innerHTML=satRoda?"&#10073;&#10073;":"&#9654;";
+   play.setAttribute("aria-label",satRoda?"Pausar":"Rodar");
+   if(satRoda)satPasso();
+  });
+ }
+ satMostra=mostra;
  let k=0;
  const passo=()=>{
+  if(!satRoda)return;
+  satPasso=passo;
   const bons=im.map((e,i)=>i).filter(i=>!im[i].dataset.ruim&&im[i].complete&&im[i].naturalWidth>0);
   if(!bons.length){satT=setTimeout(passo,700);return}
   const j=bons[k%bons.length];
+  bar.value=j;
   im.forEach(e=>e.style.opacity=0);
   im[j].style.opacity=1;
   $("sat-hora").textContent=hs[j];
@@ -963,6 +1022,7 @@ function satelite(la,lo){
   k++;
   satT=setTimeout(passo,ultimo?1400:650);
  };
+ satPasso=passo;
  passo();
 }
 function links4(la,lo,cidade){
@@ -1029,6 +1089,7 @@ async function inversao(la,lo){
 }
 async function clima(la,lo,nome){
  try{satelite(la,lo)}catch(e){}
+ try{frente(la,lo).catch(()=>{})}catch(e){}
  try{const b=BASES.map(x=>Object.assign({},x,{km:dkm(la,lo,x.la,x.lo)})).sort((p,q)=>p.km-q.km)[0];
   links4(la,lo,b?b.n+" - "+b.uf:"")}catch(e){}
 
