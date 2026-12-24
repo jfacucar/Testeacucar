@@ -27,6 +27,12 @@ service cloud.firestore {
         && d.apagado is bool && d.atualizado == request.time;
     }
 
+    // chaves do clima: só o administrador muda, e quem está liberado usa
+    match /config/chaves {
+      allow read: if ativo();
+      allow create, update: if admin() && dadosOk();
+    }
+
     match /usuarios/{uid} {
       allow get: if request.auth != null && (request.auth.uid == uid || admin());
       allow list: if admin();

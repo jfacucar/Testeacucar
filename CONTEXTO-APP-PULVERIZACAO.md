@@ -138,6 +138,11 @@ vale quem tem ficha ativa em `usuarios/{uid}`, criada pelo administrador.
 - `usuarios/{uid}/voos/{id}`: a aplicação em texto JSON. Apagar só marca `apagado`.
 - `usuarios/{uid}/conf/rascunho`: o que está sendo digitado, vale o último.
 
+- `usuarios/{uid}/voos/{id}_p`: print do mapa (JPEG em texto), baixado só ao abrir.
+  No aparelho fica no IndexedDB `pulv`. O id também está em `pr` na aplicação.
+- `config/chaves`: chave do Google e token do INMET, salvos pelo administrador na
+  aba Equipe e usados por todas as contas (`cfgLe`, `cfgManda`).
+
 No aparelho cada conta tem a sua gaveta (`voos.pulv.v1:uid`). `env` marca o que
 falta subir. `sincroniza` roda a cada 25 s, ao voltar para o app e ao salvar.
 Testado com o emulador do Firebase, incluindo tentativas de burlar as regras.
