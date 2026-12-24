@@ -210,7 +210,15 @@ body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 <div class="grid">
 <div><label for="tipo">Tipo de produto</label><select id="tipo">
 <option value="0">Não informar</option><option value="hs">Herbicida sistêmico</option><option value="hc">Herbicida de contato</option><option value="fi">Fungicida ou inseticida</option><option value="des">Dessecação</option></select></div>
-<div><label for="gota">Tamanho de gota, DV0.5 (µm)</label><input id="gota" type="number" inputmode="decimal" step="10" value="200"></div>
+<div><label for="gclasse">Classe de gota</label><select id="gclasse">
+<option value="">Escolher pela classe</option>
+<option value="100">Muito fina &mdash; 50 a 149 µm</option>
+<option value="173">Fina &mdash; 150 a 196 µm</option>
+<option value="234">Média &mdash; 197 a 271 µm</option>
+<option value="312">Grossa &mdash; 272 a 352 µm</option>
+<option value="420">Muito grossa &mdash; 353 a 486 µm</option>
+<option value="493">Extremamente grossa &mdash; 487 a 500 µm</option></select></div>
+<div><label for="gota">ou o número exato, DV0.5 (µm)</label><input id="gota" type="number" inputmode="decimal" step="10" min="50" max="500" value="200"></div>
 <div><label for="alvo">Sensível a favor do vento</label><select id="alvo"><option value="0">Nada por perto</option><option value="1">Lavoura, apiário ou casa a favor</option></select></div>
 </div>
 </div>
@@ -1218,6 +1226,21 @@ function tudo(){calib();condicoes();calda();posvoo();
  $("r-calda").textContent=`Da calibração: ${fm(cal.taxa,1)} L/ha, faixa de ${fm(cal.faixa,1)} m, tanque de ${d.tk} L.`;
  $("r-pos").textContent=`Planejado: ${fm(cal.taxa,1)} L/ha a ${fm(cal.v,1)} km/h e ${fm(cal.alt,1)} m de altura.`;
 }
+// A classe e o número são a mesma informação em duas formas: escolher a
+// classe põe o meio da faixa, digitar o número acerta a classe sozinho.
+(function(){
+ const gc=$("gclasse"), gn=$("gota");
+ if(!gc||!gn)return;
+ const FX=[[50,149,"100"],[150,196,"173"],[197,271,"234"],[272,352,"312"],[353,486,"420"],[487,500,"493"]];
+ const acerta=()=>{
+  const g=Number(gn.value);
+  const f=Number.isFinite(g)?FX.find(x=>g>=x[0]&&g<=x[1]):null;
+  gc.value=f?f[2]:"";
+ };
+ gc.addEventListener("change",()=>{if(gc.value)gn.value=gc.value});
+ gn.addEventListener("input",acerta);
+ acerta();
+})();
 document.addEventListener("input",tudo);document.addEventListener("change",tudo);
 tabela();tudo();abre(location.hash.slice(1),false);
 }</script>
