@@ -353,7 +353,7 @@ cada produto na área, por tanque e por misturador, e a água (= volume − líq
   a posição não está confirmada; sem formulação, pede para informar. Outras fontes divergem: a bula manda.
 - Cuidados só com fonte, nunca "é compatível": teste de jarra, 2 h (Doc. 437); calda concentrada de drone (Doc. 474, 2025); 3+ produtos;
   herbicida + foliar (Oliveira et al. 2021, acadêmica); SC antes de SL; auxínico antes de glifosato. IN MAPA 40/2018: rótulo manda.
-  Avisos azuis ficam atrás de um botão "i" (a pessoa toca para ler). Sem parâmetros do drone escritos na aba.
+  Avisos azuis ficam atrás de um botão "i" (a pessoa toca para ler). Sem parâmetros do drone escritos na aba. Produto 1 não tem pílulas Líquido/Em pó: a unidade é a lista `#un` (L/ha, mL/ha, kg/ha, g/ha). Design feito por equipe de 2 designers (entrada e resultado): cartões, campos de 52 px, produtos 2–5 recolhíveis, resultado com números grandes.
 - Testes: `cd.js` (conta e ordem), `cd320.js` (telas estreitas); `dz`/`cadn` seguem valendo (ids `o-ptot`, `o-ptk`, `o-mp`).
 
 ## 7. Inversão térmica — leia antes de mexer

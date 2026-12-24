@@ -48,6 +48,38 @@ button.ghost{background:transparent;color:var(--deep);border:1px solid var(--dee
 #calda details.al{padding:0;border-color:#2b6a99}#calda details.al>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;font-weight:600;font-size:15px}#calda details.al>summary::-webkit-details-marker{display:none}
 #calda details.al>summary i{flex:none;width:22px;height:22px;border-radius:50%;background:#2b6a99;color:#fff;display:grid;place-items:center;font:700 14px/1 Georgia,serif}#calda details.al[open]>summary{padding-bottom:4px}#calda details.al>:not(summary){margin:0 12px}#calda details.al>small{padding-bottom:10px}
 #calda .al{border-left:5px solid #d49a00;background:var(--bg);padding:10px 12px;border-radius:10px;margin:10px 0;font-size:15px;line-height:1.4}#calda .al.inf{border-color:#2b6a99}
+/* Calda: preencher (1. Quanto vai aplicar, 2. Produtos). Cole depois das regras #calda existentes. */
+#calda :is(.cd-q,.pc) :is(input,select){width:100%;min-height:52px;font-size:17px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+#calda :is(.cd-q,.pc) :is(input,select):focus-visible{outline:3px solid var(--deep);outline-offset:1px}
+:root[data-theme=dark] #calda :is(.cd-q,.pc) :is(input,select):focus-visible{outline-color:var(--lime)}
+#calda :is(.cd-q,.pc) label{margin:0 0 5px;font-size:15px;font-weight:600;color:var(--ink)}
+#calda .cd-q{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+#calda .pc{border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding:14px;margin-top:12px;display:grid;gap:12px}
+#calda .pc[hidden]{display:none}
+#calda .pc details{display:grid;gap:12px}
+#calda .pc summary{display:flex;align-items:center;gap:6px;min-height:48px;margin:-6px 0;cursor:pointer;list-style:none;font-size:17px}
+#calda .pc summary::-webkit-details-marker{display:none}
+#calda .pc summary::after{content:"";margin-left:auto;flex:none;width:10px;height:10px;border:solid var(--mut);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .15s}
+#calda .pc details[open]>summary::after{transform:rotate(-135deg)}
+#calda .pc-n{font-weight:400;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#calda .pc-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#calda .pc-h>b{font-size:17px}
+#calda .pc-h button{margin:0;min-height:48px;padding:0 16px;border-radius:24px;font-size:15px;white-space:nowrap}
+#calda .pc .escw{margin:0}
+#calda .pc .sub{margin:0}
+#calda .pc .sub:empty{display:none}
+#calda .unp{display:grid;gap:12px}
+#calda .unp .pills{display:flex;flex-wrap:nowrap;gap:8px;margin:0}
+#calda .unp .pill{flex:1;margin:0;min-height:52px;padding:6px 8px;font:600 15px/1.15 Inter,system-ui,sans-serif;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-align:center}
+#calda .unp .pill.on{background:var(--deep);border-color:var(--deep);color:#fff}
+:root[data-theme=dark] #calda .unp .pill.on{background:var(--lime);border-color:var(--lime);color:var(--deep)}
+#calda .cd-dose{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px;align-items:end}
+#calda .cd2{display:grid;gap:12px}
+#calda #cd-mais{width:100%;min-height:56px;margin-top:12px;border-radius:28px;border:2px solid var(--deep);font-size:17px}
+:root[data-theme=dark] #calda #cd-mais{border-color:var(--lime)}
+#calda .pc-h label{margin:0}
+@media(max-width:359px){#calda .cd-dose{grid-template-columns:1fr}#calda .pc{padding:12px}#calda .pc-h button{padding:0 12px;font-size:14px}}
+
 .verdict{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-size:clamp(20px,3.4vw,26px);
 padding:14px 16px;border-radius:12px;margin-top:16px}
 .ok{background:var(--lime);color:#00332c}
@@ -177,6 +209,89 @@ body{padding-bottom:86px}
 #b-menu{display:none}
 body.ceu header{display:none}
 body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
+/* Calda: parte de RESULTADO (cartão-resumo, quanto de cada coisa, misturador, ordem, cuidados) */
+#calda{--cd-ok:var(--deep);--cd-amb-bg:light-dark(#fff4d6,#3a2d08);--cd-amb-bd:light-dark(#d49a00,#e0ae22);--cd-amb-tx:light-dark(#4a3300,#ffe9b8);--cd-inf-bg:light-dark(#e8f1f8,#0f2a3d);--cd-inf-bd:light-dark(#2b6a99,#6fb0e0);--cd-tile:light-dark(#fff,#0c2721);--cd-edge:light-dark(#cfe0d6,#24463b)}
+
+/* ---- resumo: um cartão verde, dois números enormes ---- */
+#calda .out:has(#o-calda){background:var(--cd-ok);color:#fff;border-radius:22px;padding:20px 18px;margin-top:20px}
+#calda .out:has(#o-calda) .kpi{grid-template-columns:1fr 1fr;gap:14px}
+#calda .out:has(#o-calda) .kpi>div{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;min-width:0}
+#calda .out:has(#o-calda) .kpi>div>span:first-child{flex:0 0 100%;font-size:15px;font-weight:600;color:#d7efe3;margin-bottom:6px}
+#calda .out:has(#o-calda) .big{font-size:clamp(46px,14vw,60px);color:#fff}
+#calda .out:has(#o-calda) .unit{margin:0;font-size:20px;font-weight:700;color:#fff}
+#calda .out:has(#o-calda) #o-vr{flex:0 0 100%;margin-top:6px;font-size:15px;font-weight:600;color:#d7efe3}
+#calda .out:has(#o-calda) ul.notes{margin:16px 0 0;padding:0;list-style:none}
+#calda .out:has(#o-calda) ul.notes:empty{display:none}
+#calda .out:has(#o-calda) ul.notes li{background:var(--cd-amb-bg);color:var(--cd-amb-tx);border-radius:12px;padding:11px 13px;font-size:15px;line-height:1.35;margin:8px 0 0}
+
+/* ---- 3. quanto de cada coisa: um cartão por produto, o número do tanque em destaque ---- */
+#calda #cd-rec{background:none;padding:0;margin-top:10px;display:grid;gap:12px}
+#calda #cd-l{display:grid;gap:12px}
+#calda #cd-l .cdl{display:flex;flex-direction:column;gap:0;padding:14px 14px 10px;margin:0;border:1.5px solid var(--cd-edge);border-radius:18px;background:var(--cd-tile)}
+#calda #cd-l .cdl:first-child{padding-top:14px}
+#calda #cd-l .cdl h4{order:-2;margin:0 0 8px;font-size:19px;line-height:1.2;overflow-wrap:anywhere}
+#calda #cd-l .cdl h4 small{display:block;margin-top:3px;font-size:14px;font-weight:600;color:var(--mut)}
+#calda #cd-l .lin{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:8px 0;border-top:1px solid var(--line);min-height:40px}
+#calda #cd-l .lin>span:first-child{font-size:14px;color:var(--mut);min-width:0}
+#calda #cd-l .lin b{font-size:18px;white-space:nowrap;text-align:right}
+/* a linha do tanque sobe e vira o número principal (o 2.º .lin dentro do cartão) */
+#calda #cd-l .lin:nth-of-type(2){order:-1;border:0;background:var(--cd-inf-bg);background:light-dark(#e6f4ec,#123f33);border-radius:12px;padding:10px 12px;margin-bottom:4px}
+#calda #cd-l .lin:nth-of-type(2)>span:first-child{font-size:15px;font-weight:600;color:var(--ink)}
+#calda #cd-l .lin:nth-of-type(2) b{font-size:clamp(28px,8.5vw,34px);line-height:1;color:var(--cd-ok);color:light-dark(#00463c,#bff0d6);letter-spacing:-.02em}
+#calda #cd-l .cdl.agua{background:var(--cd-inf-bg);border-color:var(--cd-inf-bd)}
+#calda #cd-l .cdl.agua .lin:nth-of-type(2){background:light-dark(#fff,#0b1f2c)}
+#calda #cd-l .cdl.agua .lin:nth-of-type(2) b{color:var(--cd-inf-bd)}
+/* misturador */
+#calda #o-mis{background:var(--cd-tile);border:1.5px solid var(--cd-edge);border-radius:18px;padding:14px;margin:0}
+#calda #o-mis h3{margin:0 0 10px;font-size:19px}
+#calda #o-mis .kpi>div{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px}
+#calda #o-mis .kpi>div>span:first-child{flex:0 0 100%;font-size:15px;font-weight:600;color:var(--ink);margin-bottom:4px}
+#calda #o-mis .big{font-size:44px;color:var(--cd-ok);color:light-dark(#00463c,#bff0d6)}
+#calda #o-mis .unit{margin:0;font-size:16px;color:var(--mut)}
+#calda #o-mis ul.notes{list-style:none;padding:0;margin:10px 0 0;font-size:14px;color:var(--mut)}
+#calda #o-mis ul.notes:empty{display:none}
+
+/* ---- 4. ordem de mistura ---- */
+#calda #cd-seq{background:none;padding:0;margin-top:10px}
+#calda #cd-svp{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;padding:4px;border-radius:16px;background:var(--cd-edge);background:light-dark(#e3ece6,#123228)}
+#calda #cd-svp::before{content:none}
+#calda #cd-svp .pill{min-height:48px;padding:6px 4px;margin:0;border:0;border-radius:12px;background:transparent;color:var(--ink);font-size:16px;font-weight:600;line-height:1.1;overflow-wrap:anywhere}
+#calda #cd-svp .pill.on{background:var(--cd-ok);background:light-dark(#00463c,#2e9e78);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+#calda #cd-ol.seq{margin:14px 0 0;gap:10px}
+#calda #cd-ol.seq li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;padding:12px;background:var(--cd-tile);border:1.5px solid var(--cd-edge);border-radius:16px;font-size:17px;line-height:1.3}
+#calda #cd-ol.seq li::before{width:40px;height:40px;font-size:20px;font-weight:800}
+#calda #cd-ol.seq li>div{display:block;min-width:0}
+#calda #cd-ol.seq li b{font-size:18px;overflow-wrap:anywhere}
+#calda #cd-ol.seq li em{font-style:normal;font-size:13px;font-weight:700;color:var(--mut);border:1.5px solid var(--line);border-radius:7px;padding:0 6px;margin-left:4px;vertical-align:2px}
+#calda #cd-ol.seq .qt{display:block;font:800 26px/1.15 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;color:var(--cd-ok);color:light-dark(#00463c,#bff0d6);margin-top:2px;overflow-wrap:anywhere}
+#calda #cd-ol.seq li small{font-size:14px;color:var(--mut);line-height:1.3;margin-top:2px}
+#calda #cd-st{margin:12px 2px 0;font-size:14px;color:var(--mut);line-height:1.35}
+
+/* ---- 5. cuidados: amarelo = atenção, azul = saiba mais ---- */
+#calda #cd-alw{background:none;padding:0;margin-top:10px}
+#calda #cd-al{display:grid;gap:10px}
+#calda #cd-al .al{margin:0;border:0;border-radius:16px;padding:14px 14px 14px 52px;position:relative;font-size:16px;line-height:1.35}
+#calda #cd-al div.al{background:var(--cd-amb-bg);color:var(--cd-amb-tx);box-shadow:inset 0 0 0 2px var(--cd-amb-bd)}
+#calda #cd-al div.al::before{content:"!";position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--cd-amb-bd);color:#fff;display:grid;place-items:center;font:800 17px/1 "Inter Tight",Inter,sans-serif}
+#calda #cd-al .al small{display:block;margin-top:5px;font-size:12.5px;color:inherit;opacity:.75}
+#calda #cd-al details.al{padding:0;background:var(--cd-inf-bg);box-shadow:inset 0 0 0 2px var(--cd-inf-bd);color:var(--ink)}
+#calda #cd-al details.al>summary{min-height:56px;padding:10px 14px;gap:12px;font-size:16px;font-weight:700;border-radius:16px;-webkit-tap-highlight-color:transparent}
+#calda #cd-al details.al>summary i{width:30px;height:30px;font-size:18px;background:var(--cd-inf-bd);color:#fff}
+#calda #cd-al details.al>summary::after{content:"";margin-left:auto;flex:none;width:10px;height:10px;border:solid var(--cd-inf-bd);border-width:0 3px 3px 0;transform:rotate(45deg);margin-top:-4px;transition:transform .15s}
+#calda #cd-al details.al[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+#calda #cd-al details.al>:not(summary){margin:0 14px 12px;font-size:15.5px;line-height:1.4}
+#calda #cd-al details.al>small{margin-top:-4px}
+#calda #cd-al details.al>summary:focus-visible,#calda #cd-svp .pill:focus-visible{outline:3px solid var(--cd-ok);outline-offset:2px}
+
+@media(max-width:345px){
+ #calda .out:has(#o-calda) .kpi{gap:10px}
+ #calda #cd-svp .pill{font-size:14.5px}
+ #calda #cd-ol.seq li{grid-template-columns:34px minmax(0,1fr);gap:9px;padding:10px}
+ #calda #cd-ol.seq li::before{width:34px;height:34px;font-size:17px}
+ #calda #cd-ol.seq .qt{font-size:23px}
+ #calda #cd-l .lin b{font-size:17px}
+}
+
 </style>
 <style>
 :is(#clientes,#produtos) .cx{margin-top:14px;padding:20px 18px;border-radius:22px;background:var(--pap);box-shadow:var(--som)}:is(#clientes,#produtos) h3{margin:0;font-size:20px;overflow-wrap:anywhere}:is(#clientes,#produtos) label{display:block;margin:14px 0 6px;font-weight:600}:is(#clientes,#produtos) input{width:100%}:is(#clientes,#produtos) .largo{display:block;width:100%;min-height:50px;margin-top:12px}:is(#clientes,#produtos) h2+.largo{margin-top:18px}:is(#clientes,#produtos) fieldset{border:0;border-top:1px solid var(--line);margin:20px 0 0;padding:14px 0 0;min-width:0}:is(#clientes,#produtos) legend{padding:0;float:left;width:100%;font-weight:700}:is(#clientes,#produtos) legend+*{clear:both}
@@ -578,46 +693,57 @@ section:not(#calda),#navb{touch-action:manipulation}
 <p class="resumo" id="r-calda" hidden></p>
 <button class="ghost largo" id="cal-eq" type="button" data-cad="conta" hidden>Escolher drone e misturador</button>
 <h3 class="cdh">1. Quanto vai aplicar</h3>
-<div class="grid">
-<div><label for="area">Quantos hectares vão ser aplicados</label><input id="area" type="number" inputmode="decimal" step="0.1" value="50"></div>
-<div class="l"><label for="taxa" id="taxa-l">Vazão (L/ha)</label><input id="taxa" type="number" inputmode="decimal" step="0.5" value="15"></div>
+<div class="cd-q">
+<div><label for="area">Hectares</label><input id="area" type="number" inputmode="decimal" step="0.1" value="50"></div>
+<div><label for="taxa" id="taxa-l">Vazão (L/ha)</label><input id="taxa" type="number" inputmode="decimal" step="0.5" value="15"></div>
 </div>
 <h3 class="cdh">2. Produtos da calda</h3>
-<div class="cdrow" id="cd-r1"><b>Produto 1</b>
-<div class="escw l" hidden><label for="pdt-e0">Meus produtos</label><select class="esc" id="pdt-e0" data-pe="0"></select></div><div class="l"><button class="ghost largo" data-mol="1" type="button">Procurar produto</button><p class="sub" id="mol-c" role="status"></p></div>
-<div class="grid"><div class="l"><label for="prod">Produto</label><input id="prod" type="text" placeholder="nome na bula" autocomplete="off"></div>
-<div class="unp" data-un="un"><b>O produto é</b><div class="pills" role="group" aria-label="O produto é"><button type="button" class="pill" data-f="l">Líquido</button><button type="button" class="pill" data-f="p">Em pó</button></div><b>Dose em</b><div class="pills" role="group" aria-label="Dose em"><button type="button" class="pill" data-gr="1"></button><button type="button" class="pill" data-gr="0"></button></div><select id="un" hidden aria-label="Unidade da dose"><option>L/ha</option><option>mL/ha</option><option>kg/ha</option><option>g/ha</option></select></div>
-<div><label for="dose" id="dose-l">Dose por hectare</label><input id="dose" type="number" inputmode="decimal" step="any" placeholder="dose da bula"></div>
-<div><label for="c1f">Formulação</label><select id="c1f"><option value="">—</option><option value="WP">WP · pó molhável</option><option value="WG">WG · granulado dispersível</option><option value="SG">SG · granulado solúvel</option><option value="SC">SC · suspensão concentrada</option><option value="SL">SL · concentrado solúvel</option><option value="EC">EC · concentrado emulsionável</option><option value="EW">EW · emulsão óleo em água</option><option value="SE">SE · suspo-emulsão</option><option value="ME">ME · microemulsão</option><option value="OD">OD · dispersão em óleo</option><option value="CS">CS · suspensão de cápsulas</option><option value="SP">SP · pó solúvel</option><option value="DF">DF · granulado fluido</option><option value="GR">GR · granulado</option></select></div><div class="l"><label for="c1r">Função na mistura</label><select id="c1r"><option value="">Automático (pela formulação)</option><option value="cond">Condicionador, antiespumante ou redutor de deriva</option><option value="adj">Adjuvante ou óleo</option><option value="fol">Fertilizante foliar</option></select></div></div></div>
-<div class="cdrow" id="cd-r2" hidden><b>Produto 2</b>
-<div class="escw l" hidden><label for="cpe2">Meus produtos</label><select class="esc" id="cpe2" data-pe="2"></select></div>
-<button class="ghost largo" data-mol="2" type="button">Procurar produto</button>
-<div class="grid"><div class="l"><label for="c2n">Produto</label><input id="c2n" type="text" placeholder="nome na bula" autocomplete="off"></div>
-<div><label for="c2d">Dose por hectare</label><input id="c2d" type="number" inputmode="decimal" step="any" placeholder="dose da bula"></div>
-<div><label for="c2u">Unidade da dose</label><select id="c2u"><option>L/ha</option><option>mL/ha</option><option>kg/ha</option><option>g/ha</option></select></div>
-<div><label for="c2f">Formulação</label><select id="c2f"><option value="">—</option><option value="WP">WP · pó molhável</option><option value="WG">WG · granulado dispersível</option><option value="SG">SG · granulado solúvel</option><option value="SC">SC · suspensão concentrada</option><option value="SL">SL · concentrado solúvel</option><option value="EC">EC · concentrado emulsionável</option><option value="EW">EW · emulsão óleo em água</option><option value="SE">SE · suspo-emulsão</option><option value="ME">ME · microemulsão</option><option value="OD">OD · dispersão em óleo</option><option value="CS">CS · suspensão de cápsulas</option><option value="SP">SP · pó solúvel</option><option value="DF">DF · granulado fluido</option><option value="GR">GR · granulado</option></select></div><div class="l"><label for="c2r">Função na mistura</label><select id="c2r"><option value="">Automático (pela formulação)</option><option value="cond">Condicionador, antiespumante ou redutor de deriva</option><option value="adj">Adjuvante ou óleo</option><option value="fol">Fertilizante foliar</option></select></div></div><p class="sub" id="c2x"></p></div>
-<div class="cdrow" id="cd-r3" hidden><b>Produto 3</b>
-<div class="escw l" hidden><label for="cpe3">Meus produtos</label><select class="esc" id="cpe3" data-pe="3"></select></div>
-<button class="ghost largo" data-mol="3" type="button">Procurar produto</button>
-<div class="grid"><div class="l"><label for="c3n">Produto</label><input id="c3n" type="text" placeholder="nome na bula" autocomplete="off"></div>
-<div><label for="c3d">Dose por hectare</label><input id="c3d" type="number" inputmode="decimal" step="any" placeholder="dose da bula"></div>
-<div><label for="c3u">Unidade da dose</label><select id="c3u"><option>L/ha</option><option>mL/ha</option><option>kg/ha</option><option>g/ha</option></select></div>
-<div><label for="c3f">Formulação</label><select id="c3f"><option value="">—</option><option value="WP">WP · pó molhável</option><option value="WG">WG · granulado dispersível</option><option value="SG">SG · granulado solúvel</option><option value="SC">SC · suspensão concentrada</option><option value="SL">SL · concentrado solúvel</option><option value="EC">EC · concentrado emulsionável</option><option value="EW">EW · emulsão óleo em água</option><option value="SE">SE · suspo-emulsão</option><option value="ME">ME · microemulsão</option><option value="OD">OD · dispersão em óleo</option><option value="CS">CS · suspensão de cápsulas</option><option value="SP">SP · pó solúvel</option><option value="DF">DF · granulado fluido</option><option value="GR">GR · granulado</option></select></div><div class="l"><label for="c3r">Função na mistura</label><select id="c3r"><option value="">Automático (pela formulação)</option><option value="cond">Condicionador, antiespumante ou redutor de deriva</option><option value="adj">Adjuvante ou óleo</option><option value="fol">Fertilizante foliar</option></select></div></div><p class="sub" id="c3x"></p></div>
-<div class="cdrow" id="cd-r4" hidden><b>Produto 4</b>
-<div class="escw l" hidden><label for="cpe4">Meus produtos</label><select class="esc" id="cpe4" data-pe="4"></select></div>
-<button class="ghost largo" data-mol="4" type="button">Procurar produto</button>
-<div class="grid"><div class="l"><label for="c4n">Produto</label><input id="c4n" type="text" placeholder="nome na bula" autocomplete="off"></div>
-<div><label for="c4d">Dose por hectare</label><input id="c4d" type="number" inputmode="decimal" step="any" placeholder="dose da bula"></div>
-<div><label for="c4u">Unidade da dose</label><select id="c4u"><option>L/ha</option><option>mL/ha</option><option>kg/ha</option><option>g/ha</option></select></div>
-<div><label for="c4f">Formulação</label><select id="c4f"><option value="">—</option><option value="WP">WP · pó molhável</option><option value="WG">WG · granulado dispersível</option><option value="SG">SG · granulado solúvel</option><option value="SC">SC · suspensão concentrada</option><option value="SL">SL · concentrado solúvel</option><option value="EC">EC · concentrado emulsionável</option><option value="EW">EW · emulsão óleo em água</option><option value="SE">SE · suspo-emulsão</option><option value="ME">ME · microemulsão</option><option value="OD">OD · dispersão em óleo</option><option value="CS">CS · suspensão de cápsulas</option><option value="SP">SP · pó solúvel</option><option value="DF">DF · granulado fluido</option><option value="GR">GR · granulado</option></select></div><div class="l"><label for="c4r">Função na mistura</label><select id="c4r"><option value="">Automático (pela formulação)</option><option value="cond">Condicionador, antiespumante ou redutor de deriva</option><option value="adj">Adjuvante ou óleo</option><option value="fol">Fertilizante foliar</option></select></div></div><p class="sub" id="c4x"></p></div>
-<div class="cdrow" id="cd-r5" hidden><b>Produto 5</b>
-<div class="escw l" hidden><label for="cpe5">Meus produtos</label><select class="esc" id="cpe5" data-pe="5"></select></div>
-<button class="ghost largo" data-mol="5" type="button">Procurar produto</button>
-<div class="grid"><div class="l"><label for="c5n">Produto</label><input id="c5n" type="text" placeholder="nome na bula" autocomplete="off"></div>
-<div><label for="c5d">Dose por hectare</label><input id="c5d" type="number" inputmode="decimal" step="any" placeholder="dose da bula"></div>
-<div><label for="c5u">Unidade da dose</label><select id="c5u"><option>L/ha</option><option>mL/ha</option><option>kg/ha</option><option>g/ha</option></select></div>
-<div><label for="c5f">Formulação</label><select id="c5f"><option value="">—</option><option value="WP">WP · pó molhável</option><option value="WG">WG · granulado dispersível</option><option value="SG">SG · granulado solúvel</option><option value="SC">SC · suspensão concentrada</option><option value="SL">SL · concentrado solúvel</option><option value="EC">EC · concentrado emulsionável</option><option value="EW">EW · emulsão óleo em água</option><option value="SE">SE · suspo-emulsão</option><option value="ME">ME · microemulsão</option><option value="OD">OD · dispersão em óleo</option><option value="CS">CS · suspensão de cápsulas</option><option value="SP">SP · pó solúvel</option><option value="DF">DF · granulado fluido</option><option value="GR">GR · granulado</option></select></div><div class="l"><label for="c5r">Função na mistura</label><select id="c5r"><option value="">Automático (pela formulação)</option><option value="cond">Condicionador, antiespumante ou redutor de deriva</option><option value="adj">Adjuvante ou óleo</option><option value="fol">Fertilizante foliar</option></select></div></div><p class="sub" id="c5x"></p></div>
-<button class="ghost largo" id="cd-mais" type="button" style="margin-top:12px">Adicionar produto</button>
+<div class="pc" id="cd-r1">
+<div class="pc-h"><label for="prod">Produto</label><button class="ghost" data-mol="1" type="button">Procurar produto</button></div>
+<div class="escw" hidden><label for="pdt-e0">Meus produtos</label><select class="esc" id="pdt-e0" data-pe="0"></select></div><p class="sub" id="mol-c" role="status"></p>
+<div><input id="prod" type="text" placeholder="nome na bula" autocomplete="off"></div>
+<div class="unp" data-un="un"><div class="cd-dose"><div><label for="dose" id="dose-l">Dose por hectare</label><input id="dose" type="number" inputmode="decimal" step="any" placeholder="da bula"></div>
+<div><label for="un">Unidade</label><select id="un"><option>L/ha</option><option>mL/ha</option><option>kg/ha</option><option>g/ha</option></select></div></div></div>
+<div class="cd2"><div><label for="c1f">Formulação</label><select id="c1f"><option value="">—</option><option value="WP">WP · pó molhável</option><option value="WG">WG · granulado dispersível</option><option value="SG">SG · granulado solúvel</option><option value="SC">SC · suspensão concentrada</option><option value="SL">SL · concentrado solúvel</option><option value="EC">EC · concentrado emulsionável</option><option value="EW">EW · emulsão óleo em água</option><option value="SE">SE · suspo-emulsão</option><option value="ME">ME · microemulsão</option><option value="OD">OD · dispersão em óleo</option><option value="CS">CS · suspensão de cápsulas</option><option value="SP">SP · pó solúvel</option><option value="DF">DF · granulado fluido</option><option value="GR">GR · granulado</option></select></div>
+<div><label for="c1r">Função na mistura</label><select id="c1r"><option value="">Automático (pela formulação)</option><option value="cond">Condicionador, antiespumante ou redutor de deriva</option><option value="adj">Adjuvante ou óleo</option><option value="fol">Fertilizante foliar</option></select></div></div>
+</div>
+<div class="pc" id="cd-r2" hidden><details open><summary><b>Produto 2</b><span class="pc-n" data-n="c2n"></span></summary>
+<div class="pc-h"><label for="c2n">Produto</label><button class="ghost" data-mol="2" type="button">Procurar produto</button></div>
+<div class="escw" hidden><label for="cpe2">Meus produtos</label><select class="esc" id="cpe2" data-pe="2"></select></div>
+<div><input id="c2n" type="text" placeholder="nome na bula" autocomplete="off"></div>
+<div class="cd-dose"><div><label for="c2d">Dose por hectare</label><input id="c2d" type="number" inputmode="decimal" step="any" placeholder="da bula"></div>
+<div><label for="c2u">Unidade</label><select id="c2u"><option>L/ha</option><option>mL/ha</option><option>kg/ha</option><option>g/ha</option></select></div></div>
+<div class="cd2"><div><label for="c2f">Formulação</label><select id="c2f"><option value="">—</option><option value="WP">WP · pó molhável</option><option value="WG">WG · granulado dispersível</option><option value="SG">SG · granulado solúvel</option><option value="SC">SC · suspensão concentrada</option><option value="SL">SL · concentrado solúvel</option><option value="EC">EC · concentrado emulsionável</option><option value="EW">EW · emulsão óleo em água</option><option value="SE">SE · suspo-emulsão</option><option value="ME">ME · microemulsão</option><option value="OD">OD · dispersão em óleo</option><option value="CS">CS · suspensão de cápsulas</option><option value="SP">SP · pó solúvel</option><option value="DF">DF · granulado fluido</option><option value="GR">GR · granulado</option></select></div>
+<div><label for="c2r">Função na mistura</label><select id="c2r"><option value="">Automático (pela formulação)</option><option value="cond">Condicionador, antiespumante ou redutor de deriva</option><option value="adj">Adjuvante ou óleo</option><option value="fol">Fertilizante foliar</option></select></div></div>
+<p class="sub" id="c2x"></p></details></div>
+<div class="pc" id="cd-r3" hidden><details open><summary><b>Produto 3</b><span class="pc-n" data-n="c3n"></span></summary>
+<div class="pc-h"><label for="c3n">Produto</label><button class="ghost" data-mol="3" type="button">Procurar produto</button></div>
+<div class="escw" hidden><label for="cpe3">Meus produtos</label><select class="esc" id="cpe3" data-pe="3"></select></div>
+<div><input id="c3n" type="text" placeholder="nome na bula" autocomplete="off"></div>
+<div class="cd-dose"><div><label for="c3d">Dose por hectare</label><input id="c3d" type="number" inputmode="decimal" step="any" placeholder="da bula"></div>
+<div><label for="c3u">Unidade</label><select id="c3u"><option>L/ha</option><option>mL/ha</option><option>kg/ha</option><option>g/ha</option></select></div></div>
+<div class="cd2"><div><label for="c3f">Formulação</label><select id="c3f"><option value="">—</option><option value="WP">WP · pó molhável</option><option value="WG">WG · granulado dispersível</option><option value="SG">SG · granulado solúvel</option><option value="SC">SC · suspensão concentrada</option><option value="SL">SL · concentrado solúvel</option><option value="EC">EC · concentrado emulsionável</option><option value="EW">EW · emulsão óleo em água</option><option value="SE">SE · suspo-emulsão</option><option value="ME">ME · microemulsão</option><option value="OD">OD · dispersão em óleo</option><option value="CS">CS · suspensão de cápsulas</option><option value="SP">SP · pó solúvel</option><option value="DF">DF · granulado fluido</option><option value="GR">GR · granulado</option></select></div>
+<div><label for="c3r">Função na mistura</label><select id="c3r"><option value="">Automático (pela formulação)</option><option value="cond">Condicionador, antiespumante ou redutor de deriva</option><option value="adj">Adjuvante ou óleo</option><option value="fol">Fertilizante foliar</option></select></div></div>
+<p class="sub" id="c3x"></p></details></div>
+<div class="pc" id="cd-r4" hidden><details open><summary><b>Produto 4</b><span class="pc-n" data-n="c4n"></span></summary>
+<div class="pc-h"><label for="c4n">Produto</label><button class="ghost" data-mol="4" type="button">Procurar produto</button></div>
+<div class="escw" hidden><label for="cpe4">Meus produtos</label><select class="esc" id="cpe4" data-pe="4"></select></div>
+<div><input id="c4n" type="text" placeholder="nome na bula" autocomplete="off"></div>
+<div class="cd-dose"><div><label for="c4d">Dose por hectare</label><input id="c4d" type="number" inputmode="decimal" step="any" placeholder="da bula"></div>
+<div><label for="c4u">Unidade</label><select id="c4u"><option>L/ha</option><option>mL/ha</option><option>kg/ha</option><option>g/ha</option></select></div></div>
+<div class="cd2"><div><label for="c4f">Formulação</label><select id="c4f"><option value="">—</option><option value="WP">WP · pó molhável</option><option value="WG">WG · granulado dispersível</option><option value="SG">SG · granulado solúvel</option><option value="SC">SC · suspensão concentrada</option><option value="SL">SL · concentrado solúvel</option><option value="EC">EC · concentrado emulsionável</option><option value="EW">EW · emulsão óleo em água</option><option value="SE">SE · suspo-emulsão</option><option value="ME">ME · microemulsão</option><option value="OD">OD · dispersão em óleo</option><option value="CS">CS · suspensão de cápsulas</option><option value="SP">SP · pó solúvel</option><option value="DF">DF · granulado fluido</option><option value="GR">GR · granulado</option></select></div>
+<div><label for="c4r">Função na mistura</label><select id="c4r"><option value="">Automático (pela formulação)</option><option value="cond">Condicionador, antiespumante ou redutor de deriva</option><option value="adj">Adjuvante ou óleo</option><option value="fol">Fertilizante foliar</option></select></div></div>
+<p class="sub" id="c4x"></p></details></div>
+<div class="pc" id="cd-r5" hidden><details open><summary><b>Produto 5</b><span class="pc-n" data-n="c5n"></span></summary>
+<div class="pc-h"><label for="c5n">Produto</label><button class="ghost" data-mol="5" type="button">Procurar produto</button></div>
+<div class="escw" hidden><label for="cpe5">Meus produtos</label><select class="esc" id="cpe5" data-pe="5"></select></div>
+<div><input id="c5n" type="text" placeholder="nome na bula" autocomplete="off"></div>
+<div class="cd-dose"><div><label for="c5d">Dose por hectare</label><input id="c5d" type="number" inputmode="decimal" step="any" placeholder="da bula"></div>
+<div><label for="c5u">Unidade</label><select id="c5u"><option>L/ha</option><option>mL/ha</option><option>kg/ha</option><option>g/ha</option></select></div></div>
+<div class="cd2"><div><label for="c5f">Formulação</label><select id="c5f"><option value="">—</option><option value="WP">WP · pó molhável</option><option value="WG">WG · granulado dispersível</option><option value="SG">SG · granulado solúvel</option><option value="SC">SC · suspensão concentrada</option><option value="SL">SL · concentrado solúvel</option><option value="EC">EC · concentrado emulsionável</option><option value="EW">EW · emulsão óleo em água</option><option value="SE">SE · suspo-emulsão</option><option value="ME">ME · microemulsão</option><option value="OD">OD · dispersão em óleo</option><option value="CS">CS · suspensão de cápsulas</option><option value="SP">SP · pó solúvel</option><option value="DF">DF · granulado fluido</option><option value="GR">GR · granulado</option></select></div>
+<div><label for="c5r">Função na mistura</label><select id="c5r"><option value="">Automático (pela formulação)</option><option value="cond">Condicionador, antiespumante ou redutor de deriva</option><option value="adj">Adjuvante ou óleo</option><option value="fol">Fertilizante foliar</option></select></div></div>
+<p class="sub" id="c5x"></p></details></div>
+<button class="ghost largo" id="cd-mais" type="button">+ Adicionar produto</button>
 <div class="out">
 <div class="kpi">
 <div><span>Calda total</span><b class="big" id="o-calda">—</b><span class="unit">L</span></div>
@@ -945,7 +1071,7 @@ function unPinta(){document.querySelectorAll(".unp").forEach(d=>{
  d.querySelectorAll("[data-gr]").forEach(b=>{b.textContent=b.dataset.gr==="1"?po?"Quilo (kg)":"Litro (L)":po?"Grama (g)":"Mililitro (mL)"});
  d.querySelectorAll("button").forEach(b=>{const o=b.dataset.f?(b.dataset.f==="p")===po:(b.dataset.gr==="1")===gr;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)});
  const sem=id!=="un"&&$("pdt-tipo").value==="Semente";
- $(id==="un"?"dose-l":"pdt-dose-l").textContent=(id==="un"?"Dose por hectare (":sem?"Quantidade de costume (":"Dose de costume (")+(sem?u.replace("/ha"," por hectare"):u)+")";
+ $(id==="un"?"dose-l":"pdt-dose-l").textContent=id==="un"?"Dose por hectare":(sem?"Quantidade de costume (":"Dose de costume (")+(sem?u.replace("/ha"," por hectare"):u)+")";
 })}
 document.addEventListener("click",e=>{
  const b=e.target.closest(".unp button");if(!b)return;const s=$(b.closest(".unp").dataset.un), po=b.dataset.f?b.dataset.f==="p":/^k?g/.test(s.value), gr=b.dataset.gr?b.dataset.gr==="1":/^(L|kg)/.test(s.value);
@@ -1205,6 +1331,7 @@ function cdEspelha(){
  const fSel=(id,v)=>{const e=$(id);v=String(v||"").trim().toUpperCase();if(v&&![...e.options].some(o=>o.value===v))e.add(new Option(v,v));set(id,v)};
  prodMostra();
  fSel("c1f",$("p1f").value);
+ document.querySelectorAll("#calda .pc-n").forEach(e=>{const v=$(e.dataset.n).value.trim();e.textContent=v?" · "+v:""});
  for(let k=2;k<=5;k++){
   set(`c${k}n`,$(`p${k}n`).value);fSel(`c${k}f`,$(`p${k}f`).value);
   const t=$(`p${k}d`).value.trim(), q=doseTx(t);
@@ -1271,14 +1398,14 @@ function calda(){
  itens.forEach(p=>{
   const cab=esc(p.nome||(p.k===1?"Produto 1":"Produto "+p.k)), sub=[p.f&&p.f,isFinite(p.dose)?limpo(fm(p.dose,4))+" "+p.u:"sem dose"].filter(Boolean).join(" · ");
   h+=`<div class="cdl"><h4>${cab} <small>${esc(sub)}</small></h4>`;
-  h+=linha(`Na área toda (${fm(area)} ha)`,p,total,"o-ptot","u1",2);
-  h+=linha(`Em cada tanque cheio (${fm(cal.hatk)} ha)`,p,tk,"o-ptk","u2",2);
-  if(M)h+=linha(`Em cada misturador cheio (${p.k===1?'<span id="o-ml">'+q(M)+"</span>":q(M)} L)`,p,M,"o-mp","u3",2);
+  h+=linha(`Área toda · ${fm(area)} ha`,p,total,"o-ptot","u1",2);
+  h+=linha(`Cada tanque · ${fm(cal.hatk)} ha`,p,tk,"o-ptk","u2",2);
+  if(M)h+=linha(`Cada misturador · ${p.k===1?'<span id="o-ml">'+q(M)+"</span>":q(M)} L`,p,M,"o-mp","u3",2);
   h+="</div>";
  });
  if(itens.some(p=>isFinite(base(p)))||PL.length){
   const agua=V=>ok?Math.max(0,V-volLiq(V)):NaN, f=x=>isFinite(x)?q(Math.round(x*100)/100)+" L":"—";
-  h+=`<div class="cdl"><h4>Água <small>o resto da calda</small></h4><div class="lin"><span>Na área toda</span><b>${f(agua(total))}</b></div><div class="lin"><span>Em cada tanque cheio</span><b>${f(agua(tk))}</b></div>${M?`<div class="lin"><span>Em cada misturador cheio</span><b>${f(agua(M))}</b></div>`:""}</div>`;
+  h+=`<div class="cdl agua"><h4>Água <small>completa o resto</small></h4><div class="lin"><span>Área toda</span><b>${f(agua(total))}</b></div><div class="lin"><span>Cada tanque</span><b>${f(agua(tk))}</b></div>${M?`<div class="lin"><span>Cada misturador</span><b>${f(agua(M))}</b></div>`:""}</div>`;
  }
  $("cd-l").innerHTML=h;
  // misturador: quantos cabem na calda
@@ -1293,20 +1420,20 @@ function calda(){
  // ---- ordem de mistura ----
  const com=PL.filter(p=>p.nome||isFinite(p.dose)), V=ok?(cdSV==="tudo"?total:cdSV==="mis"&&M?M:cdSV==="tk"?tk:(M||tk)):NaN;
  const sv=cdSV==="tudo"&&ok?"tudo":cdSV==="mis"&&M?"mis":cdSV==="tk"?"tk":M?"mis":"tk";
- $("cd-svp").innerHTML=[["tk",`Tanque do drone (${q(tk)} L)`],...(M?[["mis",`Misturador (${q(M)} L)`]]:[]),...(ok?[["tudo",`Área toda (${q(total)} L)`]]:[])].map(([k,t])=>`<button type="button" class="pill${k===sv?" on":""}" data-sv="${k}" aria-pressed="${k===sv}">${t}</button>`).join("");
+ $("cd-svp").innerHTML=[["tk","Tanque"],...(M?[["mis","Misturador"]]:[]),...(ok?[["tudo","Área toda"]]:[])].map(([k,t])=>`<button type="button" class="pill${k===sv?" on":""}" data-sv="${k}" aria-pressed="${k===sv}">${t}</button>`).join("");
  if(!ok||!com.length){$("cd-ol").innerHTML="";$("cd-st").textContent=ok?"Escolha os produtos para ver a ordem de mistura.":"Preencha os hectares e a vazão (L/ha).";$("cd-svp").hidden=!ok}
  else{
   $("cd-svp").hidden=false;
   const O=com.map(p=>({...p,g:grupoMis(p)})).sort((a,b)=>a.g-b.g||a.k-b.k), W=Math.max(0,V-volLiq(V));
-  const st=[`<b>Água até 2/3</b> do volume: cerca de ${q(Math.round(V*2/3*10)/10)} L.<small>A Embrapa usa 2/3; outras fontes usam de 50% a 60%. Se a bula disser outro valor, siga a bula.</small>`,`<b>Ligue a agitação</b> e deixe ligada até o fim da aplicação.`];
+  const st=[`<b>Água até 2/3</b><span class="qt">${q(Math.round(V*2/3*10)/10)} L</span><small>Se a bula disser outro valor, siga a bula.</small>`,`<b>Ligue a agitação</b> e deixe ligada até o fim.`];
   O.forEach(p=>{
    const [t,m]=qtdU(por(p,V),2,p.u), qs=isFinite(base(p))&&base(p)>=0?`${t} ${m}`:"sem dose";
    const nota=p.g===8.5?(p.f?`Formulação ${esc(p.f)}: a Embrapa não diz onde ela entra. O app pôs depois dos EC e antes dos adjuvantes; confirme na bula e no teste de jarra.`:"Formulação não informada: escolha a formulação acima para o app ordenar. Confira na bula."):NOTA_MIS[p.g];
-   st.push(`<b>${esc(p.nome||"Produto "+p.k)}</b>${p.f?" ("+esc(p.f)+")":""}: ${qs}.<small>${nota}</small>`);
+   st.push(`<b>${esc(p.nome||"Produto "+p.k)}</b>${p.f?" <em>"+esc(p.f)+"</em>":""}<span class="qt">${qs}</span><small>${nota}</small>`);
   });
-  st.push(`<b>Complete com água</b> até ${q(V)} L (água total: ${q(Math.round(W*100)/100)} L). Fonte da ordem: ${E437}.`);
+  st.push(`<b>Complete com água</b> ${sv==="tudo"?"até "+q(V)+" L":sv==="mis"?"até encher o misturador":"até encher o tanque"}<span class="qt">${q(Math.round(W*100)/100)} L</span><small>de água no total</small>`);
   $("cd-ol").innerHTML=st.map(t=>"<li><div>"+t+"</div></li>").join("");
-  $("cd-st").textContent=`Quantidades para ${sv==="tk"?"1 tanque cheio do drone":sv==="mis"?"1 misturador cheio":"a área toda"}. A bula e o rótulo vêm primeiro: não existe uma ordem que sirva para toda mistura.`;
+  $("cd-st").textContent=`Quantidades para ${sv==="tk"?"1 tanque cheio":sv==="mis"?"1 misturador cheio":"a área toda"}. A bula e o rótulo vêm primeiro. Fonte da ordem: ${E437}.`;
  }
  // ---- cuidados com a mistura (só o que tem fonte) ----
  const A=[], put=(k,t,f,ti)=>A.push(k==="cuidado"?`<div class="al">${t}<small>Fonte: ${f}</small></div>`:`<details class="al inf"><summary><i aria-hidden="true">i</i>${ti||"Saiba mais"}</summary>${t}<small>Fonte: ${f}</small></details>`);
