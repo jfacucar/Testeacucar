@@ -284,7 +284,7 @@ body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 #relatorio #cx-pdf .como{margin:0;border-top:1px solid var(--line)}#relatorio #cx-pdf .como[open]{padding-bottom:16px}#relatorio #cx-pdf .como summary{font-size:15.5px;padding:13px 0}
 .sv{border-radius:12px;padding:12px 14px;margin-bottom:12px}.sv.ok{background:#d9f2dd;color:#0c3d1d}.sv.warn{background:#ffe8c9;color:#5a3300}.sv.bad{background:#ffd3ca;color:#5f1206}
 #relatorio .linha{border:0;padding:0;margin:0 0 18px}#relatorio .linha legend{font-weight:700;font-size:14px;padding:0;margin-bottom:8px}
-#mol{position:fixed;inset:0;z-index:66;overflow-y:auto;overscroll-behavior:contain;background:light-dark(#eef3ef,#071a14);color:var(--ink);padding:calc(12px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom))}#mol[hidden]{display:none}#mol>*{max-width:640px;margin-inline:auto}#mol .mt1{display:flex;align-items:center;gap:12px;margin-bottom:14px}#mol .mt1 b{font-size:19px;line-height:1.25;overflow-wrap:anywhere;min-width:0}#mol .mt1 button{flex:none;min-height:46px;padding-inline:16px}#mol label{display:block;font-weight:600;margin-bottom:6px}#mol input{display:block;width:100%;min-height:50px;font-size:17px}
+#mol{position:fixed;inset:0;z-index:66;overflow-y:auto;overscroll-behavior:contain;background:light-dark(#eef3ef,#071a14);color:var(--ink);padding:calc(12px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom))}#mol[hidden]{display:none}#mol>*{max-width:640px;margin-inline:auto}#mol .mt1{display:flex;align-items:center;gap:12px;margin-bottom:14px}#mol .mt1 b{font-size:19px;line-height:1.25;overflow-wrap:anywhere;min-width:0}#mol .mt1 button{flex:none;min-height:46px;padding-inline:16px}#mol-m{display:flex;gap:8px;margin:0 auto 14px}#mol-m[hidden]{display:none}#mol-m .pill{flex:1;margin:0;min-height:48px}#mol-m .pill:not(.on){background:var(--pap);color:var(--ink);border-color:var(--bor)}#mol label{display:block;font-weight:600;margin-bottom:6px}#mol input{display:block;width:100%;min-height:50px;font-size:17px}
 #mol-st{font-size:15px;color:var(--mut);margin:12px auto}#mol .it2{display:block;width:100%;text-align:left;background:var(--pap);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:13px 15px;margin:0 0 9px;min-height:56px;font:inherit;cursor:pointer;overflow-wrap:anywhere}#mol .it2 b{display:block;font-size:17px;line-height:1.3}#mol .it2 small{display:block;font-size:14px;line-height:1.4;color:var(--mut);margin-top:3px}#mol h4{margin:18px 0 9px;font-size:15px}#mol .fonte{font-size:13px;line-height:1.45;color:var(--mut);margin-top:16px}
 #assina{position:fixed;inset:0;z-index:65;background:#f4f8f5;color:#0d1a15;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));gap:12px}#assina[hidden]{display:none}
 #assina b{font-size:18px}#assina canvas{flex:1;min-height:0;width:100%;background:#dfe7e2;border-radius:14px;touch-action:none}
@@ -567,7 +567,7 @@ section:not(#calda),#navb{touch-action:manipulation}
 <div class="grid">
 <div><label for="taxa">Taxa de aplicação (L/ha)</label><input id="taxa" type="number" inputmode="decimal" step="0.5" value="15"></div>
 <div><label for="area">Área a aplicar (ha)</label><input id="area" type="number" inputmode="decimal" step="0.1" value="50"></div>
-<div class="escw l" hidden><label for="pdt-e0">Meus produtos</label><select class="esc" id="pdt-e0" data-pe="0"></select></div><div class="l"><button class="ghost largo" data-mol="1" type="button">Procurar pela molécula</button><p class="sub" id="mol-c" role="status"></p></div><div><label for="prod">Produto</label><input id="prod" type="text" placeholder="nome na bula" autocomplete="off"></div>
+<div class="escw l" hidden><label for="pdt-e0">Meus produtos</label><select class="esc" id="pdt-e0" data-pe="0"></select></div><div class="l"><button class="ghost largo" data-mol="1" type="button">Procurar produto</button><p class="sub" id="mol-c" role="status"></p></div><div><label for="prod">Produto</label><input id="prod" type="text" placeholder="nome na bula" autocomplete="off"></div>
 <div><label for="dose">Dose por hectare</label><input id="dose" type="number" inputmode="decimal" step="any" placeholder="dose da bula"></div>
 <div><label for="un">Unidade da dose</label><select id="un"><option>L/ha</option><option>kg/ha</option></select></div>
 </div>
@@ -656,24 +656,24 @@ section:not(#calda),#navb{touch-action:manipulation}
 <div class="l"><label for="pd-dono">Proprietário</label><input id="pd-dono" type="text" autocomplete="off"></div>
 <div class="l"><label for="pd-doc">CPF ou CNPJ</label><input id="pd-doc" type="text" inputmode="numeric" autocomplete="off"></div></div></details>
 <details class="como"><summary>Produtos</summary><p class="sub">O produto 1 e a dose são os mesmos da aba Calda.</p>
-<fieldset class="linha"><legend>Produto 1</legend><div class="escw l" hidden><label for="pdt-e1">Meus produtos</label><select class="esc" id="pdt-e1" data-pe="1"></select></div><button class="ghost largo" data-mol="1" type="button">Procurar pela molécula</button><p class="sub" id="pdt-1"></p><div class="campos"><div><label for="p1f">Formulação</label><input id="p1f" type="text" placeholder="ex.: SC" autocomplete="off"></div>
+<fieldset class="linha"><legend>Produto 1</legend><div class="escw l" hidden><label for="pdt-e1">Meus produtos</label><select class="esc" id="pdt-e1" data-pe="1"></select></div><button class="ghost largo" data-mol="1" type="button">Procurar produto</button><p class="sub" id="pdt-1"></p><div class="campos"><div><label for="p1f">Formulação</label><input id="p1f" type="text" placeholder="ex.: SC" autocomplete="off"></div>
 <div><label for="p1c">Classe tox.</label><select id="p1c"><option value="">—</option><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option><option>Não classificado</option></select></div><div class="l"><label for="p1a">Adjuvante</label><input id="p1a" type="text" autocomplete="off"></div></div></fieldset>
-<fieldset class="linha" id="fs-p2" hidden><legend>Produto 2</legend><div class="escw l" hidden><label for="pdt-e2">Meus produtos</label><select class="esc" id="pdt-e2" data-pe="2"></select></div><button class="ghost largo" data-mol="2" type="button">Procurar pela molécula</button><div class="campos">
+<fieldset class="linha" id="fs-p2" hidden><legend>Produto 2</legend><div class="escw l" hidden><label for="pdt-e2">Meus produtos</label><select class="esc" id="pdt-e2" data-pe="2"></select></div><button class="ghost largo" data-mol="2" type="button">Procurar produto</button><div class="campos">
 <div class="l"><label for="p2n">Produto</label><input id="p2n" type="text" autocomplete="off"></div>
 <div><label for="p2d">Dosagem</label><input id="p2d" type="text" placeholder="ex.: 1,5 L/ha" autocomplete="off"></div>
 <div><label for="p2f">Formulação</label><input id="p2f" type="text" placeholder="ex.: SC" autocomplete="off"></div>
 <div><label for="p2c">Classe tox.</label><select id="p2c"><option value="">—</option><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option><option>Não classificado</option></select></div>
-<div><label for="p2a">Adjuvante</label><input id="p2a" type="text" autocomplete="off"></div></div></fieldset><fieldset class="linha" id="fs-p3" hidden><legend>Produto 3</legend><div class="escw l" hidden><label for="pdt-e3">Meus produtos</label><select class="esc" id="pdt-e3" data-pe="3"></select></div><button class="ghost largo" data-mol="3" type="button">Procurar pela molécula</button><div class="campos">
+<div><label for="p2a">Adjuvante</label><input id="p2a" type="text" autocomplete="off"></div></div></fieldset><fieldset class="linha" id="fs-p3" hidden><legend>Produto 3</legend><div class="escw l" hidden><label for="pdt-e3">Meus produtos</label><select class="esc" id="pdt-e3" data-pe="3"></select></div><button class="ghost largo" data-mol="3" type="button">Procurar produto</button><div class="campos">
 <div class="l"><label for="p3n">Produto</label><input id="p3n" type="text" autocomplete="off"></div>
 <div><label for="p3d">Dosagem</label><input id="p3d" type="text" placeholder="ex.: 1,5 L/ha" autocomplete="off"></div>
 <div><label for="p3f">Formulação</label><input id="p3f" type="text" placeholder="ex.: SC" autocomplete="off"></div>
 <div><label for="p3c">Classe tox.</label><select id="p3c"><option value="">—</option><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option><option>Não classificado</option></select></div>
-<div><label for="p3a">Adjuvante</label><input id="p3a" type="text" autocomplete="off"></div></div></fieldset><fieldset class="linha" id="fs-p4" hidden><legend>Produto 4</legend><div class="escw l" hidden><label for="pdt-e4">Meus produtos</label><select class="esc" id="pdt-e4" data-pe="4"></select></div><button class="ghost largo" data-mol="4" type="button">Procurar pela molécula</button><div class="campos">
+<div><label for="p3a">Adjuvante</label><input id="p3a" type="text" autocomplete="off"></div></div></fieldset><fieldset class="linha" id="fs-p4" hidden><legend>Produto 4</legend><div class="escw l" hidden><label for="pdt-e4">Meus produtos</label><select class="esc" id="pdt-e4" data-pe="4"></select></div><button class="ghost largo" data-mol="4" type="button">Procurar produto</button><div class="campos">
 <div class="l"><label for="p4n">Produto</label><input id="p4n" type="text" autocomplete="off"></div>
 <div><label for="p4d">Dosagem</label><input id="p4d" type="text" placeholder="ex.: 1,5 L/ha" autocomplete="off"></div>
 <div><label for="p4f">Formulação</label><input id="p4f" type="text" placeholder="ex.: SC" autocomplete="off"></div>
 <div><label for="p4c">Classe tox.</label><select id="p4c"><option value="">—</option><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option><option>Não classificado</option></select></div>
-<div><label for="p4a">Adjuvante</label><input id="p4a" type="text" autocomplete="off"></div></div></fieldset><fieldset class="linha" id="fs-p5" hidden><legend>Produto 5</legend><div class="escw l" hidden><label for="pdt-e5">Meus produtos</label><select class="esc" id="pdt-e5" data-pe="5"></select></div><button class="ghost largo" data-mol="5" type="button">Procurar pela molécula</button><div class="campos">
+<div><label for="p4a">Adjuvante</label><input id="p4a" type="text" autocomplete="off"></div></div></fieldset><fieldset class="linha" id="fs-p5" hidden><legend>Produto 5</legend><div class="escw l" hidden><label for="pdt-e5">Meus produtos</label><select class="esc" id="pdt-e5" data-pe="5"></select></div><button class="ghost largo" data-mol="5" type="button">Procurar produto</button><div class="campos">
 <div class="l"><label for="p5n">Produto</label><input id="p5n" type="text" autocomplete="off"></div>
 <div><label for="p5d">Dosagem</label><input id="p5d" type="text" placeholder="ex.: 1,5 L/ha" autocomplete="off"></div>
 <div><label for="p5f">Formulação</label><input id="p5f" type="text" placeholder="ex.: SC" autocomplete="off"></div>
@@ -750,7 +750,7 @@ section:not(#calda),#navb{touch-action:manipulation}
 <div class="pills cadp" role="group" aria-label="Cadastros"><button type="button" class="pill" data-cad="clientes" aria-pressed="false">Clientes</button><button type="button" class="pill" data-cad="produtos" aria-pressed="false">Produtos</button></div>
 <button class="largo" id="pdt-n" type="button">Cadastrar produto</button>
 <p class="ok" id="pdt-ok" role="status"></p>
-<form class="cx" id="pdt-f" hidden autocomplete="off"><h3 id="pdt-t">Novo produto</h3><button class="ghost largo" data-mol="p" type="button">Procurar pela molécula</button><p id="pdt-mol"></p>
+<form class="cx" id="pdt-f" hidden autocomplete="off"><h3 id="pdt-t">Novo produto</h3><button class="ghost largo" data-mol="p" type="button">Procurar produto</button><p id="pdt-mol"></p>
 <label for="pdt-nome">Nome do produto</label><input id="pdt-nome" type="text" maxlength="100" placeholder="nome na bula" required>
 <div class="dois"><div><label for="pdt-dose">Dose de costume</label><input id="pdt-dose" type="number" inputmode="decimal" step="any" placeholder="se quiser"></div>
 <div><label for="pdt-un">Unidade</label><select id="pdt-un"><option>L/ha</option><option>kg/ha</option></select></div>
@@ -821,7 +821,8 @@ section:not(#calda),#navb{touch-action:manipulation}
 </div></section>
 <div id="mol" role="dialog" aria-modal="true" aria-labelledby="mol-t" hidden>
 <div class="mt1"><button class="ghost" id="mol-v" type="button">Voltar</button><b id="mol-t">Procurar produto</b></div>
-<label for="mol-q" id="mol-ql">Molécula ou nome comercial</label><input id="mol-q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="ex.: 2,4-D picloram">
+<div class="pills" id="mol-m" role="group" aria-label="Procurar por"><button type="button" class="pill" data-mm="mol">Molécula</button><button type="button" class="pill" data-mm="com">Nome comercial</button></div>
+<label for="mol-q" id="mol-ql">Nome da molécula</label><input id="mol-q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="ex.: 2,4-D picloram">
 <p id="mol-st" role="status"></p><div id="mol-l"></div>
 <p class="fonte" id="mol-f"></p></div>
 <div id="assina" role="dialog" aria-modal="true" aria-labelledby="as-t" hidden><b id="as-t"></b><canvas id="as-c"></canvas><div class="ln"><button class="ghost" id="as-v" type="button">Cancelar</button><button class="ghost" id="as-l" type="button">Limpar</button><button id="as-ok" type="button">Pronto</button></div></div>
@@ -2343,7 +2344,7 @@ $("pdt-g").addEventListener("click",async()=>{
 });
 $("pdt-nome").addEventListener("input",()=>{pdtMol="";$("pdt-mol").textContent=""});
 // ---- Procurar pela molécula: agrofit.json, feito por tools/agrofit.py
-let AG=null, molK="", molI=-1;
+let AG=null, molK="", molI=-1, molM="mol"; // molM: procurar pela molécula ou pelo nome comercial
 // perdoa o jeito de escrever: picloran, 2.4 d, glyphosate
 const molN=t=>cliNorm(t).replace(/[^a-z0-9]/g,"").replace(/ph/g,"f").replace(/th/g,"t").replace(/y/g,"i").replace(/m/g,"n").replace(/k/g,"c").replace(/z/g,"s").replace(/(.)\1/g,"$1");
 async function molLe(){
@@ -2355,28 +2356,40 @@ async function molLe(){
 }
 function molAbre(k){
  molK=k;molI=-1;$("mol-q").value="";$("mol-l").innerHTML="";history.pushState({mol:1},"");$("mol").hidden=false;document.body.style.overflow="hidden";$("mol").scrollTop=0;
- $("mol-st").textContent="Abrindo a lista…";$("mol-q").focus();
+ $("mol-st").textContent="Abrindo a lista…";molMostra();$("mol-st").textContent="Abrindo a lista…";$("mol-q").focus();
  molLe().then(molMostra).catch(()=>{$("mol-st").textContent="Não consegui abrir a lista agora. Confira a internet e tente de novo, ou digite o nome do produto à mão."});
 }
 const molFecha=()=>{if($("mol").hidden)return;$("mol").hidden=true;document.body.style.overflow="";if(history.state&&history.state.mol){voltando=true;history.back()}};
 addEventListener("popstate",()=>{if(voltando||$("mol").hidden)return;$("mol").hidden=true;document.body.style.overflow=""});
 function molMostra(){
- if(!AG||$("mol").hidden)return;
- const T=$("mol-q").value.split(/\s*\+\s*|\s+e\s+|\s+/).map(molN).filter(Boolean), junto=molN($("mol-q").value), tem=b=>T.every(t=>b.includes(t))||!!junto&&b.includes(junto), it=(a,b,c)=>`<button class="it2" type="button" ${a}><b>${esc(b)}</b><small>${esc(c)}</small></button>`;
- if(molI>=0){
+ if($("mol").hidden)return;
+ const com=molM==="com", dentro=molI>=0;
+ $("mol-m").hidden=dentro;$("mol-m").querySelectorAll("button").forEach(b=>{const o=b.dataset.mm===molM;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)});
+ $("mol-t").textContent=dentro?AG.m[molI]:"Procurar produto";$("mol-ql").textContent=dentro?"Procurar nesta lista":com?"Nome comercial":"Nome da molécula";$("mol-q").placeholder=dentro||com?"ex.: Padron":"ex.: 2,4-D picloram";
+ if(!AG)return;
+ // "padrão" também acha Padron
+ const T=$("mol-q").value.split(/\s*\+\s*|\s+e\s+|\s+/).map(molN).filter(Boolean), junto=molN($("mol-q").value), acha=(b,t)=>b.includes(t)||b.includes(t.replace(/ao$/,"on"));
+ const tem=b=>T.every(t=>acha(b,t))||!!junto&&acha(b,junto), it=(a,b,c)=>`<button class="it2" type="button" ${a}><b>${esc(b)}</b><small>${esc(c)}</small></button>`;
+ const marca=([p,i])=>it(`data-p="${i}"`,p.n,[p.c,p.f,p.t&&(p.t.length>4?p.t:"classe "+p.t),p.k].filter(Boolean).join(" · ")), mais=n=>n>0?`<p class="fonte">E mais ${n}. Escreva mais para achar.</p>`:"";
+ const nada=t=>`Não achei ${t}. Confira o nome, ou volte e digite à mão.`;
+ if(dentro){
   const L=AG.P.map((p,i)=>[p,i]).filter(([p])=>p.m===molI&&tem(p.b)).sort((a,b)=>a[0].n.localeCompare(b[0].n,"pt-BR"));
-  $("mol-t").textContent=AG.m[molI];$("mol-ql").textContent="Procurar nesta lista";$("mol-q").placeholder="nome comercial";
   $("mol-st").textContent=L.length?`${L.length} nome${L.length>1?"s comerciais":" comercial"}. Toque no que você vai usar.`:"Nenhum nome assim com essa molécula.";
-  $("mol-l").innerHTML=L.map(([p,i])=>it(`data-p="${i}"`,p.n,[p.c,p.f,p.t&&(p.t.length>4?p.t:"classe "+p.t),p.k].filter(Boolean).join(" · "))).join("");return;
+  $("mol-l").innerHTML=L.map(marca).join("");return;
  }
- $("mol-t").textContent="Procurar produto";$("mol-ql").textContent="Molécula ou nome comercial";$("mol-q").placeholder="ex.: 2,4-D picloram";
- const M=AG.M.filter(m=>tem(m.b)).sort((a,b)=>(T.length?a.c-b.c:0)||b.q-a.q), B=T.length&&junto.length>1?AG.P.filter(p=>tem(p.b)).sort((a,b)=>a.b.indexOf(T[0])-b.b.indexOf(T[0])||a.n.length-b.n.length):[];
- $("mol-st").textContent=!T.length?"As moléculas com mais produtos. Escreva para procurar.":M.length||B.length?"":"Não achei. Confira o nome, ou volte e digite à mão.";
- const mm=M.slice(0,40).map(m=>it(`data-m="${m.i}"`,m.n,`${m.q} nome${m.q>1?"s comerciais":" comercial"}`)).join("")+(M.length>40&&T.length?`<p class="fonte">E mais ${M.length-40}. Escreva mais para achar.</p>`:"");
- const bb=B.slice(0,15).map(p=>it(`data-m="${p.m}"`,p.n,AG.m[p.m]+" · ver todos com essa molécula")).join("");
- const h=(t,x)=>x?`<h4>${t}</h4>`+x:"", marca=B.length&&B[0].b.startsWith(T[0])&&!M.length;
- $("mol-l").innerHTML=marca?h("Nomes comerciais",bb):T.length?h("Moléculas",mm)+h("Nomes comerciais",bb):mm;
+ if(com){
+  if(!T.length){$("mol-st").textContent="Escreva o nome que está no rótulo. Ao tocar, o produto já fica escolhido.";$("mol-l").innerHTML="";return}
+  // primeiro os que começam com o que foi escrito
+  const c=p=>[junto,junto.replace(/ao$/,"on")].some(t=>p.b.startsWith(t))?0:1;
+  const L=AG.P.map((p,i)=>[p,i]).filter(([p])=>tem(p.b)).sort((a,b)=>c(a[0])-c(b[0])||a[0].n.length-b[0].n.length||a[0].n.localeCompare(b[0].n,"pt-BR"));
+  $("mol-st").textContent=L.length?"Toque no que você vai usar.":nada("esse nome comercial");
+  $("mol-l").innerHTML=L.slice(0,40).map(marca).join("")+mais(L.length-40);return;
+ }
+ const M=AG.M.filter(m=>tem(m.b)).sort((a,b)=>(T.length?a.c-b.c:0)||b.q-a.q);
+ $("mol-st").textContent=!T.length?"As moléculas com mais produtos. Escreva para procurar.":M.length?"":AG.P.some(p=>tem(p.b))?"Isso é nome comercial. Toque em Nome comercial, ali em cima.":nada("essa molécula");
+ $("mol-l").innerHTML=M.slice(0,40).map(m=>it(`data-m="${m.i}"`,m.n,`${m.q} nome${m.q>1?"s comerciais":" comercial"}`)).join("")+(T.length?mais(M.length-40):"");
 }
+$("mol-m").addEventListener("click",e=>{const b=e.target.closest("[data-mm]");if(!b)return;molM=b.dataset.mm;molMostra();$("mol-q").focus()});
 $("mol-q").addEventListener("input",molMostra);
 $("mol-v").addEventListener("click",()=>{if(molI<0)return molFecha();molI=-1;$("mol-q").value="";molMostra();$("mol").scrollTop=0});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-mol]");if(b)molAbre(b.dataset.mol)});

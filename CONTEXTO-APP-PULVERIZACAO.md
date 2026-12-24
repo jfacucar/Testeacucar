@@ -170,8 +170,9 @@ editar ou apagar o cliente não muda relatório salvo. Produto é igual, no camp
 
 `agrofit.json` tem os produtos de pulverizar com registro ativo, por combinação de
 moléculas (os sais de 2,4-D, picloram e glifosato contam como um só). Vem do Agrofit
-(MAPA, CC BY) por `tools/agrofit.py`; rodar de novo para atualizar. `molMostra` acha
-pela molécula ou pela marca. O Agrofit não diz o que pode ir por drone: a tela manda
+(MAPA, CC BY) por `tools/agrofit.py`; rodar de novo para atualizar. A pessoa
+escolhe (`molM`) entre molécula, que abre a lista de marcas, e nome comercial, que já
+seleciona o produto no toque. O Agrofit não diz o que pode ir por drone: a tela manda
 conferir a bula. A dose nunca é preenchida, porque a concentração muda entre marcas.
 
 ### Um voo não passa para o outro
