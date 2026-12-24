@@ -3742,7 +3742,7 @@ async function vpVe(){
  $("vp-r").innerHTML=`<div class="vpv n${l}" role="status"><h3>${t}</h3><p>${dataBonita($("vp-d").value)}, ${$("vp-h").value}. ${esc(nome||"")}</p><p>${p}</p></div><div class="out" style="margin-top:14px"><h3 style="margin:0 0 4px;font-size:17px">O que cada um diz</h3>`
   +J.slice().sort((a,b)=>a.l-b.l).map(j=>`<div class="vpf"><span class="av" style="background:${["#13602f","#7a4c00","#a81f10","#5b6b64"][j.l]}" aria-hidden="true">${["✓","!","✕","?"][j.l]}</span><div><b>${["Dá para aplicar","Dá, com cuidado","Não dá","Sem resposta"][j.l]}</b> · ${j.n}, ${j.p}`
    +(j.x?(j.N.length?`<p><strong>${esc(j.N.join("; "))}.</strong></p>`:"")+`<p>${fm(j.x.T)} °C, ${fm(j.x.RH,0)}% de umidade, Delta T ${fm(j.dt)}, vento ${fm(j.x.W)} km/h${isFinite(j.x.G)?", rajada "+fm(j.x.G)+" km/h":""}.</p>`:`<p>${j.fora?"Não respondeu agora.":"Não tem previsão para essa hora."}</p>`)+"</div></div>").join("")
-  +`<p class="sub" style="margin:12px 0 0">${A?av.length?"":"Sem aviso do INMET publicado para essa hora. ":"Não consegui ver os avisos do INMET. "}Previsão muda: confira de novo na véspera e, na hora, leia as condições no campo.</p></div>`;
+  +`<p class="sub" style="margin:12px 0 0">${A?av.length?"":"Sem aviso do INMET publicado para essa hora. ":"Não consegui ver os avisos do INMET. "}Previsão muda: confira de novo perto do dia e, na hora, leia as condições no campo.</p></div>`;
 }
 function vpAbre(){
  const h=new Date(), a=diaLocal(h);$("vp-d").min=a;const f=new Date(h.getTime()+9*864e5);$("vp-d").max=diaLocal(f);
