@@ -440,7 +440,7 @@ A leitura fica guardada no aparelho (`CLK`, `clGuarda`, `clVolta`): fechar e abr
 app traz a última, se tiver menos de 6 horas. Cuidado: o que é NaN volta do JSON como
 `null`, e `isFinite(null)` é verdadeiro — por isso `clVolta` devolve os nulos para NaN.
 Só dá para ler de novo a cada 5 minutos (`ESPERA`, `podeLer`, `btLer`): o botão fica
-desligado até lá. Testes que leem duas vezes precisam recarregar a página.
+desligado até lá. **O administrador não tem essa espera** (pedido do dono): `podeLer` libera quando `USU.papel==='admin'`. Testes que leem duas vezes precisam recarregar a página.
 **Ver o clima de uma cidade saiu a pedido do dono** (não havia como ela voltar).
 
 O visual das outras abas fica no segundo `<style>`, que deixa a **Calda de fora
