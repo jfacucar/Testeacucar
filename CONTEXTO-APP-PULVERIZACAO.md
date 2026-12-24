@@ -255,6 +255,10 @@ o crédito na tela é obrigatório e acima do zoom 17 a região não tem foto. A
 mapa abre no município, e o trajeto entra pelo KML (`leKML`), ainda não testado
 com arquivo real da DJI. O que foi marcado e não usado fica em `mpRasc`.
 
+Marcando **um ponto só**, o botão vira **Puxar coordenada** (`soPonto`): ele leva
+aquele ponto para o campo Coordenadas e não mexe na área já marcada. Com 3 cantos ou
+mais, continua sendo Usar no relatório.
+
 ## 6. Normas e cálculos agronômicos
 
 - **Delta T** pela equação do psicrômetro (Magnus, 1000 hPa), trocada a pedido do

@@ -2777,7 +2777,9 @@ let MAPA=null, LM=null, mpP=[], mpT=[], mpSo=false, mpCam=null, mpPts=null, mpSe
 // mpRasc: marcação deixada no mapa sem usar; mpHist: passos para o Desfazer;
 // exMapa: área aplicada que veio do mapa; novoReg: já salvou, o próximo pode ser outro talhão
 let mpRasc=null, mpHist=[], mpPronto=false, mpMexeu=false, mpEu=null, satRuim=false, voltando=false, exMapa="", novoReg=false;
-const meioDe=m=>{const t=m.p.length>2?m.p:m.t.flat(), c=k=>{let a=1e9,b=-1e9;t.forEach(x=>{a=Math.min(a,x[k]);b=Math.max(b,x[k])});return ((a+b)/2).toFixed(6)};return c(0)+", "+c(1)};
+const soPonto=()=>mpP.length===1&&!mpT.length; // um ponto só: serve de coordenada
+const pontoTx=p=>p[0].toFixed(6)+", "+p[1].toFixed(6);
+const meioDe=m=>{const t=m.p.length>2?m.p:m.t.flat();if(!t.length)return "";const c2=k=>{let a=1e9,b=-1e9;t.forEach(x=>{a=Math.min(a,x[k]);b=Math.max(b,x[k])});return ((a+b)/2).toFixed(6)};return c2(0)+", "+c2(1)};
 function tiraMapa(){
  if(MAPA&&$("coord").value===meioDe(MAPA))$("coord").value="";
  if(exMapa&&$("exarea").value===exMapa)$("exarea").value="";
@@ -2882,7 +2884,7 @@ function mpNumeros(){
  // mapa vazio com área já no relatório: o botão passa a tirar
  const vazio=!n&&!mpT.length, tira=vazio&&!!MAPA;
  $("mp-desf").disabled=!mpPronto||!(n||mpHist.length);
- $("mp-usa").disabled=!mpPronto||x||reta||!(n>2||(!n&&mpT.length)||tira);
+ $("mp-usa").disabled=!mpPronto||x||reta||!(n>2||(!n&&mpT.length)||tira||soPonto());
  $("mp-usa-t").textContent=tira?"Tirar do relatório":"Usar no relatório";
  return x?"As linhas se cruzam, então a área não vale. Toque nos cantos em ordem, dando a volta no talhão, ou arraste um ponto."
   :reta?"Os cantos estão em linha reta e não fecham uma área. Arraste um deles ou marque outro.":"";
@@ -2892,7 +2894,8 @@ function mpDesenha(){
  mpLinhas();mpPontos();
  const n=mpP.length, erro=mpNumeros();
  if(erro)mpDiz(erro);
- else if(!mpSo&&(n||mpT.length))mpDiz(n&&n<3?"Marque pelo menos 3 cantos, dando a volta no talhão.":"");
+ else if(!mpSo&&(n||mpT.length))mpDiz(soPonto()?"Um ponto marcado. Toque em Puxar coordenada para levar este ponto para o relatório, ou marque o resto dos cantos do talhão.":n&&n<3?"Marque pelo menos 3 cantos, dando a volta no talhão.":"");
+ if(!mpSo)$("mp-usa-t").textContent=soPonto()?"Puxar coordenada":"Usar no relatório";
 }
 function mpEnquadra(){
  const t=[...mpP,...mpT.flat()];if(!t.length)return;
@@ -2992,7 +2995,7 @@ $("b-mapa").addEventListener("click",()=>abreMapa());
 $("mp-volta").addEventListener("click",()=>fechaMapa());
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("mapa").hidden)fechaMapa()});
 $("mp-desf").addEventListener("click",()=>{const h=mpHist.pop();if(h){mpP=h.p;mpT=h.t}else mpP.pop();mpSel=-1;mpDiz("");mpDesenha()});
-$("mp-limpa").addEventListener("click",()=>{if(!mpP.length&&!mpT.length)return;mpGuarda();mpP=[];mpT=[];mpDesenha();mpDiz("Mapa limpo. Toque nos cantos do talhão, ou em Desfazer para voltar.")});
+$("mp-limpa").addEventListener("click",()=>{if(!mpP.length&&!mpT.length)return;mpGuarda();mpP=[];mpT=[];mpDesenha();mpDiz("Mapa limpo. Toque nos cantos do talhão, ou marque um ponto só para puxar a coordenada.")});
 $("mp-aqui").addEventListener("click",()=>{
  if(!LM)return; if(!navigator.geolocation){mpDiz("Este aparelho não informa a localização.");return}
  const vez=mpVez;mpMexeu=true;mpDiz("Procurando sua localização…");
@@ -3016,6 +3019,12 @@ $("mp-arq").addEventListener("change",async e=>{
 });
 $("mp-usa").addEventListener("click",()=>{
  if(!mpPronto||mpSo)return;
+ if(soPonto()){
+  $("coord").value=pontoTx(mpP[0]);mpRasc=null;
+  novoReg=false;clvMsg="";fechaMapa(true);posvoo();climaVoo();$("b-mapa").focus();
+  $("mapa-st").textContent="Coordenada do ponto que você marcou no mapa."+(temMapa(MAPA)?" A área marcada antes continua guardada.":"");
+  return;
+ }
  if(!mpP.length&&!mpT.length)tiraMapa();
  else{
   const ex=$("exarea").value, doMapa=!(num("exarea")>0)||(exMapa&&ex===exMapa);
