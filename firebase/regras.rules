@@ -13,15 +13,24 @@ service cloud.firestore {
     // empresa: cria e cuida só dos pilotos dela (campo emp = uid da empresa)
     function empresa() { return ativo() && get(caminho()).data.papel == 'empresa'; }
     function admin() { return dono() || (ativo() && get(caminho()).data.papel == 'admin'); }
+    // ID da empresa que está pedindo; '' quando ela ainda não gerou
+    function meuCod() { return get(caminho()).data.get('cod', ''); }
+    // o piloto é meu quando a ficha dele aponta para mim
+    function meuPiloto(u) {
+      let f = get(/databases/$(db)/documents/usuarios/$(u)).data;
+      return empresa() && f.get('papel', '') == 'piloto' && f.get('emp', '') == request.auth.uid;
+    }
     function fichaOk() {
       let d = request.resource.data;
-      return d.keys().hasOnly(['nome', 'email', 'papel', 'ativo', 'pedido', 'emp', 'bloq', 'resp', 'atualizado'])
+      return d.keys().hasOnly(['nome', 'email', 'papel', 'ativo', 'pedido', 'emp', 'bloq', 'resp', 'cod', 'ped', 'atualizado'])
         && d.nome is string && d.nome.size() > 0 && d.nome.size() <= 80
         && d.email is string && d.email.size() <= 200
         && d.papel in ['admin', 'empresa', 'piloto'] && d.ativo is bool
         && (!('pedido' in d) || d.pedido is bool)
         && (!('bloq' in d) || d.bloq is bool)
         && (!('resp' in d) || (d.resp is string && d.resp.size() <= 80))
+        && (!('cod' in d) || (d.cod.matches('[A-HJ-NP-Z2-9]{8}') && d.papel == 'empresa'))
+        && (!('ped' in d) || (d.ped.matches('[A-HJ-NP-Z2-9]{8}') && d.papel == 'piloto' && !('emp' in d)))
         && (!('emp' in d) || (d.emp is string && d.emp.size() > 0 && d.emp.size() <= 128 && d.papel == 'piloto'))
         && d.atualizado == request.time;
     }
@@ -42,6 +51,44 @@ service cloud.firestore {
       allow get: if request.auth != null && (request.auth.uid == uid || admin());
       allow list: if admin();
       allow get, list: if empresa() && resource.data.emp == request.auth.uid;
+      // a empresa acha quem pediu entrada com o ID dela; sem ID, não acha ninguém
+      allow get, list: if empresa() && meuCod() != '' && resource.data.get('ped', '') == meuCod();
+      // aceitar o pedido: liga o piloto na empresa. Recusar: só tira o pedido
+      allow update: if empresa() && fichaOk() && meuCod() != ''
+        && resource.data.papel == 'piloto' && !('emp' in resource.data)
+        && resource.data.get('ped', '') == meuCod()
+        && resource.data.get('bloq', false) == false
+        && !('ped' in request.resource.data) && !('bloq' in request.resource.data)
+        && request.resource.data.papel == 'piloto'
+        && request.resource.data.nome == resource.data.nome
+        && request.resource.data.email == resource.data.email
+        && ((request.resource.data.get('emp', '') == request.auth.uid && request.resource.data.ativo == true)
+         || (!('emp' in request.resource.data) && request.resource.data.ativo == resource.data.ativo
+             && request.resource.data.get('resp', '') == resource.data.get('resp', '')
+             && request.resource.data.get('pedido', false) == resource.data.get('pedido', false)));
+      // a empresa gera ou troca o próprio ID, e nada mais
+      allow update: if ativo() && request.auth.uid == uid && fichaOk()
+        && resource.data.papel == 'empresa' && 'cod' in request.resource.data
+        && !('emp' in request.resource.data) && !('ped' in request.resource.data)
+        && resource.data.get('bloq', false) == false
+        && request.resource.data.papel == 'empresa'
+        && request.resource.data.nome == resource.data.nome
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.ativo == resource.data.ativo
+        && request.resource.data.get('resp', '') == resource.data.get('resp', '')
+        && request.resource.data.get('pedido', false) == resource.data.get('pedido', false)
+        && request.resource.data.get('bloq', false) == resource.data.get('bloq', false);
+      // o piloto sem empresa só escreve ou apaga o próprio pedido
+      allow update: if request.auth != null && request.auth.uid == uid && fichaOk()
+        && resource.data.papel == 'piloto' && request.resource.data.papel == 'piloto'
+        && !('emp' in resource.data) && !('emp' in request.resource.data)
+        && !('cod' in request.resource.data) && !('bloq' in request.resource.data)
+        && resource.data.get('bloq', false) == false
+        && request.resource.data.nome == resource.data.nome
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.ativo == resource.data.ativo
+        && request.resource.data.get('resp', '') == resource.data.get('resp', '')
+        && request.resource.data.get('pedido', false) == resource.data.get('pedido', false);
       // a empresa adiciona piloto só para ela mesma, e não mexe em quem o administrador bloqueou
       allow create: if empresa() && fichaOk() && request.resource.data.papel == 'piloto'
         && request.resource.data.emp == request.auth.uid && !('bloq' in request.resource.data);
@@ -62,6 +109,12 @@ service cloud.firestore {
 
       match /voos/{id} {
         allow read: if admin() || (ativo() && request.auth.uid == uid);
+        // a empresa lê os voos dos pilotos dela, e só pode marcar como apagado
+        allow read: if request.auth.uid != uid && meuPiloto(uid);
+        // apagar é só marcar: o conteúdo vira a marca curta que o app grava
+        allow create, update: if request.auth.uid != uid && meuPiloto(uid) && dadosOk()
+          && request.resource.data.apagado == true
+          && request.resource.data.dados.matches('^([{]"em":[0-9]+[}]|"")?$');
         // o piloto lê os dados da empresa dele, e nada mais dela
         allow get: if ativo() && id == 'emp-' + uid && get(caminho()).data.get('emp', '') == uid;
         allow create, update: if (admin() || (ativo() && request.auth.uid == uid)) && dadosOk();

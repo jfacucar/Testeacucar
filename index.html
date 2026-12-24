@@ -459,7 +459,7 @@ section:not(#calda),#navb{touch-action:manipulation}
 <form id="lg-f"><h2>Conferência de pulverização</h2>
 <p class="sub" id="lg-t">Entre com a sua conta.</p>
 <div id="lg-nw" hidden><div class="pills" id="lg-k" role="group" aria-label="Tipo de conta"><button type="button" class="pill on" data-k="piloto" aria-pressed="true">Sou piloto</button><button type="button" class="pill" data-k="empresa" aria-pressed="false">Sou empresa</button></div><label for="lg-n" id="lg-nl">Seu nome</label><input id="lg-n" type="text" maxlength="80" autocomplete="name">
-<div id="lg-rw" hidden style="margin-top:14px"><label for="lg-rp">Nome do responsável</label><input id="lg-rp" type="text" maxlength="80" autocomplete="name" placeholder="quem cuida da conta"></div></div>
+<div id="lg-rw" hidden style="margin-top:14px"><label for="lg-rp">Nome do responsável</label><input id="lg-rp" type="text" maxlength="80" autocomplete="name" placeholder="quem cuida da conta"></div><div id="lg-iw" style="margin-top:14px"><label for="lg-id">ID da empresa <span style="font-weight:400;opacity:.75">(se a empresa te passou um)</span></label><input id="lg-id" type="text" maxlength="12" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ex.: 7K3M-9QT2"></div></div>
 <div><label for="lg-e">E-mail</label><input id="lg-e" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
 <div><label for="lg-s">Senha</label><input id="lg-s" type="password" autocomplete="current-password" required></div>
 <p class="erro" id="lg-x" role="alert"></p><p class="aviso" id="lg-ok" role="status"></p>
@@ -731,6 +731,7 @@ section:not(#calda),#navb{touch-action:manipulation}
 <p class="sub" id="dia-t">O registro completo fica guardado só neste aparelho, neste navegador. A Portaria 298 manda guardar por 2 anos: copie cada registro para um lugar seguro, junto com o mapa da aplicação e o receituário.</p>
 <p class="aviso" id="nv-st" role="status" style="margin-bottom:12px"></p>
 <div class="row" id="dia-bt" style="margin-bottom:12px"><button class="ghost" id="dia-e" type="button">Escolher relatórios</button><button id="dia-x" type="button" hidden>Apagar os escolhidos</button><button class="ghost" id="dia-t2" type="button" hidden>Marcar todos</button></div>
+<div id="pil-w" style="margin-bottom:12px" hidden><label for="pil-j">Relatórios dos seus pilotos</label><div class="row" style="margin-top:0"><select id="pil-j" style="flex:1 1 150px;width:auto"><option value="7">Enviados nos últimos 7 dias</option><option value="30" selected>Enviados nos últimos 30 dias</option><option value="90">Enviados nos últimos 90 dias</option><option value="0">Tudo</option></select><button class="ghost" id="pil-b" type="button">Carregar</button></div><p class="sub" id="pil-st" role="status" style="margin:8px 0 0"></p></div>
 <div id="quem-w" style="margin-bottom:12px" hidden><label for="quem">Mostrar aplicações de</label><select id="quem"><option value="">Todos</option></select></div>
 <div class="scroll"><table class="stack"><thead><tr><th class="esc" hidden></th><th>Data</th><th>Cultura</th><th>Talhão</th><th>Área</th><th>Taxa real</th><th>Dif.</th><th>Delta T</th><th>Vento</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
 </div>
@@ -813,12 +814,14 @@ section:not(#calda),#navb{touch-action:manipulation}
 <div class="cx"><h3>Cadastro</h3>
 <button class="cadl" type="button" data-cad="clientes"><span><b>Meus clientes</b><small>Proprietários e fazendas para os relatórios</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
 <button class="cadl" type="button" data-cad="produtos"><span><b>Meus produtos</b><small>Os produtos que você usa, com a dose de costume</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+<div class="cx" id="ct-empw" hidden><h3 style="margin:0 0 6px;font-size:18px">Minha empresa</h3><p class="sub" id="ct-idt" style="margin:0 0 10px"></p><div id="ct-idf"><label for="ct-id">ID da empresa</label><input id="ct-id" type="text" maxlength="12" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ex.: 7K3M-9QT2"><button class="largo" id="ct-idb" type="button" style="margin-top:12px">Enviar pedido</button></div><button class="ghost largo" id="ct-idc" type="button" hidden>Cancelar pedido</button><p class="sub" id="ct-idx" role="status" style="margin:10px 0 0"></p></div>
 <button class="cadl" id="ct-pil" type="button" data-cad="equipe" hidden><span><b>Meus pilotos</b><small>Quem voa pela sua empresa</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
 </div></section>
 <section class="band" id="equipe" hidden><div class="wrap">
 <h2 id="eq-h">Administrador</h2>
 <button class="ghost cadv" id="eq-v" type="button" data-cad="conta" hidden>Voltar para a conta</button>
 <p class="sub" id="eq-sub"></p>
+<div class="cx" id="eq-idw" hidden style="margin-top:14px"><h3 style="margin:0 0 6px;font-size:18px">ID da sua empresa</h3><p class="sub" style="margin:0 0 10px">Passe este ID para o piloto, ou mande o link. Ele pede entrada e você aceita aqui.</p><div id="eq-idv" style="font:800 30px/1.1 'Inter Tight',Inter,sans-serif;letter-spacing:.06em;margin:4px 0 12px">—</div><div class="row"><button class="ghost" id="eq-idc" type="button">Copiar ID</button><button class="ghost" id="eq-idl" type="button">Copiar link de convite</button><button class="ghost" id="eq-idg" type="button">Gerar outro ID</button></div><p class="sub" id="eq-idx" role="status" style="margin:10px 0 0"></p></div>
 <h3 style="margin:18px 4px 0;font-size:20px">Pessoas</h3>
 <p class="sub" id="eq-st" role="status" style="margin:4px 0 0"></p>
 <div id="eq-l"></div>
@@ -1401,7 +1404,7 @@ $("dia-t2").addEventListener("click",()=>{
 });
 $("tb").addEventListener("change",e=>{const c=e.target.closest("[data-esc]");if(!c||!diaEsc)return;c.checked?diaEsc.add(c.dataset.esc):diaEsc.delete(c.dataset.esc);diaBt()});
 $("dia-x").addEventListener("click",async()=>{
- const L=voos.filter(v=>diaEsc.has(v.id)&&!v.apag);if(!L.length)return;
+ const L=voos.filter(v=>diaEsc.has(v.id)&&!v.apag&&(!USU||v.uid===USU.uid));if(!L.length)return;
  if(!confirm(`Apagar ${L.length} relatório${L.length>1?"s":""} do diário? A Portaria 298 manda guardar por 2 anos.`))return;
  $("dia-x").disabled=true;
  L.forEach(v=>{if(v.pr)prApaga(v);if(regId===v.id){regId="";regSel=""}});
@@ -1413,10 +1416,10 @@ function tabela(){
  cliMostra();pdtMostra();eqpLe();empMostra();
  const bt=(k,i,t)=>`<button class="ghost" data-${k}="${i}">${t}</button>`;
  // no celular o cabeçalho some, então cada valor leva o próprio nome
- const de=USU&&USU.papel==="admin"?$("quem").value:"", ver=voos.map((v,i)=>[v,i]).filter(([v])=>!v.apag&&!v.cli&&!v.pdt&&!v.eqp&&!v.emp&&(!de||v.uid===de));
+ const de=USU&&(USU.papel==="admin"||USU.papel==="empresa")?$("quem").value:"", ver=voos.map((v,i)=>[v,i]).filter(([v])=>!v.apag&&!v.cli&&!v.pdt&&!v.eqp&&!v.emp&&(!de||v.uid===de));
  const abertos=[...document.querySelectorAll("#tb .mais[open]")].map(d=>d.closest("tr").dataset.id);
- $("tb").innerHTML=ver.length?ver.map(([v,i])=>`<tr data-id="${esc(v.id)}">`+(diaEsc?`<td class="esc" data-l="Escolher"><label><input type="checkbox" data-esc="${esc(v.id)}"${diaEsc.has(v.id)?" checked":""}> escolher</label></td>`:"")+[["Data",dataBonita(v.data)],["Cultura",v.cultura],["Talhão",v.talhao],
-   ["Área",v.area,"ha"],["Taxa real",v.taxa,v.rel&&v.rel.sm?"kg/ha":"L/ha"],["Diferença",v.dif],["Delta T",v.dt],["Vento",v.vento,"km/h"],...(USU&&USU.papel==="admin"&&v.quem?[["Registrado por",v.quem]]:[])]
+ $("tb").innerHTML=ver.length?ver.map(([v,i])=>`<tr data-id="${esc(v.id)}">`+(diaEsc?`<td class="esc" data-l="Escolher">${!USU||v.uid===USU.uid?`<label><input type="checkbox" data-esc="${esc(v.id)}"${diaEsc.has(v.id)?" checked":""}> escolher</label>`:"<span class=\"sub\">de "+esc(v.quem||"outra pessoa")+"</span>"}</td>`:"")+[["Data",dataBonita(v.data)],["Cultura",v.cultura],["Talhão",v.talhao],
+   ["Área",v.area,"ha"],["Taxa real",v.taxa,v.rel&&v.rel.sm?"kg/ha":"L/ha"],["Diferença",v.dif],["Delta T",v.dt],["Vento",v.vento,"km/h"],...(USU&&USU.papel!=="piloto"&&v.quem&&v.uid!==USU.uid?[["Registrado por",v.quem]]:[])]
    .map(([l,x,u])=>`<td data-l="${l}">${esc(x)}${u&&x!=null&&x!=="—"?" "+u:""}</td>`).join("")
   +`<td class="sem"><div class="bts">${v.rel?bt("r",i,"Ver PDF"):v.reg?bt("c",i,"Copiar"):""}<details class="mais"${abertos.includes(v.id)?" open":""}><summary>Mais opções</summary><div>${v.rel&&v.reg?bt("c",i,"Copiar"):""}${temMapa(v.mapa)?bt("m",i,"Mapa"):""}${v.pr?bt("p",i,"Print"):""}${bt("i",i,"Apagar")}</div></details></div></td></tr>`).join("")
   :'<tr><td colspan="10" class="sem" style="color:var(--mut)">Nenhuma aplicação salva ainda.</td></tr>';
@@ -1484,7 +1487,8 @@ $("tb").addEventListener("click",async e=>{
  else if("p" in q)prAbre(v);
  else if("m" in q)abreMapa(v.mapa);
  else if("i" in q){
-  if(!confirm(`Apagar a aplicação de ${dataBonita(v.data)}${v.talhao&&v.talhao!=="—"?", talhão "+v.talhao:""}? A Portaria 298 manda guardar por 2 anos.`))return;
+  const dout=USU&&v.uid!==USU.uid;
+  if(!confirm(`Apagar a aplicação de ${dataBonita(v.data)}${v.talhao&&v.talhao!=="—"?", talhão "+v.talhao:""}${dout&&v.quem?", registrada por "+v.quem:""}? A Portaria 298 manda guardar por 2 anos.`))return;
   if(v.pr)prApaga(v);
   if(regId===v.id){regId="";regSel=""}
   // com conta, o registro só sai de vez depois que a nuvem souber que foi apagado
@@ -1572,7 +1576,7 @@ function expulsa(msg){
  try{localStorage.removeItem(SES);sessionStorage.setItem("pulv.msg",msg)}catch(e){}
  location.reload();
 }
-const ERROS={INVALID_LOGIN_CREDENTIALS:"E-mail ou senha errados.",INVALID_PASSWORD:"E-mail ou senha errados.",EMAIL_NOT_FOUND:"E-mail ou senha errados.",INVALID_EMAIL:"Esse e-mail não é válido.",USER_DISABLED:"Esta conta está desativada.",TOO_MANY_ATTEMPTS_TRY_LATER:"Muitas tentativas. Espere alguns minutos e tente de novo.",EMAIL_EXISTS:"Esse e-mail já tem conta.",WEAK_PASSWORD:"A senha precisa ter 6 letras ou mais.",rede:"Sem internet agora. Tente de novo quando o sinal voltar.",PERMISSION_DENIED:"Sua conta não tem permissão para isso.",SEM_LIBERACAO:"Esta conta ainda não foi liberada pelo administrador.",ESPERANDO:"Sua conta está esperando o administrador liberar. Tente entrar de novo depois que ele avisar.",DESATIVADA:"Esta conta foi desativada pelo administrador."};
+const ERROS={INVALID_LOGIN_CREDENTIALS:"E-mail ou senha errados.",INVALID_PASSWORD:"E-mail ou senha errados.",EMAIL_NOT_FOUND:"E-mail ou senha errados.",INVALID_EMAIL:"Esse e-mail não é válido.",USER_DISABLED:"Esta conta está desativada.",TOO_MANY_ATTEMPTS_TRY_LATER:"Muitas tentativas. Espere alguns minutos e tente de novo.",EMAIL_EXISTS:"Esse e-mail já tem conta.",WEAK_PASSWORD:"A senha precisa ter 6 letras ou mais.",rede:"Sem internet agora. Tente de novo quando o sinal voltar.",PERMISSION_DENIED:"Sua conta não tem permissão para isso.",SEM_LIBERACAO:"Esta conta ainda não foi liberada pelo administrador.",ESPERANDO_EMP:"A empresa ainda não aceitou o seu pedido. Fale com ela.",ESPERANDO:"Sua conta está esperando o administrador liberar. Tente entrar de novo depois que ele avisar.",DESATIVADA:"Esta conta foi desativada pelo administrador."};
 const dizErro=e=>ERROS[e.c]||(e.x===403?ERROS.PERMISSION_DENIED:"Não deu certo agora. Tente de novo.");
 // ficha da pessoa; o dono ganha a dele no primeiro acesso, se as regras deixarem
 async function ficha(nome){
@@ -1592,36 +1596,37 @@ $("lg-f").addEventListener("submit",async ev=>{
  $("lg-b").disabled=true;$("lg-b").textContent="Entrando…";
  try{
   const j=await fbConta("signInWithPassword",{email:em,password:$("lg-s").value,returnSecureToken:true});
-  USU={uid:j.localId,email:em,nome:em.split("@")[0],papel:"piloto",rt:j.refreshToken};
+  USU={uid:j.localId,email:em,nome:em.split("@")[0],papel:"piloto",rt:j.refreshToken,ped:""};
   fbT=j.idToken;fbAte=Date.now()+(+j.expiresIn-90)*1e3;
   const f=await ficha(USU.nome);
-  if(!f.ativo)throw falha(f.pedido?"ESPERANDO":"DESATIVADA");
-  USU.nome=f.nome;USU.papel=f.papel;USU.emp=f.emp||"";$("lg-s").value="";
-  guardaSessao();comeca();
+  if(!f.ativo)throw falha(f.ped?"ESPERANDO_EMP":f.pedido?"ESPERANDO":"DESATIVADA");
+  USU.nome=f.nome;USU.papel=f.papel;USU.emp=f.emp||"";USU.ped=f.ped||"";$("lg-s").value="";
+  guardaSessao();comeca();convUsa();
  }catch(e){USU=null;fbT=null;$("lg-x").textContent=dizErro(e)}
  $("lg-b").disabled=false;$("lg-b").textContent="Entrar";
 });
 // quem chega sem conta faz o pedido; só entra depois que o administrador liberar
-let lgNova=false, lgTipo="piloto";
-function lgKind(k){lgTipo=k;$("lg-k").querySelectorAll("button").forEach(b=>{const o=b.dataset.k===k;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)});$("lg-nl").textContent=k==="empresa"?"Nome da empresa":"Seu nome";$("lg-n").autocomplete=k==="empresa"?"organization":"name";$("lg-rw").hidden=k!=="empresa"}
+let lgNova=false, lgTipo="piloto", lgConv="";
+function lgKind(k){lgTipo=k;$("lg-k").querySelectorAll("button").forEach(b=>{const o=b.dataset.k===k;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)});$("lg-nl").textContent=k==="empresa"?"Nome da empresa":"Seu nome";$("lg-n").autocomplete=k==="empresa"?"organization":"name";$("lg-rw").hidden=k!=="empresa";$("lg-iw").hidden=k==="empresa"}
 $("lg-k").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)lgKind(b.dataset.k)});
 function lgModo(nova){
- lgNova=nova;$("lg-nw").hidden=!nova;if(!nova)$("lg-rw").hidden=true;else lgKind(lgTipo);$("lg-n").required=nova;$("lg-r").hidden=nova;
+ lgNova=nova;$("lg-nw").hidden=!nova;if(!nova){$("lg-rw").hidden=true;$("lg-iw").hidden=true}else{lgKind(lgTipo);if(lgConv){$("lg-id").value=idBonito(lgConv);lgKind("piloto")}}$("lg-n").required=nova;$("lg-r").hidden=nova;
  $("lg-b").textContent=nova?"Criar minha conta":"Entrar";$("lg-c").textContent=nova?"Já tenho conta":"Criar conta";
  $("lg-t").textContent=nova?"Preencha os seus dados. O administrador precisa liberar a conta antes do primeiro acesso.":"Entre com a sua conta.";
  $("lg-s").autocomplete=nova?"new-password":"current-password";$("lg-x").textContent="";$("lg-ok").textContent="";
 }
 $("lg-c").addEventListener("click",()=>{lgModo(!lgNova);$(lgNova?"lg-n":"lg-e").focus()});
 async function pedeConta(em){
- const nome=$("lg-n").value.trim(), se=$("lg-s").value, resp=lgTipo==="empresa"?$("lg-rp").value.trim():"";
+ const nome=$("lg-n").value.trim(), se=$("lg-s").value, resp=lgTipo==="empresa"?$("lg-rp").value.trim():"", ped=lgTipo==="piloto"?idNorm($("lg-id").value):"";
  if(!nome){$("lg-x").textContent=lgTipo==="empresa"?"Escreva o nome da empresa.":"Escreva o seu nome.";return}
  if(lgTipo==="empresa"&&!resp){$("lg-x").textContent="Escreva o nome do responsável pela empresa.";$("lg-rp").focus();return}
  if(se.length<6){$("lg-x").textContent=ERROS.WEAK_PASSWORD;return}
+ if(ped&&!idVale(ped)){$("lg-x").textContent="O ID da empresa tem 8 letras e números, como 7K3M-9QT2. Confira com a empresa.";$("lg-id").focus();return}
  $("lg-b").disabled=true;$("lg-b").textContent="Criando…";
  let c=null,erro="";
  try{
   c=await fbConta("signUp",{email:em,password:se,returnSecureToken:true});
-  await fsGrava([["/usuarios/"+c.localId,{nome,email:em,papel:lgTipo,ativo:false,pedido:true,...(resp?{resp}:{})}]],c.idToken);
+  await fsGrava([["/usuarios/"+c.localId,fichaDe({nome,email:em,papel:lgTipo,ativo:false,pedido:true,resp,ped})]],c.idToken);
  }catch(e){
   // sem o pedido gravado a conta não serve: desfaz para a pessoa poder tentar de novo
   if(c)await fbConta("delete",{idToken:c.idToken}).catch(()=>{});
@@ -1629,8 +1634,8 @@ async function pedeConta(em){
  }
  $("lg-b").disabled=false;
  if(erro){$("lg-b").textContent="Criar minha conta";$("lg-x").textContent=erro;return}
- $("lg-s").value="";$("lg-n").value="";$("lg-rp").value="";lgModo(false);lgKind("piloto");
- $("lg-ok").textContent="Conta criada. Avise o administrador para liberar, e depois entre com o mesmo e-mail e senha.";
+ $("lg-s").value="";$("lg-n").value="";$("lg-rp").value="";$("lg-id").value="";lgConv="";lgModo(false);lgKind("piloto");
+ $("lg-ok").textContent=ped?"Pedido enviado para a empresa. Você entra assim que ela aceitar.":"Conta criada. Avise o administrador para liberar, e depois entre com o mesmo e-mail e senha.";
 }
 const mandaLink=em=>fbConta("sendOobCode",{requestType:"PASSWORD_RESET",email:em});
 $("lg-r").addEventListener("click",async()=>{
@@ -1716,13 +1721,37 @@ function papel(){
  const adm=USU.papel==="admin", dona=USU.papel==="empresa", aqui=ABAS.find(([x])=>!$(x).hidden);
  // a seção equipe é a aba do administrador; para a empresa ela é Meus pilotos, dentro da Conta
  ABAS.splice(6);if(adm||dona)ABAS.push(["equipe",adm?"Administrador":"Meus pilotos"]);ABAS.push(["conta","Minha conta"]);
- montaAbas();$("quem-w").hidden=!adm;
+ montaAbas();$("quem-w").hidden=!adm&&!dona;$("pil-w").hidden=!dona;
  document.body.classList.add("logado");$("ct-a").innerHTML=ini(USU);$("ct-q").textContent=USU.nome;$("ct-e").textContent=USU.email;$("ct-pp").textContent=PAPEL[USU.papel]||"Piloto";
  document.body.dataset.papel=USU.papel;$("ct-pil").hidden=!dona;$("eq-v").hidden=!dona;TOPO.equipe=dona?["Meus pilotos","Quem voa pela sua empresa"]:["Administrador","Contas e chaves do clima"];
  $("eq-h").textContent=TOPO.equipe[0];$("eq-sub").textContent=dona?"O relatório dos seus pilotos já sai com os dados da sua empresa.":"Só o administrador vê esta aba. Cada pessoa vê apenas as aplicações dela, e você vê as de todos.";
- $("eq-ct").textContent=dona?"Adicionar piloto":"Criar conta para alguém";$("eq-pw").hidden=dona;eqEmp();empVi="";empMostra();
+ $("eq-ct").textContent=dona?"Adicionar piloto":"Criar conta para alguém";$("eq-pw").hidden=dona;$("eq-idw").hidden=!dona;eqEmp();eqIdMostra();ctEmpMostra();empVi="";empMostra();
  abre(location.hash.slice(1)||(aqui&&aqui[0]),false);
 }
+// o piloto manda o pedido escrevendo o ID na própria ficha
+function ctEmpMostra(){
+ const pil=USU.papel==="piloto", na=pil&&!!USU.emp, ped=pil&&!na&&!!USU.ped;
+ $("ct-empw").hidden=!pil;
+ if(!pil)return;
+ $("ct-idf").hidden=na||ped;$("ct-idc").hidden=!ped;
+ $("ct-idt").textContent=na?"Você voa por uma empresa. Os seus relatórios saem com os dados dela, e ela vê os relatórios que você salvar."+((empDe().an||empDe().reg)?"":" Ela ainda não preencheu os dados: avise.")
+  :ped?"Pedido enviado com o ID "+idBonito(USU.ped)+". Você entra assim que a empresa aceitar.":"Se você voa por uma empresa, peça o ID dela e mande o pedido aqui.";
+}
+async function ctEmpManda(ped){
+ const b=$(ped?"ct-idb":"ct-idc");b.disabled=true;$("ct-idx").textContent="";
+ try{
+  await fsGrava([["/usuarios/"+USU.uid,fichaDe({nome:USU.nome,email:USU.email,papel:"piloto",ativo:true,ped})]]);
+  USU.ped=ped;guardaSessao();ctEmpMostra();
+  $("ct-idx").textContent=ped?"Pedido enviado. Agora é esperar a empresa aceitar.":"Pedido cancelado.";
+ }catch(x){$("ct-idx").textContent=x.x===403?REGRA:dizErro(x)}
+ b.disabled=false;
+}
+$("ct-idb").addEventListener("click",()=>{
+ const c=idNorm($("ct-id").value);
+ if(!idVale(c)){$("ct-idx").textContent="O ID tem 8 letras e números, como 7K3M-9QT2. Confira com a empresa.";$("ct-id").focus();return}
+ ctEmpManda(c);
+});
+$("ct-idc").addEventListener("click",()=>{if(confirm("Cancelar o pedido para a empresa?"))ctEmpManda("")});
 function nvDiz(){
  if(!USU){$("nv-st").textContent="";return}
  const E=voos.filter(v=>v.env), R=voos.filter(v=>v.ruim), n=E.length, qt=L=>L.some(v=>v.cli||v.pdt||v.eqp||v.emp)?L.length+(L.length>1?" itens":" item"):L.length+(L.length>1?" aplicações":" aplicação");
@@ -1733,18 +1762,20 @@ function nvDiz(){
 // O Firebase grátis tem limite de leituras por dia. Quem está mexendo sincroniza a
 // cada 45 s; tela parada, a cada 5 min. O administrador só relê a equipe inteira
 // na volta completa. Cada busca começa depois do último documento já visto.
-let nvUlt=0, nvCheia=0, toque=Date.now();
+let nvUlt=0, nvCheia=0, toque=Date.now(), pilPede=null, pilHora=0;
 async function sincroniza(cheia){
  if(!FB||!USU)return;
  if(nvRoda){nvDeNovo=nvDeNovo||true;if(cheia===true)nvDeNovo="cheia";return}
  nvRoda=true;nvUlt=Date.now();nvDiz();
- const adm=()=>USU.papel==="admin";
+ const adm=()=>USU.papel==="admin", dona=()=>USU.papel==="empresa";
  try{
   await vLe();
   const f=await ficha(USU.nome);
   if(!f.ativo){expulsa(ERROS.DESATIVADA);return}
-  if(f.papel!==USU.papel||f.nome!==USU.nome||(f.emp||"")!==(USU.emp||"")){USU.papel=f.papel;USU.nome=f.nome;USU.emp=f.emp||"";emprHora=0;guardaSessao();papel();cheia=true}
-  if(!adm()&&voos.some(v=>v.uid!==USU.uid)){const L=voos.filter(v=>v.uid!==USU.uid).map(v=>v.id);voos=voos.filter(v=>v.uid===USU.uid);await vTira(L)}
+  if(f.papel!==USU.papel||f.nome!==USU.nome||(f.emp||"")!==(USU.emp||"")||(f.ped||"")!==(USU.ped||"")){USU.papel=f.papel;USU.nome=f.nome;USU.emp=f.emp||"";USU.ped=f.ped||"";USU.resp=f.resp||"";emprHora=0;guardaSessao();papel();cheia=true}
+  // cada um guarda só o que pode ver: o piloto o dele; a empresa, o dela e o dos pilotos dela
+  const meus=v=>v.uid===USU.uid||(dona()&&EQP.some(p=>p.uid===v.uid&&p.emp===USU.uid));
+  if(!adm()&&voos.some(v=>!meus(v))){const L=voos.filter(v=>!meus(v)).map(v=>v.id);voos=voos.filter(meus);await vTira(L)}
   // 1. sobe o que mudou aqui
   const manda=P=>fsGrava(P.map(v=>{const {id,uid,quem,env,apag,ruim,...d}=v;return ["/usuarios/"+uid+"/voos/"+id,{dados:JSON.stringify(apag?{em:v.em}:d),apagado:!!apag}]}));
   for(let P;(P=voos.filter(v=>v.env&&!v.ruim).slice(0,8)).length;){
@@ -1760,7 +1791,9 @@ async function sincroniza(cheia){
   // 2. desce o que mudou nos outros aparelhos
   const volta=cheia===true||Date.now()-nvCheia>=3e5, toda=adm()&&volta;
   if(volta&&USU.papel!=="piloto")await leEquipe();
-  const gente=toda?EQP:[{uid:USU.uid,nome:USU.nome}];
+  // a empresa só busca os voos dos pilotos quando toca em Carregar: o relógio nunca faz isso
+  const gente=toda?EQP:[{uid:USU.uid,nome:USU.nome}].concat(pilPede?EQP.filter(p=>p.emp===USU.uid&&p.uid!==USU.uid):[]);
+  const lidos={};
   let cur={};try{cur=JSON.parse(localStorage.getItem(CUR+USU.uid)||"{}")||{}}catch(e){}
   if(semDb)cur={};
   let mudou=false, coube=true;
@@ -1768,6 +1801,7 @@ async function sincroniza(cheia){
    for(;;){
     const c=cur[g.uid]&&cur[g.uid].t?cur[g.uid]:null, q={select:{fields:[{fieldPath:"atualizado"},{fieldPath:"apagado"}]},from:[{collectionId:"voos"}],orderBy:[{field:{fieldPath:"atualizado"}},{field:{fieldPath:"__name__"}}],limit:200};
     if(c)q.startAt={values:[{timestampValue:c.t},{referenceValue:c.n}],before:false};
+    else if(pilPede&&pilPede.desde&&g.uid!==USU.uid)q.startAt={values:[{timestampValue:new Date(pilPede.desde).toISOString()}],before:true};
     // primeiro só as datas; o conteúdo vem depois, e os prints só quando alguém abre
     const R=(await fs("/usuarios/"+g.uid+":runQuery",{structuredQuery:q})).filter(x=>x.document);
     const quer=[], poe=[], tira=[];
@@ -1794,13 +1828,16 @@ async function sincroniza(cheia){
      if(pe.length&&!(await vGrava(pe)))coube=false;
      if(ti.length)await vTira(ti);
     }
-    if(R.length){const u=R[R.length-1].document;cur[g.uid]={t:deFs(u).atualizado,n:u.name}}
+    if(R.length){const u=R[R.length-1].document;cur[g.uid]={t:deFs(u).atualizado,n:u.name};if(g.uid!==USU.uid)lidos[g.uid]=(lidos[g.uid]||0)+R.length}
     // se não couber no aparelho, a nuvem continua completa e é relida na próxima abertura
     if(coube&&!semDb)try{localStorage.setItem(CUR+USU.uid,JSON.stringify(cur))}catch(e){}
     if(R.length<200)break;
    }
   }
   if(volta)nvCheia=Date.now();
+  if(pilPede){const q=Object.values(lidos).reduce((a,b)=>a+b,0), p=Object.keys(lidos).length;
+   $("pil-st").textContent=q?`${q} relatório${q>1?"s":""} de ${p} piloto${p>1?"s":""} lido${q>1?"s":""} agora.`:"Nada novo dos seus pilotos nesse período.";
+   pilPede=null;$("pil-b").disabled=false;$("pil-b").textContent="Carregar"}
   tabela();if(mudou)djiMostra();
   await rascTroca();
   await cfgLe();await emprLe();
@@ -1816,6 +1853,16 @@ setInterval(()=>{if(!document.hidden&&Date.now()-nvUlt>=(Date.now()-toque<18e4?4
 addEventListener("online",()=>sincroniza(true));
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-nvUlt>2e4)sincroniza(Date.now()-nvCheia>6e4)});
 $("quem").addEventListener("change",()=>tabela());
+$("pil-b").addEventListener("click",()=>{
+ if(nvRoda||pilPede)return;
+ if(Date.now()-pilHora<12e4){$("pil-st").textContent="Você acabou de carregar. Espere dois minutos para buscar de novo.";return}
+ const P=EQP.filter(p=>p.emp===USU.uid&&p.uid!==USU.uid);
+ if(!P.length){$("pil-st").textContent="Você ainda não tem piloto na empresa.";return}
+ const d=+$("pil-j").value;
+ pilHora=Date.now();pilPede={desde:d?Date.now()-d*864e5:0};
+ $("pil-b").disabled=true;$("pil-b").textContent="Carregando…";$("pil-st").textContent="Buscando os relatórios…";
+ sincroniza(true);
+});
 // ---- Rascunho: o que está sendo digitado também passa de um aparelho para o outro
 const rcCampos=()=>[...document.querySelectorAll("#calda input[id],#calda select[id],#relatorio input[id],#relatorio select[id]")].filter(e=>e.type!=="file"&&e.id!=="quem"&&!e.classList.contains("esc"));
 const rascTira=()=>({f:Object.fromEntries(rcCampos().map(e=>[e.id,e.value])),x:{MAPA,mpRasc,semPlano,djiAtual,djiNave,exMapa,novoReg,CLV,ASS,CLT,regId,regSel,prt:PRT?PRT.id:prtFalta}});
@@ -1863,27 +1910,60 @@ async function rascTroca(){
  rcVer=o.atualizado;rascPoe(d);const n=rascTira();rcUlt=JSON.stringify(n);rascGuarda(n);
 }
 // ---- Contas: o administrador vê todas; a empresa, só os pilotos dela
-const fichaDe=(p,m={})=>{const q={...p,...m}, o={nome:q.nome,email:q.email,papel:q.papel,ativo:!!q.ativo};if(q.resp)o.resp=String(q.resp).slice(0,80);if(q.emp&&q.papel==="piloto")o.emp=q.emp;if(q.bloq&&!o.ativo)o.bloq=true;return o};
-const donas=()=>EQP.filter(p=>p.papel!=="piloto"&&p.ativo);
+// ID da empresa: 8 letras e números sem os que se confundem (O, 0, I, 1)
+const IDL="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+const idNovo=()=>[...crypto.getRandomValues(new Uint32Array(8))].map(x=>IDL[x%IDL.length]).join("");
+const idNorm=t=>String(t||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+const idVale=c=>/^[A-HJ-NP-Z2-9]{8}$/.test(c);
+const idBonito=c=>idVale(c)?c.slice(0,4)+"-"+c.slice(4):c||"";
+const fichaDe=(p,m={})=>{const q={...p,...m}, o={nome:q.nome,email:q.email,papel:q.papel,ativo:!!q.ativo};if(q.resp)o.resp=String(q.resp).slice(0,80);if(q.emp&&q.papel==="piloto")o.emp=q.emp;if(q.bloq&&!o.ativo)o.bloq=true;if(q.cod&&q.papel==="empresa")o.cod=q.cod;if(q.ped&&q.papel==="piloto"&&!o.emp)o.ped=q.ped;if(q.pedido&&!o.ativo)o.pedido=true;return o};
+const donas=()=>EQP.filter(p=>p.papel!=="piloto"&&p.ativo&&!p.cand);
 const nomeDona=u=>{const p=EQP.find(x=>x.uid===u);return p?p.uid===USU.uid?p.nome+" (você)":p.nome:"empresa removida"};
 function eqEmp(){
  $("eq-mw").hidden=USU.papel!=="admin"||$("eq-p").value!=="piloto";$("eq-rw").hidden=USU.papel!=="admin"||$("eq-p").value!=="empresa";const v=$("eq-m").value;
  $("eq-m").innerHTML='<option value="">Nenhuma</option>'+donas().map(p=>`<option value="${esc(p.uid)}">${esc(nomeDona(p.uid))}</option>`).join("");$("eq-m").value=donas().some(p=>p.uid===v)?v:"";
 }
 $("eq-p").addEventListener("change",eqEmp);
+// o ID que a empresa mostra fica na ficha dela (campo cod)
+let meuId="";
+function eqIdMostra(){
+ if(!USU||USU.papel!=="empresa")return;
+ $("eq-idv").textContent=meuId?idBonito(meuId):"ainda não gerado";
+ ["eq-idc","eq-idl"].forEach(i=>$(i).disabled=!meuId);
+ $("eq-idg").textContent=meuId?"Gerar outro ID":"Gerar o ID";
+}
+const convLink=c=>location.origin+location.pathname+"#conv="+c;
+$("eq-idc").addEventListener("click",e=>copia(e.target,idBonito(meuId),"Copiar ID"));
+$("eq-idl").addEventListener("click",e=>copia(e.target,`Para voar pela ${USU.nome}, crie a sua conta de piloto aqui:\n${convLink(meuId)}\nID da empresa: ${idBonito(meuId)}`,"Copiar link de convite"));
+$("eq-idg").addEventListener("click",async e=>{
+ if(meuId&&!confirm("Gerar outro ID? O link e o ID antigos param de valer, e quem ainda não pediu entrada vai precisar do novo."))return;
+ const b=e.target;b.disabled=true;$("eq-idx").textContent="";
+ const novo=idNovo();
+ try{
+  await fsGrava([["/usuarios/"+USU.uid,fichaDe({nome:USU.nome,email:USU.email,papel:"empresa",ativo:true,resp:USU.resp,cod:novo})]]);
+  meuId=novo;eqIdMostra();$("eq-idx").textContent="ID novo pronto. Mande para os seus pilotos.";
+ }catch(x){$("eq-idx").textContent=x.x===403?REGRA:dizErro(x)}
+ b.disabled=false;
+});
 async function leEquipe(){
  let L=[],pg="";
- if(USU.papel==="empresa")L=(await fs(":runQuery",{structuredQuery:{from:[{collectionId:"usuarios"}],where:{fieldFilter:{field:{fieldPath:"emp"},op:"EQUAL",value:{stringValue:USU.uid}}}}})).filter(x=>x.document).map(({document:d})=>({uid:d.name.split("/").pop(),...deFs(d)}));
+ const quemTem=async(campo,valor)=>(await fs(":runQuery",{structuredQuery:{from:[{collectionId:"usuarios"}],where:{fieldFilter:{field:{fieldPath:campo},op:"EQUAL",value:{stringValue:valor}}}}})).filter(x=>x.document).map(({document:d})=>({uid:d.name.split("/").pop(),...deFs(d)}));
+ if(USU.papel==="empresa"){
+  L=await quemTem("emp",USU.uid);
+  try{const eu=deFs(await fs("/usuarios/"+USU.uid));meuId=eu.cod||"";USU.resp=eu.resp||USU.resp||""}catch(x){}
+  eqIdMostra();
+  if(meuId)L=L.concat((await quemTem("ped",meuId)).filter(p=>!p.emp).map(p=>({...p,cand:true})));
+ }
  else do{const j=await fs("/usuarios?pageSize=100"+(pg?"&pageToken="+encodeURIComponent(pg):""));L=L.concat((j.documents||[]).map(d=>({uid:d.name.split("/").pop(),...deFs(d)})));pg=j.nextPageToken}while(pg);
  L.sort((a,b)=>(b.pedido?1:0)-(a.pedido?1:0)||String(a.nome).localeCompare(String(b.nome),"pt-BR"));
  const igual=JSON.stringify(L)===JSON.stringify(EQP);EQP=L;if(!igual||!$("eq-l").childElementCount)mostraEquipe();
 }
 function mostraEspera(){
- const b=$("navb").querySelector('[data-ir="equipe"] .pill'), n=EQP.filter(p=>p.pedido).length;if(!b)return;
+ const b=$("navb").querySelector('[data-ir="equipe"],[data-ir="conta"]')&&$("navb").querySelector(`[data-ir="${naBarra("equipe")}"] .pill`), n=EQP.filter(p=>p.pedido||p.cand).length;if(!b)return;
  b.querySelector(".cont")?.remove();
  if(n)b.insertAdjacentHTML("beforeend",`<span class="cont" aria-label="${n} esperando">${n}</span>`);
 }
-const ini=p=>`<span class="av" aria-hidden="true" style="background:${p.pedido?"#7a4c00":p.papel==="admin"?"#00463c":"#2b6a99"}">${esc(String(p.nome||"?").trim().split(/\s+/).filter((x,i,L)=>!i||i===L.length-1).map(x=>x[0]).join("").toUpperCase())}</span>`;
+const ini=p=>`<span class="av" aria-hidden="true" style="background:${p.pedido||p.cand?"#7a4c00":p.papel==="admin"?"#00463c":"#2b6a99"}">${esc(String(p.nome||"?").trim().split(/\s+/).filter((x,i,L)=>!i||i===L.length-1).map(x=>x[0]).join("").toUpperCase())}</span>`;
 function mostraEquipe(){
  const esp=EQP.filter(p=>p.pedido).length;
  eqEmp();
@@ -1892,15 +1972,29 @@ function mostraEquipe(){
  mostraEspera();
  $("eq-l").innerHTML=EQP.map(p=>{
   const eu=p.uid===USU.uid;
+  if(p.cand)return `<div class="pes espera">${ini(p)}<b>${esc(p.nome)}</b><span class="tag">Pediu para entrar com o seu ID</span>
+  <div class="sub">${esc(p.email)}</div><div class="row"><button data-aceita="${esc(p.uid)}">Aceitar</button><button class="ghost" data-nega="${esc(p.uid)}">Recusar</button></div></div>`;
   if(p.pedido)return `<div class="pes espera">${ini(p)}<b>${esc(p.nome)}</b><span class="tag">${p.papel==="empresa"?"Empresa esperando liberação":"Esperando liberação"}</span>
   <div class="sub">${esc(p.email)}${p.resp?" · responsável: "+esc(p.resp):""}</div><div class="row"><button data-liga="${esc(p.uid)}">Liberar</button><button class="ghost" data-recusa="${esc(p.uid)}">Recusar</button></div></div>`;
   return `<div class="pes${p.ativo?"":" off"}">${ini(p)}<b>${esc(p.nome)}</b><span class="tag">${!p.ativo?"Desativada":PAPEL[p.papel]||"Piloto"}</span>
   <div class="sub">${esc(p.email)}${p.resp?" · responsável: "+esc(p.resp):""}${eu?" · você":""}</div>${p.bloq&&dona?`<div class="sub">Desativado pelo administrador.</div>`:""}${!dona&&p.papel==="piloto"&&p.ativo?`<div class="em"><label for="em-${esc(p.uid)}">Empresa</label><select id="em-${esc(p.uid)}" data-em="${esc(p.uid)}"><option value="">Nenhuma</option>${donas().concat(p.emp&&!donas().some(q=>q.uid===p.emp)?[{uid:p.emp}]:[]).map(q=>`<option value="${esc(q.uid)}"${q.uid===p.emp?" selected":""}>${esc(nomeDona(q.uid))}</option>`).join("")}</select></div>`:""}${eu||p.bloq&&dona?"":`<div class="row"><button class="ghost" data-liga="${esc(p.uid)}">${p.ativo?"Desativar":"Ativar de novo"}</button><button class="ghost" data-link="${esc(p.uid)}">Mandar link de senha</button></div>`}</div>`}).join("");
  const q=$("quem").value;
- $("quem").innerHTML='<option value="">Todos</option>'+EQP.map(p=>`<option value="${esc(p.uid)}">${esc(p.nome)}</option>`).join("");
+ $("quem").innerHTML='<option value="">Todos</option>'+(USU.papel==="empresa"?`<option value="${esc(USU.uid)}">${esc(USU.nome)} (você)</option>`:"")+EQP.filter(p=>!p.cand).map(p=>`<option value="${esc(p.uid)}">${esc(p.nome)}</option>`).join("");
  $("quem").value=EQP.some(p=>p.uid===q)?q:"";
 }
 $("eq-l").addEventListener("click",async e=>{
+ const c=e.target.closest("[data-aceita],[data-nega]");
+ if(c){
+  const q=EQP.find(x=>x.uid===(c.dataset.aceita||c.dataset.nega));if(!q)return;
+  if(c.dataset.nega&&!confirm(`Recusar o pedido de ${q.nome}? Ele pode pedir de novo com o seu ID.`))return;
+  c.disabled=true;$("eq-st").textContent="";
+  try{
+   await fsGrava([["/usuarios/"+q.uid,fichaDe({nome:q.nome,email:q.email,papel:"piloto",ativo:c.dataset.aceita?true:q.ativo,...(c.dataset.aceita?{emp:USU.uid}:{})})]]);
+   $("eq-st").textContent=c.dataset.aceita?`${q.nome} entrou na sua empresa. Os relatórios dele já saem com os seus dados.`:`Pedido de ${q.nome} recusado.`;
+   await leEquipe();
+  }catch(x){$("eq-st").textContent=x.x===403?REGRA:dizErro(x)}
+  c.disabled=false;return;
+ }
  const b=e.target.closest("button"), p=b&&EQP.find(x=>x.uid===(b.dataset.liga||b.dataset.link||b.dataset.recusa));if(!p)return;
  $("eq-st").textContent="";
  if(b.dataset.liga&&p.ativo&&!confirm(`Desativar a conta de ${p.nome}? A pessoa para de entrar, e as aplicações dela continuam guardadas.${p.papel==="empresa"?" Os pilotos dessa empresa também param de entrar.":""}`))return;
@@ -1947,11 +2041,26 @@ $("eq-f").addEventListener("submit",async ev=>{
  $("eq-b").disabled=false;
 });
 $("eq-c").addEventListener("click",e=>copia(e.target,eqConvite,"Copiar convite"));
+// o link de convite chega no endereço: lê, guarda e limpa antes de abrir a aba
+function convLe(){
+ const m=/^#conv=([A-Za-z0-9-]{6,20})$/.exec(location.hash||"");
+ if(!m)return;
+ const c=idNorm(m[1]);
+ try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+ if(idVale(c))lgConv=c;
+}
+function convUsa(){
+ if(!lgConv||!USU)return;
+ if(USU.papel!=="piloto"||USU.emp){$("ct-idx").textContent="Este link de convite é para piloto sem empresa.";lgConv="";return}
+ $("ct-id").value=idBonito(lgConv);lgConv="";
+ abre("conta",true);$("ct-idx").textContent="ID do convite preenchido. Toque em Enviar pedido.";
+}
 function conta(){
  if(!FB)return;
  let q=null;try{q=JSON.parse(localStorage.getItem(SES)||"null");$("lg-x").textContent=sessionStorage.getItem("pulv.msg")||"";sessionStorage.removeItem("pulv.msg")}catch(e){}
- if(q&&q.uid&&q.rt){USU=q;comeca();return}
+ if(q&&q.uid&&q.rt){USU=q;comeca();convUsa();return}
  $("login").hidden=false;document.body.style.overflow="hidden";
+ if(lgConv)lgModo(true);
 }
 
 // ---- Clima do dia do voo ----
@@ -3699,7 +3808,7 @@ function geo(){
 }
 $("b-geo").addEventListener("click",geo);
 
-clVolta();mostraChave();mostraToken();metodo();
+convLe();clVolta();mostraChave();mostraToken();metodo();
 const ABAS=[["condicoes","Condições no seu ponto"],["calda","Calda e tanque"],
  ["relatorio","Relatório de voo"],["planejar","Planejar a aplicação"],["clientes","Meus clientes"],["produtos","Meus produtos"]];
 const NICO={condicoes:'<path d="M17.5 18A4.5 4.5 0 0 0 17 9.1a6 6 0 0 0-11.5 1.7A3.9 3.9 0 0 0 6.5 18Z"/>',

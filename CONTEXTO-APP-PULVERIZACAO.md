@@ -172,6 +172,35 @@ e-mail nem papel, não cria admin nem outra empresa e não mexe em quem o admini
 bloqueou; desativar a empresa desativa os pilotos dela. O piloto lê só o documento
 `emp-<uid>` da empresa dele. Testado no emulador, inclusive tentando burlar.
 
+### ID da empresa, convite e pedido do piloto
+
+A ficha da empresa ganha `cod`: um ID de 8 caracteres do alfabeto sem letras que se
+confundem (`idNovo`, `idNorm`, `idVale`, `idBonito`), mostrado como `7K3M-9QT2` em
+Conta → Meus pilotos, com Copiar ID, Copiar link de convite e Gerar outro ID
+(`eqIdMostra`). O piloto escreve esse ID em `ped`, na própria ficha, ao se cadastrar
+(campo `#lg-id`) ou depois, em Conta → Minha empresa (`ctEmpMostra`, `ctEmpManda`).
+`ped` não dá acesso a nada: a empresa acha quem pediu com uma consulta `ped == cod`
+(`leEquipe`, `quemTem`), e só o Aceitar dela grava `emp` e `ativo` (botões
+`data-aceita`/`data-nega`). Trocar o `cod` invalida o ID e o link antigos.
+
+O link é `…/#conv=CODIGO`: `convLe()` roda antes de tudo, guarda em `lgConv` e limpa o
+endereço (senão `abre()` trataria como aba); `convUsa()` preenche o campo depois do
+login. Decisão do dono: quem entra por ID é liberado pela empresa, sem passar por ele;
+ele segue podendo desativar, e a empresa não religa quem tem `bloq`.
+
+### A empresa e os relatórios dos pilotos
+
+As regras deixam a empresa **ler** os voos de quem tem `emp` igual ao uid dela, e
+escrever neles só a marca de apagado (`dados` vazio ou `{"em":n}`), nunca conteúdo
+novo. No app a carga é **sob demanda**: `#pil-b` com a janela `#pil-j` (7, 30, 90 dias
+ou tudo) põe `pilPede` e chama `sincroniza(true)`, que naquela passada inclui os
+pilotos em `gente` e usa `startAt` por `atualizado`; `#pil-st` diz quantos leu. Há
+espera de 2 min entre cargas (`pilHora`). O relógio de 45 s / 5 min **nunca** busca
+voos de piloto: no plano grátis isso custaria ~1.800 leituras por dia por empresa.
+A empresa filtra por pessoa em `#quem`, vê a coluna "Registrado por", e pode apagar um
+de cada vez, com a pergunta dizendo quem registrou; "Escolher relatórios" só marca os
+dela. A faxina local de `sincroniza` passou a guardar também os voos dos pilotos dela.
+
 ### Cadastros: clientes e produtos
 
 Ficam dentro da Conta, sem botão próprio na barra (pedido do dono, para não ter muita
