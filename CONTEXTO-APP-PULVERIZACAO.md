@@ -1,0 +1,251 @@
+# App de conferência de pulverização — DJI Agras T70P
+
+Documento de passagem. Cole isto na primeira mensagem de um projeto novo para
+continuar de onde paramos.
+
+---
+
+## 1. O que é
+
+Aplicativo de página única para conferir parâmetros de pulverização agrícola com
+drone **DJI Agras T70P**. Uso pessoal do dono, no campo, no celular, no Maranhão
+perto de Barra do Corda (latitude **-5,95**, longitude **-45,55**, região do
+MATOPIBA). Não é comercial e não será distribuído.
+
+Quem usa no dia a dia: equipe de prestação de serviço.
+
+## 2. Onde está
+
+| | |
+|---|---|
+| Site no ar | https://jfacucar.github.io/Testeacucar/ |
+| Repositório | `jfacucar/Testeacucar`, branch `main` |
+| Artifact do Claude | https://claude.ai/artifact/U94WpPN68h64SeKEWZLK4m |
+| Arquivo-fonte único | `index.html` — sem build, sem framework, sem servidor |
+
+O app é **um arquivo só**. HTML, CSS e JS juntos. Qualquer alteração é nele.
+
+## 3. Regras de trabalho combinadas
+
+- **Fale em português do Brasil.**
+- **Velocidade sempre em km/h**, nunca em m/s.
+- **Não personalizar valores**: os limites são fixos, o usuário não edita.
+- **Não mandar relatório do que está fazendo durante o trabalho** — só um resumo
+  no final.
+- **Mexer apenas na aba pedida.** Durante toda a sessão anterior a ordem foi
+  "mexa apenas em Condições".
+- Nunca pedir ao usuário para colar chave ou token no chat. As chaves ficam só
+  no aparelho dele (localStorage).
+- Testar no site publicado com Playwright antes de dar por pronto.
+
+## 4. Estrutura do app
+
+Abas por `location.hash`. Constante `ABAS`:
+
+```
+calibracao | condicoes | calda | posvoo | planejar | modelos
+```
+
+### Limites do T70P (objeto `D` no código)
+
+```js
+vmax: 72        // km/h, velocidade máxima
+vobst: 49.7     // km/h, máxima com desvio de obstáculo
+w: [4, 11]      // faixa de aplicação, metros
+tanque: 70      // litros
+gota: [50, 500] // micrômetros
+bomba: 30       // L/min com 2 bicos (40 L/min com 4)
+```
+
+Bicos: **LX07550SX** padrão, **LX09550SX** névoa opcional. 2 bicos de série,
+4 opcionais.
+
+### Fórmulas de calibração (todas em km/h)
+
+```
+vazão (L/min)      = taxa × faixa × v / 600
+rendimento (ha/h)  = faixa × v × 1000 / 10000
+velocidade máxima  = vazão_max × 600 / (taxa × faixa)
+área por tanque    = tanque / taxa
+```
+
+Conferência que deve bater: taxa 15 L/ha, faixa 9 m, 25 km/h →
+**5,63 L/min** e **22,5 ha/h**.
+
+### Chaves de localStorage
+
+```
+voos.pulv.v1     histórico de voos
+pulv.gkey.v1     chave da API do Google (o usuário põe no aparelho)
+pulv.ikey.v1     token do INMET (ainda não recebido)
+```
+
+## 5. Fontes de dados
+
+| Fonte | Para quê | Situação |
+|---|---|---|
+| **Open-Meteo** `api.open-meteo.com` | clima atual, previsão horária, perfil de temperatura | funciona, sem chave |
+| **Open-Meteo** `historical-forecast-api` | cruzar previsão passada com medição | usado na validação |
+| **NASA GIBS** `gibs.earthdata.nasa.gov` | imagem de satélite GOES-19 Band 13 + fundo BlueMarble | funciona |
+| **NOAA SWPC** `services.swpc.noaa.gov` | índice Kp (afeta RTK) | funciona |
+| **Google Weather** | opcional, chave do próprio usuário | implementado |
+| **INMET** `apiprevmet3.inmet.gov.br` | avisos oficiais | fora do ar na sessão toda |
+| **Universidade de Wyoming** `weather.uwyo.edu` | radiossondagem, só para validar | usado offline |
+
+### CEMADEN — descartado, não insista
+
+CORS restrito: o cabeçalho existe mas vale
+`Access-Control-Allow-Origin: https://ped.cemaden.gov.br`, só o site deles. Não
+adianta pedir token. **Lição: sempre conferir o VALOR do cabeçalho CORS, não só
+a presença.** Além disso não é token fixo, é login com e-mail e senha em
+ped.cemaden.gov.br com JWT de 4 h.
+
+## 6. Normas e cálculos agronômicos
+
+- **Delta T** pelo bulbo úmido de **Stull (2011)**.
+- **Classes de gota**: ASABE S572.3 / ISO 25358. A DJI **não** publica classes —
+  só "Droplet Size 50–500 μm". A divisão fina/média/grossa vem da norma
+  internacional, não do fabricante. Isso foi verificado no site oficial e no
+  manual em PDF.
+- Função no código:
+  ```js
+  function classe(g){return !isFinite(g)?"—":g<150?"Muito fina":g<197?"Fina"
+    :g<272?"Média":g<353?"Grossa":g<487?"Muito grossa":"Extrem. grossa"}
+  ```
+- **Portaria MAPA nº 298/2021** como base regulatória.
+
+## 7. Inversão térmica — leia antes de mexer
+
+O ponto mais delicado do app, e o mais testado.
+
+**O problema:** a previsão só publica temperatura a **2 m** e a **80 m**. O drone
+voa entre **4 e 20 m**. O cartão mede uma camada que não é a do voo.
+
+**Como está implementado:** um único modelo (`models=gfs_seamless`) na chamada,
+nunca misturar modelos. Diferença `T80 - T2` mais altura da camada limite.
+Limiares escolhidos sem norma que os sustente.
+
+**Validação feita:** 447 radiossondagens baixadas (Belém 82193, Porto Velho
+82824, Manaus 82332, Macapá 82099, Vilhena 82965, Boa Vista 82026), 180
+cruzadas com a previsão do mesmo ponto e hora.
+
+Resultado com a amostra completa:
+
+- 38 de 180 noites (21%) tinham inversão real na faixa de 4 a 20 m
+- O cartão **pega 24 de 38 (63%)**, com **10% de alarme falso**
+- Quando diz "nada acima de 80 m", **erra em 7 de cada 100 noites**
+- Topo mediano da inversão: **152 m** (não 64 m — número antigo, de amostra
+  pequena demais, já corrigido no app)
+- Por hora local: **21h → 34 de 58 com inversão; 9h → 4 de 122**
+
+Isso confirma o conhecimento de campo do dono: **entre 7h e 17h a inversão é
+praticamente nula.**
+
+**Postura obrigatória do cartão:** serve de **alarme, não de garantia**. Nunca
+dá sinal verde, nunca conta como condição boa. O teste que alcança a altura real
+de voo é o da fumaça — se espalha para os lados em vez de subir, o ar está preso.
+
+## 8. Satélite — o que foi aprendido
+
+- Quadros GOES-19 Band 13 infravermelho, sobre fundo de terreno BlueMarble,
+  combinados com `mix-blend-mode: screen`.
+- **A hora que o satélite ainda não varreu volta como JPEG preto de 420 px, sem
+  erro nenhum.** Carrega normalmente e passaria por quadro bom. A detecção
+  desenha num canvas de 12 px e descarta se for preto inteiro
+  (`crossOrigin="anonymous"` é obrigatório para ler o canvas).
+- O atraso do GOES varia de 20 a 40 minutos. O app pede **9 quadros desde 10
+  minutos atrás** e mostra os que existirem, em vez de fixar um atraso.
+- Zoom de 5 níveis: `SATZ = [0.65, 1.25, 2.5, 5, 9]` — meio-lado do quadro em
+  graus. 1 grau de latitude ≈ 111 km.
+- Faixa de previsão à frente: 6 horas, mostrando **chance de chuva** em destaque.
+
+### Rumo da nuvem — tentado e descartado
+
+Programei a medição do deslocamento entre quadros. Deu resultado, e **estava
+errado**. Correlação apontou nordeste, centro de massa apontou noroeste, e o
+vento em altitude concordava com o segundo. Motivo: a área de nuvem **cresceu
+49% em uma hora**, dos dois lados. Nessa região a nuvem nasce e morre no lugar
+mais do que caminha, então a conta mede o crescimento achando que é
+deslocamento. **Não refazer sem resolver isso.**
+
+## 9. Layout da aba Condições (aprovado, não mexer sem pedir)
+
+Ordem na tela:
+
+1. Cartões de condição (vento, temperatura, umidade, Delta T, Kp, inversão)
+2. Bloco **"Do seu trabalho"** — régua de gota + pílulas
+3. **"Por que esse veredito"**
+4. Satélite com barra de tempo
+5. Faixa de previsão de 6 horas
+
+### Bloco da gota
+
+- **Régua** de 50 a 500 µm, com faixas proporcionais às classes
+  (`flex: 99/47/75/81/134/14`), marca deslizante, campo numérico e nome da
+  classe — os três mostram a mesma gota e andam juntos.
+- **Pílulas** no lugar de listas, guardando o valor em `input type=hidden`
+  (`#tipo`, `#alvo`), então o resto do app lê igual a antes.
+- Tipo de produto: herbicida sistêmico, herbicida de contato, fungicida ou
+  inseticida, dessecação. Muda o limite de vento.
+- Sensível a favor do vento: nada por perto / lavoura, apiário ou casa.
+- **A opção "Não informar" foi removida de propósito.**
+
+Atenção ao mexer: testes antigos usavam `selectOption('#tipo')`, que quebra
+agora. O certo é `click('#p-tipo .pill[data-v="..."]')`.
+
+## 10. Testes Playwright
+
+Ficavam em `/tmp/claude-0/s/021116273800/scratchpad/` — **essa pasta some
+quando o container é reciclado**. Se forem necessários de novo, refazer.
+
+Cobertura que existia: condições (6 casos), regressão das 6 abas em 390 px sem
+rolagem lateral, avisos do INMET, Kp, lixo no localStorage, inversão (incluindo
+um caso que falha de propósito se o cartão voltar a tranquilizar), zoom, quadros
+do satélite, classes de gota, régua e pílulas (12 casos), ordem dos blocos, e o
+site publicado.
+
+Padrão usado: viewport 430×932, `locale pt-BR`, `timezoneId America/Fortaleza`,
+geolocalização -5,95 / -45,55, e contagem de erros de console (tem de dar zero).
+
+## 11. Pendências
+
+**Decisões que são do dono** (perguntei e não respondeu):
+
+- 33,5 °C deve ser vermelho ou amarelo?
+- Rajada de 21,4 km/h ainda é "voar com ressalva"?
+- Trocar Stull pelo cálculo psicrométrico exato no Delta T? Ganho de 0,3 a 0,5,
+  sempre conservador.
+
+**Trabalho em aberto:**
+
+- Token do INMET pedido por e-mail a cadastro.act@inmet.gov.br, sem resposta.
+- Confirmar `apiprevmet3.inmet.gov.br/estacao/proxima/{codIBGE}` quando o INMET
+  voltar — daria estação a 69 km com vento, sem token.
+- Métricas sugeridas e não feitas: vento a 80 m por perfil logarítmico, chuva
+  adiante entrando no veredito, VPD, índice UV.
+- Outros drones Agras (T50, T25, T100) — adiado desde o começo, por pedido.
+- Ideia não discutida: gráfico de vento e Delta T ao longo do dia, para ver a
+  janela boa de aplicação de relance.
+
+## 12. Hosts liberados na rede da sessão
+
+Se abrir sessão nova na nuvem, estes precisam ser liberados de novo:
+
+```
+api.open-meteo.com          geocoding-api.open-meteo.com
+gibs.earthdata.nasa.gov     services.swpc.noaa.gov
+apiprevmet3.inmet.gov.br    apitempo.inmet.gov.br
+weather.uwyo.edu            ag.dji.com
+dl.djicdn.com               www.ncei.noaa.gov
+```
+
+## 13. Avisos para quem continuar
+
+- **Indicador que erra é pior que indicador ausente.** Duas vezes nesta sessão a
+  coisa certa foi apagar algo que já funcionava: a estimativa de rumo da nuvem e
+  os números antigos da inversão. Prefira não dizer a dizer errado.
+- **Amostra pequena engana.** Com 34 sondagens a conclusão foi "o cartão não
+  pega nada"; com 180 foi "pega 3 de cada 5". Não concluir de 5 casos.
+- Commits nesse repositório podem pedir que a mesma chamada seja repetida uma
+  vez. É esperado, não é erro.
+- Ao falar do artifact, diga "criei" ou "atualizei", nunca "publiquei".
