@@ -134,16 +134,18 @@ roda sem login. Quem protege é `firebase/regras.rules`, colado no console com o
 e-mail do dono. Qualquer um consegue criar conta no Authentication, por isso só
 vale quem tem ficha ativa em `usuarios/{uid}`, criada pelo administrador.
 
-- `usuarios/{uid}`: nome, email, papel (`admin` ou `piloto`), ativo. Quem usa
-  Criar conta na entrada grava a ficha com `ativo=false` e `pedido=true`, e só
-  entra depois que o administrador libera na aba Equipe.
+- `usuarios/{uid}`: nome, email, papel (`admin`, `empresa` ou `piloto`), ativo,
+  `emp` (uid da empresa do piloto) e `bloq` (o administrador desativou; a empresa
+  não pode religar). Quem usa Criar conta na entrada escolhe piloto ou empresa e
+  grava a ficha com `ativo=false` e `pedido=true`, e só entra depois que o
+  administrador libera na aba Administrador.
 - `usuarios/{uid}/voos/{id}`: a aplicação em texto JSON. Apagar só marca `apagado`.
 - `usuarios/{uid}/conf/rascunho`: o que está sendo digitado, vale o último.
 
 - `usuarios/{uid}/voos/{id}_p`: print do mapa (JPEG em texto), baixado só ao abrir.
   No aparelho fica no IndexedDB `pulv`. O id também está em `pr` na aplicação.
 - `config/chaves`: chave do Google e token do INMET, salvos pelo administrador na
-  aba Equipe e usados por todas as contas (`cfgLe`, `cfgManda`).
+  aba Administrador e usados por todas as contas (`cfgLe`, `cfgManda`).
 
 Com login aparece a aba Conta, sempre a última da barra de baixo (`papel`): nome,
 e-mail, situação da nuvem, trocar senha e sair. Não há mais botão de conta no topo.
@@ -156,6 +158,18 @@ numa gaveta por conta. `env` marca o que falta subir. `sincroniza` roda a cada
 do Firebase grátis, e busca só o que veio depois do último documento visto.
 Testado com o emulador do Firebase, incluindo tentativas de burlar as regras.
 
+### Contas de empresa
+
+A empresa é uma conta com papel `empresa`. Ela preenche os Dados da empresa uma vez
+e adiciona pilotos em Conta → Meus pilotos (a mesma seção `#equipe`, com outro texto;
+`papel()` troca os rótulos). O piloto da empresa não edita os dados da empresa: o app
+copia os dela (`emprLe`, `EMPR`, chave `pulv.empr.v1:<uid>`) e usa no PDF. Quem liga o
+piloto a uma empresa é a empresa, ao criar a conta, ou o administrador, pela lista.
+Regras: a empresa lê e escreve só fichas com `emp` igual ao próprio uid, não muda
+e-mail nem papel, não cria admin nem outra empresa e não mexe em quem o administrador
+bloqueou; desativar a empresa desativa os pilotos dela. O piloto lê só o documento
+`emp-<uid>` da empresa dele. Testado no emulador, inclusive tentando burlar.
+
 ### Cadastros: clientes e produtos
 
 Ficam dentro da Conta, sem botão próprio na barra (pedido do dono, para não ter muita
@@ -167,7 +181,17 @@ editar ou apagar o cliente não muda relatório salvo. Produto é igual, no camp
 (`pdtMostra`): escolher um troca nome, dose, formulação, classe e adjuvante juntos.
 
 Os produtos têm `tipo`, e Meus produtos tem uma página para cada (`PAGS`): herbicidas,
-inseticidas, fungicidas e outros. Cadastro antigo, sem tipo, é achado pelo nome no Agrofit.
+inseticidas, fungicidas, sementes e outros. Cadastro antigo, sem tipo, é achado pelo nome
+no Agrofit. Dentro da Conta cada aba mostra só o que é dela; sem login as duas dividem o
+botão Cadastros e aparecem as pílulas (`.cadp`). A lista vem com os mais usados primeiro.
+
+Adjuvante e óleo mineral não pedem formulação, classe nem adjuvante. **Semente** tem os
+campos da embalagem (`SEM`: marca, espécie, cultivar, categoria, lote, safra, germinação,
+pureza, valor cultural, validade, tratamento), é medida em kg ou g e não procura no
+Agrofit. Escolher uma semente no relatório põe a atividade em Semeadura: aí "Calda gasta"
+vira "Semente aplicada (kg)", a taxa real sai em kg/ha e é comparada com a quantidade por
+hectare da aba Calda. Cada produto do relatório tem **Total usado**, preenchido sozinho
+com dose × área enquanto a pessoa não digitar o dela, e vai na coluna DOSAGEM do PDF.
 
 ### Equipamentos
 
@@ -200,6 +224,16 @@ a marca dos dados assinados (`assBase`) e cai se algo mudar. A leitura do clima 
 vale perto do horário do voo (`leituraVale`).
 
 `sw.js` guarda uma cópia da página para abrir sem internet.
+
+No cartão 2, **Onde e quando**, ficam juntos o mapa, o print, a direção dos tiros e
+o Clima do voo (pedido do dono: tudo que é do lugar no mesmo cartão).
+
+### Diário e lista da DJI
+
+No diário, **Escolher relatórios** liga as caixas de marcar (`diaEsc`, `diaModo`),
+com Marcar todos e Apagar os escolhidos; apagar segue a mesma regra de sempre
+(`apag` com conta, fora da lista sem conta). Na lista lida da planilha da DJI dá
+para **Tirar da lista** um talhão ou limpar a lista toda, antes de preencher.
 
 ### Relatório operacional em PDF
 
@@ -301,6 +335,15 @@ vento em altitude concordava com o segundo. Motivo: a área de nuvem **cresceu
 mais do que caminha, então a conta mede o crescimento achando que é
 deslocamento. **Não refazer sem resolver isso.**
 
+### Planejar (era Véspera)
+
+A aba pergunta o dia e a hora e mostra o veredito de cada um dos quatro centros
+(`VPM`: ECMWF pelo met.no, ICON, GFS e GEM pelo Open-Meteo, hora a hora, até 9 dias).
+`vpJulga` usa os mesmos limites da aba Condições, e os avisos do INMET valem para a hora
+escolhida (`avisos(la,lo,quando)`). Maioria dizendo que dá: pode planejar; empate: plano
+B; aviso oficial no ponto: adiar. A resposta fica guardada 30 min, então trocar só a hora
+não pergunta de novo. Os quatro sites viraram um detalhe no fim.
+
 ## 9. Layout da aba Condições (aprovado, não mexer sem pedir)
 
 Ordem na tela:
@@ -322,6 +365,13 @@ só desta tela; o clima do registro continua com a regra de `leituraVale`.
 Se a releitura falhar a menos de 5 km da anterior, a anterior segue valendo até
 vencer; em outro lugar, é apagada.
 
+A leitura fica guardada no aparelho (`CLK`, `clGuarda`, `clVolta`): fechar e abrir o
+app traz a última, se tiver menos de 6 horas. Cuidado: o que é NaN volta do JSON como
+`null`, e `isFinite(null)` é verdadeiro — por isso `clVolta` devolve os nulos para NaN.
+Só dá para ler de novo a cada 5 minutos (`ESPERA`, `podeLer`, `btLer`): o botão fica
+desligado até lá. Testes que leem duas vezes precisam recarregar a página.
+**Ver o clima de uma cidade saiu a pedido do dono** (não havia como ela voltar).
+
 O visual das outras abas fica no segundo `<style>`, que deixa a **Calda de fora
 de propósito**: o dono pediu para não mexer nela. A barra de baixo é comum a
 todas. No Relatório, item novo em `faltaReg` precisa entrar também em `FCAMPO`.
@@ -333,8 +383,11 @@ todas. No Relatório, item novo em `faltaReg` precisa entrar também em `FCAMPO`
   classe — os três mostram a mesma gota e andam juntos.
 - **Pílulas** no lugar de listas, guardando o valor em `input type=hidden`
   (`#tipo`, `#alvo`), então o resto do app lê igual a antes.
-- Tipo de produto: herbicida sistêmico, herbicida de contato, fungicida ou
-  inseticida, dessecação. Muda o limite de vento.
+- Tipo de produto: herbicida, fungicida ou inseticida, dessecação (`her`, `fi`,
+  `des`). Muda o limite de vento e a gota de referência. A referência é a **média
+  das bulas** lidas no estudo do dono e na ADAPAR, convertendo a classe de gota
+  (ASABE S572.1) no meio da faixa: herbicida 345 µm em 22 bulas, dessecação 315 em 7,
+  fungicida e inseticida 276 em 10 (`ALVO`). É média: a bula do produto manda mais.
 - Sensível a favor do vento: nada por perto / lavoura, apiário ou casa.
 - **A opção "Não informar" foi removida de propósito.**
 

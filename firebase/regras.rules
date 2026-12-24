@@ -10,14 +10,18 @@ service cloud.firestore {
     function ativo() {
       return dono() || (request.auth != null && exists(caminho()) && get(caminho()).data.ativo == true);
     }
+    // empresa: cria e cuida só dos pilotos dela (campo emp = uid da empresa)
+    function empresa() { return ativo() && get(caminho()).data.papel == 'empresa'; }
     function admin() { return dono() || (ativo() && get(caminho()).data.papel == 'admin'); }
     function fichaOk() {
       let d = request.resource.data;
-      return d.keys().hasOnly(['nome', 'email', 'papel', 'ativo', 'pedido', 'atualizado'])
+      return d.keys().hasOnly(['nome', 'email', 'papel', 'ativo', 'pedido', 'emp', 'bloq', 'atualizado'])
         && d.nome is string && d.nome.size() > 0 && d.nome.size() <= 80
         && d.email is string && d.email.size() <= 200
-        && d.papel in ['admin', 'piloto'] && d.ativo is bool
+        && d.papel in ['admin', 'empresa', 'piloto'] && d.ativo is bool
         && (!('pedido' in d) || d.pedido is bool)
+        && (!('bloq' in d) || d.bloq is bool)
+        && (!('emp' in d) || (d.emp is string && d.emp.size() > 0 && d.emp.size() <= 128 && d.papel == 'piloto'))
         && d.atualizado == request.time;
     }
     function dadosOk() {
@@ -36,17 +40,29 @@ service cloud.firestore {
     match /usuarios/{uid} {
       allow get: if request.auth != null && (request.auth.uid == uid || admin());
       allow list: if admin();
+      allow get, list: if empresa() && resource.data.emp == request.auth.uid;
+      // a empresa adiciona piloto só para ela mesma, e não mexe em quem o administrador bloqueou
+      allow create: if empresa() && fichaOk() && request.resource.data.papel == 'piloto'
+        && request.resource.data.emp == request.auth.uid && !('bloq' in request.resource.data);
+      allow update: if empresa() && fichaOk()
+        && resource.data.papel == 'piloto' && resource.data.emp == request.auth.uid
+        && resource.data.get('bloq', false) == false
+        && request.resource.data.papel == 'piloto' && request.resource.data.emp == request.auth.uid
+        && request.resource.data.email == resource.data.email && !('bloq' in request.resource.data);
       // só o dono cria ou altera outro administrador
-      allow create: if admin() && fichaOk() && (dono() || request.resource.data.papel == 'piloto');
+      allow create: if admin() && fichaOk() && (dono() || request.resource.data.papel in ['piloto', 'empresa']);
       // quem se cadastra sozinho só consegue pedir: fica desligado até o admin liberar
       allow create: if request.auth != null && request.auth.uid == uid && fichaOk()
-        && request.resource.data.papel == 'piloto' && request.resource.data.ativo == false
+        && request.resource.data.papel in ['piloto', 'empresa'] && request.resource.data.ativo == false
+        && !('emp' in request.resource.data)
         && request.resource.data.email == request.auth.token.email;
       allow update: if admin() && fichaOk()
-        && (dono() || (request.resource.data.papel == 'piloto' && resource.data.papel == 'piloto'));
+        && (dono() || (request.resource.data.papel in ['piloto', 'empresa'] && resource.data.papel in ['piloto', 'empresa']));
 
       match /voos/{id} {
         allow read: if admin() || (ativo() && request.auth.uid == uid);
+        // o piloto lê os dados da empresa dele, e nada mais dela
+        allow get: if ativo() && id == 'emp-' + uid && get(caminho()).data.get('emp', '') == uid;
         allow create, update: if (admin() || (ativo() && request.auth.uid == uid)) && dadosOk();
       }
       match /conf/rascunho {
