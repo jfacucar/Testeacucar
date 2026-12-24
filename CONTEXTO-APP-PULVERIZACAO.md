@@ -158,7 +158,8 @@ Testado com o emulador do Firebase, incluindo tentativas de burlar as regras.
 
 ### Cadastros: clientes e produtos
 
-Um botão da barra, com Clientes e Produtos dentro. A de clientes serve para cadastrar proprietário, documento, telefone e propriedades. O cliente fica
+Ficam dentro da Conta, sem botão próprio na barra (pedido do dono, para não ter muita
+aba). Sem login não há Conta, e os dois dividem o botão Cadastros. A de clientes serve para cadastrar proprietário, documento, telefone e propriedades. O cliente fica
 na mesma coleção dos registros, com o campo `cli` (`cadGrava`, `cliMostra`), e assim
 usa a mesma sincronização e as mesmas regras do Firestore. Cada pessoa vê os dela, e
 o administrador vê todos. `cliUsa` preenche o relatório, que guarda a própria cópia:

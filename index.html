@@ -174,7 +174,7 @@ body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 :is(#clientes,#produtos) .cx p{margin:4px 0 0;font-size:15px;color:var(--mut);overflow-wrap:anywhere}:is(#clientes,#produtos) .cx p b{color:var(--ink)}:is(#clientes,#produtos) .cx a{color:inherit}:is(#clientes,#produtos) .bts{display:flex;gap:10px;flex-wrap:wrap}:is(#clientes,#produtos) .bts button{flex:1 1 40%;min-height:48px;margin-top:12px}:is(#clientes,#produtos) .err,:is(#clientes,#produtos) .ok{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#ffd3ca;color:#5f1206;font-size:15px}:is(#clientes,#produtos) .ok{background:#d9f2dd;color:#0c3d1d}:is(#clientes,#produtos) :is(.err,.ok):empty,:is(#clientes,#produtos) [hidden],#cl-w[hidden],#cl-st:empty{display:none}#cl-w select{width:100%}#cl-st{margin:10px 0 0}#cl-g{margin:10px 0 14px}#cl-w{margin-bottom:14px}
 .cadp{margin:18px 0 0}:is(#clientes,#produtos) .cadp .pill{flex:1;margin:0}:is(#clientes,#produtos) .cadp .pill:not(.on){background:var(--pap);color:var(--ink);border-color:var(--bor)}:is(#clientes,#produtos) .cadp+.largo{margin-top:14px}#produtos select{width:100%}#produtos .dois{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}#produtos .dois>div{min-width:0;display:flex;flex-direction:column;justify-content:flex-end}
 .escw[hidden]{display:none}.escw select{width:100%}#relatorio .escw{margin-bottom:12px}#pdt-g{margin:12px 0 0}#pdt-st:empty,#mol-c:empty,#pdt-mol:empty{display:none}#mol-c{margin:8px 0 0}[data-mol]{margin-bottom:12px}
-#navb[data-n="7"]{overflow-x:auto;scrollbar-width:none}#navb#navb[data-n="7"] button{font-size:10.5px;letter-spacing:-.035em}
+#conta#conta#conta .cadl{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;margin:0;padding:10px 2px;background:none;color:var(--ink);border:0;border-radius:0;box-shadow:none;text-align:left;font:inherit;cursor:pointer}#conta#conta#conta .cadl+.cadl{border-top:1px solid var(--line)}#conta#conta#conta .cadl span{flex:1;min-width:0}#conta#conta#conta .cadl b{display:block;font-size:17px}#conta#conta#conta .cadl small{display:block;font-size:14.5px;line-height:1.35;color:var(--mut);margin-top:2px}#conta#conta#conta .cadl svg{flex:none;color:var(--mut)}#conta h3{margin:0 0 6px}.cadv{margin:16px 0 0;min-height:46px}.cadv[hidden]{display:none}
 #conta[hidden]{display:none}#conta .eu{display:flex;align-items:center;gap:14px;margin-bottom:16px}#conta .eu>div{min-width:0}#conta .eu b{font-size:19px;overflow-wrap:anywhere}#conta .eu p{margin:2px 0 0;font-size:15px;color:var(--mut);overflow-wrap:anywhere}#conta .eu p:empty{display:none}#conta .cx{margin-top:18px;padding:20px 18px;border-radius:22px;background:var(--pap);box-shadow:var(--som)}#conta .largo{display:block;width:100%;min-height:50px;margin-top:12px}
 #seg h3{margin:0 0 6px;font-size:20px}#seg .sub{margin:0}#seg label{display:block;margin:14px 0 6px;font-weight:600}#seg input:not([type=checkbox]){width:100%}#seg .ver{display:flex;align-items:center;gap:10px;min-height:44px;margin:8px 0 0}#seg .ver input{width:22px;height:22px;flex:none;margin:0}
 #seg .err,#seg .ok{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:#ffd3ca;color:#5f1206}#seg .ok{background:#d9f2dd;color:#0c3d1d}#seg :is(.err,.ok):empty,#seg [hidden]{display:none}
@@ -728,6 +728,7 @@ section:not(#calda),#navb{touch-action:manipulation}
 
 <section class="band" id="clientes" hidden><div class="wrap">
 <h2>Meus clientes</h2>
+<button class="ghost cadv" type="button" data-cad="conta" hidden>Voltar para a conta</button>
 <div class="pills cadp" role="group" aria-label="Cadastros"><button type="button" class="pill" data-cad="clientes" aria-pressed="false">Clientes</button><button type="button" class="pill" data-cad="produtos" aria-pressed="false">Produtos</button></div>
 <button class="largo" id="cli-n" type="button">Cadastrar cliente</button>
 <p class="ok" id="cli-ok" role="status"></p>
@@ -745,6 +746,7 @@ section:not(#calda),#navb{touch-action:manipulation}
 </div></section>
 <section class="band" id="produtos" hidden><div class="wrap">
 <h2>Meus produtos</h2>
+<button class="ghost cadv" type="button" data-cad="conta" hidden>Voltar para a conta</button>
 <div class="pills cadp" role="group" aria-label="Cadastros"><button type="button" class="pill" data-cad="clientes" aria-pressed="false">Clientes</button><button type="button" class="pill" data-cad="produtos" aria-pressed="false">Produtos</button></div>
 <button class="largo" id="pdt-n" type="button">Cadastrar produto</button>
 <p class="ok" id="pdt-ok" role="status"></p>
@@ -767,6 +769,9 @@ section:not(#calda),#navb{touch-action:manipulation}
 <div class="cx"><div class="eu"><span id="ct-a"></span><div><b id="ct-q"></b><p id="ct-e"></p><p id="ct-pp"></p></div></div>
 <p class="aviso" id="ct-n" role="status"></p>
 <button class="ghost largo" id="ct-x" type="button">Sair da conta</button></div>
+<div class="cx"><h3>Cadastro</h3>
+<button class="cadl" type="button" data-cad="clientes"><span><b>Meus clientes</b><small>Proprietários e fazendas para os relatórios</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+<button class="cadl" type="button" data-cad="produtos"><span><b>Meus produtos</b><small>Os produtos que você usa, com a dose de costume</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
 <div class="cx" id="seg"><h3>Segurança</h3>
 <p class="sub">Troque a senha se perdeu o celular ou se alguém mais sabe a sua. Os outros aparelhos saem da conta em até 1 hora.</p>
 <p class="ok" id="sg-ok" role="status"></p>
@@ -3361,20 +3366,23 @@ const NICO={condicoes:'<path d="M17.5 18A4.5 4.5 0 0 0 17 9.1a6 6 0 0 0-11.5 1.7
  equipe:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6M16 5.2a3.2 3.2 0 0 1 0 5.6M18 14.6c1.9.8 3 2.7 3 5.4"/>',
  planejar:'<rect x="3.5" y="5" width="17" height="16" rx="2.4"/><path d="M3.5 10h17M8 3v4m8-4v4"/>'};
 const CURTO={condicoes:"Condições",calda:"Calda",relatorio:"Relatório",planejar:"Véspera",equipe:"Equipe",clientes:"Cadastros",conta:"Conta"};
-const BARRA=()=>ABAS.filter(a=>a[0]!=="produtos"), naBarra=id=>id==="produtos"?"clientes":id;
+// clientes e produtos ficam dentro da Conta; sem login não há Conta, e eles dividem um botão
+const temConta=()=>ABAS.some(a=>a[0]==="conta"), CAD=["clientes","produtos"];
+const naBarra=id=>CAD.includes(id)?temConta()?"conta":"clientes":id, BARRA=()=>ABAS.filter(([i])=>naBarra(i)===i);
 function montaAbas(){
  const nB=BARRA().length;
- $("navb").dataset.n=nB;$("navb").style.gridTemplateColumns=`repeat(${nB},minmax(${nB>6?"53px":"0"},1fr))`;
+ $("navb").dataset.n=nB;$("navb").style.gridTemplateColumns=`repeat(${nB},minmax(0,1fr))`;
  $("navb").innerHTML=BARRA().map(([i])=>`<button data-ir="${i}"><span class="pill">`
   +`<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${NICO[i]||""}</svg>`
   +`</span>${CURTO[i]||i}</button>`).join("");
- $("menu").innerHTML=ABAS.map(([i,t])=>`<button role="menuitem" data-ir="${i}">${t}</button>`).join("");
+ document.querySelectorAll(".cadv").forEach(b=>b.hidden=!temConta());
+ $("menu").innerHTML=BARRA().map(([i,t])=>`<button role="menuitem" data-ir="${i}">${t}</button>`).join("");
 }
 montaAbas();
 $("navb").addEventListener("click",e=>{const b=e.target.closest("button");if(b)abre(b.dataset.ir,true)});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-cad]");if(b)abre(b.dataset.cad,true)});
 const TOPO={calda:[$("tit").textContent,$("tit-p").textContent],relatorio:["Relatório de voo","Registro da Portaria 298 e folha em PDF"],
- planejar:["Planejar na véspera","Para decidir amanhã ou depois"],equipe:["Equipe","Contas, empresa e chaves do clima"],clientes:["Meus clientes","Cadastre uma vez e use nos relatórios"],produtos:["Meus produtos","Cadastre uma vez e use nos relatórios"],conta:["Minha conta","Seus dados, senha e saída"]};
+ planejar:["Planejar na véspera","Para decidir amanhã ou depois"],equipe:["Equipe","Contas, empresa e chaves do clima"],clientes:["Meus clientes","Cadastre uma vez e use nos relatórios"],produtos:["Meus produtos","Cadastre uma vez e use nos relatórios"],conta:["Minha conta","Seus dados, cadastros e senha"]};
 function abre(id,comHash){
  if(!ABAS.some(([i])=>i===id))id=ABAS[0][0];
  $("equipe").hidden=$("conta").hidden=true;
@@ -3384,9 +3392,9 @@ function abre(id,comHash){
  // cada aba tem o seu título no topo; a Calda fica com o texto de sempre
  document.body.dataset.aba=id;{const t=TOPO[id]||TOPO.calda;$("tit").textContent=t[0];$("tit-p").textContent=t[1]}
  if(id==="equipe"&&USU&&Date.now()-nvCheia>3e4)sincroniza(true);
- $("menu").querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.ir===id));
- $("navb").querySelectorAll("button").forEach(b=>{const o=b.dataset.ir===naBarra(id);b.setAttribute("aria-current",o);if(o){const N=$("navb");if(b.offsetLeft<N.scrollLeft||b.offsetLeft+b.offsetWidth>N.scrollLeft+N.clientWidth)N.scrollLeft=b.offsetLeft-N.clientWidth/2}});
- document.querySelectorAll("[data-cad]").forEach(b=>{const o=b.dataset.cad===id;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)});
+ $("menu").querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.ir===naBarra(id)));
+ $("navb").querySelectorAll("button").forEach(b=>{b.setAttribute("aria-current",b.dataset.ir===naBarra(id))});
+ document.querySelectorAll(".cadp [data-cad]").forEach(b=>{const o=b.dataset.cad===id;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)});
  const n=BARRA().findIndex(([i])=>i===naBarra(id));
  $("passos").textContent=`Aba ${n+1} de ${BARRA().length} · ${BARRA()[n][1]} · use a barra de baixo para trocar`;
  if(comHash&&location.hash.slice(1)!==id)location.hash=id;
