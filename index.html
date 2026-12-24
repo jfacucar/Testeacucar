@@ -241,6 +241,10 @@ body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 #relatorio button{background:var(--forte);color:var(--sobre);min-height:48px}
 #relatorio button.ghost{background:transparent;color:var(--forte);border:1px solid var(--forte)}
 #relatorio .largo{width:100%}
+#relatorio a.bt{display:flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;border-radius:10px;border:1px solid var(--forte);background:var(--forte);color:var(--sobre);font:600 15px "Inter Tight",Inter,sans-serif;text-align:center;text-decoration:none}
+#relatorio a.bt:focus-visible{outline:2px solid var(--forte);outline-offset:2px}
+#relatorio #b-dji{margin-top:10px}
+#relatorio .volta a.bt{background:transparent;color:var(--forte)}#relatorio .volta #b-dji{background:var(--forte);color:var(--sobre)}
 #relatorio #b-mapa{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:56px;font-size:17px}
 #relatorio .lugar{display:grid;gap:10px;margin-top:10px}
 #relatorio #mapa-st:not(:empty){margin-top:10px;color:var(--ink);font-weight:500}
@@ -444,11 +448,12 @@ body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 <div class="cx">
 <h3><i>1</i>Importar da DJI</h3>
 <input id="dji-arq" type="file" hidden accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
-<button id="b-dji" type="button" class="largo">Escolher planilha</button>
+<a id="a-dji" class="bt largo" href="https://www.djiag.com/br/login" target="_blank" rel="noopener noreferrer">Buscar meus voos na DJI</a>
+<button id="b-dji" type="button" class="ghost largo">Já baixei a planilha</button>
 <p class="sub" id="dji-st" role="status"></p>
 <div id="dji-lista"></div>
-<details class="como"><summary>Como baixar a planilha</summary>
-<p class="sub">No DJI SmartFarm, marque os voos no histórico e baixe a planilha. Depois escolha o arquivo aqui: os voos do mesmo talhão são somados num relatório só. A planilha é lida neste aparelho e não é enviada para lugar nenhum.</p>
+<details class="como"><summary>Como funciona</summary>
+<p class="sub">O botão abre o site da DJI em outra aba. Entre com a sua conta, marque os voos no histórico e baixe a planilha. Depois volte para esta tela, toque em <b>Já baixei a planilha</b> e escolha o arquivo: os voos do mesmo talhão são somados num relatório só. A planilha é lida neste aparelho e não é enviada para lugar nenhum.</p>
 </details>
 </div>
 <div class="cx" id="r-onde">
@@ -980,9 +985,21 @@ function djiMostra(){
   <button class="ghost largo" type="button" data-g="${i}">Preencher relatório</button></div>`).join("");
 }
 $("b-dji").addEventListener("click",()=>$("dji-arq").click());
+// voltou do site da DJI: o botão de escolher o arquivo passa a ser o principal
+const DJV="pulv.dji.v1";
+function djiVolta(){
+ let foi=false;try{foi=sessionStorage.getItem(DJV)==="1"}catch(e){}
+ if(!foi||djiL.length)return;
+ $("b-dji").parentElement.classList.add("volta");
+ $("dji-st").textContent="Baixou a planilha na DJI? Toque em Já baixei a planilha e escolha o arquivo.";
+}
+$("a-dji").addEventListener("click",()=>{try{sessionStorage.setItem(DJV,"1")}catch(e){}setTimeout(djiVolta,600)});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)djiVolta()});
+djiVolta();
 $("dji-arq").addEventListener("change",async e=>{
  const f=e.target.files[0]; if(!f)return;
  const diz=t=>$("dji-st").textContent=t;
+ $("b-dji").parentElement.classList.remove("volta");try{sessionStorage.removeItem(DJV)}catch(x){}
  djiL=[];djiMostra();diz("Lendo a planilha…");
  try{
   if(typeof DecompressionStream==="undefined"){diz("Este navegador é antigo e não abre a planilha. Atualize o celular ou use outro navegador.");return}
