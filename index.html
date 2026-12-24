@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Conferência de pulverização</title>
-<meta name="claude:search" content="Ferramenta de campo para conferir os parâmetros de uma aplicação com drone de pulverização agrícola DJI Agras T70P. Calcula a vazão necessária a partir de taxa, velocidade e faixa, verifica os limites do drone, avalia vento, temperatura, umidade, Delta T, altura e tamanho de gota, calcula a calda por tanque e compara o planejado com o executado depois do voo. Também chamada de calculadora de calibração, checklist de pulverização ou conferidor de aplicação.">
+<meta name="claude:search" content="Ferramenta de campo para conferir os parâmetros de uma aplicação com drone de pulverização agrícola DJI Agras T70P. Avalia vento, temperatura, umidade, Delta T, altura e tamanho de gota, calcula a calda por tanque e compara o planejado com o executado depois do voo. Também chamada de checklist de pulverização ou conferidor de aplicação.">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
@@ -159,7 +159,7 @@ body{padding-bottom:86px}
 .sec3{margin:22px 4px 10px;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 #navb{position:fixed;left:0;right:0;bottom:0;z-index:40;background:light-dark(rgba(255,255,255,.94),rgba(10,38,32,.94));
  backdrop-filter:saturate(180%) blur(14px);border-top:1px solid var(--line);
- display:grid;grid-template-columns:repeat(6,1fr);padding:7px 2px calc(7px + env(safe-area-inset-bottom))}
+ display:grid;grid-template-columns:repeat(4,1fr);padding:7px 2px calc(7px + env(safe-area-inset-bottom))}
 #navb button{background:0;border:0;padding:5px 0 3px;font:inherit;color:var(--mut);cursor:pointer;
  display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;font-size:10.5px;font-weight:600;line-height:1.1}
 #navb button[aria-current=true]{color:var(--deep)}
@@ -176,32 +176,10 @@ body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 <nav id="navb" aria-label="Abas"></nav>
 <header class="band"><div class="wrap">
 <h1>Conferência de pulverização</h1>
-<p>Antes de levantar voo: a vazão fecha com a taxa, o tempo está bom para aplicar, e o tanque dá para a área. Depois do voo: o que saiu bate com o que foi planejado.</p>
+<p>Antes de levantar voo: o tempo está bom para aplicar e o tanque dá para a área. Depois do voo: o que saiu bate com o que foi planejado.</p>
 <p id="passos"></p>
 </div></header>
 
-<section class="band" id="calibracao"><div class="wrap">
-<h2>Calibração da aplicação</h2>
-<p class="sub">Informe o drone, a taxa que quer aplicar, a faixa e a velocidade. O app diz qual vazão isso exige e se o drone entrega.</p>
-<div class="grid">
-<div><label for="drone">Drone</label><select id="drone"></select></div>
-<div><label for="bicos">Bicos</label><select id="bicos"><option value="2">2 bicos (padrão)</option><option value="4">4 bicos</option></select></div>
-<div><label for="taxa">Taxa de aplicação (L/ha)</label><input id="taxa" type="number" inputmode="decimal" step="0.5" value="15"></div>
-<div><label for="faixa">Faixa efetiva (m)</label><input id="faixa" type="number" inputmode="decimal" step="0.1" value="9"></div>
-<div><label for="vel">Velocidade de voo (km/h)</label><input id="vel" type="number" inputmode="decimal" step="0.5" value="25"></div>
-<div><label for="alt">Altura sobre a cultura (m)</label><input id="alt" type="number" inputmode="decimal" step="0.1" value="3"></div>
-</div>
-<div class="out">
-<div class="kpi">
-<div><span>Vazão necessária</span><b class="big" id="o-vazao">—</b><span class="unit">L/min</span></div>
-<div><span>Uso da vazão máxima</span><b class="big" id="o-uso">—</b><div class="bar"><i id="o-bar" style="width:0"></i></div></div>
-<div><span>Rendimento</span><b class="big" id="o-rend">—</b><span class="unit">ha/h</span></div>
-<div><span>Área por tanque</span><b class="big" id="o-hatk">—</b><span class="unit">ha</span></div>
-</div>
-<div id="v-cal" class="verdict ok">—</div>
-<ul class="notes" id="n-cal"></ul>
-</div>
-</div></section>
 
 <section class="band" id="condicoes"><div class="wrap">
 <div class="sky" id="sky">
@@ -320,6 +298,7 @@ body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 <p class="sub">A dose do produto é por hectare, na unidade da bula.</p>
 <p class="resumo" id="r-calda"></p>
 <div class="grid">
+<div><label for="taxa">Taxa de aplicação (L/ha)</label><input id="taxa" type="number" inputmode="decimal" step="0.5" value="15"></div>
 <div><label for="area">Área a aplicar (ha)</label><input id="area" type="number" inputmode="decimal" step="0.1" value="50"></div>
 <div><label for="prod">Produto</label><input id="prod" type="text" placeholder="nome na bula" autocomplete="off"></div>
 <div><label for="dose">Dose por hectare</label><input id="dose" type="number" inputmode="decimal" step="0.01" value="1"></div>
@@ -336,8 +315,8 @@ body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 </div>
 </div></section>
 
-<section class="band" id="posvoo"><div class="wrap">
-<h2>Relatório pós-voo</h2>
+<section class="band" id="relatorio"><div class="wrap">
+<h2>Relatório de voo</h2>
 <p class="sub">Digite o que o drone executou. O app calcula a taxa real e a diferença para o planejado, e monta o registro com os campos exigidos pela Portaria 298.</p>
 <p class="resumo" id="r-pos"></p>
 <div class="grid">
@@ -353,7 +332,11 @@ body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 <div><label for="ativ">Tipo de atividade</label><select id="ativ"><option>Aplicação de agrotóxico</option><option>Aplicação de fertilizante</option><option>Aplicação de inoculante</option><option>Aplicação de corretivo</option><option>Semeadura</option><option>Outra</option></select></div>
 <div><label for="receita">Receituário agronômico (nº)</label><input id="receita" type="text" placeholder="se for o caso" autocomplete="off"></div>
 <div><label for="anac">Identificação do drone na ANAC</label><input id="anac" type="text" placeholder="cadastro SISANT" autocomplete="off"></div>
+<div><label for="bicos">Quantos bicos</label><select id="bicos"><option value="2">2 bicos (padrão)</option><option value="4">4 bicos</option></select></div>
 <div><label for="ponta">Modelo do bico</label><select id="ponta"><option value="LX07550SX">LX07550SX (padrão)</option><option value="LX09550SX">LX09550SX (névoa)</option></select></div>
+<div><label for="faixa">Faixa efetiva (m)</label><input id="faixa" type="number" inputmode="decimal" step="0.1" value="9"></div>
+<div><label for="vel">Velocidade de voo (km/h)</label><input id="vel" type="number" inputmode="decimal" step="0.5" value="25"></div>
+<div><label for="alt">Altura sobre a cultura (m)</label><input id="alt" type="number" inputmode="decimal" step="0.1" value="3"></div>
 <div><label for="exarea">Área aplicada (ha)</label><input id="exarea" type="number" inputmode="decimal" step="0.01"></div>
 <div><label for="exvol">Calda gasta (L)</label><input id="exvol" type="number" inputmode="decimal" step="0.1"></div>
 <div><label for="extempo">Tempo de voo (min)</label><input id="extempo" type="number" inputmode="decimal" step="1"></div>
@@ -395,29 +378,6 @@ body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 <p class="sub" style="margin:12px 0 0">O INMET serve sobretudo para os avisos. Não ter aviso ativo não quer dizer que não vai chover: quer dizer só que não há alerta oficial de evento severo. O app já busca esses avisos sozinho e mostra no topo das condições quando algum cobre o seu ponto.</p>
 </div>
 </div></section>
-<section class="band" id="modelos"><div class="wrap">
-<h2>Limites do DJI Agras T70P</h2>
-<p class="sub">Valores da página oficial de especificações da DJI. A faixa efetiva depende do cenário; a resistência ao vento é do fabricante, não um limite agronômico. Outros modelos entram depois.</p>
-<div class="scroll"><table class="stack"><thead><tr><th>Dado</th><th>Valor</th><th>Observação</th></tr></thead><tbody>
-<tr><td>Tanque de calda</td><td>70 L</td><td>Carga operacional de 70 kg</td></tr>
-<tr><td>Vazão máxima</td><td>30 L/min</td><td>2 bicos LX07550SX, padrão</td></tr>
-<tr><td>Vazão máxima</td><td>40 L/min</td><td>4 bicos de névoa LX09550SX, opcionais</td></tr>
-<tr><td>Faixa efetiva</td><td>4 a 11 m</td><td>Depende do cenário; confirme no papel hidrossensível</td></tr>
-<tr><td>Tamanho de gota</td><td>50 a 500 µm</td><td>Ajustado em µm no app da DJI</td></tr>
-<tr><td>Distância entre bicos</td><td>1874 mm</td><td>Bicos traseiros</td></tr>
-<tr><td>Velocidade máxima</td><td>72 km/h</td><td>20 m/s. Na UE, Japão e Coreia o limite é 49,7 km/h</td></tr>
-<tr><td>Desvio de obstáculos</td><td>até 49,7 km/h</td><td>13,8 m/s. Acima disso a DJI não garante o desvio</td></tr>
-<tr><td>Subida e descida</td><td>10,8 km/h</td><td>3 m/s</td></tr>
-<tr><td>Vento</td><td>voo proibido a partir de 21,6 km/h</td><td>6 m/s. A DJI recomenda aplicar abaixo de 10,8 km/h quando há risco de deriva</td></tr>
-<tr><td>Temperatura</td><td>0 a 40 °C</td><td>Faixa de operação da aeronave</td></tr>
-<tr><td>Peso máx. de decolagem</td><td>102 / 126 kg</td><td>2 bicos, com bateria DB1580 ou DB2160, ao nível do mar</td></tr>
-<tr><td>Peso máx. de decolagem</td><td>105 / 130 kg</td><td>4 bicos, com bateria DB1580 ou DB2160</td></tr>
-<tr><td>Raio máximo de voo</td><td>2000 m</td><td>Configurável</td></tr>
-<tr><td>Altura mínima útil</td><td>1,5 m</td><td>Abaixo disso o desvio de obstáculos não funciona</td></tr>
-<tr><td>Chuva e tempo severo</td><td>não voar</td><td>Chuva forte, acima de 25 mm em 12 h, neve, gelo, neblina ou raios</td></tr>
-</tbody></table></div>
-<p class="sub" style="margin-top:14px">A DJI não publica a autonomia pulverizando com tanque cheio nem hectares por hora do T70P. O tempo de 7 minutos que aparece no manual é de voo pairando com 126 kg, não de aplicação. Também não publica faixa de altura recomendada para pulverizar: os 3 m que aparecem nas notas são do teste de espalhamento de sólidos.</p>
-</div></section>
 
 
 <script>{
@@ -426,38 +386,15 @@ const D=[
   wind:21.6,windRec:10.8,vmax:72,vobst:49.7,t:[0,40]}
 ];
 const $=i=>document.getElementById(i), num=i=>parseFloat($(i).value), fm=(x,d=1)=>isFinite(x)?x.toFixed(d).replace(".",","):"—";
-$("drone").innerHTML=D.map(d=>`<option value="${d.id}">${d.n}</option>`).join("");
-$("drone").value="T70P";
-const dr=()=>D.find(d=>d.id===$("drone").value);
-const qmax=()=>$("bicos").value==="4"?dr().q4:dr().q2;
+const dr=()=>D[0];
 
 function setV(el,cls,txt){el.className="verdict "+cls;el.textContent=txt}
 
+// Valores planejados do voo, usados pela calda e pelo relatório
 let cal={};
-function calib(){
- const d=dr(),taxa=num("taxa"),faixa=num("faixa"),v=num("vel"),alt=num("alt"),qm=qmax();
- const ok=taxa>0&&faixa>0&&v>0;
- const q=ok?taxa*faixa*(v/3.6)*60/10000:NaN;
- const uso=ok?q/qm*100:NaN;
- const rend=ok?faixa*v*1000/10000:NaN;
- const hatk=taxa>0?d.tk/taxa:NaN;
- cal={taxa,faixa,v,alt,q,hatk,rend,tk:d.tk};
- $("o-vazao").textContent=fm(q,2);$("o-uso").textContent=ok?Math.round(uso)+"%":"—";
- $("o-bar").style.width=Math.min(100,Math.max(0,uso||0))+"%";
- $("o-rend").textContent=fm(rend);$("o-hatk").textContent=fm(hatk);
- const n=[];let cls="ok",txt="Parâmetros coerentes para o "+d.n+".";
- if(!ok){setV($("v-cal"),"warn","Preencha taxa, faixa e velocidade.");$("n-cal").innerHTML="";return}
- if(uso>100){cls="bad";txt="A vazão exigida passa do que a bomba entrega.";
-  n.push(`São precisos ${fm(q,2)} L/min e o limite com ${$("bicos").value} bicos é ${qm} L/min. Reduza a velocidade para ${fm(qm*600/(taxa*faixa),1)} km/h, baixe a taxa para ${fm(qm*600/(faixa*v),1)} L/ha, ou use 4 bicos. Acelerar piora: a vazão exigida sobe junto com a velocidade.`)}
- else if(uso>90){cls="warn";txt="No limite da bomba: pouca margem.";n.push("A bomba trabalha acima de 90% da vazão máxima e não sobra folga para ajustar no voo. Regra interna, não é limite do fabricante.")}
- else if(uso<8){n.push("A bomba vai trabalhar abaixo de 8% do que entrega. O T70P é feito para volume alto, então em baixo volume isso é normal, mas confirme no voo que a vazão se mantém estável. Regra interna: a DJI não publica a vazão mínima controlável.")}
- if(faixa<d.w[0]||faixa>d.w[1]){if(cls==="ok"){cls="warn";txt="Faixa fora do que o drone cobre."}n.push(`A faixa de ${fm(faixa)} m está fora dos ${d.w[0]}–${d.w[1]} m de faixa efetiva do ${d.n}. Confirme com papel hidrossensível.`)}
- if(alt>0&&alt<1.5)n.push("Altura abaixo de 1,5 m: o desvio de obstáculos e o acompanhamento de terreno do T70P só funcionam de 1,5 m para cima.");
- else if(alt>3)n.push("Acima de 3 m a faixa até alarga, mas a deposição cai e a deriva cresce. Em milho, 1,5 m depositou como o costal e 3 m depositou menos.");
- if(v>d.vmax){cls="bad";txt=`Velocidade acima do limite do ${d.n}.`;n.push(`Acima de ${fm(d.vmax,0)} km/h o ${d.n} não voa: essa é a velocidade máxima de operação.`)}
- else if(v>d.vobst){if(cls==="ok"){cls="warn";txt="Velocidade alta: desvio de obstáculos sem garantia."}n.push(`Acima de ${fm(d.vobst,0)} km/h o desvio de obstáculos deixa de ter eficácia garantida pela DJI, e a colisão passa a ser responsabilidade do operador.`)}
- n.push(`Cada tanque cheio (${d.tk} L) cobre ${fm(hatk)} ha nessa taxa.`);
- setV($("v-cal"),cls,txt);$("n-cal").innerHTML=n.map(t=>"<li>"+t+"</li>").join("");
+function plano(){
+ const tk=dr().tk,taxa=num("taxa"),faixa=num("faixa"),v=num("vel"),alt=num("alt");
+ cal={taxa,faixa,v,alt,tk,hatk:taxa>0?tk/taxa:NaN,rend:taxa>0&&faixa>0&&v>0?faixa*v*1000/10000:NaN};
 }
 
 let cond={};
@@ -659,7 +596,7 @@ function faltaReg(){
  const v=i=>$(i).value.trim();
  return [[v("data"),"data"],[v("hini"),"hora de início"],[v("hfim"),"hora de término"],[v("coord"),"coordenadas"],
   [v("cultura"),"cultura"],[num("exarea")>0,"área aplicada"],[num("exvol")>0,"calda gasta"],
-  [v("prod"),"nome do produto (aba Calda)"],[num("dose")>0,"dose (aba Calda)"],[cal.alt>0,"altura de voo (aba Calibrar)"],
+  [v("prod"),"nome do produto (aba Calda)"],[num("dose")>0,"dose (aba Calda)"],[cal.alt>0,"altura de voo"],
   [isFinite(cond.T)&&isFinite(cond.RH)&&isFinite(cond.W)&&CL&&isFinite(CL.dir),"clima (leia na aba Condições)"],[v("anac"),"identificação do drone"]]
   .filter(x=>!x[0]).map(x=>x[1]);
 }
@@ -1292,15 +1229,13 @@ $("b-cid").addEventListener("click",porCidade);
 $("cidade").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();porCidade()}});
 
 mostraChave();mostraToken();metodo();
-const ABAS=[["calibracao","Calibração"],["condicoes","Condições no seu ponto"],["calda","Calda e tanque"],
- ["posvoo","Relatório pós-voo"],["planejar","Planejar na véspera"],["modelos","Limites do T70P"]];
-const NICO={calibracao:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/>',
- condicoes:'<path d="M17.5 18A4.5 4.5 0 0 0 17 9.1a6 6 0 0 0-11.5 1.7A3.9 3.9 0 0 0 6.5 18Z"/>',
+const ABAS=[["condicoes","Condições no seu ponto"],["calda","Calda e tanque"],
+ ["relatorio","Relatório de voo"],["planejar","Planejar na véspera"]];
+const NICO={condicoes:'<path d="M17.5 18A4.5 4.5 0 0 0 17 9.1a6 6 0 0 0-11.5 1.7A3.9 3.9 0 0 0 6.5 18Z"/>',
  calda:'<path d="M12 3c3.4 4.6 5.6 7.4 5.6 10.2a5.6 5.6 0 1 1-11.2 0C6.4 10.4 8.6 7.6 12 3Z"/>',
- posvoo:'<rect x="5" y="3" width="14" height="18" rx="2.4"/><path d="M9 8h6M9 12h6M9 16h3"/>',
- planejar:'<rect x="3.5" y="5" width="17" height="16" rx="2.4"/><path d="M3.5 10h17M8 3v4m8-4v4"/>',
- modelos:'<circle cx="12" cy="12" r="1.6"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="m6.5 7.2 4 3.4m7-3.4-4 3.4M6.5 16.8l4-3.4m7 3.4-4-3.4"/>'};
-const CURTO={calibracao:"Calibrar",condicoes:"Condições",calda:"Calda",posvoo:"Pós-voo",planejar:"Véspera",modelos:"Limites"};
+ relatorio:'<rect x="5" y="3" width="14" height="18" rx="2.4"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+ planejar:'<rect x="3.5" y="5" width="17" height="16" rx="2.4"/><path d="M3.5 10h17M8 3v4m8-4v4"/>'};
+const CURTO={condicoes:"Condições",calda:"Calda",relatorio:"Relatório",planejar:"Véspera"};
 $("navb").innerHTML=ABAS.map(([i])=>`<button data-ir="${i}"><span class="pill">`
  +`<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${NICO[i]||""}</svg>`
  +`</span>${CURTO[i]||i}</button>`).join("");
@@ -1326,9 +1261,8 @@ document.addEventListener("click",e=>{if(!$("menu").hidden&&!e.target.closest("#
 document.addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});
 addEventListener("hashchange",()=>abre(location.hash.slice(1),false));
 
-function tudo(){calib();condicoes();calda();posvoo();
- const d=dr();
- $("r-calda").textContent=`Da calibração: ${fm(cal.taxa,1)} L/ha, faixa de ${fm(cal.faixa,1)} m, tanque de ${d.tk} L.`;
+function tudo(){plano();condicoes();calda();posvoo();
+ $("r-calda").textContent=`Tanque de ${cal.tk} L. Faixa de ${fm(cal.faixa,1)} m e velocidade de ${fm(cal.v,1)} km/h vêm da aba Relatório.`;
  $("r-pos").textContent=`Planejado: ${fm(cal.taxa,1)} L/ha a ${fm(cal.v,1)} km/h e ${fm(cal.alt,1)} m de altura.`;
 }
 // Régua, número e nome da classe mostram a mesma gota de três jeitos.

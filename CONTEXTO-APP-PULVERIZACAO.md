@@ -43,7 +43,7 @@ O app é **um arquivo só**. HTML, CSS e JS juntos. Qualquer alteração é nele
 Abas por `location.hash`. Constante `ABAS`:
 
 ```
-calibracao | condicoes | calda | posvoo | planejar | modelos
+condicoes | calda | relatorio | planejar
 ```
 
 ### Limites do T70P (objeto `D` no código)
@@ -59,6 +59,9 @@ bomba: 30       // L/min com 2 bicos (40 L/min com 4)
 
 Bicos: **LX07550SX** padrão, **LX09550SX** névoa opcional. 2 bicos de série,
 4 opcionais.
+
+As abas Calibração e Limites do T70P saíram a pedido do dono, e Pós-voo virou
+Relatório de voo. A conferência de vazão contra a bomba não existe mais na tela.
 
 ### Fórmulas de calibração (todas em km/h)
 

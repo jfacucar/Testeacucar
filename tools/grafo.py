@@ -26,8 +26,8 @@ CTX = "CONTEXTO-APP-PULVERIZACAO.md"
 # Seção do contexto -> funções que ela explica. É a única parte escrita à mão;
 # nome que não existir mais no código interrompe o script.
 EXPLICA = {
-    "Limites do T70P": ["calib"],
-    "Fórmulas de calibração": ["calib"],
+    "Limites do T70P": ["plano"],
+    "Fórmulas de calibração": ["plano"],
     "Chaves de localStorage": ["salvar", "tabela", "mostraChave", "mostraToken"],
     "5. Fontes de dados": ["fonteOM", "fonteGoogle", "satelite", "kp", "avisos"],
     "6. Normas e cálculos": ["tw", "zonaDT", "classe", "condicoes"],
@@ -107,7 +107,7 @@ for k, texto in enumerate(linhas[:html[:ini].count("\n")], 1):
 
 # 4. O que cada função toca: tela, internet, aparelho e estado compartilhado
 ESTADO = {"CL": "CL: clima atual", "INV": "INV: inversão térmica", "KP": "KP: índice geomagnético",
-          "cal": "cal: resultado da calibração", "voos": "voos: diário de aplicações"}
+          "cal": "cal: valores planejados do voo", "voos": "voos: diário de aplicações"}
 for nome, corpo in funcoes.items():
     partes = list(desce(corpo))
     locais = {d.child_by_field_name("name").text.decode() for d in partes if d.type == "variable_declarator"}
