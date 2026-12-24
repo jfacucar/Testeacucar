@@ -412,6 +412,11 @@ não pergunta de novo. Os quatro sites viraram um detalhe no fim.
 
 ## 9. Layout da aba Condições (aprovado, não mexer sem pedir)
 
+As quatro maquetes das propostas de layout (`proto.html`, `proto2a.html`, `proto2b.html`,
+`proto3.html`, de 23/12/2026) foram retiradas do site: ficavam soltas na raiz, sem uso. A
+escolhida (`proto3.html`, com o céu ilustrado) é a que está no app. Estão no histórico, nos
+commits c1bd781, 8258ea8 e 5d6957b.
+
 Ordem na tela:
 
 1. Cena da lavoura (`cena`), com temperatura, vento e a hora de agora. O céu
