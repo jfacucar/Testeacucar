@@ -81,7 +81,9 @@ footer a{color:inherit}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}
 .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}
 .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}
-.stack td:empty{display:none}}
+.stack td:empty{display:none}
+#tb tr{border-bottom:1px solid var(--line)}#tb td::before{color:var(--mut)}#tb td:first-child{font-weight:700}
+#tb td.sem{padding-inline-start:0}#tb td.sem::before{content:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* ===== layout novo da aba Condições ===== */
@@ -704,7 +706,14 @@ try{
  voos=Array.isArray(cru)?cru.filter(v=>v&&typeof v==="object"):[];
 }catch(e){voos=[]}
 function tabela(){
- $("tb").innerHTML=voos.length?voos.map((v,i)=>`<tr><td>${esc(v.data)}</td><td>${esc(v.cultura)}</td><td>${esc(v.talhao)}</td><td>${esc(v.area)} ha</td><td>${esc(v.taxa)} L/ha</td><td>${esc(v.dif)}</td><td>${esc(v.dt)}</td><td>${esc(v.vento)} km/h</td><td>${v.reg?`<button class="ghost" data-c="${i}" style="padding:6px 10px;min-height:0;font-size:13px;margin-right:6px">Copiar</button>`:""}<button class="ghost" data-i="${i}" style="padding:6px 10px;min-height:0;font-size:13px">Apagar</button></td></tr>`).join(""):'<tr><td colspan="9" style="color:var(--mut)">Nenhuma aplicação salva ainda.</td></tr>';
+ const bt=(k,i,t)=>`<button class="ghost" data-${k}="${i}" style="padding:8px 14px;min-height:40px;font-size:13px;margin:4px 6px 4px 0">${t}</button>`;
+ const dia=d=>/^\d{4}-\d\d-\d\d$/.test(d)?d.split("-").reverse().join("/"):d;
+ // no celular o cabeçalho some, então cada valor leva o próprio nome
+ $("tb").innerHTML=voos.length?voos.map((v,i)=>"<tr>"+[["Data",dia(v.data)],["Cultura",v.cultura],["Talhão",v.talhao],
+   ["Área",v.area,"ha"],["Taxa real",v.taxa,"L/ha"],["Diferença",v.dif],["Delta T",v.dt],["Vento",v.vento,"km/h"]]
+   .map(([l,x,u])=>`<td data-l="${l}">${esc(x)}${u&&x!=null&&x!=="—"?" "+u:""}</td>`).join("")
+  +`<td class="sem">${v.reg?bt("c",i,"Copiar"):""}${bt("i",i,"Apagar")}</td></tr>`).join("")
+  :'<tr><td colspan="9" class="sem" style="color:var(--mut)">Nenhuma aplicação salva ainda.</td></tr>';
 }
 function esc(s){return String(s??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function salvar(){
