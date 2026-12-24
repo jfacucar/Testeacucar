@@ -112,7 +112,10 @@ BDMEP. O dono entendeu que o uso foi liberado. Por isso `reaisInmet` agora, **se
 tenta o endereço aberto `apitempo.inmet.gov.br/estacao/<ini>/<fim>/<estação>`; com token
 segue no `/token/estacao/…`. **Não foi testado contra o servidor real**: a rede da sessão
 não alcança o INMET, e não se sabe se ele manda os cabeçalhos CORS que o navegador exige.
-Falha é silenciosa (a estação some da lista). Conferir no celular e, se não funcionar,
+Falha é silenciosa (a estação some da lista). Os servidores do INMET não respondem
+a esta máquina (conectam e ficam mudos, provável bloqueio de fora do Brasil), então
+`diag-inmet.html` (página solta, fora do app) roda no aparelho do dono e mostra, para
+cada endereço, se leu, se alcançou mas o navegador barrou (CORS) ou se não alcançou. Conferir no celular e, se não funcionar,
 voltar a pedir o token ao INMET.
 
 ### Planilha do DJI SmartFarm

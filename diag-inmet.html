@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Teste do INMET</title>
+<style>
+body{font:17px/1.45 system-ui,Segoe UI,Roboto,sans-serif;margin:0;padding:18px;background:#eef2ef;color:#13201b}
+h1{font-size:23px;margin:0 0 6px}p{margin:6px 0}.sub{color:#4b5b54;font-size:15px}
+button{font:inherit;font-weight:700;background:#0b4f43;color:#fff;border:0;border-radius:14px;padding:14px 18px;width:100%;margin:12px 0}
+.it{background:#fff;border-radius:14px;padding:12px 14px;margin:10px 0;border-left:8px solid #b9c4be}
+.it.ok{border-color:#1f8a4c}.it.cors{border-color:#d49a00}.it.no{border-color:#b3261e}
+.it b{display:block;font-size:16px}.u{font:12.5px ui-monospace,Menlo,monospace;word-break:break-all;color:#4b5b54}
+pre{font:12.5px ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-all;margin:6px 0 0;color:#13201b}
+</style></head><body>
+<h1>Teste do INMET</h1>
+<p class="sub">Esta página tenta ler os dados do INMET do mesmo jeito que o app faz, e mostra o que o seu aparelho conseguiu. Não grava nada e não pede senha.</p>
+<button id="b" type="button">Começar o teste</button>
+<p class="sub" id="st"></p>
+<div id="r"></div>
+<script>
+const hoje=new Date(), d=t=>t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0"), ont=new Date(hoje.getTime()-864e5);
+const L=[
+ ["Avisos do INMET (o app já usa este)","https://apiprevmet3.inmet.gov.br/avisos/ativos"],
+ ["Estações, endereço aberto (o que o app tenta agora)",`https://apitempo.inmet.gov.br/estacao/${d(ont)}/${d(hoje)}/A221`],
+ ["Lista de estações automáticas","https://apitempo.inmet.gov.br/estacoes/T"],
+ ["Dados da hora, todas as estações",`https://apitempo.inmet.gov.br/estacao/dados/${d(hoje)}/1200`],
+ ["Lista de estações (servidor de previsão)","https://apiprevmet3.inmet.gov.br/estacoes/T"],
+ ["Portal do INMET (só ver se alcança)","https://portal.inmet.gov.br/"],
+ ["Site Tempo do INMET (só ver se alcança)","https://tempo.inmet.gov.br/"]
+];
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+async function tenta(u){
+ const ac=new AbortController(), t=setTimeout(()=>ac.abort(),12000);
+ try{
+  const r=await fetch(u,{signal:ac.signal});clearTimeout(t);
+  const txt=await r.text();return {ok:true,status:r.status,txt};
+ }catch(e){
+  clearTimeout(t);
+  // não leu: ou o servidor não respondeu, ou o navegador barrou a leitura (CORS). no-cors separa os dois.
+  const ac2=new AbortController(), t2=setTimeout(()=>ac2.abort(),12000);
+  try{await fetch(u,{mode:"no-cors",signal:ac2.signal});clearTimeout(t2);return {ok:false,alcancou:true}}
+  catch(x){clearTimeout(t2);return {ok:false,alcancou:false}}
+ }
+}
+document.getElementById("b").addEventListener("click",async()=>{
+ const b=document.getElementById("b"),r=document.getElementById("r"),st=document.getElementById("st");
+ b.disabled=true;r.innerHTML="";let n=0;
+ const todos=await Promise.all(L.map(async([nome,u],i)=>{const x=await tenta(u);st.textContent=`Testado ${++n} de ${L.length}…`;return [nome,u,x]}));
+ todos.forEach(([nome,u,x])=>{
+  let c="no",t="Não alcançou. O servidor não respondeu a este aparelho.",corpo="";
+  if(x.ok){c=x.status<300?"ok":"no";t=`Leu. Resposta ${x.status}, ${x.txt.length} caracteres.`;corpo=x.txt.slice(0,260)}
+  else if(x.alcancou){c="cors";t="Alcançou o servidor, mas o navegador não deixa o app ler a resposta (bloqueio de CORS)."}
+  r.insertAdjacentHTML("beforeend",`<div class="it ${c}"><b>${esc(nome)}</b>${esc(t)}<div class="u">${esc(u)}</div>${corpo?`<pre>${esc(corpo)}</pre>`:""}</div>`);
+ });
+ st.textContent="Pronto. Tire um print desta tela inteira e mande para mim.";b.disabled=false;b.textContent="Testar de novo";
+});
+</script></body></html>
