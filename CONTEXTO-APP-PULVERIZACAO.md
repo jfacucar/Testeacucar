@@ -206,8 +206,10 @@ vale perto do horário do voo (`leituraVale`).
 `folha` desenha a folha A4 num canvas, no modelo da empresa, e `fazPDF` embrulha
 a imagem num PDF, sem biblioteca. `relDados` tira a foto dos campos e vai em `rel`
 na aplicação, para refazer o PDF depois. Mapa vai no croqui; print vai na página 2.
-Dados da empresa (registro, agrônomo, técnico, logo) ficam em `config/chaves`,
-campo `emp`, salvos na aba Equipe. Nunca pôr nome, CPF ou CREA no código: o
+Dados da empresa (registro, agrônomo, técnico, logo) são de cada conta: registro
+`emp-<uid>`, campo `emp`, preenchidos na aba Conta (`empDe`). O PDF usa os de quem fez o
+voo, mesmo aberto pelo administrador. O `emp` de `config/chaves` é o formato antigo: só o
+administrador ainda o vê, até salvar os dele, e aí ele sai de lá. Nunca pôr nome, CPF ou CREA no código: o
 repositório é público. Só há um turno.
 
 ### Mapa da área
