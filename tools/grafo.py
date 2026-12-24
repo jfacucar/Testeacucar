@@ -32,6 +32,8 @@ EXPLICA = {
     "5. Fontes de dados": ["fonteOM", "fonteGoogle", "satelite", "kp", "avisos"],
     "Planilha do DJI SmartFarm": ["lePlanilha", "voosDJI", "climaVoo", "climaReg"],
     "Relatório operacional em PDF": ["folha", "fazPDF", "relCampos", "pdfAbre"],
+    "Cadastros: clientes e produtos": ["cadGrava", "cliMostra", "cliUsa", "pdtMostra"],
+    "Procurar pela molécula": ["molLe", "molMostra", "molAbre"],
     "Um voo não passa para o outro": ["salvar", "limpaRel", "leituraVale", "climaReg"],
     "Login e nuvem": ["conta", "comeca", "sincroniza", "ficha", "rascTroca", "leEquipe"],
     "Mapa da área": ["abreMapa", "medeArea", "leKML", "fechaMapa"],

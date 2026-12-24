@@ -170,7 +170,14 @@ body.ceu header{display:none}
 body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 </style>
 <style>
+:is(#clientes,#produtos) .cx{margin-top:14px;padding:20px 18px;border-radius:22px;background:var(--pap);box-shadow:var(--som)}:is(#clientes,#produtos) h3{margin:0;font-size:20px;overflow-wrap:anywhere}:is(#clientes,#produtos) label{display:block;margin:14px 0 6px;font-weight:600}:is(#clientes,#produtos) input{width:100%}:is(#clientes,#produtos) .largo{display:block;width:100%;min-height:50px;margin-top:12px}:is(#clientes,#produtos) h2+.largo{margin-top:18px}:is(#clientes,#produtos) fieldset{border:0;border-top:1px solid var(--line);margin:20px 0 0;padding:14px 0 0;min-width:0}:is(#clientes,#produtos) legend{padding:0;float:left;width:100%;font-weight:700}:is(#clientes,#produtos) legend+*{clear:both}
+:is(#clientes,#produtos) .cx p{margin:4px 0 0;font-size:15px;color:var(--mut);overflow-wrap:anywhere}:is(#clientes,#produtos) .cx p b{color:var(--ink)}:is(#clientes,#produtos) .cx a{color:inherit}:is(#clientes,#produtos) .bts{display:flex;gap:10px;flex-wrap:wrap}:is(#clientes,#produtos) .bts button{flex:1 1 40%;min-height:48px;margin-top:12px}:is(#clientes,#produtos) .err,:is(#clientes,#produtos) .ok{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#ffd3ca;color:#5f1206;font-size:15px}:is(#clientes,#produtos) .ok{background:#d9f2dd;color:#0c3d1d}:is(#clientes,#produtos) :is(.err,.ok):empty,:is(#clientes,#produtos) [hidden],#cl-w[hidden],#cl-st:empty{display:none}#cl-w select{width:100%}#cl-st{margin:10px 0 0}#cl-g{margin:10px 0 14px}#cl-w{margin-bottom:14px}
+.cadp{margin:18px 0 0}:is(#clientes,#produtos) .cadp .pill{flex:1;margin:0}:is(#clientes,#produtos) .cadp .pill:not(.on){background:var(--pap);color:var(--ink);border-color:var(--bor)}:is(#clientes,#produtos) .cadp+.largo{margin-top:14px}#produtos select{width:100%}#produtos .dois{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}#produtos .dois>div{min-width:0;display:flex;flex-direction:column;justify-content:flex-end}
+.escw[hidden]{display:none}.escw select{width:100%}#relatorio .escw{margin-bottom:12px}#pdt-g{margin:12px 0 0}#pdt-st:empty,#mol-c:empty,#pdt-mol:empty{display:none}#mol-c{margin:8px 0 0}[data-mol]{margin-bottom:12px}
+#navb[data-n="7"]{overflow-x:auto;scrollbar-width:none}#navb#navb[data-n="7"] button{font-size:10.5px;letter-spacing:-.035em}
 #conta[hidden]{display:none}#conta .eu{display:flex;align-items:center;gap:14px;margin-bottom:16px}#conta .eu>div{min-width:0}#conta .eu b{font-size:19px;overflow-wrap:anywhere}#conta .eu p{margin:2px 0 0;font-size:15px;color:var(--mut);overflow-wrap:anywhere}#conta .eu p:empty{display:none}#conta .cx{margin-top:18px;padding:20px 18px;border-radius:22px;background:var(--pap);box-shadow:var(--som)}#conta .largo{display:block;width:100%;min-height:50px;margin-top:12px}
+#seg h3{margin:0 0 6px;font-size:20px}#seg .sub{margin:0}#seg label{display:block;margin:14px 0 6px;font-weight:600}#seg input:not([type=checkbox]){width:100%}#seg .ver{display:flex;align-items:center;gap:10px;min-height:44px;margin:8px 0 0}#seg .ver input{width:22px;height:22px;flex:none;margin:0}
+#seg .err,#seg .ok{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:#ffd3ca;color:#5f1206}#seg .ok{background:#d9f2dd;color:#0c3d1d}#seg :is(.err,.ok):empty,#seg [hidden]{display:none}
 #login{position:fixed;inset:0;z-index:70;overflow:auto;background:var(--deep);display:grid;place-items:center;padding:24px 16px}#login[hidden]{display:none}
 #login form{width:100%;max-width:380px;background:var(--bg);color:var(--ink);border-radius:18px;padding:26px 20px;display:grid;gap:14px}
 #login h2{font-size:24px;margin:0}#login .sub{margin:0}
@@ -273,11 +280,12 @@ body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 #relatorio #mapa-st:not(:empty){margin-top:10px;color:var(--ink);font-weight:500}
 #relatorio #dji-st:not(:empty),#relatorio #clv-st:not(:empty){margin-top:12px;color:var(--ink)}
 #relatorio #b-clv{margin-top:10px}
-#p-clima{margin-bottom:12px}#p-clima .pill{flex:1}#relatorio #p-clima .pill:not(.on){background:var(--pap);color:var(--ink);border-color:var(--bor)}#cl-m[hidden],#cl-a [hidden]{display:none}
 #relatorio .como{margin:4px 0 -10px}
 #relatorio #cx-pdf .como{margin:0;border-top:1px solid var(--line)}#relatorio #cx-pdf .como[open]{padding-bottom:16px}#relatorio #cx-pdf .como summary{font-size:15.5px;padding:13px 0}
 .sv{border-radius:12px;padding:12px 14px;margin-bottom:12px}.sv.ok{background:#d9f2dd;color:#0c3d1d}.sv.warn{background:#ffe8c9;color:#5a3300}.sv.bad{background:#ffd3ca;color:#5f1206}
 #relatorio .linha{border:0;padding:0;margin:0 0 18px}#relatorio .linha legend{font-weight:700;font-size:14px;padding:0;margin-bottom:8px}
+#mol{position:fixed;inset:0;z-index:66;overflow-y:auto;overscroll-behavior:contain;background:light-dark(#eef3ef,#071a14);color:var(--ink);padding:calc(12px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom))}#mol[hidden]{display:none}#mol>*{max-width:640px;margin-inline:auto}#mol .mt1{display:flex;align-items:center;gap:12px;margin-bottom:14px}#mol .mt1 b{font-size:19px;line-height:1.25;overflow-wrap:anywhere;min-width:0}#mol .mt1 button{flex:none;min-height:46px;padding-inline:16px}#mol label{display:block;font-weight:600;margin-bottom:6px}#mol input{display:block;width:100%;min-height:50px;font-size:17px}
+#mol-st{font-size:15px;color:var(--mut);margin:12px auto}#mol .it2{display:block;width:100%;text-align:left;background:var(--pap);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:13px 15px;margin:0 0 9px;min-height:56px;font:inherit;cursor:pointer;overflow-wrap:anywhere}#mol .it2 b{display:block;font-size:17px;line-height:1.3}#mol .it2 small{display:block;font-size:14px;line-height:1.4;color:var(--mut);margin-top:3px}#mol h4{margin:18px 0 9px;font-size:15px}#mol .fonte{font-size:13px;line-height:1.45;color:var(--mut);margin-top:16px}
 #assina{position:fixed;inset:0;z-index:65;background:#f4f8f5;color:#0d1a15;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));gap:12px}#assina[hidden]{display:none}
 #assina b{font-size:18px}#assina canvas{flex:1;min-height:0;width:100%;background:#dfe7e2;border-radius:14px;touch-action:none}
 #assina .ln{display:flex;flex-wrap:wrap;gap:10px}#assina .ln button{flex:1 1 auto;min-width:min-content}#assina .ghost{color:#00463c;border-color:#00463c}
@@ -414,11 +422,23 @@ section:not(#calda),#navb{touch-action:manipulation}
 #cx-pdf summary:not(:has(small))::after{margin-left:auto}#cx-pdf summary small{margin-left:auto;font-size:14.5px;font-weight:600;color:var(--apo)}#cx-pdf summary small.tem{color:var(--tok)}
 #relatorio fieldset.linha[hidden]{display:none}#relatorio .linha legend{font-size:16px}
 #relatorio .salva{position:sticky;z-index:20;bottom:calc(66px + env(safe-area-inset-bottom));margin-inline:-6px;padding:12px 14px;box-shadow:0 -4px 22px rgba(13,26,21,.18)}#relatorio .salva>h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#relatorio:has(:is(input,select):focus) .salva{position:static}#relatorio .salva .sv{margin-bottom:10px;padding:10px 13px;font-size:15px}
+#relatorio.digita .salva{position:static}#relatorio .salva .sv{margin-bottom:10px;padding:10px 13px;font-size:15px}
 #relatorio .salva .ln{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-size:15px;min-height:44px}#relatorio .salva button#sv-ver{all:unset;cursor:pointer;color:var(--aca);font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:flex;align-items:center}#relatorio #sv-ver[hidden]{display:none}#relatorio #sv-ver:focus-visible{outline:3px solid var(--aca)}
 #relatorio .salva .acoes{grid-template-columns:1.7fr 1fr}#relatorio .salva button{padding-inline:8px}
 #relatorio #tb tr{border:0!important;background:var(--fun);border-radius:18px!important}#relatorio #tb td{font-size:15px!important}#relatorio #tb td::before{font-size:14px!important;color:var(--apo)}
 #relatorio #tb .bts{align-items:flex-start;flex-wrap:wrap}.mais{flex:1 1 40%}.mais summary{list-style:none;display:grid;place-items:center;min-height:48px;border-radius:28px;font-weight:600;font-size:15px;color:var(--aca);cursor:pointer;background:var(--pap)}.mais summary::-webkit-details-marker{display:none}#relatorio #tb .bts>button{flex:1 1 40%}.mais[open]{flex-basis:100%}.mais[open]>div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+/* Clima do início e do fim: uma chave de duas posições e um quadro para cada ponta do voo */
+#relatorio :is(#cl-m,#cl-a,#cl-a button)[hidden]{display:none}
+#relatorio #p-clima{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 0 14px;padding:4px;border:2px solid var(--bor);border-radius:30px;background:var(--fun)}
+#relatorio #p-clima .pill{min-width:0;min-height:48px;padding:8px 4px;border:0;border-radius:26px;background:none;color:var(--ink);font-size:clamp(14px,4.2vw,16px);text-align:center;box-shadow:none}
+#relatorio #p-clima .pill.on{background:var(--aca);color:var(--sac);font-weight:700}#relatorio #p-clima .pill.on::before{content:"";display:inline-block;width:6px;height:11px;margin:0 9px 2px 0;border:solid;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);vertical-align:middle}
+#relatorio #cl-t{margin:0 2px 14px;font-size:15px;line-height:1.45;color:var(--ink)}
+#relatorio #cl-m{display:grid;gap:12px}#relatorio #cl-m fieldset{min-width:0;margin:0;padding:15px 14px 16px;border:0;border-radius:18px;background:var(--fun)}
+#relatorio #cl-m legend{float:left;width:100%;margin:0 0 12px;padding:0;font:700 17px/1.2 "Inter Tight",Inter,sans-serif}#relatorio #cl-m .campos{clear:both;display:flex;flex-wrap:wrap;gap:12px 10px}
+/* dois campos por linha; se a letra não couber, um embaixo do outro */
+#relatorio #cl-m .campos>div{flex:1 1 calc(50% - 5px);min-width:max-content}#relatorio #cl-m input{width:0;min-width:100%}
+@media(max-width:374px){#relatorio #cl-m fieldset{padding-inline:9px}#relatorio #cl-m .campos{gap:12px 8px}#relatorio #cl-m .campos>div{flex-basis:calc(50% - 4px)}#relatorio #cl-m label{font-size:14px;letter-spacing:-.03em}#relatorio #cl-m :is(input,select){padding-inline:9px}#relatorio #p-clima .pill.on::before{display:none}}
+#cx-pdf summary small{flex:none}
 /* Véspera */
 #planejar .f4{display:flex;align-items:center;gap:13px;min-height:74px;padding:9px 0;color:inherit;text-decoration:none;border-top:1px solid var(--line)}#planejar .f4:first-child{border:0}#planejar .f4>span:nth-child(2){flex:1;min-width:0}#planejar .f4 b{font-size:17px}#planejar .f4 small{display:block;font-size:14.5px;line-height:1.35;color:var(--apo)}#planejar .f4 em{margin-left:auto;font-style:normal;font-weight:700;color:var(--aca);text-decoration:underline;text-underline-offset:3px}
 .av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:17px}
@@ -547,7 +567,7 @@ section:not(#calda),#navb{touch-action:manipulation}
 <div class="grid">
 <div><label for="taxa">Taxa de aplicação (L/ha)</label><input id="taxa" type="number" inputmode="decimal" step="0.5" value="15"></div>
 <div><label for="area">Área a aplicar (ha)</label><input id="area" type="number" inputmode="decimal" step="0.1" value="50"></div>
-<div><label for="prod">Produto</label><input id="prod" type="text" placeholder="nome na bula" autocomplete="off"></div>
+<div class="escw l" hidden><label for="pdt-e0">Meus produtos</label><select class="esc" id="pdt-e0" data-pe="0"></select></div><div class="l"><button class="ghost largo" data-mol="1" type="button">Procurar pela molécula</button><p class="sub" id="mol-c" role="status"></p></div><div><label for="prod">Produto</label><input id="prod" type="text" placeholder="nome na bula" autocomplete="off"></div>
 <div><label for="dose">Dose por hectare</label><input id="dose" type="number" inputmode="decimal" step="any" placeholder="dose da bula"></div>
 <div><label for="un">Unidade da dose</label><select id="un"><option>L/ha</option><option>kg/ha</option></select></div>
 </div>
@@ -628,35 +648,38 @@ section:not(#calda),#navb{touch-action:manipulation}
 <div class="cx" id="cx-pdf">
 <h3><i>5</i>Relatório operacional</h3>
 <p class="sub">O que você já preencheu acima entra sozinho. Aqui ficam só os dados que faltam na folha.</p>
-<details class="como"><summary>Propriedade e proprietário</summary><div class="campos">
+<details class="como" id="dt-prop"><summary>Propriedade e proprietário</summary>
+<div class="l" id="cl-w"><label for="cl-esc">Meus clientes</label><select class="esc" id="cl-esc"></select></div>
+<p class="sub" id="cl-st" role="status"></p><button class="ghost largo" id="cl-g" type="button" hidden>Guardar em Meus clientes</button><div class="campos">
 <div class="l"><label for="pd-prop">Propriedade</label><input id="pd-prop" type="text" autocomplete="off"></div>
 <div class="l"><label for="pd-loc">Localização</label><input id="pd-loc" type="text" autocomplete="off"></div>
 <div class="l"><label for="pd-dono">Proprietário</label><input id="pd-dono" type="text" autocomplete="off"></div>
 <div class="l"><label for="pd-doc">CPF ou CNPJ</label><input id="pd-doc" type="text" inputmode="numeric" autocomplete="off"></div></div></details>
-<details class="como"><summary>Produtos</summary><p class="sub">O produto 1 e a dose vêm da aba Calda.</p>
-<fieldset class="linha"><legend>Produto 1</legend><div class="campos"><div><label for="p1f">Formulação</label><input id="p1f" type="text" placeholder="ex.: SC" autocomplete="off"></div>
+<details class="como"><summary>Produtos</summary><p class="sub">O produto 1 e a dose são os mesmos da aba Calda.</p>
+<fieldset class="linha"><legend>Produto 1</legend><div class="escw l" hidden><label for="pdt-e1">Meus produtos</label><select class="esc" id="pdt-e1" data-pe="1"></select></div><button class="ghost largo" data-mol="1" type="button">Procurar pela molécula</button><p class="sub" id="pdt-1"></p><div class="campos"><div><label for="p1f">Formulação</label><input id="p1f" type="text" placeholder="ex.: SC" autocomplete="off"></div>
 <div><label for="p1c">Classe tox.</label><select id="p1c"><option value="">—</option><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option><option>Não classificado</option></select></div><div class="l"><label for="p1a">Adjuvante</label><input id="p1a" type="text" autocomplete="off"></div></div></fieldset>
-<fieldset class="linha" id="fs-p2" hidden><legend>Produto 2</legend><div class="campos">
+<fieldset class="linha" id="fs-p2" hidden><legend>Produto 2</legend><div class="escw l" hidden><label for="pdt-e2">Meus produtos</label><select class="esc" id="pdt-e2" data-pe="2"></select></div><button class="ghost largo" data-mol="2" type="button">Procurar pela molécula</button><div class="campos">
 <div class="l"><label for="p2n">Produto</label><input id="p2n" type="text" autocomplete="off"></div>
 <div><label for="p2d">Dosagem</label><input id="p2d" type="text" placeholder="ex.: 1,5 L/ha" autocomplete="off"></div>
 <div><label for="p2f">Formulação</label><input id="p2f" type="text" placeholder="ex.: SC" autocomplete="off"></div>
 <div><label for="p2c">Classe tox.</label><select id="p2c"><option value="">—</option><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option><option>Não classificado</option></select></div>
-<div><label for="p2a">Adjuvante</label><input id="p2a" type="text" autocomplete="off"></div></div></fieldset><fieldset class="linha" id="fs-p3" hidden><legend>Produto 3</legend><div class="campos">
+<div><label for="p2a">Adjuvante</label><input id="p2a" type="text" autocomplete="off"></div></div></fieldset><fieldset class="linha" id="fs-p3" hidden><legend>Produto 3</legend><div class="escw l" hidden><label for="pdt-e3">Meus produtos</label><select class="esc" id="pdt-e3" data-pe="3"></select></div><button class="ghost largo" data-mol="3" type="button">Procurar pela molécula</button><div class="campos">
 <div class="l"><label for="p3n">Produto</label><input id="p3n" type="text" autocomplete="off"></div>
 <div><label for="p3d">Dosagem</label><input id="p3d" type="text" placeholder="ex.: 1,5 L/ha" autocomplete="off"></div>
 <div><label for="p3f">Formulação</label><input id="p3f" type="text" placeholder="ex.: SC" autocomplete="off"></div>
 <div><label for="p3c">Classe tox.</label><select id="p3c"><option value="">—</option><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option><option>Não classificado</option></select></div>
-<div><label for="p3a">Adjuvante</label><input id="p3a" type="text" autocomplete="off"></div></div></fieldset><fieldset class="linha" id="fs-p4" hidden><legend>Produto 4</legend><div class="campos">
+<div><label for="p3a">Adjuvante</label><input id="p3a" type="text" autocomplete="off"></div></div></fieldset><fieldset class="linha" id="fs-p4" hidden><legend>Produto 4</legend><div class="escw l" hidden><label for="pdt-e4">Meus produtos</label><select class="esc" id="pdt-e4" data-pe="4"></select></div><button class="ghost largo" data-mol="4" type="button">Procurar pela molécula</button><div class="campos">
 <div class="l"><label for="p4n">Produto</label><input id="p4n" type="text" autocomplete="off"></div>
 <div><label for="p4d">Dosagem</label><input id="p4d" type="text" placeholder="ex.: 1,5 L/ha" autocomplete="off"></div>
 <div><label for="p4f">Formulação</label><input id="p4f" type="text" placeholder="ex.: SC" autocomplete="off"></div>
 <div><label for="p4c">Classe tox.</label><select id="p4c"><option value="">—</option><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option><option>Não classificado</option></select></div>
-<div><label for="p4a">Adjuvante</label><input id="p4a" type="text" autocomplete="off"></div></div></fieldset><fieldset class="linha" id="fs-p5" hidden><legend>Produto 5</legend><div class="campos">
+<div><label for="p4a">Adjuvante</label><input id="p4a" type="text" autocomplete="off"></div></div></fieldset><fieldset class="linha" id="fs-p5" hidden><legend>Produto 5</legend><div class="escw l" hidden><label for="pdt-e5">Meus produtos</label><select class="esc" id="pdt-e5" data-pe="5"></select></div><button class="ghost largo" data-mol="5" type="button">Procurar pela molécula</button><div class="campos">
 <div class="l"><label for="p5n">Produto</label><input id="p5n" type="text" autocomplete="off"></div>
 <div><label for="p5d">Dosagem</label><input id="p5d" type="text" placeholder="ex.: 1,5 L/ha" autocomplete="off"></div>
 <div><label for="p5f">Formulação</label><input id="p5f" type="text" placeholder="ex.: SC" autocomplete="off"></div>
 <div><label for="p5c">Classe tox.</label><select id="p5c"><option value="">—</option><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option><option>Não classificado</option></select></div>
-<div><label for="p5a">Adjuvante</label><input id="p5a" type="text" autocomplete="off"></div></div></fieldset><button class="ghost largo" id="b-mais-p" type="button">Adicionar produto</button></details>
+<div><label for="p5a">Adjuvante</label><input id="p5a" type="text" autocomplete="off"></div></div></fieldset><button class="ghost largo" id="b-mais-p" type="button">Adicionar produto</button>
+<p class="sub" id="pdt-st" role="status"></p><button class="ghost largo" id="pdt-g" type="button" hidden>Guardar em Meus produtos</button></details>
 <details class="como"><summary>Receituários</summary><p class="sub">O número do receituário 1 é o que está no cartão 3.</p><div class="campos">
 <div class="l"><label for="r1e">Receituário 1, emitido em</label><input id="r1e" type="date"></div><div><label for="r2n">Receituário 2 (nº)</label><input id="r2n" type="text" autocomplete="off"></div><div><label for="r2e">Emitido em</label><input id="r2e" type="date"></div><div><label for="r3n">Receituário 3 (nº)</label><input id="r3n" type="text" autocomplete="off"></div><div><label for="r3e">Emitido em</label><input id="r3e" type="date"></div><div><label for="r4n">Receituário 4 (nº)</label><input id="r4n" type="text" autocomplete="off"></div><div><label for="r4e">Emitido em</label><input id="r4e" type="date"></div></div></details>
 <details class="como"><summary>Voo e observações</summary><div class="campos">
@@ -703,12 +726,59 @@ section:not(#calda),#navb{touch-action:manipulation}
 
 
 
+<section class="band" id="clientes" hidden><div class="wrap">
+<h2>Meus clientes</h2>
+<div class="pills cadp" role="group" aria-label="Cadastros"><button type="button" class="pill" data-cad="clientes" aria-pressed="false">Clientes</button><button type="button" class="pill" data-cad="produtos" aria-pressed="false">Produtos</button></div>
+<button class="largo" id="cli-n" type="button">Cadastrar cliente</button>
+<p class="ok" id="cli-ok" role="status"></p>
+<form class="cx" id="cli-f" hidden autocomplete="off"><h3 id="cli-t">Novo cliente</h3>
+<label for="cli-nome">Nome do proprietário ou empresa</label><input id="cli-nome" type="text" maxlength="120" required>
+<label for="cli-doc">CPF ou CNPJ</label><input id="cli-doc" type="text" maxlength="24">
+<label for="cli-tel">Telefone</label><input id="cli-tel" type="tel" inputmode="tel" maxlength="24">
+<div id="cli-ps"></div>
+<button class="ghost largo" id="cli-mais" type="button">Adicionar outra propriedade</button>
+<p class="err" id="cli-x" role="alert"></p>
+<button class="largo" id="cli-s" type="submit">Salvar cliente</button>
+<button class="ghost largo" id="cli-c" type="button">Cancelar</button></form>
+<div id="cli-bw" hidden><label for="cli-b">Procurar</label><input id="cli-b" type="search" placeholder="nome, propriedade ou município" autocomplete="off"></div>
+<div id="cli-l"></div>
+</div></section>
+<section class="band" id="produtos" hidden><div class="wrap">
+<h2>Meus produtos</h2>
+<div class="pills cadp" role="group" aria-label="Cadastros"><button type="button" class="pill" data-cad="clientes" aria-pressed="false">Clientes</button><button type="button" class="pill" data-cad="produtos" aria-pressed="false">Produtos</button></div>
+<button class="largo" id="pdt-n" type="button">Cadastrar produto</button>
+<p class="ok" id="pdt-ok" role="status"></p>
+<form class="cx" id="pdt-f" hidden autocomplete="off"><h3 id="pdt-t">Novo produto</h3><button class="ghost largo" data-mol="p" type="button">Procurar pela molécula</button><p id="pdt-mol"></p>
+<label for="pdt-nome">Nome do produto</label><input id="pdt-nome" type="text" maxlength="100" placeholder="nome na bula" required>
+<div class="dois"><div><label for="pdt-dose">Dose de costume</label><input id="pdt-dose" type="number" inputmode="decimal" step="any" placeholder="se quiser"></div>
+<div><label for="pdt-un">Unidade</label><select id="pdt-un"><option>L/ha</option><option>kg/ha</option></select></div>
+<div><label for="pdt-form">Formulação</label><input id="pdt-form" type="text" maxlength="20" placeholder="ex.: SC"></div>
+<div><label for="pdt-cls">Classe tox.</label><select id="pdt-cls"><option value="">—</option><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option><option>Não classificado</option></select></div></div>
+<label for="pdt-adj">Adjuvante</label><input id="pdt-adj" type="text" maxlength="60">
+<p>A dose entra no relatório como ponto de partida. Confira sempre com o receituário e a bula.</p>
+<p class="err" id="pdt-x" role="alert"></p>
+<button class="largo" id="pdt-s" type="submit">Salvar produto</button>
+<button class="ghost largo" id="pdt-c" type="button">Cancelar</button></form>
+<div id="pdt-bw" hidden><label for="pdt-b">Procurar</label><input id="pdt-b" type="search" placeholder="nome do produto" autocomplete="off"></div>
+<div id="pdt-l"></div>
+</div></section>
 <section class="band" id="conta" hidden><div class="wrap">
 <h2>Minha conta</h2>
 <div class="cx"><div class="eu"><span id="ct-a"></span><div><b id="ct-q"></b><p id="ct-e"></p><p id="ct-pp"></p></div></div>
 <p class="aviso" id="ct-n" role="status"></p>
-<button class="ghost largo" id="ct-s" type="button">Trocar minha senha</button>
 <button class="ghost largo" id="ct-x" type="button">Sair da conta</button></div>
+<div class="cx" id="seg"><h3>Segurança</h3>
+<p class="sub">Troque a senha se perdeu o celular ou se alguém mais sabe a sua. Os outros aparelhos saem da conta em até 1 hora.</p>
+<p class="ok" id="sg-ok" role="status"></p>
+<button class="ghost largo" id="sg-a" type="button" aria-expanded="false" aria-controls="sg-f">Trocar minha senha</button>
+<form id="sg-f" hidden><input type="email" id="sg-e" autocomplete="username" hidden readonly>
+<label for="sg-1">Senha atual</label><input id="sg-1" type="password" autocomplete="current-password" required>
+<label for="sg-2">Senha nova (8 letras ou números, ou mais)</label><input id="sg-2" type="password" autocomplete="new-password" required>
+<label for="sg-3">Repita a senha nova</label><input id="sg-3" type="password" autocomplete="new-password" required>
+<label class="ver"><input id="sg-v" type="checkbox">Mostrar as senhas</label>
+<p class="err" id="sg-x" role="alert"></p>
+<button class="largo" id="sg-b" type="submit">Salvar senha nova</button>
+<button class="ghost largo" id="ct-s" type="button">Esqueci a senha atual</button></form></div>
 </div></section>
 <section class="band" id="equipe" hidden><div class="wrap">
 <h2>Equipe</h2>
@@ -744,6 +814,11 @@ section:not(#calda),#navb{touch-action:manipulation}
 <p class="sub" id="ikey-st" role="status" style="margin:10px 0 0"></p>
 <p class="sub" id="metodo" style="margin:16px 0 0"></p></details>
 </div></section>
+<div id="mol" role="dialog" aria-modal="true" aria-labelledby="mol-t" hidden>
+<div class="mt1"><button class="ghost" id="mol-v" type="button">Voltar</button><b id="mol-t">Procurar produto</b></div>
+<label for="mol-q" id="mol-ql">Molécula ou nome comercial</label><input id="mol-q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="ex.: 2,4-D picloram">
+<p id="mol-st" role="status"></p><div id="mol-l"></div>
+<p class="fonte" id="mol-f"></p></div>
 <div id="assina" role="dialog" aria-modal="true" aria-labelledby="as-t" hidden><b id="as-t"></b><canvas id="as-c"></canvas><div class="ln"><button class="ghost" id="as-v" type="button">Cancelar</button><button class="ghost" id="as-l" type="button">Limpar</button><button id="as-ok" type="button">Pronto</button></div></div>
 <div id="print" role="dialog" aria-modal="true" aria-label="Print do mapa" hidden>
 <div class="cab"><button id="pr-f" type="button">Voltar</button><button id="pr-c" type="button">Mandar ou guardar</button></div>
@@ -1140,7 +1215,7 @@ function posvoo(){
   +(e=>e.length?`<li class="falta">Confira, parece errado: ${e.map(x=>`<span class="it">${esc(x.t)}</span>`).join(" ")}</li>`:"")(estranho());
  const cr=climaReg();relVisual(f);
  $("b-clv").hidden=clManual()||vooDeHoje()&&(leituraVale()||!$("hini").value||!$("hfim").value);
- clTexto();
+ clTexto();cliGuardaVe();pdtGuardaVe();
  {const e=JSON.stringify(Object.keys(ASQ).map(k=>assVale(k)?2:ASS[k]?1:0));if(e!==assUlt){assUlt=e;assMostra()}}
  if(regId&&!svRoda&&$("sv-st").textContent&&regMudou()){$("sv-st").className="aviso sv warn";$("sv-st").textContent="Mudou depois de salvo. Toque em Salvar no diário para guardar a correção."}
  $("clv-st").textContent=!clManual()&&leituraVale()&&!clvMsg?"":(!clManual()&&clvMsg)||(isFinite(cr.T)?`Clima do voo: ${fm(cr.T)} °C, ${fm(cr.RH,0)}% de umidade, Delta T ${fm(cr.dt)}, vento ${fm(cr.W)} km/h${isFinite(cr.dir)?" de "+rosa(cr.dir):""}. Fonte: ${cr.fonte}.`:"");
@@ -1237,9 +1312,10 @@ async function vSubiu(P,marca){
 }
 const dataBonita=d=>/^\d{4}-\d\d-\d\d$/.test(d)?d.split("-").reverse().join("/"):d||"—";
 function tabela(){
+ cliMostra();pdtMostra();
  const bt=(k,i,t)=>`<button class="ghost" data-${k}="${i}">${t}</button>`;
  // no celular o cabeçalho some, então cada valor leva o próprio nome
- const de=USU&&USU.papel==="admin"?$("quem").value:"", ver=voos.map((v,i)=>[v,i]).filter(([v])=>!v.apag&&(!de||v.uid===de));
+ const de=USU&&USU.papel==="admin"?$("quem").value:"", ver=voos.map((v,i)=>[v,i]).filter(([v])=>!v.apag&&!v.cli&&!v.pdt&&(!de||v.uid===de));
  const abertos=[...document.querySelectorAll("#tb .mais[open]")].map(d=>d.closest("tr").dataset.id);
  $("tb").innerHTML=ver.length?ver.map(([v,i])=>`<tr data-id="${esc(v.id)}">`+[["Data",dataBonita(v.data)],["Cultura",v.cultura],["Talhão",v.talhao],
    ["Área",v.area,"ha"],["Taxa real",v.taxa,"L/ha"],["Diferença",v.dif],["Delta T",v.dt],["Vento",v.vento,"km/h"],...(USU&&USU.papel==="admin"&&v.quem?[["Registrado por",v.quem]]:[])]
@@ -1284,7 +1360,7 @@ function limpaRel(calda){
  if($("ponta").value==="Outro")$("ponta").selectedIndex=0;
  if(PRT)prDescarta(PRT.id);
  MAPA=null;mpRasc=null;exMapa="";PRT=null;prtFalta="";ASS={};CLT=null;CLV=null;clvMsg="";semPlano=false;djiAtual="";djiNave="";novoReg=false;regId="";regSel="";idPerg="";prodN=1;
- $("sv-st").textContent="";$("sv-st").className="aviso sv";$("dji-st").textContent="";prSt();mapaSt();rcPronto=era;
+ $("cl-st").textContent=$("pdt-st").textContent=$("mol-c").textContent="";$("sv-st").textContent="";$("sv-st").className="aviso sv";$("dji-st").textContent="";prSt();mapaSt();rcPronto=era;
 }
 $("b-novo").addEventListener("click",()=>{
  if(temAlgo()&&regMudou()&&!confirm("O que está preenchido ainda não foi salvo e vai ser apagado. Começar outro relatório?"))return;
@@ -1317,6 +1393,11 @@ $("tb").addEventListener("click",async e=>{
   else{voos=voos.filter(x=>x!==v);tabela();djiMostra();await vTira([v.id])}
  }
 });
+// digitando, a barra de salvar desce para o fim da página; só volta depois que o toque
+// termina, senão ela sai de baixo do dedo e o toque se perde
+{let toca=false, foco=false, t=0;const poe=()=>{clearTimeout(t);if(foco)$("relatorio").classList.add("digita");else if(!toca)t=setTimeout(()=>$("relatorio").classList.remove("digita"),350)}, R=$("relatorio");
+ R.addEventListener("focusin",e=>{foco=/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName);poe()});R.addEventListener("focusout",()=>{foco=false;poe()});
+ document.addEventListener("pointerdown",()=>{toca=true;clearTimeout(t)},true);["pointerup","pointercancel"].forEach(k=>addEventListener(k,()=>{toca=false;poe()},true))}
 $("b-salvar").addEventListener("click",salvar);
 $("b-copiar").addEventListener("click",e=>copia(e.target,texto(),"Copiar registro"));
 // drone e bico mudam pouco: ficam lembrados no aparelho
@@ -1459,6 +1540,37 @@ async function sair(){
  location.reload();
 }
 $("ct-s").addEventListener("click",trocaSenha);
+// ---- Segurança: trocar a senha aqui dentro. A senha nunca fica guardada no aparelho
+function sgAbre(on){
+ $("sg-f").hidden=!on;$("sg-a").hidden=on;$("sg-a").setAttribute("aria-expanded",on);
+ ["sg-1","sg-2","sg-3"].forEach(i=>{$(i).value="";$(i).type="password"});$("sg-v").checked=false;$("sg-x").textContent="";
+}
+$("sg-a").addEventListener("click",()=>{sgAbre(true);$("sg-ok").textContent="";$("sg-e").value=USU.email;$("sg-1").focus()});
+$("sg-v").addEventListener("change",()=>["sg-1","sg-2","sg-3"].forEach(i=>{$(i).type=$("sg-v").checked?"text":"password"}));
+$("sg-f").addEventListener("submit",async ev=>{
+ ev.preventDefault();
+ const a=$("sg-1").value, n=$("sg-2").value, diz=(t,i)=>{$("sg-x").textContent=t;if(i)$(i).focus()};
+ if(n.length<8)return diz("A senha nova precisa ter 8 letras ou números, ou mais.","sg-2");
+ if(n===a)return diz("A senha nova é igual à atual. Escolha outra.","sg-2");
+ if(n.toLowerCase()===USU.email||n.toLowerCase()===USU.email.split("@")[0])return diz("Não use o seu e-mail como senha.","sg-2");
+ if(n!==$("sg-3").value)return diz("As duas senhas novas não estão iguais.","sg-3");
+ diz("");$("sg-b").disabled=true;$("sg-b").textContent="Salvando…";
+ // o passe novo entra já, para a sincronização não usar o antigo, que a troca cancela
+ const passe=j=>{USU.rt=j.refreshToken;fbT=j.idToken;fbAte=Date.now()+(+j.expiresIn-90)*1e3;guardaSessao()};
+ let entrou=false;
+ try{
+  const j=await fbConta("signInWithPassword",{email:USU.email,password:a,returnSecureToken:true});
+  entrou=true;passe(j);
+  const k=await fbConta("update",{idToken:j.idToken,password:n,returnSecureToken:true});
+  passe(k.refreshToken?k:await fbConta("signInWithPassword",{email:USU.email,password:n,returnSecureToken:true}));
+  sgAbre(false);$("sg-ok").textContent="Senha trocada. Os outros aparelhos vão pedir a senha nova.";
+ }catch(e){
+  if(!entrou&&/INVALID_LOGIN|INVALID_PASSWORD/.test(e.c))diz("A senha atual está errada.","sg-1");
+  else if(entrou&&e.c==="rede")diz("A internet caiu no meio da troca. Tente de novo; se disser que a senha atual está errada, a nova já está valendo.");
+  else diz(e.c==="WEAK_PASSWORD"||/^PASSWORD_DOES_NOT/.test(e.c)?"Essa senha é fraca. Escolha outra mais comprida.":dizErro(e));
+ }
+ $("sg-b").disabled=false;$("sg-b").textContent="Salvar senha nova";
+});
 $("ct-x").addEventListener("click",sair);
 // começa a usar a conta neste aparelho; funciona também sem sinal
 async function comeca(){
@@ -1486,16 +1598,16 @@ async function comeca(){
 function papel(){
  const adm=USU.papel==="admin", aqui=ABAS.find(([x])=>!$(x).hidden);
  // Equipe só para o administrador; Conta é sempre a última
- ABAS.splice(4);if(adm)ABAS.push(["equipe","Equipe"]);ABAS.push(["conta","Minha conta"]);
+ ABAS.splice(6);if(adm)ABAS.push(["equipe","Equipe"]);ABAS.push(["conta","Minha conta"]);
  montaAbas();$("quem-w").hidden=!adm;
  document.body.classList.add("logado");$("ct-a").innerHTML=ini(USU);$("ct-q").textContent=USU.nome;$("ct-e").textContent=USU.email;$("ct-pp").textContent=adm?"Administrador":"Piloto";
  abre(location.hash.slice(1)||(aqui&&aqui[0]),false);
 }
 function nvDiz(){
  if(!USU){$("nv-st").textContent="";return}
- const n=voos.filter(v=>v.env).length, ruim=voos.filter(v=>v.ruim).length;
- if(ruim&&!nvErro){$("nv-st").textContent=`${ruim} aplicaç${ruim>1?"ões não foram aceitas":"ão não foi aceita"} pela nuvem e está só neste aparelho. Copie o registro e fale com o administrador.`;$("ct-n").textContent=$("nv-st").textContent;return}
- $("nv-st").textContent=n?`${n} aplicaç${n>1?"ões":"ão"} esperando para subir. ${nvErro||"Enviando…"}`:nvErro?nvErro:nvHora?"Tudo salvo na nuvem às "+hhmm(nvHora)+".":"Conferindo a nuvem…";
+ const E=voos.filter(v=>v.env), R=voos.filter(v=>v.ruim), n=E.length, qt=L=>L.some(v=>v.cli||v.pdt)?L.length+(L.length>1?" itens":" item"):L.length+(L.length>1?" aplicações":" aplicação");
+ if(R.length&&!nvErro){$("nv-st").textContent=`${qt(R)} não subi${R.length>1?"ram":"u"} para a nuvem e est${R.length>1?"ão":"á"} só neste aparelho. Copie o que for importante e fale com o administrador.`;$("ct-n").textContent=$("nv-st").textContent;return}
+ $("nv-st").textContent=n?`${qt(E)} esperando para subir. ${nvErro||"Enviando…"}`:nvErro?nvErro:nvHora?"Tudo salvo na nuvem às "+hhmm(nvHora)+".":"Conferindo a nuvem…";
  $("ct-n").textContent=$("nv-st").textContent;
 }
 // O Firebase grátis tem limite de leituras por dia. Quem está mexendo sincroniza a
@@ -1585,7 +1697,7 @@ addEventListener("online",()=>sincroniza(true));
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-nvUlt>2e4)sincroniza(Date.now()-nvCheia>6e4)});
 $("quem").addEventListener("change",()=>tabela());
 // ---- Rascunho: o que está sendo digitado também passa de um aparelho para o outro
-const rcCampos=()=>[...document.querySelectorAll("#calda input[id],#calda select[id],#relatorio input[id],#relatorio select[id]")].filter(e=>e.type!=="file"&&e.id!=="quem");
+const rcCampos=()=>[...document.querySelectorAll("#calda input[id],#calda select[id],#relatorio input[id],#relatorio select[id]")].filter(e=>e.type!=="file"&&e.id!=="quem"&&!e.classList.contains("esc"));
 const rascTira=()=>({f:Object.fromEntries(rcCampos().map(e=>[e.id,e.value])),x:{MAPA,mpRasc,semPlano,djiAtual,djiNave,exMapa,novoReg,CLV,ASS,CLT,regId,regSel,prt:PRT?PRT.id:prtFalta}});
 function rascPoe(d){
  const era=rcPronto;rcPronto=false;
@@ -1626,7 +1738,7 @@ async function rascTroca(){
  let o;try{o=deFs(await fs(cam))}catch(e){if(e.x===404)return;throw e}
  // com o mapa aberto espera a próxima vez, para não trocar os dados por baixo
  if(prtFalta)prtBusca();
- if(rcSujo||!$("mapa").hidden||!$("assina").hidden||!$("print").hidden||svRoda||Date.parse(o.atualizado)===Date.parse(rcVer||0))return;
+ if(rcSujo||!$("mapa").hidden||!$("assina").hidden||!$("mol").hidden||!$("print").hidden||svRoda||Date.parse(o.atualizado)===Date.parse(rcVer||0))return;
  let d;try{d=JSON.parse(o.dados)}catch(e){return}
  rcVer=o.atualizado;rascPoe(d);const n=rascTira();rcUlt=JSON.stringify(n);rascGuarda(n);
 }
@@ -1877,7 +1989,7 @@ async function vsTroca(){
 }
 function vsLivre(){
  const a=document.activeElement;
- return !vsDigitou&&!CL&&!djiL.length&&!nvRoda&&$("mapa").hidden&&$("print").hidden&&$("assina").hidden&&$("eq-c").hidden&&!(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName));
+ return !vsDigitou&&!CL&&!djiL.length&&!nvRoda&&$("mapa").hidden&&$("print").hidden&&$("assina").hidden&&$("mol").hidden&&$("eq-c").hidden&&!(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName));
 }
 async function vsVe(){
  if(!/^https?:$/.test(location.protocol)||document.hidden||Date.now()-vsHora<6e4)return;
@@ -2067,6 +2179,215 @@ function clTexto(){
 $("p-clima").addEventListener("click",e=>{const b=e.target.closest(".pill");if(!b)return;$("cl-modo").value=b.dataset.v;posvoo()});
 $("b-cla").addEventListener("click",()=>climaVoo());
 [["b-ci","i"],["b-cf","f"]].forEach(([b,k])=>$(b).addEventListener("click",()=>{const c=clAgora();if(!c){$("cl-t").textContent="Antes, toque em Ler o clima daqui, na aba Condições.";return}CLT={...(CLT&&CLT.d===diaLocal()?CLT:{d:diaLocal()}),[k]:c};posvoo()}));
+// ---- Meus clientes
+let cliId="", cliSv=false;
+const cliNorm=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim(), docN=t=>String(t||"").replace(/[^0-9a-z]/gi,"").toUpperCase();
+const cliTodos=()=>voos.filter(v=>v.cli&&!v.apag&&v.cli.nome).sort((a,b)=>String(a.cli.nome).localeCompare(b.cli.nome,"pt-BR"));
+const cliPs=c=>Array.isArray(c.ps)?c.ps.filter(p=>p&&typeof p==="object"):[];
+const PC=[["prop","Nome da propriedade","ex.: Fazenda Boa Vista"],["loc","Localização","povoado, estrada, km"],["munic","Município","ex.: Barra do Corda, MA"],["coord","Coordenadas (se souber)","ex.: -5.95, -45.55"]];
+function cliMostra(){
+ const L=cliTodos(), q=cliNorm($("cli-b").value), n=x=>parseFloat(String(x||"").replace(/\./g,"").replace(",","."))||0;
+ $("cli-bw").hidden=L.length<6;
+ const ver=q&&L.length>5?L.filter(v=>cliNorm([v.cli.nome,v.cli.doc,...cliPs(v.cli).flatMap(p=>[p.prop,p.loc,p.munic])].join(" ")).includes(q)):L;
+ $("cli-l").innerHTML=ver.map(v=>{
+  const c=v.cli, A=voos.filter(x=>x.rel&&!x.apag&&(docN(c.doc)&&docN(x.rel.doc)?docN(x.rel.doc)===docN(c.doc):cliNorm(x.rel.dono)===cliNorm(c.nome))), ha=A.reduce((a,x)=>a+n(x.area),0), ult=A.map(x=>x.data).sort().pop();
+  return `<div class="cx" data-cli="${esc(v.id)}"><h3>${esc(c.nome)}</h3>${c.doc?`<p>${esc(c.doc)}</p>`:""}${c.tel?`<p><a href="tel:${esc(String(c.tel).replace(/[^+\d]/g,""))}">${esc(c.tel)}</a></p>`:""}`
+   +cliPs(c).map(p=>`<p><b>${esc(p.prop||"Propriedade")}</b>${[p.loc,p.munic].filter(Boolean).length?": "+esc([p.loc,p.munic].filter(Boolean).join(", ")):""}</p>`).join("")
+   +(A.length?`<p>${A.length} aplicaç${A.length>1?"ões":"ão"} · ${fm(ha,2)} ha · última em ${dataBonita(ult)}</p>`:"")+(USU&&v.uid!==USU.uid&&v.quem?`<p>Cadastrado por ${esc(v.quem)}</p>`:"")
+   +`<div class="bts"><button type="button" data-u>Usar no relatório</button><button class="ghost" type="button" data-e>Editar</button><button class="ghost" type="button" data-d>Apagar</button></div></div>`}).join("")
+  ||`<div class="cx"><p>${L.length?"Nenhum cliente com esse nome.":"Nenhum cliente cadastrado ainda. Cadastre uma vez, e no relatório é só escolher."}</p></div>`;
+ // lista do relatório: uma linha por propriedade
+ const o='<option value="">Escolher cliente…</option>'+L.map(v=>(cliPs(v.cli).length?cliPs(v.cli):[{}]).map((p,i)=>`<option value="${esc(v.id)}|${i}">${esc(v.cli.nome+(p.prop?" · "+p.prop:""))}</option>`).join("")).join("");
+ if($("cl-esc").dataset.o!==o){$("cl-esc").dataset.o=o;$("cl-esc").innerHTML=o}
+ $("cl-w").hidden=!L.length;cliGuardaVe();
+}
+function cliProp(p={}){
+ const i=$("cli-ps").children.length+1, f=document.createElement("fieldset");
+ f.innerHTML=`<legend>Propriedade ${i}</legend>`+PC.map(([k,t,x])=>`<label for="cli-${k}-${i}">${t}</label><input id="cli-${k}-${i}" data-k="${k}" type="text" maxlength="120" placeholder="${x}">`).join("");
+ f.querySelectorAll("input").forEach(e=>e.value=p[e.dataset.k]||"");$("cli-ps").append(f);$("cli-mais").hidden=i>=20;return f;
+}
+function cliAbre(v){
+ const c=v?v.cli:{};cliId=v?v.id:"";$("cli-t").textContent=v?"Editar cliente":"Novo cliente";
+ ["nome","doc","tel"].forEach(k=>$("cli-"+k).value=c[k]||"");$("cli-ps").innerHTML="";(cliPs(c).length?cliPs(c):[{}]).forEach(p=>cliProp(p));
+ $("cli-x").textContent=$("cli-ok").textContent="";$("cli-f").hidden=false;$("cli-n").hidden=true;$("cli-nome").focus({preventScroll:true});$("cli-f").scrollIntoView({block:"start"});
+}
+const cliFecha=()=>{$("cli-f").hidden=true;$("cli-n").hidden=false;cliId=""};
+// grava um cadastro ({cli} ou {pdt}) novo ou por cima do que já existe; false se o aparelho não guardou
+async function cadGrava(o,velho){
+ const v={...o,id:velho?velho.id:novoId(),em:velho?velho.em:Date.now(),...(USU?{uid:velho?velho.uid:USU.uid,quem:velho?velho.quem:USU.nome,env:(velho&&velho.env||0)+1}:{})};
+ if(!(await vGrava([v])))return false;
+ voos=voos.some(x=>x.id===v.id)?voos.map(x=>x.id===v.id?v:x):[v,...voos];tabela();sincroniza();return true;
+}
+$("cli-n").addEventListener("click",()=>cliAbre());
+$("cli-c").addEventListener("click",cliFecha);
+$("cli-b").addEventListener("input",cliMostra);
+$("cli-mais").addEventListener("click",()=>cliProp().querySelector("input").focus());
+$("cli-f").addEventListener("submit",async ev=>{
+ ev.preventDefault();if(cliSv)return;
+ const g=k=>$("cli-"+k).value.trim(), cli={nome:g("nome"),doc:g("doc"),tel:g("tel"),ps:[...$("cli-ps").children].map(f=>Object.fromEntries([...f.querySelectorAll("input")].map(e=>[e.dataset.k,e.value.trim()]))).filter(p=>Object.values(p).some(Boolean))};
+ const d=docN(cli.doc), diz=(t,e)=>{$("cli-x").textContent=t;if(e)e.focus()};
+ if(!cli.nome)return diz("Escreva o nome do cliente.",$("cli-nome"));
+ if(d&&d.length!==11&&d.length!==14)return diz("O CPF tem 11 números e o CNPJ tem 14. Confira.",$("cli-doc"));
+ const ja=d&&cliTodos().find(v=>v.id!==cliId&&docN(v.cli.doc)===d);if(ja)return diz("Esse CPF ou CNPJ já está em "+ja.cli.nome+".",$("cli-doc"));
+ const ruim=[...$("cli-ps").querySelectorAll('[data-k="coord"]')].find(e=>e.value.trim()&&!coordOk(e.value));if(ruim)return diz("Coordenada fora do padrão. Escreva como em: -5.95, -45.55",ruim);
+ const velho=cliId&&voos.find(v=>v.id===cliId&&!v.apag);cliSv=true;
+ const ok=await cadGrava({cli},velho);cliSv=false;
+ if(!ok)return diz("NÃO SALVOU: este aparelho está sem espaço.");
+ cliFecha();$("cli-ok").textContent=cli.nome+" salvo em Meus clientes.";window.scrollTo(0,0);
+});
+$("cli-l").addEventListener("click",async e=>{
+ const b=e.target.closest("button"), x=b&&b.closest("[data-cli]"), v=x&&voos.find(q=>q.id===x.dataset.cli);if(!v)return;
+ if("e" in b.dataset)return cliAbre(v);
+ if("u" in b.dataset){if(cliUsa(v,0)){abre("relatorio",true);$("dt-prop").open=true;setTimeout(()=>$("dt-prop").scrollIntoView({block:"start"}),80)}return}
+ if(!confirm("Apagar "+v.cli.nome+" de Meus clientes? Os relatórios já salvos continuam como estão."))return;
+ if(cliId===v.id)cliFecha();
+ if(USU){v.apag=true;v.env=(v.env||0)+1;delete v.ruim;tabela();await vGrava([v]);sincroniza()}
+ else{voos=voos.filter(q=>q!==v);tabela();await vTira([v.id])}
+});
+// põe o cliente no relatório aberto
+function cliUsa(v,i){
+ const c=v.cli, p=cliPs(c)[i]||{};
+ if(regId&&idPerg!==regId){
+  if(confirm("Este relatório já foi salvo. É outro voo?\n\nOK: começa um novo, sem os dados do anterior.\nCancelar: corrige o que já foi salvo."))limpaRel(true);
+  else idPerg=regId;
+ }
+ // município e coordenada do voo valem mais que os do cadastro; só troca se vieram de outro cliente
+ const deCad=k=>cliTodos().some(x=>cliPs(x.cli).some(q=>q[k]&&q[k]===$(k).value.trim()));
+ ["munic","coord"].forEach(k=>{if(!$(k).value.trim()||deCad(k))$(k).value=p[k]||""});
+ $("pd-dono").value=c.nome;$("pd-doc").value=c.doc||"";$("pd-prop").value=p.prop||"";$("pd-loc").value=p.loc||"";
+ clvMsg="";tudo();$("cl-st").textContent="Dados de "+c.nome+" no relatório."+(cliPs(c).length>1&&!i?" Se for outra propriedade, escolha na lista.":"");
+ return true;
+}
+$("cl-esc").addEventListener("change",()=>{const [id,i]=$("cl-esc").value.split("|"), v=voos.find(x=>x.id===id);$("cl-esc").value="";if(v)cliUsa(v,+i)});
+// digitou alguém novo no relatório: oferece guardar
+const cliIgual=()=>{const d=docN($("pd-doc").value), n=cliNorm($("pd-dono").value);return cliTodos().find(v=>d&&docN(v.cli.doc)?docN(v.cli.doc)===d:cliNorm(v.cli.nome)===n)};
+function cliGuardaVe(){
+ const n=$("pd-dono").value.trim(), v=n&&cliIgual(), p=cliNorm($("pd-prop").value);
+ $("cl-g").hidden=!n||!!v&&(!p||cliPs(v.cli).some(q=>cliNorm(q.prop)===p));
+}
+$("cl-g").addEventListener("click",async()=>{
+ if(cliSv)return;const g=i=>$(i).value.trim(), v=cliIgual(), d=docN(g("pd-doc"));
+ if(d&&d.length!==11&&d.length!==14){$("cl-st").textContent="O CPF tem 11 números e o CNPJ tem 14. Confira antes de guardar.";return}
+ const p={prop:g("pd-prop"),loc:g("pd-loc"),munic:g("munic"),coord:coordOk(g("coord"))?g("coord"):""}, tem=p.prop||p.loc;cliSv=true;
+ const ok=await cadGrava({cli:v?{...v.cli,doc:v.cli.doc||g("pd-doc"),ps:[...cliPs(v.cli),p]}:{nome:g("pd-dono"),doc:g("pd-doc"),tel:"",ps:tem?[p]:[]}},v);cliSv=false;
+ $("cl-st").textContent=ok?g("pd-dono")+" guardado em Meus clientes.":"NÃO SALVOU: este aparelho está sem espaço.";
+});
+// ---- Meus produtos
+let pdtId="", pdtMol="";
+const pdtTodos=()=>voos.filter(v=>v.pdt&&!v.apag&&v.pdt.nome).sort((a,b)=>String(a.pdt.nome).localeCompare(b.pdt.nome,"pt-BR"));
+const pdtDose=p=>p.dose&&+p.dose>0?fd(+p.dose)+" "+(p.un||"L/ha"):"";
+function pdtMostra(){
+ const L=pdtTodos(), q=cliNorm($("pdt-b").value);$("pdt-bw").hidden=L.length<6;
+ const ver=q&&L.length>5?L.filter(v=>cliNorm(v.pdt.nome+" "+(v.pdt.mol||"")).includes(q)):L;
+ $("pdt-l").innerHTML=ver.map(v=>{
+  const p=v.pdt, n=voos.filter(x=>x.rel&&!x.apag&&Array.isArray(x.rel.P)&&x.rel.P.some(y=>y&&cliNorm(y.n)===cliNorm(p.nome))).length;
+  return `<div class="cx" data-pdt="${esc(v.id)}"><h3>${esc(p.nome)}</h3>`+[p.mol,pdtDose(p)&&"Dose de costume: "+pdtDose(p),p.form&&"Formulação: "+p.form,p.cls&&"Classe tox.: "+p.cls,p.adj&&"Adjuvante: "+p.adj,n&&`Usado em ${n} aplicaç${n>1?"ões":"ão"}`,USU&&v.uid!==USU.uid&&v.quem&&"Cadastrado por "+v.quem].filter(Boolean).map(t=>`<p>${esc(t)}</p>`).join("")
+   +'<div class="bts"><button class="ghost" type="button" data-e>Editar</button><button class="ghost" type="button" data-d>Apagar</button></div></div>'}).join("")
+  ||`<div class="cx"><p>${L.length?"Nenhum produto com esse nome.":"Nenhum produto cadastrado ainda. Cadastre uma vez, e no relatório é só escolher."}</p></div>`;
+ const o='<option value="">Escolher produto…</option>'+L.map(v=>`<option value="${esc(v.id)}">${esc(v.pdt.nome+(pdtDose(v.pdt)?" · "+pdtDose(v.pdt):""))}</option>`).join("");
+ document.querySelectorAll("[data-pe]").forEach(e=>{if(e.dataset.o!==o){e.dataset.o=o;e.innerHTML=o}e.parentNode.hidden=!L.length});
+ pdtGuardaVe();
+}
+function pdtAbre(v){
+ const p=v?v.pdt:{};pdtId=v?v.id:"";$("pdt-t").textContent=v?"Editar produto":"Novo produto";
+ ["nome","dose","form","cls","adj"].forEach(k=>$("pdt-"+k).value=p[k]||"");$("pdt-un").value=p.un||"L/ha";pdtMol=p.mol||"";$("pdt-mol").textContent=pdtMol;
+ $("pdt-x").textContent=$("pdt-ok").textContent="";$("pdt-f").hidden=false;$("pdt-n").hidden=true;$("pdt-nome").focus({preventScroll:true});$("pdt-f").scrollIntoView({block:"start"});
+}
+const pdtFecha=()=>{$("pdt-f").hidden=true;$("pdt-n").hidden=false;pdtId=""};
+$("pdt-n").addEventListener("click",()=>pdtAbre());$("pdt-c").addEventListener("click",pdtFecha);$("pdt-b").addEventListener("input",pdtMostra);
+$("pdt-f").addEventListener("submit",async ev=>{
+ ev.preventDefault();if(cliSv)return;
+ const g=k=>$("pdt-"+k).value.trim(), pdt={nome:g("nome"),dose:g("dose"),un:g("un"),form:g("form"),cls:g("cls"),adj:g("adj"),mol:pdtMol}, diz=(t,i)=>{$("pdt-x").textContent=t;if(i)$(i).focus()};
+ if(!pdt.nome)return diz("Escreva o nome do produto.","pdt-nome");
+ if(pdt.dose&&!(+pdt.dose>0))return diz("A dose precisa ser maior que zero, ou fique em branco.","pdt-dose");
+ if(pdtTodos().some(v=>v.id!==pdtId&&(!USU||v.uid===USU.uid)&&cliNorm(v.pdt.nome)===cliNorm(pdt.nome)))return diz("Você já tem um produto com esse nome.","pdt-nome");
+ const velho=pdtId&&voos.find(v=>v.id===pdtId&&!v.apag);cliSv=true;
+ const ok=await cadGrava({pdt},velho);cliSv=false;
+ if(!ok)return diz("NÃO SALVOU: este aparelho está sem espaço.");
+ pdtFecha();$("pdt-ok").textContent=pdt.nome+" salvo em Meus produtos.";window.scrollTo(0,0);
+});
+$("pdt-l").addEventListener("click",async e=>{
+ const b=e.target.closest("button"), x=b&&b.closest("[data-pdt]"), v=x&&voos.find(q=>q.id===x.dataset.pdt);if(!v)return;
+ if("e" in b.dataset)return pdtAbre(v);
+ if(!confirm("Apagar "+v.pdt.nome+" de Meus produtos? Os relatórios já salvos continuam como estão."))return;
+ if(pdtId===v.id)pdtFecha();
+ if(USU){v.apag=true;v.env=(v.env||0)+1;delete v.ruim;tabela();await vGrava([v]);sincroniza()}
+ else{voos=voos.filter(q=>q!==v);tabela();await vTira([v.id])}
+});
+// escolher troca tudo daquele produto: dose do produto anterior não pode ficar
+document.addEventListener("change",e=>{
+ const c=e.target.closest&&e.target.closest("[data-pe]");if(!c)return;
+ const v=voos.find(x=>x.id===c.value), k=Math.max(1,+c.dataset.pe);c.value="";if(!v)return;const p=v.pdt;
+ if(k===1){$("prod").value=p.nome;$("dose").value=p.dose||"";$("un").value=p.un||"L/ha"}
+ else{$(`p${k}n`).value=p.nome;$(`p${k}d`).value=pdtDose(p)}
+ $(`p${k}f`).value=p.form||"";$(`p${k}c`).value=p.cls||"";$(`p${k}a`).value=p.adj||"";
+ $("mol-c").textContent=$("pdt-st").textContent=p.nome+" no relatório. "+(pdtDose(p)?"Confira a dose com o receituário.":k===1?"Falta a dose na aba Calda.":"Falta a dosagem.");tudo();
+},true);
+// produtos digitados que ainda não estão guardados
+const pdtNovos=()=>[1,2,3,4,5].map(k=>{
+ const g=i=>$(i).value.trim(), t=k===1?"":g(`p${k}d`), m=t.match(/^(\d+(?:[.,]\d+)?)\s*(L|kg)\/ha$/i);
+ return {nome:g(k===1?"prod":`p${k}n`),dose:k===1?(num("dose")>0?g("dose"):""):m?m[1].replace(",","."):"",un:k===1?g("un"):m&&/kg/i.test(m[2])?"kg/ha":"L/ha",form:g(`p${k}f`),cls:g(`p${k}c`),adj:g(`p${k}a`),mol:molVem[cliNorm(g(k===1?"prod":`p${k}n`))]||""};
+}).filter((p,i,A)=>p.nome&&A.findIndex(x=>cliNorm(x.nome)===cliNorm(p.nome))===i&&!pdtTodos().some(v=>cliNorm(v.pdt.nome)===cliNorm(p.nome)));
+function pdtGuardaVe(){
+ const n=pdtNovos();$("pdt-g").hidden=!n.length;$("pdt-g").textContent=n.length===1?`Guardar ${n[0].nome} em Meus produtos`:"Guardar os produtos em Meus produtos";
+ const t=$("prod").value.trim();$("pdt-1").textContent=t?t+(num("dose")>0?", "+fd(num("dose"))+" "+$("un").value:", sem dose"):"";
+}
+$("pdt-g").addEventListener("click",async()=>{
+ if(cliSv)return;cliSv=true;let ok=true;const L=pdtNovos();for(const pdt of L)ok=await cadGrava({pdt})&&ok;cliSv=false;
+ $("pdt-st").textContent=ok?L.map(p=>p.nome).join(", ")+(L.length>1?" guardados":" guardado")+" em Meus produtos.":"NÃO SALVOU: este aparelho está sem espaço.";
+});
+$("pdt-nome").addEventListener("input",()=>{pdtMol="";$("pdt-mol").textContent=""});
+// ---- Procurar pela molécula: agrofit.json, feito por tools/agrofit.py
+let AG=null, molK="", molI=-1;
+// perdoa o jeito de escrever: picloran, 2.4 d, glyphosate
+const molN=t=>cliNorm(t).replace(/[^a-z0-9]/g,"").replace(/ph/g,"f").replace(/th/g,"t").replace(/y/g,"i").replace(/m/g,"n").replace(/k/g,"c").replace(/z/g,"s").replace(/(.)\1/g,"$1");
+async function molLe(){
+ if(AG)return AG;
+ const q=await fetch("agrofit.json");if(!q.ok)throw 0;const d=await q.json();
+ d.P=d.p.flatMap(([b,m,c,f,t,k,r])=>b.map(n=>({n,m,c,f,t,k,r,b:molN(n)})));d.M=d.m.map((n,i)=>({n,i,b:molN(n),q:0,c:n.split(" + ").length}));d.P.forEach(p=>d.M[p.m].q++);
+ $("mol-f").textContent=`Fonte: Agrofit, Ministério da Agricultura, lista de ${dataBonita(d.data)}. Estar aqui quer dizer que tem registro no Brasil, não que pode ir por drone nem que serve para a sua cultura: confira a bula e o receituário.`;
+ return AG=d;
+}
+function molAbre(k){
+ molK=k;molI=-1;$("mol-q").value="";$("mol-l").innerHTML="";history.pushState({mol:1},"");$("mol").hidden=false;document.body.style.overflow="hidden";$("mol").scrollTop=0;
+ $("mol-st").textContent="Abrindo a lista…";$("mol-q").focus();
+ molLe().then(molMostra).catch(()=>{$("mol-st").textContent="Não consegui abrir a lista agora. Confira a internet e tente de novo, ou digite o nome do produto à mão."});
+}
+const molFecha=()=>{if($("mol").hidden)return;$("mol").hidden=true;document.body.style.overflow="";if(history.state&&history.state.mol){voltando=true;history.back()}};
+addEventListener("popstate",()=>{if(voltando||$("mol").hidden)return;$("mol").hidden=true;document.body.style.overflow=""});
+function molMostra(){
+ if(!AG||$("mol").hidden)return;
+ const T=$("mol-q").value.split(/\s*\+\s*|\s+e\s+|\s+/).map(molN).filter(Boolean), junto=molN($("mol-q").value), tem=b=>T.every(t=>b.includes(t))||!!junto&&b.includes(junto), it=(a,b,c)=>`<button class="it2" type="button" ${a}><b>${esc(b)}</b><small>${esc(c)}</small></button>`;
+ if(molI>=0){
+  const L=AG.P.map((p,i)=>[p,i]).filter(([p])=>p.m===molI&&tem(p.b)).sort((a,b)=>a[0].n.localeCompare(b[0].n,"pt-BR"));
+  $("mol-t").textContent=AG.m[molI];$("mol-ql").textContent="Procurar nesta lista";$("mol-q").placeholder="nome comercial";
+  $("mol-st").textContent=L.length?`${L.length} nome${L.length>1?"s comerciais":" comercial"}. Toque no que você vai usar.`:"Nenhum nome assim com essa molécula.";
+  $("mol-l").innerHTML=L.map(([p,i])=>it(`data-p="${i}"`,p.n,[p.c,p.f,p.t&&(p.t.length>4?p.t:"classe "+p.t),p.k].filter(Boolean).join(" · "))).join("");return;
+ }
+ $("mol-t").textContent="Procurar produto";$("mol-ql").textContent="Molécula ou nome comercial";$("mol-q").placeholder="ex.: 2,4-D picloram";
+ const M=AG.M.filter(m=>tem(m.b)).sort((a,b)=>(T.length?a.c-b.c:0)||b.q-a.q), B=T.length&&junto.length>1?AG.P.filter(p=>tem(p.b)).sort((a,b)=>a.b.indexOf(T[0])-b.b.indexOf(T[0])||a.n.length-b.n.length):[];
+ $("mol-st").textContent=!T.length?"As moléculas com mais produtos. Escreva para procurar.":M.length||B.length?"":"Não achei. Confira o nome, ou volte e digite à mão.";
+ const mm=M.slice(0,40).map(m=>it(`data-m="${m.i}"`,m.n,`${m.q} nome${m.q>1?"s comerciais":" comercial"}`)).join("")+(M.length>40&&T.length?`<p class="fonte">E mais ${M.length-40}. Escreva mais para achar.</p>`:"");
+ const bb=B.slice(0,15).map(p=>it(`data-m="${p.m}"`,p.n,AG.m[p.m]+" · ver todos com essa molécula")).join("");
+ const h=(t,x)=>x?`<h4>${t}</h4>`+x:"", marca=B.length&&B[0].b.startsWith(T[0])&&!M.length;
+ $("mol-l").innerHTML=marca?h("Nomes comerciais",bb):T.length?h("Moléculas",mm)+h("Nomes comerciais",bb):mm;
+}
+$("mol-q").addEventListener("input",molMostra);
+$("mol-v").addEventListener("click",()=>{if(molI<0)return molFecha();molI=-1;$("mol-q").value="";molMostra();$("mol").scrollTop=0});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-mol]");if(b)molAbre(b.dataset.mol)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")molFecha()});
+$("mol-l").addEventListener("click",e=>{
+ const b=e.target.closest(".it2");if(!b)return;
+ if(b.dataset.m){molI=+b.dataset.m;$("mol-q").value="";document.activeElement.blur();molMostra();$("mol").scrollTop=0;return}
+ const p=AG.P[+b.dataset.p], f=/^[A-Z]{2}$/.test(p.f)?p.f:"", k=molK;molFecha();
+ // a dose não vem junto: a concentração muda de uma marca para outra
+ if(k==="p"){$("pdt-nome").value=p.n;$("pdt-dose").value="";$("pdt-form").value=f;$("pdt-cls").value=p.t;pdtMol=p.c;$("pdt-mol").textContent=p.c;return}
+ if(k==="1"){$("prod").value=p.n;$("dose").value=""}else{$(`p${k}n`).value=p.n;$(`p${k}d`).value=""}
+ $(`p${k}f`).value=f;$(`p${k}c`).value=p.t;$(`p${k}a`).value="";molVem[cliNorm(p.n)]=p.c;
+ $("mol-c").textContent=$("pdt-st").textContent=`${p.n}: ${p.c}. Falta a dose: use a do receituário.`;tudo();
+});
+const molVem={}; // composição do que foi escolhido na lista, para guardar em Meus produtos
+cliMostra();pdtMostra();
 // ---- Folha do relatório
 const relDados=()=>({...relCampos(),ass:Object.fromEntries(Object.keys(ASS).filter(assVale).map(k=>[k,ASS[k].t]))});
 function relCampos(){
@@ -3031,37 +3352,43 @@ $("cidade").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault(
 
 mostraChave();mostraToken();metodo();
 const ABAS=[["condicoes","Condições no seu ponto"],["calda","Calda e tanque"],
- ["relatorio","Relatório de voo"],["planejar","Planejar na véspera"]];
+ ["relatorio","Relatório de voo"],["planejar","Planejar na véspera"],["clientes","Meus clientes"],["produtos","Meus produtos"]];
 const NICO={condicoes:'<path d="M17.5 18A4.5 4.5 0 0 0 17 9.1a6 6 0 0 0-11.5 1.7A3.9 3.9 0 0 0 6.5 18Z"/>',
  calda:'<path d="M12 3c3.4 4.6 5.6 7.4 5.6 10.2a5.6 5.6 0 1 1-11.2 0C6.4 10.4 8.6 7.6 12 3Z"/>',
  relatorio:'<rect x="5" y="3" width="14" height="18" rx="2.4"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+ clientes:'<rect x="4" y="3" width="16" height="18" rx="2.4"/><circle cx="12" cy="10" r="2.6"/><path d="M7.500 17.500c.5-2.300 2.200-3.600 4.500-3.600s4 1.300 4.500 3.600"/>',
  conta:'<circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.6-4 3.7-6.300 7.500-6.300s6.900 2.300 7.500 6.300"/>',
  equipe:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6M16 5.2a3.2 3.2 0 0 1 0 5.6M18 14.6c1.9.8 3 2.7 3 5.4"/>',
  planejar:'<rect x="3.5" y="5" width="17" height="16" rx="2.4"/><path d="M3.5 10h17M8 3v4m8-4v4"/>'};
-const CURTO={condicoes:"Condições",calda:"Calda",relatorio:"Relatório",planejar:"Véspera",equipe:"Equipe",conta:"Conta"};
+const CURTO={condicoes:"Condições",calda:"Calda",relatorio:"Relatório",planejar:"Véspera",equipe:"Equipe",clientes:"Cadastros",conta:"Conta"};
+const BARRA=()=>ABAS.filter(a=>a[0]!=="produtos"), naBarra=id=>id==="produtos"?"clientes":id;
 function montaAbas(){
- $("navb").style.gridTemplateColumns=`repeat(${ABAS.length},1fr)`;
- $("navb").innerHTML=ABAS.map(([i])=>`<button data-ir="${i}"><span class="pill">`
+ const nB=BARRA().length;
+ $("navb").dataset.n=nB;$("navb").style.gridTemplateColumns=`repeat(${nB},minmax(${nB>6?"53px":"0"},1fr))`;
+ $("navb").innerHTML=BARRA().map(([i])=>`<button data-ir="${i}"><span class="pill">`
   +`<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${NICO[i]||""}</svg>`
   +`</span>${CURTO[i]||i}</button>`).join("");
  $("menu").innerHTML=ABAS.map(([i,t])=>`<button role="menuitem" data-ir="${i}">${t}</button>`).join("");
 }
 montaAbas();
 $("navb").addEventListener("click",e=>{const b=e.target.closest("button");if(b)abre(b.dataset.ir,true)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cad]");if(b)abre(b.dataset.cad,true)});
 const TOPO={calda:[$("tit").textContent,$("tit-p").textContent],relatorio:["Relatório de voo","Registro da Portaria 298 e folha em PDF"],
- planejar:["Planejar na véspera","Para decidir amanhã ou depois"],equipe:["Equipe","Contas, empresa e chaves do clima"],conta:["Minha conta","Seus dados, senha e saída"]};
+ planejar:["Planejar na véspera","Para decidir amanhã ou depois"],equipe:["Equipe","Contas, empresa e chaves do clima"],clientes:["Meus clientes","Cadastre uma vez e use nos relatórios"],produtos:["Meus produtos","Cadastre uma vez e use nos relatórios"],conta:["Minha conta","Seus dados, senha e saída"]};
 function abre(id,comHash){
  if(!ABAS.some(([i])=>i===id))id=ABAS[0][0];
  $("equipe").hidden=$("conta").hidden=true;
+ if(id!=="conta"){sgAbre(false);$("sg-ok").textContent=""}
  ABAS.forEach(([i])=>{$(i).hidden=i!==id});
  document.body.classList.toggle("ceu",id==="condicoes");
  // cada aba tem o seu título no topo; a Calda fica com o texto de sempre
  document.body.dataset.aba=id;{const t=TOPO[id]||TOPO.calda;$("tit").textContent=t[0];$("tit-p").textContent=t[1]}
  if(id==="equipe"&&USU&&Date.now()-nvCheia>3e4)sincroniza(true);
  $("menu").querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.ir===id));
- $("navb").querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.ir===id));
- const n=ABAS.findIndex(([i])=>i===id);
- $("passos").textContent=`Aba ${n+1} de ${ABAS.length} · ${ABAS[n][1]} · use a barra de baixo para trocar`;
+ $("navb").querySelectorAll("button").forEach(b=>{const o=b.dataset.ir===naBarra(id);b.setAttribute("aria-current",o);if(o){const N=$("navb");if(b.offsetLeft<N.scrollLeft||b.offsetLeft+b.offsetWidth>N.scrollLeft+N.clientWidth)N.scrollLeft=b.offsetLeft-N.clientWidth/2}});
+ document.querySelectorAll("[data-cad]").forEach(b=>{const o=b.dataset.cad===id;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)});
+ const n=BARRA().findIndex(([i])=>i===naBarra(id));
+ $("passos").textContent=`Aba ${n+1} de ${BARRA().length} · ${BARRA()[n][1]} · use a barra de baixo para trocar`;
  if(comHash&&location.hash.slice(1)!==id)location.hash=id;
  menu(false);window.scrollTo(0,0);
  // o navegador pula sozinho para a seção do endereço; volta para o topo

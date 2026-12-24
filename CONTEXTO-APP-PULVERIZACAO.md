@@ -147,12 +147,31 @@ vale quem tem ficha ativa em `usuarios/{uid}`, criada pelo administrador.
 
 Com login aparece a aba Conta, sempre a última da barra de baixo (`papel`): nome,
 e-mail, situação da nuvem, trocar senha e sair. Não há mais botão de conta no topo.
+O cartão Segurança troca a senha no app: confere a atual, exige 8 caracteres e o
+Firebase cancela o passe dos outros aparelhos, que saem em até 1 hora.
 
 No aparelho os registros ficam no IndexedDB `pulv`, um por um (`vGrava`, `vLe`),
 numa gaveta por conta. `env` marca o que falta subir. `sincroniza` roda a cada
 45 s com a pessoa mexendo e a cada 5 min parada, por causa do limite de leituras
 do Firebase grátis, e busca só o que veio depois do último documento visto.
 Testado com o emulador do Firebase, incluindo tentativas de burlar as regras.
+
+### Cadastros: clientes e produtos
+
+Um botão da barra, com Clientes e Produtos dentro. A de clientes serve para cadastrar proprietário, documento, telefone e propriedades. O cliente fica
+na mesma coleção dos registros, com o campo `cli` (`cadGrava`, `cliMostra`), e assim
+usa a mesma sincronização e as mesmas regras do Firestore. Cada pessoa vê os dela, e
+o administrador vê todos. `cliUsa` preenche o relatório, que guarda a própria cópia:
+editar ou apagar o cliente não muda relatório salvo. Produto é igual, no campo `pdt`
+(`pdtMostra`): escolher um troca nome, dose, formulação, classe e adjuvante juntos.
+
+### Procurar pela molécula
+
+`agrofit.json` tem os produtos de pulverizar com registro ativo, por combinação de
+moléculas (os sais de 2,4-D, picloram e glifosato contam como um só). Vem do Agrofit
+(MAPA, CC BY) por `tools/agrofit.py`; rodar de novo para atualizar. `molMostra` acha
+pela molécula ou pela marca. O Agrofit não diz o que pode ir por drone: a tela manda
+conferir a bula. A dose nunca é preenchida, porque a concentração muda entre marcas.
 
 ### Um voo não passa para o outro
 
