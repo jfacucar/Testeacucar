@@ -19,14 +19,18 @@ pre{font:12.5px ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:bre
 <div id="r"></div>
 <script>
 const hoje=new Date(), d=t=>t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0"), ont=new Date(hoje.getTime()-864e5);
+const ont2=new Date(hoje.getTime()-2*864e5), ant=new Date(hoje.getTime()-7*864e5);
 const L=[
- ["Avisos do INMET (o app já usa este)","https://apiprevmet3.inmet.gov.br/avisos/ativos"],
- ["Estações, endereço aberto (o que o app tenta agora)",`https://apitempo.inmet.gov.br/estacao/${d(ont)}/${d(hoje)}/A221`],
- ["Lista de estações automáticas","https://apitempo.inmet.gov.br/estacoes/T"],
- ["Dados da hora, todas as estações",`https://apitempo.inmet.gov.br/estacao/dados/${d(hoje)}/1200`],
- ["Lista de estações (servidor de previsão)","https://apiprevmet3.inmet.gov.br/estacoes/T"],
- ["Portal do INMET (só ver se alcança)","https://portal.inmet.gov.br/"],
- ["Site Tempo do INMET (só ver se alcança)","https://tempo.inmet.gov.br/"]
+ ["Estação A221 Barra do Corda, hoje e ontem",`https://apitempo.inmet.gov.br/estacao/${d(ont)}/${d(hoje)}/A221`],
+ ["Estação A207 Grajaú, ontem",`https://apitempo.inmet.gov.br/estacao/${d(ont)}/${d(ont)}/A207`],
+ ["Estação A204 Balsas, ontem",`https://apitempo.inmet.gov.br/estacao/${d(ont)}/${d(ont)}/A204`],
+ ["Estação A312 Teresina, 7 dias atrás",`https://apitempo.inmet.gov.br/estacao/${d(ant)}/${d(ant)}/A312`],
+ ["Todas as estações, ontem às 12h",`https://apitempo.inmet.gov.br/estacao/dados/${d(ont)}/1200`],
+ ["Dados diários, ontem",`https://apitempo.inmet.gov.br/estacao/diaria/${d(ont2)}/${d(ont)}/A221`],
+ ["Pelo endereço do token, com chave de mentira (para ver a resposta)",`https://apitempo.inmet.gov.br/token/estacao/${d(ont)}/${d(hoje)}/A221/teste`],
+ ["Previsão por cidade, São Luís (servidor de previsão)","https://apiprevmet3.inmet.gov.br/previsao/2111300"],
+ ["Estação mais próxima, São Luís (servidor de previsão)","https://apiprevmet3.inmet.gov.br/estacao/proxima/2111300"],
+ ["Avisos do INMET (o app já usa este)","https://apiprevmet3.inmet.gov.br/avisos/ativos"]
 ];
 const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 async function tenta(u){
@@ -48,7 +52,7 @@ document.getElementById("b").addEventListener("click",async()=>{
  const todos=await Promise.all(L.map(async([nome,u],i)=>{const x=await tenta(u);st.textContent=`Testado ${++n} de ${L.length}…`;return [nome,u,x]}));
  todos.forEach(([nome,u,x])=>{
   let c="no",t="Não alcançou. O servidor não respondeu a este aparelho.",corpo="";
-  if(x.ok){c=x.status<300?"ok":"no";t=`Leu. Resposta ${x.status}, ${x.txt.length} caracteres.`;corpo=x.txt.slice(0,260)}
+  if(x.ok){c=x.status===204||!x.txt.length?"cors":x.status<300?"ok":"no";t=x.status===204?"Respondeu, mas vazio (204: sem dados).":`Leu. Resposta ${x.status}, ${x.txt.length} caracteres.`;corpo=x.txt.slice(0,260)}
   else if(x.alcancou){c="cors";t="Alcançou o servidor, mas o navegador não deixa o app ler a resposta (bloqueio de CORS)."}
   r.insertAdjacentHTML("beforeend",`<div class="it ${c}"><b>${esc(nome)}</b>${esc(t)}<div class="u">${esc(u)}</div>${corpo?`<pre>${esc(corpo)}</pre>`:""}</div>`);
  });
