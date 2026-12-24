@@ -147,7 +147,7 @@ vale quem tem ficha ativa em `usuarios/{uid}`, criada pelo administrador.
 
 Com login aparece a aba Conta, sempre a última da barra de baixo (`papel`): nome,
 e-mail, situação da nuvem, trocar senha e sair. Não há mais botão de conta no topo.
-O cartão Segurança troca a senha no app: confere a atual, exige 8 caracteres e o
+Trocar minha senha e Sair da conta ficam juntos, no quadro do nome. A troca confere a atual, exige 8 caracteres e o
 Firebase cancela o passe dos outros aparelhos, que saem em até 1 hora.
 
 No aparelho os registros ficam no IndexedDB `pulv`, um por um (`vGrava`, `vLe`),

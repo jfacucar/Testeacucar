@@ -174,9 +174,9 @@ body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 :is(#clientes,#produtos) .cx p{margin:4px 0 0;font-size:15px;color:var(--mut);overflow-wrap:anywhere}:is(#clientes,#produtos) .cx p b{color:var(--ink)}:is(#clientes,#produtos) .cx a{color:inherit}:is(#clientes,#produtos) .bts{display:flex;gap:10px;flex-wrap:wrap}:is(#clientes,#produtos) .bts button{flex:1 1 40%;min-height:48px;margin-top:12px}:is(#clientes,#produtos) .err,:is(#clientes,#produtos) .ok{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#ffd3ca;color:#5f1206;font-size:15px}:is(#clientes,#produtos) .ok{background:#d9f2dd;color:#0c3d1d}:is(#clientes,#produtos) :is(.err,.ok):empty,:is(#clientes,#produtos) [hidden],#cl-w[hidden],#cl-st:empty{display:none}#cl-w select{width:100%}#cl-st{margin:10px 0 0}#cl-g{margin:10px 0 14px}#cl-w{margin-bottom:14px}
 .cadp{margin:18px 0 0}:is(#clientes,#produtos) .cadp .pill{flex:1;margin:0}:is(#clientes,#produtos) .cadp .pill:not(.on){background:var(--pap);color:var(--ink);border-color:var(--bor)}:is(#clientes,#produtos) .cadp+.largo{margin-top:14px}#produtos select{width:100%}#produtos .dois{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}#produtos .dois>div{min-width:0;display:flex;flex-direction:column;justify-content:flex-end}
 .escw[hidden]{display:none}.escw select{width:100%}#relatorio .escw{margin-bottom:12px}#pdt-g{margin:12px 0 0}#pdt-st:empty,#mol-c:empty,#pdt-mol:empty{display:none}#mol-c{margin:8px 0 0}[data-mol]{margin-bottom:12px}
-#conta#conta#conta .cadl{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;margin:0;padding:10px 2px;background:none;color:var(--ink);border:0;border-radius:0;box-shadow:none;text-align:left;font:inherit;cursor:pointer}#conta#conta#conta .cadl+.cadl{border-top:1px solid var(--line)}#conta#conta#conta .cadl span{flex:1;min-width:0}#conta#conta#conta .cadl b{display:block;font-size:17px}#conta#conta#conta .cadl small{display:block;font-size:14.5px;line-height:1.35;color:var(--mut);margin-top:2px}#conta#conta#conta .cadl svg{flex:none;color:var(--mut)}#conta h3{margin:0 0 6px}.cadv{margin:16px 0 0;min-height:46px}.cadv[hidden]{display:none}
+#conta#conta#conta .cadl{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;margin:0;padding:10px 2px;background:none;color:var(--ink);border:0;border-radius:0;box-shadow:none;text-align:left;font:inherit;cursor:pointer}#conta#conta#conta .cadl+.cadl{border-top:1px solid var(--line)}#conta#conta#conta .cadl span{flex:1;min-width:0}#conta#conta#conta .cadl b{display:block;font-size:17px}#conta#conta#conta .cadl small{display:block;font-size:14.5px;line-height:1.35;color:var(--mut);margin-top:2px}#conta#conta#conta .cadl svg{flex:none;color:var(--mut)}#conta h3{margin:0 0 6px;font-size:20px}.cadv{margin:16px 0 0;min-height:46px}.cadv[hidden]{display:none}
 #conta[hidden]{display:none}#conta .eu{display:flex;align-items:center;gap:14px;margin-bottom:16px}#conta .eu>div{min-width:0}#conta .eu b{font-size:19px;overflow-wrap:anywhere}#conta .eu p{margin:2px 0 0;font-size:15px;color:var(--mut);overflow-wrap:anywhere}#conta .eu p:empty{display:none}#conta .cx{margin-top:18px;padding:20px 18px;border-radius:22px;background:var(--pap);box-shadow:var(--som)}#conta .largo{display:block;width:100%;min-height:50px;margin-top:12px}
-#seg h3{margin:0 0 6px;font-size:20px}#seg .sub{margin:0}#seg label{display:block;margin:14px 0 6px;font-weight:600}#seg input:not([type=checkbox]){width:100%}#seg .ver{display:flex;align-items:center;gap:10px;min-height:44px;margin:8px 0 0}#seg .ver input{width:22px;height:22px;flex:none;margin:0}
+#seg .sub{margin:16px 0 0}#seg .bts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}#seg .bts button{min-height:50px;margin:0;padding-inline:10px}#seg label{display:block;margin:14px 0 6px;font-weight:600}#seg input:not([type=checkbox]){width:100%}#seg .ver{display:flex;align-items:center;gap:10px;min-height:44px;margin:8px 0 0}#seg .ver input{width:22px;height:22px;flex:none;margin:0}
 #seg .err,#seg .ok{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:#ffd3ca;color:#5f1206}#seg .ok{background:#d9f2dd;color:#0c3d1d}#seg :is(.err,.ok):empty,#seg [hidden]{display:none}
 #login{position:fixed;inset:0;z-index:70;overflow:auto;background:var(--deep);display:grid;place-items:center;padding:24px 16px}#login[hidden]{display:none}
 #login form{width:100%;max-width:380px;background:var(--bg);color:var(--ink);border-radius:18px;padding:26px 20px;display:grid;gap:14px}
@@ -766,17 +766,12 @@ section:not(#calda),#navb{touch-action:manipulation}
 </div></section>
 <section class="band" id="conta" hidden><div class="wrap">
 <h2>Minha conta</h2>
-<div class="cx"><div class="eu"><span id="ct-a"></span><div><b id="ct-q"></b><p id="ct-e"></p><p id="ct-pp"></p></div></div>
+<div class="cx" id="seg"><div class="eu"><span id="ct-a"></span><div><b id="ct-q"></b><p id="ct-e"></p><p id="ct-pp"></p></div></div>
 <p class="aviso" id="ct-n" role="status"></p>
-<button class="ghost largo" id="ct-x" type="button">Sair da conta</button></div>
-<div class="cx"><h3>Cadastro</h3>
-<button class="cadl" type="button" data-cad="clientes"><span><b>Meus clientes</b><small>Proprietários e fazendas para os relatórios</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-<button class="cadl" type="button" data-cad="produtos"><span><b>Meus produtos</b><small>Os produtos que você usa, com a dose de costume</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
-<div class="cx" id="seg"><h3>Segurança</h3>
-<p class="sub">Troque a senha se perdeu o celular ou se alguém mais sabe a sua. Os outros aparelhos saem da conta em até 1 hora.</p>
+<div class="bts"><button class="ghost" id="sg-a" type="button" aria-expanded="false" aria-controls="sg-f">Trocar minha senha</button><button class="ghost" id="ct-x" type="button">Sair da conta</button></div>
 <p class="ok" id="sg-ok" role="status"></p>
-<button class="ghost largo" id="sg-a" type="button" aria-expanded="false" aria-controls="sg-f">Trocar minha senha</button>
 <form id="sg-f" hidden><input type="email" id="sg-e" autocomplete="username" hidden readonly>
+<p class="sub">Os outros aparelhos saem da conta em até 1 hora.</p>
 <label for="sg-1">Senha atual</label><input id="sg-1" type="password" autocomplete="current-password" required>
 <label for="sg-2">Senha nova (8 letras ou números, ou mais)</label><input id="sg-2" type="password" autocomplete="new-password" required>
 <label for="sg-3">Repita a senha nova</label><input id="sg-3" type="password" autocomplete="new-password" required>
@@ -784,6 +779,9 @@ section:not(#calda),#navb{touch-action:manipulation}
 <p class="err" id="sg-x" role="alert"></p>
 <button class="largo" id="sg-b" type="submit">Salvar senha nova</button>
 <button class="ghost largo" id="ct-s" type="button">Esqueci a senha atual</button></form></div>
+<div class="cx"><h3>Cadastro</h3>
+<button class="cadl" type="button" data-cad="clientes"><span><b>Meus clientes</b><small>Proprietários e fazendas para os relatórios</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+<button class="cadl" type="button" data-cad="produtos"><span><b>Meus produtos</b><small>Os produtos que você usa, com a dose de costume</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
 </div></section>
 <section class="band" id="equipe" hidden><div class="wrap">
 <h2>Equipe</h2>
@@ -1548,10 +1546,10 @@ async function sair(){
 $("ct-s").addEventListener("click",trocaSenha);
 // ---- Segurança: trocar a senha aqui dentro. A senha nunca fica guardada no aparelho
 function sgAbre(on){
- $("sg-f").hidden=!on;$("sg-a").hidden=on;$("sg-a").setAttribute("aria-expanded",on);
+ $("sg-f").hidden=!on;$("sg-a").textContent=on?"Cancelar a troca":"Trocar minha senha";$("sg-a").setAttribute("aria-expanded",on);
  ["sg-1","sg-2","sg-3"].forEach(i=>{$(i).value="";$(i).type="password"});$("sg-v").checked=false;$("sg-x").textContent="";
 }
-$("sg-a").addEventListener("click",()=>{sgAbre(true);$("sg-ok").textContent="";$("sg-e").value=USU.email;$("sg-1").focus()});
+$("sg-a").addEventListener("click",()=>{const on=$("sg-f").hidden;sgAbre(on);$("sg-ok").textContent="";if(!on)return;$("sg-e").value=USU.email;$("sg-1").focus()});
 $("sg-v").addEventListener("change",()=>["sg-1","sg-2","sg-3"].forEach(i=>{$(i).type=$("sg-v").checked?"text":"password"}));
 $("sg-f").addEventListener("submit",async ev=>{
  ev.preventDefault();
