@@ -279,6 +279,7 @@ body.logado header h1{padding-right:104px}
 #relatorio #mapa-st:not(:empty){margin-top:10px;color:var(--ink);font-weight:500}
 #relatorio #dji-st:not(:empty),#relatorio #clv-st:not(:empty){margin-top:12px;color:var(--ink)}
 #relatorio #b-clv{margin-top:10px}
+#p-clima{margin-bottom:12px}#p-clima .pill{flex:1}#relatorio #p-clima .pill:not(.on){background:var(--pap);color:var(--ink);border-color:var(--bor)}#cl-m[hidden],#cl-a [hidden]{display:none}
 #relatorio .como{margin:4px 0 -10px}
 #relatorio #cx-pdf .como{margin:0;border-top:1px solid var(--line)}#relatorio #cx-pdf .como[open]{padding-bottom:16px}#relatorio #cx-pdf .como summary{font-size:15.5px;padding:13px 0}
 .sv{border-radius:12px;padding:12px 14px;margin-bottom:12px}.sv.ok{background:#d9f2dd;color:#0c3d1d}.sv.warn{background:#ffe8c9;color:#5a3300}.sv.bad{background:#ffd3ca;color:#5f1206}
@@ -675,7 +676,21 @@ section:not(#calda),#navb{touch-action:manipulation}
 <div class="l"><label for="pd-pil">Registro ANAC do piloto</label><input id="pd-pil" type="text" autocomplete="off"></div>
 <div class="l"><label for="pd-out">Outros</label><input id="pd-out" type="text" autocomplete="off"></div>
 <div class="t"><label for="pd-obs">Observações</label><input id="pd-obs" type="text" maxlength="300" autocomplete="off"></div></div></details>
-<details class="como"><summary>Clima do início e do fim</summary><p class="sub" id="cl-t"></p><div class="acoes"><button class="ghost" id="b-ci" type="button">Guardar clima do início</button><button class="ghost" id="b-cf" type="button">Guardar clima do fim</button></div></details>
+<details class="como"><summary>Clima do início e do fim</summary><select id="cl-modo" hidden aria-hidden="true" tabindex="-1"><option value="">auto</option><option value="m">manual</option></select>
+<div class="pills" id="p-clima" role="group" aria-label="De onde vem o clima do relatório"><button type="button" class="pill on" aria-pressed="true" data-v="">Automático</button><button type="button" class="pill" aria-pressed="false" data-v="m">Manual</button></div>
+<p class="sub" id="cl-t" role="status"></p><div class="acoes" id="cl-a"><button class="ghost" id="b-cla" type="button">Buscar clima do voo</button><button class="ghost" id="b-ci" type="button">Guardar clima do início</button><button class="ghost" id="b-cf" type="button">Guardar clima do fim</button></div>
+<div id="cl-m" hidden>
+<fieldset class="linha"><legend>Início do voo</legend><div class="campos">
+<div><label for="ci-t">Temperatura (°C)</label><input id="ci-t" type="number" inputmode="decimal" step="any" placeholder="ex.: 28"></div>
+<div><label for="ci-u">Umidade (%)</label><input id="ci-u" type="number" inputmode="decimal" step="any" placeholder="ex.: 65"></div>
+<div><label for="ci-w">Vento (km/h)</label><input id="ci-w" type="number" inputmode="decimal" step="any" placeholder="ex.: 8"></div>
+<div><label for="ci-d">Vento vem de</label><select id="ci-d"><option value="">—</option><option value="0">Norte</option><option value="45">Nordeste</option><option value="90">Leste</option><option value="135">Sudeste</option><option value="180">Sul</option><option value="225">Sudoeste</option><option value="270">Oeste</option><option value="315">Noroeste</option></select></div></div></fieldset>
+<fieldset class="linha"><legend>Fim do voo</legend><div class="campos">
+<div><label for="cf-t">Temperatura (°C)</label><input id="cf-t" type="number" inputmode="decimal" step="any" placeholder="ex.: 28"></div>
+<div><label for="cf-u">Umidade (%)</label><input id="cf-u" type="number" inputmode="decimal" step="any" placeholder="ex.: 65"></div>
+<div><label for="cf-w">Vento (km/h)</label><input id="cf-w" type="number" inputmode="decimal" step="any" placeholder="ex.: 8"></div>
+<div><label for="cf-d">Vento vem de</label><select id="cf-d"><option value="">—</option><option value="0">Norte</option><option value="45">Nordeste</option><option value="90">Leste</option><option value="135">Sudeste</option><option value="180">Sul</option><option value="225">Sudoeste</option><option value="270">Oeste</option><option value="315">Noroeste</option></select></div></div></fieldset>
+</div></details>
 <details class="como"><summary>Assinaturas</summary><div class="acoes" id="ass-l"></div></details>
 <button class="largo" id="b-pdf" type="button" style="margin-top:16px">Ver o relatório em PDF</button>
 <p class="sub" id="pdf-st" role="status" style="margin:10px 0 0"></p>
@@ -1031,8 +1046,21 @@ function leituraVale(){
  let b=hVoo("hfim");if(!isFinite(b))b=a+6*36e5;else if(b<a)b+=864e5;
  return CL.em>=a-54e5&&CL.em<=b+54e5;
 }
+// Clima digitado: vale no lugar do automático enquanto a pessoa deixar em Manual
+const clManual=()=>$("cl-modo").value==="m";
+function clLido(p){
+ const n=k=>$(p+"-"+k).value.trim()===""?NaN:num(p+"-"+k), T=n("t"),RH=n("u"),W=n("w"),d=$(p+"-d").value;
+ return isFinite(T)&&isFinite(RH)&&isFinite(W)?{T,RH,W,dir:d===""?null:+d}:null;
+}
 const cltVale=()=>CLT&&CLT.d===($("data").value||diaLocal());
 function climaReg(){
+ if(clManual()){
+  const L=["ci","cf"].map(clLido).filter(Boolean), m=k=>L.length?L.reduce((a,c)=>a+c[k],0)/L.length:NaN, T=m("T"),RH=m("RH"),W=m("W"),R=Math.PI/180;
+  let x=0,y=0,n=0;L.forEach(c=>{if(c.dir!=null){n++;x+=Math.max(c.W,.1)*Math.sin(c.dir*R);y+=Math.max(c.W,.1)*Math.cos(c.dir*R)}});
+  // ventos opostos se anulam: fica a direção do início
+  const dir=!n?NaN:Math.hypot(x,y)<1e-6?L.find(c=>c.dir!=null).dir:(Math.atan2(x,y)/R+360)%360;
+  return {T,RH,W,dt:L.length?T-tw(T,RH):NaN,dir,fonte:L.length?"digitado manualmente"+(L.length>1?", média do início e do fim":""):""};
+ }
  if(CLV&&CLV.chave===chaveVoo())return CLV;
  if(leituraVale())return {T:cond.T,RH:cond.RH,W:cond.W,dt:cond.dt,dir:CL.dir,fonte:"leitura das "+CL.quando};
  const c=cltVale()&&(CLT.i||CLT.f);
@@ -1046,17 +1074,21 @@ function estranho(){
  p(d&&(d>diaLocal()||d<"2020-01-01"),"data do voo",1);
  p(n("vel")<=0||n("vel")>dr().vmax,`velocidade (até ${dr().vmax} km/h)`,n("vel")<=0);p(n("alt")<=0||n("alt")>30,"altura de voo",n("alt")<=0);p(n("faixa")<=0||n("faixa")>20,"faixa",n("faixa")<=0);
  p(n("dose")<0,"dose (aba Calda)",1);p(n("taxa")<=0,"taxa (aba Calda)",0);p(n("extempo")<0,"tempo de voo",1);
+ if(clManual())[["ci","início"],["cf","fim"]].forEach(([q,t])=>{
+  p(n(q+"-t")<-5||n(q+"-t")>55,"temperatura do "+t,1);p(n(q+"-u")<1||n(q+"-u")>100,"umidade do "+t+" (1 a 100%)",1);p(n(q+"-w")<0||n(q+"-w")>150,"vento do "+t,1);
+ });
  p($("coord").value.trim()&&!coordOk($("coord").value),"coordenadas (ex.: -5.95, -45.55)",0);
  return L;
 }
 // O que o art. 10 da Portaria MAPA 298/2021 pede e ainda não foi informado
 // ---- Relatório: o que falta em cada parte, produtos extras e desenho da área
 const FCAMPO={"data":"data","hora de início":"hini","hora de término":"hfim","coordenadas":"coord","cultura":"cultura","área aplicada":"exarea","calda gasta":"exvol","nome do produto (aba Calda)":"prod","dose (aba Calda)":"dose",
- "altura de voo":"alt","clima (leia na aba Condições)":"b-geo","clima do dia do voo":"b-clv","identificação do drone":"anac","mapa da aplicação (print ou área no mapa)":"b-mapa"};
+ "altura de voo":"alt","clima (leia na aba Condições)":"b-geo","clima do dia do voo":"b-clv","clima do voo (digite no cartão 5)":"ci-t","identificação do drone":"anac","mapa da aplicação (print ou área no mapa)":"b-mapa"};
 let prodN=1, relF=[];
 function vaiFalta(t){
  let e=$(FCAMPO[t]);if(!e)return;if(e.hidden)e=$("hini");
  const a=e.closest("section");if(a.hidden)abre(a.id,true);
+ const g=e.closest("details");if(g)g.open=true;
  setTimeout(()=>{e.scrollIntoView({block:"center"});e.focus({preventScroll:true})},60);
 }
 $("n-pos").addEventListener("click",e=>{const b=e.target.closest("[data-fal]");if(b)vaiFalta(b.dataset.fal)});
@@ -1080,7 +1112,7 @@ function relVisual(f){
   const c=[...d.querySelectorAll("input,select")], as=d.querySelector("#ass-l");if(!c.length&&!as)return;
   const n=as?Object.keys(ASQ).filter(assVale).length:c.filter(e=>e.value.trim()&&e.value!==padrao(e)).length;
   let m=d.querySelector("summary small");if(!m)d.querySelector("summary").append(m=document.createElement("small"));
-  m.className=n?"tem":"";m.textContent=as?`${n} de ${Object.keys(ASQ).length}`:n?`${n} preenchido${n>1?"s":""}`:"vazio";
+  m.className=n?"tem":"";m.textContent=as?`${n} de ${Object.keys(ASQ).length}`:d.querySelector("#cl-modo")?(clManual()?"manual":"automático"):n?`${n} preenchido${n>1?"s":""}`:"vazio";
  });
 }
 function mini(){
@@ -1096,7 +1128,7 @@ function faltaReg(){
  return [[v("data"),"data"],[v("hini"),"hora de início"],[v("hfim"),"hora de término"],[coordOk(v("coord")),"coordenadas"],
   [v("cultura"),"cultura"],[num("exarea")>0,"área aplicada"],[num("exvol")>0,"calda gasta"],
   [v("prod"),"nome do produto (aba Calda)"],[num("dose")>0,"dose (aba Calda)"],[cal.alt>0,"altura de voo"],
-  [(c=>isFinite(c.T)&&isFinite(c.RH)&&isFinite(c.W)&&isFinite(c.dir))(climaReg()),vooDeHoje()?"clima (leia na aba Condições)":"clima do dia do voo"],[v("anac"),"identificação do drone"],[PRT||prtFalta||temMapa(MAPA),"mapa da aplicação (print ou área no mapa)"]]
+  [(c=>isFinite(c.T)&&isFinite(c.RH)&&isFinite(c.W)&&isFinite(c.dir))(climaReg()),clManual()?"clima do voo (digite no cartão 5)":vooDeHoje()?"clima (leia na aba Condições)":"clima do dia do voo"],[v("anac"),"identificação do drone"],[PRT||prtFalta||temMapa(MAPA),"mapa da aplicação (print ou área no mapa)"]]
   .filter(x=>!x[0]).map(x=>x[1]);
 }
 function posvoo(){
@@ -1108,13 +1140,14 @@ function posvoo(){
  pos={a,vol,tmin,tr,dif};
  const f=faltaReg();
  $("n-pos").innerHTML=`<li class="${f.length?"falta":"pronto"}">`+(f.length?`<span class="fh">Falta para o registro da Portaria 298<small>Toque em um item para ir até ele.</small></span><div class="fl">${f.map(x=>{const [,a,b]=x.match(/^(.*?)(?: \((?:leia na )?(.*)\))?$/);return `<button type="button" class="it" data-fal="${x}"><span>${a}</span><small>${b||""}</small></button>`}).join("")}</div>`:"Registro com todos os campos da Portaria 298.")+"</li>"
-  +"<li>Se for o caso, guarde junto o receituário. "+(leituraVale()?"O clima é o da última leitura do app: leia durante a aplicação.":"O clima do registro precisa ser do horário do voo.")+"</li>"
+  +"<li>Se for o caso, guarde junto o receituário. "+(clManual()?"O clima é o que você digitou no cartão 5.":leituraVale()?"O clima é o da última leitura do app: leia durante a aplicação.":"O clima do registro precisa ser do horário do voo.")+"</li>"
   +(e=>e.length?`<li class="falta">Confira, parece errado: ${e.map(x=>`<span class="it">${esc(x.t)}</span>`).join(" ")}</li>`:"")(estranho());
- const cr=climaReg();clTexto();relVisual(f);
- $("b-clv").hidden=vooDeHoje()&&(leituraVale()||!$("hini").value||!$("hfim").value);
+ const cr=climaReg();relVisual(f);
+ $("b-clv").hidden=clManual()||vooDeHoje()&&(leituraVale()||!$("hini").value||!$("hfim").value);
+ clTexto();
  {const e=JSON.stringify(Object.keys(ASQ).map(k=>assVale(k)?2:ASS[k]?1:0));if(e!==assUlt){assUlt=e;assMostra()}}
  if(regId&&!svRoda&&$("sv-st").textContent&&regMudou()){$("sv-st").className="aviso sv warn";$("sv-st").textContent="Mudou depois de salvo. Toque em Salvar no diário para guardar a correção."}
- $("clv-st").textContent=leituraVale()&&!clvMsg?"":clvMsg||(isFinite(cr.T)?`Clima do voo: ${fm(cr.T)} °C, ${fm(cr.RH,0)}% de umidade, Delta T ${fm(cr.dt)}, vento ${fm(cr.W)} km/h de ${rosa(cr.dir)}. Fonte: ${cr.fonte}.`:"");
+ $("clv-st").textContent=!clManual()&&leituraVale()&&!clvMsg?"":(!clManual()&&clvMsg)||(isFinite(cr.T)?`Clima do voo: ${fm(cr.T)} °C, ${fm(cr.RH,0)}% de umidade, Delta T ${fm(cr.dt)}, vento ${fm(cr.W)} km/h${isFinite(cr.dir)?" de "+rosa(cr.dir):""}. Fonte: ${cr.fonte}.`:"");
  $("o-treal").textContent=fm(tr,2);$("o-dif").textContent=isFinite(dif)?(dif>0?"+":"")+fm(dif,0):"—";$("o-rreal").textContent=fm(rr);
  if(!ok){setV($("v-pos"),"warn","Preencha área e calda gasta.");return}
  if(semPlano){setV($("v-pos"),"ok",`Taxa real de ${fm(tr,2)} L/ha. A planilha da DJI não traz a taxa planejada: para comparar, confirme a taxa na aba Calda.`);return}
@@ -1998,7 +2031,7 @@ const ASQ={tec:"Técnico agrícola",pil:"Piloto",dono:"Proprietário ou preposto
 const tracoOk=t=>Array.isArray(t)&&t.length>0&&t.every(l=>Array.isArray(l)&&l.every(Number.isFinite));
 const assOk=a=>Object.fromEntries(Object.keys(ASQ).filter(k=>a&&a[k]&&tracoOk(a[k].t)&&typeof a[k].h==="string").map(k=>[k,a[k]]));
 // vale só para os dados que estavam na folha na hora de assinar
-const assBase=()=>{const {ci,cf,cm,...d}=relCampos();return dig(JSON.stringify([d,MAPA]))};
+const assBase=()=>{const {ci,cf,cm,...d}=relCampos();return dig(JSON.stringify(clManual()?[d,MAPA,ci,cf]:[d,MAPA]))};
 const assVale=k=>!!ASS[k]&&ASS[k].h===assBase();
 let assUlt="";
 let asQ="", asT=[], asP=null;
@@ -2022,12 +2055,24 @@ assMostra();
 // ---- Clima das duas pontas do voo
 const clAgora=()=>CL&&isFinite(CL.T)?{T:CL.T,RH:CL.RH,W:CL.W,dir:isFinite(CL.dir)?CL.dir:null,h:CL.quando}:null;
 function clPontas(){
+ if(clManual())return {i:clLido("ci"),f:clLido("cf"),m:"digitado manualmente"};
  const v=CLV&&CLV.chave===chaveVoo()?CLV:{}, t=cltVale()?CLT:{}, vale=leituraVale();
  const perto=i=>{let h=hVoo(i);if(!isFinite(h))return i==="hini";if(i==="hfim"&&h<hVoo("hini"))h+=864e5;return Math.abs(CL.em-h)<=54e5};
  return {i:t.i||v.i||(vale&&perto("hini")?clAgora():null),f:t.f||v.f||(vale&&perto("hfim")?clAgora():null),m:v.fonte&&!(t.i&&t.f)?"modelo Open-Meteo, não é medição":""};
 }
 const clDiz=c=>c&&c.T!=null?`${fm(c.T)} °C, ${fm(c.RH,0)}%, vento ${fm(c.W)} km/h${c.dir!=null?" de "+rosa(c.dir):""}`:"falta";
-function clTexto(){const c=clPontas(),h=vooDeHoje();$("cl-t").textContent=`Início: ${clDiz(c.i)}. Fim: ${clDiz(c.f)}.`+(h?" Leia o clima na aba Condições no começo e no fim, e guarde cada um aqui.":"");$("b-ci").hidden=$("b-cf").hidden=!h}
+function clTexto(){
+ const c=clPontas(),h=vooDeHoje(),m=clManual();
+ $("p-clima").querySelectorAll(".pill").forEach(b=>{const o=(b.dataset.v==="m")===m;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)});
+ $("cl-m").hidden=!m;$("cl-a").hidden=m;
+ $("b-ci").hidden=$("b-cf").hidden=!h;$("b-cla").hidden=$("b-clv").hidden;
+ if(m){
+  const f=[[c.i,"início"],[c.f,"fim"]].filter(x=>!x[0]).map(x=>x[1]);
+  $("cl-t").textContent=f.length?`Digite o que você mediu no campo. Falta temperatura, umidade e vento do ${f.join(" e do ")}.`:"O PDF e o registro vão usar os valores que você digitou.";
+ }else $("cl-t").textContent=(clvMsg?clvMsg+" ":"")+`Início: ${clDiz(c.i)}. Fim: ${clDiz(c.f)}.`+(h?" Leia o clima na aba Condições no começo e no fim, e guarde cada um aqui.":"");
+}
+$("p-clima").addEventListener("click",e=>{const b=e.target.closest(".pill");if(!b)return;$("cl-modo").value=b.dataset.v;posvoo()});
+$("b-cla").addEventListener("click",()=>climaVoo());
 [["b-ci","i"],["b-cf","f"]].forEach(([b,k])=>$(b).addEventListener("click",()=>{const c=clAgora();if(!c){$("cl-t").textContent="Antes, toque em Ler o clima daqui, na aba Condições.";return}CLT={...(CLT&&CLT.d===diaLocal()?CLT:{d:diaLocal()}),[k]:c};posvoo()}));
 // ---- Folha do relatório
 const relDados=()=>({...relCampos(),ass:Object.fromEntries(Object.keys(ASS).filter(assVale).map(k=>[k,ASS[k].t]))});

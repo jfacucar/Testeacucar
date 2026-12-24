@@ -122,6 +122,8 @@ plataforma agms-us.dji.com, no computador. A maioria da equipe só tem celular.
 
 Voo de outro dia não usa a leitura de agora: `climaVoo` busca o clima passado em
 `historical-forecast-api.open-meteo.com` e o registro diz que é modelo.
+No cartão 5 a pessoa escolhe Automático ou Manual (`clManual`, `clLido`). O digitado
+vale para o registro e para o PDF, que dizem "digitado manualmente".
 Nunca pôr planilha real no repositório: tem nome de piloto e de propriedade.
 
 ### Login e nuvem
