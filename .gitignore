@@ -1,0 +1,4 @@
+# Estado local do graphify (caminhos e cache desta máquina)
+graphify-out/.graphify_python
+graphify-out/.graphify_root
+graphify-out/cache/
