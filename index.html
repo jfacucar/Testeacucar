@@ -194,6 +194,75 @@ body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 .mpt::after{content:"";position:absolute;inset:-12px}
 .mrot{width:0!important;height:0!important}.mrot span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;color:#fff;font:700 13px Inter,sans-serif;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 2px #000}
 </style>
+<style>
+/* ===== aba Relatório: cartões numerados ===== */
+#relatorio{--traco:light-dark(#7f978d,#4f7a6b);--forte:light-dark(#00463c,#e6f5c8);--sobre:light-dark(#fff,#00332c);--papel:light-dark(#fff,#13302a)}
+#relatorio .sub{margin-bottom:0}
+#relatorio .cx{background:var(--papel);border:1px solid light-dark(#d4ded8,#24463b);border-radius:19px;padding:16px 14px;margin-top:14px;scroll-margin-top:10px;
+ box-shadow:0 1px 2px rgba(16,40,56,.05),0 6px 18px rgba(16,40,56,.07)}
+#relatorio .cx>h3{display:flex;align-items:center;gap:10px;font-size:19px;line-height:1.2;margin-bottom:14px}
+#relatorio .cx>h3 i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--forte);color:var(--sobre);font-size:15px;font-style:normal}
+#relatorio .campos{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px}
+#relatorio .campos>div{display:flex;flex-direction:column;justify-content:flex-end}
+#relatorio .campos>.l,#relatorio .campos>.t{grid-column:1/-1}
+#relatorio label{color:var(--ink);font-weight:500;line-height:1.3}
+#relatorio input,#relatorio select{border-color:var(--traco);min-height:48px;padding-inline:10px}
+#relatorio input::placeholder{color:var(--mut);opacity:1}
+#relatorio input:focus,#relatorio select:focus,#relatorio button:focus-visible,#relatorio summary:focus-visible{outline:2px solid var(--forte);outline-offset:2px}
+#relatorio button{background:var(--forte);color:var(--sobre);min-height:48px}
+#relatorio button.ghost{background:transparent;color:var(--forte);border:1px solid var(--forte)}
+#relatorio .largo{width:100%}
+#relatorio #b-mapa{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:56px;font-size:17px}
+#relatorio .lugar{display:grid;gap:10px;margin-top:10px}
+#relatorio #mapa-st:not(:empty){margin-top:10px;color:var(--ink);font-weight:500}
+#relatorio #dji-st:not(:empty),#relatorio #clv-st:not(:empty){margin-top:12px;color:var(--ink)}
+#relatorio #b-clv{margin-top:10px}
+#relatorio .como{margin:4px 0 -10px}
+#relatorio .como summary{cursor:pointer;font-weight:600;font-size:14px;padding:11px 0;min-height:44px}
+#relatorio .como p{margin-bottom:12px}
+#relatorio .dji{border-top:1px solid var(--line);padding:14px 0;margin-top:14px}
+#relatorio .dji+.dji{margin-top:0}#relatorio .dji:last-child{padding-bottom:0}
+#relatorio .dji b,#relatorio .dji .sub{overflow-wrap:anywhere}
+#relatorio .dji div{margin:3px 0 10px}
+#relatorio .resumo{border-color:var(--forte);color:var(--ink);margin-bottom:16px}
+#relatorio .notes{list-style:none;padding:0;margin:0}
+#relatorio .notes li{margin:10px 0 0;font-size:14px;color:var(--mut)}
+#relatorio .notes li:first-child{margin:0;padding:13px 14px;border-radius:13px;font-size:15px;font-weight:600;line-height:1.35}
+#relatorio .notes .falta{background:light-dark(#fff0c2,#3b2f0c);color:light-dark(#4a3300,#ffe3a0);border:1.5px solid light-dark(#e0ae22,#8a6a14)}
+#relatorio .notes .pronto{background:light-dark(#e6f6ec,#123f2a);color:light-dark(#0d3f22,#b5edc8);border:1.5px solid light-dark(#b9e3c8,#2c7a50)}
+#relatorio .notes .it{display:inline-block;background:light-dark(#fff,#13211a);color:light-dark(#3d2a00,#ffe9b8);border-radius:8px;padding:5px 9px;margin:7px 5px 0 0;font-size:14px}
+#relatorio .notes .vg{font-size:0}
+#relatorio .kpi{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+#relatorio .kpi div{display:flex;flex-direction:column;background:var(--card);border-radius:13px;padding:11px 10px}
+#relatorio .kpi div span:first-child{line-height:1.25;margin-bottom:auto;padding-bottom:8px;color:var(--ink)}
+#relatorio .kpi .big{font-size:23px;overflow-wrap:anywhere}
+#relatorio .kpi .unit{margin:3px 0 0}
+#relatorio .verdict{font-size:18px;line-height:1.3;margin-top:10px}
+#relatorio .acoes{display:grid;gap:10px}
+#relatorio #b-salvar{min-height:56px;font-size:17px}
+#relatorio #tb button{min-height:44px;padding:8px 14px;font-size:14px}
+#relatorio #tb button[data-i]{color:light-dark(#9e1f13,#ffb3a8);border-color:currentColor}
+#relatorio #tb .bts{display:flex;gap:8px}
+#relatorio .scroll{margin-top:14px}
+#relatorio td{overflow-wrap:anywhere}
+@media(min-width:700px){
+ #relatorio .cx{padding:20px}
+ #relatorio .campos{grid-template-columns:repeat(4,1fr);gap:16px 12px}
+ #relatorio .campos>.l{grid-column:span 2}
+ #relatorio .largo{width:auto}
+ #relatorio .lugar,#relatorio .acoes{grid-template-columns:2fr 1fr}
+ #relatorio .kpi .big{font-size:32px}
+}
+@media(max-width:600px){
+ #relatorio #tb{display:grid;gap:10px}
+ #relatorio #tb tr{grid-template-columns:repeat(3,1fr);gap:10px 8px;padding:12px;border:1px solid var(--traco);border-radius:14px}
+ #relatorio #tb td{display:block;padding:0;font-size:14px;font-weight:600;line-height:1.3}
+ #relatorio #tb td::before{display:block;float:none;width:auto;margin:0 0 1px;font-size:12px;font-weight:500}
+ #relatorio #tb td.sem{grid-column:1/-1;font-weight:500}
+ #relatorio #tb .bts{margin-top:2px}#relatorio #tb .bts button{flex:1;padding-inline:6px}
+}
+@media(max-width:345px){#relatorio #tb tr,#relatorio .kpi{grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
 <button id="b-menu" aria-label="Abrir as abas" aria-expanded="false" aria-controls="menu">⋮</button>
@@ -343,57 +412,69 @@ body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 <section class="band" id="relatorio"><div class="wrap">
 <h2>Relatório de voo</h2>
 <p class="sub">Digite o que o drone executou. O app calcula a taxa real e a diferença para o planejado, e monta o registro com os campos exigidos pela Portaria 298.</p>
-<div class="out" style="margin:0 0 20px">
-<h3 style="margin:0 0 6px;font-size:17px">Importar voo da DJI</h3>
-<p class="sub" style="margin:0 0 12px">No DJI SmartFarm, marque os voos no histórico e baixe a planilha. Depois escolha o arquivo aqui: os voos do mesmo talhão são somados num relatório só. A planilha é lida neste aparelho e não é enviada para lugar nenhum.</p>
+<div class="cx">
+<h3><i>1</i>Importar da DJI</h3>
 <input id="dji-arq" type="file" hidden accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
-<button id="b-dji" type="button">Escolher planilha</button>
-<p class="sub" id="dji-st" role="status" style="margin:12px 0 0"></p>
+<button id="b-dji" type="button" class="largo">Escolher planilha</button>
+<p class="sub" id="dji-st" role="status"></p>
 <div id="dji-lista"></div>
+<details class="como"><summary>Como baixar a planilha</summary>
+<p class="sub">No DJI SmartFarm, marque os voos no histórico e baixe a planilha. Depois escolha o arquivo aqui: os voos do mesmo talhão são somados num relatório só. A planilha é lida neste aparelho e não é enviada para lugar nenhum.</p>
+</details>
 </div>
-<p class="resumo" id="r-pos"></p>
-<div class="grid">
-<div><label for="cultura">Cultura</label><input id="cultura" type="text" placeholder="ex.: soja" autocomplete="off"></div>
-<div><label for="talhao">Talhão</label><input id="talhao" type="text" autocomplete="off"></div>
-<div><label for="piloto">Piloto remoto</label><input id="piloto" type="text" autocomplete="off"></div>
-<div><label for="data">Data</label><input id="data" type="date"></div>
+<div class="cx" id="r-onde">
+<h3><i>2</i>Onde e quando</h3>
+<div class="campos">
+<div class="l"><label for="data">Data</label><input id="data" type="date"></div>
 <div><label for="hini">Hora de início</label><input id="hini" type="time"></div>
 <div><label for="hfim">Hora de término</label><input id="hfim" type="time"></div>
-<div><label for="munic">Município e UF</label><input id="munic" type="text" placeholder="ex.: Barra do Corda, MA" autocomplete="off"></div>
-<div><label for="coord">Coordenadas da área</label><input id="coord" type="text" placeholder="latitude, longitude" autocomplete="off">
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button class="ghost" id="b-coord" type="button">Pegar daqui</button>
-<button id="b-mapa" type="button">Abrir mapa da área</button></div>
-<p class="sub" id="mapa-st" style="margin:8px 0 0"></p></div>
-<div><label for="ativ">Tipo de atividade</label><select id="ativ"><option>Aplicação de agrotóxico</option><option>Aplicação de fertilizante</option><option>Aplicação de inoculante</option><option>Aplicação de corretivo</option><option>Semeadura</option><option>Outra</option></select></div>
-<div><label for="receita">Receituário agronômico (nº)</label><input id="receita" type="text" placeholder="se for o caso" autocomplete="off"></div>
-<div><label for="anac">Identificação do drone na ANAC</label><input id="anac" type="text" placeholder="cadastro SISANT" autocomplete="off"></div>
-<div><label for="bicos">Quantos bicos</label><select id="bicos"><option value="2">2 bicos (padrão)</option><option value="4">4 bicos</option></select></div>
-<div><label for="ponta">Modelo do bico</label><select id="ponta"><option value="LX07550SX">LX07550SX (padrão)</option><option value="LX09550SX">LX09550SX (névoa)</option></select></div>
-<div><label for="faixa">Faixa efetiva (m)</label><input id="faixa" type="number" inputmode="decimal" step="0.1" value="9"></div>
-<div><label for="vel">Velocidade de voo (km/h)</label><input id="vel" type="number" inputmode="decimal" step="0.5" value="25"></div>
-<div><label for="alt">Altura sobre a cultura (m)</label><input id="alt" type="number" inputmode="decimal" step="0.1" value="3"></div>
+<div class="l"><label for="munic">Município e UF</label><input id="munic" type="text" placeholder="ex.: Barra do Corda, MA" autocomplete="off"></div>
+<div><label for="cultura">Cultura</label><input id="cultura" type="text" placeholder="ex.: soja" autocomplete="off"></div>
+<div><label for="talhao">Talhão</label><input id="talhao" type="text" autocomplete="off"></div>
+<div class="t"><label for="coord">Coordenadas da área</label><input id="coord" type="text" placeholder="latitude, longitude" autocomplete="off">
+<div class="lugar"><button id="b-mapa" type="button"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Abrir mapa da área</button><button class="ghost" id="b-coord" type="button">Pegar daqui</button></div>
+<p class="sub" id="mapa-st"></p></div>
+</div></div>
+<div class="cx">
+<h3><i>3</i>Drone e aplicação</h3>
+<p class="resumo" id="r-pos"></p>
+<div class="campos">
 <div><label for="exarea">Área aplicada (ha)</label><input id="exarea" type="number" inputmode="decimal" step="0.01"></div>
 <div><label for="exvol">Calda gasta (L)</label><input id="exvol" type="number" inputmode="decimal" step="0.1"></div>
 <div><label for="extempo">Tempo de voo (min)</label><input id="extempo" type="number" inputmode="decimal" step="1"></div>
-</div>
-<div class="out">
+<div><label for="vel">Velocidade de voo (km/h)</label><input id="vel" type="number" inputmode="decimal" step="0.5" value="25"></div>
+<div><label for="faixa">Faixa efetiva (m)</label><input id="faixa" type="number" inputmode="decimal" step="0.1" value="9"></div>
+<div><label for="alt">Altura sobre a cultura (m)</label><input id="alt" type="number" inputmode="decimal" step="0.1" value="3"></div>
+<div class="l"><label for="ativ">Tipo de atividade</label><select id="ativ"><option>Aplicação de agrotóxico</option><option>Aplicação de fertilizante</option><option>Aplicação de inoculante</option><option>Aplicação de corretivo</option><option>Semeadura</option><option>Outra</option></select></div>
+<div class="l"><label for="receita">Receituário agronômico (nº)</label><input id="receita" type="text" placeholder="se for o caso" autocomplete="off"></div>
+<div class="l"><label for="piloto">Piloto remoto</label><input id="piloto" type="text" autocomplete="off"></div>
+<div class="l"><label for="anac">Identificação do drone na ANAC</label><input id="anac" type="text" placeholder="cadastro SISANT" autocomplete="off"></div>
+<div class="l"><label for="bicos">Quantos bicos</label><select id="bicos"><option value="2">2 bicos (padrão)</option><option value="4">4 bicos</option></select></div>
+<div class="l"><label for="ponta">Modelo do bico</label><select id="ponta"><option value="LX07550SX">LX07550SX (padrão)</option><option value="LX09550SX">LX09550SX (névoa)</option></select></div>
+</div></div>
+<div class="cx">
+<h3><i>4</i>Resultado e o que falta</h3>
+<ul class="notes" id="n-pos"></ul>
+<p class="sub" id="clv-st" role="status"></p>
+<button class="ghost largo" id="b-clv" type="button" hidden>Buscar clima do dia do voo</button>
 <div class="kpi">
 <div><span>Taxa real</span><b class="big" id="o-treal">—</b><span class="unit">L/ha</span></div>
 <div><span>Diferença da planejada</span><b class="big" id="o-dif">—</b><span class="unit">%</span></div>
 <div><span>Rendimento real</span><b class="big" id="o-rreal">—</b><span class="unit">ha/h</span></div>
 </div>
 <div id="v-pos" class="verdict ok">Preencha área e calda gasta.</div>
-<ul class="notes" id="n-pos"></ul>
-<p class="sub" id="clv-st" role="status" style="margin:12px 0 0"></p>
-<button class="ghost" id="b-clv" type="button" style="margin-top:8px" hidden>Buscar clima do dia do voo</button>
-<div class="row">
+</div>
+<div class="cx">
+<h3><i>5</i>Salvar</h3>
+<div class="acoes">
 <button id="b-salvar">Salvar no diário</button>
 <button class="ghost" id="b-copiar">Copiar registro</button>
-</div>
-</div>
-<h3 style="margin-top:28px;font-size:19px">Diário de aplicações</h3>
+</div></div>
+<div class="cx">
+<h3>Diário de aplicações</h3>
 <p class="sub">O registro completo fica guardado só neste aparelho, neste navegador. A Portaria 298 manda guardar por 2 anos: copie cada registro para um lugar seguro, junto com o mapa da aplicação e o receituário.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Data</th><th>Cultura</th><th>Talhão</th><th>Área</th><th>Taxa real</th><th>Dif.</th><th>Delta T</th><th>Vento</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+</div>
 </div></section>
 
 
@@ -658,7 +739,7 @@ function faltaReg(){
 }
 function posvoo(){
  const f=faltaReg();
- $("n-pos").innerHTML="<li>"+(f.length?"Falta para o registro da Portaria 298: "+f.join(", ")+".":"Registro com todos os campos da Portaria 298.")+"</li>"
+ $("n-pos").innerHTML=`<li class="${f.length?"falta":"pronto"}">`+(f.length?"Falta para o registro da Portaria 298: "+f.map(x=>`<span class="it">${x}</span>`).join('<span class="vg">, </span>')+'<span class="vg">.</span>':"Registro com todos os campos da Portaria 298.")+"</li>"
   +"<li>Anexe o mapa da aplicação e, se for o caso, o receituário. "+(vooDeHoje()?"O clima é o da última leitura do app: leia durante a aplicação.":"O voo não é de hoje, então a leitura de agora não entra no registro.")+"</li>";
  const cr=climaReg();
  $("b-clv").hidden=vooDeHoje();
@@ -704,13 +785,13 @@ try{
  voos=Array.isArray(cru)?cru.filter(v=>v&&typeof v==="object"):[];
 }catch(e){voos=[]}
 function tabela(){
- const bt=(k,i,t)=>`<button class="ghost" data-${k}="${i}" style="padding:8px 14px;min-height:40px;font-size:13px;margin:4px 6px 4px 0">${t}</button>`;
+ const bt=(k,i,t)=>`<button class="ghost" data-${k}="${i}">${t}</button>`;
  const dia=d=>/^\d{4}-\d\d-\d\d$/.test(d)?d.split("-").reverse().join("/"):d;
  // no celular o cabeçalho some, então cada valor leva o próprio nome
  $("tb").innerHTML=voos.length?voos.map((v,i)=>"<tr>"+[["Data",dia(v.data)],["Cultura",v.cultura],["Talhão",v.talhao],
    ["Área",v.area,"ha"],["Taxa real",v.taxa,"L/ha"],["Diferença",v.dif],["Delta T",v.dt],["Vento",v.vento,"km/h"]]
    .map(([l,x,u])=>`<td data-l="${l}">${esc(x)}${u&&x!=null&&x!=="—"?" "+u:""}</td>`).join("")
-  +`<td class="sem">${v.reg?bt("c",i,"Copiar"):""}${temMapa(v.mapa)?bt("m",i,"Mapa"):""}${bt("i",i,"Apagar")}</td></tr>`).join("")
+  +`<td class="sem"><div class="bts">${v.reg?bt("c",i,"Copiar"):""}${temMapa(v.mapa)?bt("m",i,"Mapa"):""}${bt("i",i,"Apagar")}</div></td></tr>`).join("")
   :'<tr><td colspan="9" class="sem" style="color:var(--mut)">Nenhuma aplicação salva ainda.</td></tr>';
 }
 function esc(s){return String(s??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -860,10 +941,10 @@ function voosDJI(linhas){
  return {lista:lista.reverse(),fora};
 }
 function djiMostra(){
- $("dji-lista").innerHTML=djiL.map((g,i)=>`<div style="padding:12px 0;border-top:1px solid var(--line);margin-top:${i?0:12}px">
+ $("dji-lista").innerHTML=djiL.map((g,i)=>`<div class="dji">
   <b>${esc(g.talhao||"Talhão sem nome")}</b>${voos.some(v=>v.dji===g.id)?' <span class="sub">· já salvo no diário</span>':""}
-  <div class="sub" style="margin:2px 0 8px">${g.dia.split("-").reverse().join("/")}, ${g.hi} às ${g.hf} · ${g.n} voo${g.n>1?"s":""} · ${fm(g.area,2)} ha · ${fm(g.total,1)} L · ${fm(g.total/g.area,1)} L/ha</div>
-  <button class="ghost" type="button" data-g="${i}" style="min-height:40px;padding:8px 14px">Preencher relatório</button></div>`).join("");
+  <div class="sub">${g.dia.split("-").reverse().join("/")}, ${g.hi} às ${g.hf} · ${g.n} voo${g.n>1?"s":""} · ${fm(g.area,2)} ha · ${fm(g.total,1)} L · ${fm(g.total/g.area,1)} L/ha</div>
+  <button class="ghost largo" type="button" data-g="${i}">Preencher relatório</button></div>`).join("");
 }
 $("b-dji").addEventListener("click",()=>$("dji-arq").click());
 $("dji-arq").addEventListener("change",async e=>{
@@ -886,7 +967,7 @@ $("dji-lista").addEventListener("click",e=>{
   exarea:n(g.area,2),exvol:n(g.total,1),extempo:n(g.min,0),vel:n(g.vel,1),alt:n(g.alt,1),faixa:n(g.faixa,1)};
  Object.entries(P).forEach(([k,v])=>{$(k).value=v});
  semPlano=true;djiAtual=g.id;MAPA=null;mapaSt();CLV=null;clvMsg="";
- tudo();$("r-pos").scrollIntoView({block:"start"});
+ tudo();$("r-onde").scrollIntoView({block:"start"});
  climaVoo();
 });
 // quem confirma a taxa na aba Calda volta a ter comparação com o planejado
