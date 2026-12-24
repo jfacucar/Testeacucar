@@ -290,9 +290,9 @@ que alcança a sua altura é o da fumaça: se ela espalha para os lados em vez d
 </div>
 <div id="sat-frente" hidden style="margin-top:12px">
  <div class="sub" style="font-weight:700;color:#0f3d2e;margin-bottom:7px">O que vem pela frente</div>
- <div id="sat-prev" style="display:flex;gap:7px"></div>
+ <div id="sat-prev" style="display:flex;gap:5px"></div>
 </div>
-<p class="sub" style="margin:9px 0 0">GOES-19, infravermelho, imagem nova de 10 em 10 minutos com cerca de meia hora de atraso. A cruz é você, o chão embaixo é imagem de satélite da NASA e os botões + e &minus; aproximam e afastam. As cores frias no meio da nuvem são topo alto, de célula carregada. <b>O satélite enxerga o topo da nuvem, não a chuva no chão</b>: serve para ver de onde o tempo vem, não para cravar a hora em que a chuva cai no seu talhão. A barra anda na última hora de imagem. <b>Para frente não existe imagem de satélite</b>: nenhum satélite fotografa o que ainda não aconteceu, então as horas seguintes vêm da previsão, em número, não em foto.</p>
+<p class="sub" style="margin:9px 0 0">GOES-19, infravermelho, imagem nova de 10 em 10 minutos com cerca de meia hora de atraso. A cruz é você, o chão embaixo é imagem de satélite da NASA e os botões + e &minus; aproximam e afastam. As cores frias no meio da nuvem são topo alto, de célula carregada. <b>O satélite enxerga o topo da nuvem, não a chuva no chão</b>: serve para ver de onde o tempo vem, não para cravar a hora em que a chuva cai no seu talhão. A barra anda na última hora de imagem. <b>Para frente não existe imagem de satélite</b>: nenhum satélite fotografa o que ainda não aconteceu, então as horas seguintes vêm da previsão, em número, não em foto. Também não dá para dizer o rumo da nuvem pela imagem: aqui ela cresce e morre no lugar mais do que caminha, e medir o crescimento como se fosse movimento apontaria rumo errado.</p>
 </div>
 <div class="out" id="reais-box" style="margin-top:14px;display:none">
 <h3 style="margin:0 0 10px;font-size:17px">Medição real mais perto de você</h3>
@@ -974,20 +974,32 @@ async function frente(la,lo){
  let k=h.time.findIndex(t=>Date.parse(t)>agora);
  if(k<0)return;
  const cx=$("sat-prev"); cx.innerHTML="";
- for(let i=k;i<Math.min(k+3,h.time.length);i++){
+ for(let i=k;i<Math.min(k+6,h.time.length);i++){
   const nu=h.cloud_cover[i], mm=h.precipitation[i], pr=h.precipitation_probability[i];
   const molha=(typeof mm==="number"&&mm>=0.2)||(typeof pr==="number"&&pr>=60);
   const el=document.createElement("div");
-  el.style.cssText="flex:1;border-radius:12px;padding:9px 7px;text-align:center;"
+  el.style.cssText="flex:1;min-width:0;border-radius:11px;padding:8px 4px;text-align:center;"
    +(molha?"background:#fde8e4":"background:#eef4f1");
-  el.innerHTML=`<div style="font-size:12px;color:#5a6b63;font-weight:600">${hhmm(new Date(h.time[i]))}</div>`
-   +`<div style="font-size:17px;font-weight:700;color:#0f3d2e;margin-top:2px">${typeof nu==="number"?nu+"%":"—"}</div>`
-   +`<div style="font-size:11px;color:#5a6b63">nuvem</div>`
-   +`<div style="font-size:13px;font-weight:600;margin-top:4px;color:${molha?"#b3321f":"#0f3d2e"}">`
-   +`${typeof mm==="number"?fm(mm,1)+" mm":"—"}</div>`;
+  el.innerHTML=`<div style="font-size:11.5px;color:#5a6b63;font-weight:600">${hhmm(new Date(h.time[i]))}</div>`
+   +`<div style="font-size:16px;font-weight:700;color:${molha?"#b3321f":"#0f3d2e"};margin-top:3px">`
+   +`${typeof pr==="number"?pr+"%":"—"}</div>`
+   +`<div style="font-size:10px;color:#5a6b63;line-height:1.2">chance<br>de chuva</div>`
+   +`<div style="font-size:11px;color:#5a6b63;margin-top:4px">${typeof nu==="number"?nu+"% nuvem":""}</div>`;
   cx.appendChild(el);
  }
  if(cx.children.length)$("sat-frente").hidden=false;
+}
+// A hora que o satélite ainda não varreu volta como imagem preta inteira, sem
+// erro nenhum. Só olhando os pixels dá para saber que não tem nada ali.
+const cvz=document.createElement("canvas"); cvz.width=cvz.height=12;
+function vazia(im){
+ try{
+  const c=cvz.getContext("2d",{willReadFrequently:true});
+  c.drawImage(im,0,0,12,12);
+  const d=c.getImageData(0,0,12,12).data;
+  for(let i=0;i<d.length;i+=4) if(d[i]>6||d[i+1]>6||d[i+2]>6) return false;
+  return true;
+ }catch(e){return false}   // canvas bloqueado: melhor mostrar do que esconder
 }
 let satT=null;
 // meio-lado do quadro em graus; 1 grau de latitude são uns 111 km
@@ -998,11 +1010,13 @@ function satelite(la,lo){
  const sec=$("sat-sec"); if(!sec)return;
  satLa=la; satLo=lo;
  const d=SATZ[satN], bb=[(lo-d).toFixed(2),(la-d).toFixed(2),(lo+d).toFixed(2),(la+d).toFixed(2)].join(",");
- // O GOES publica com cerca de meia hora de atraso, então recua 35 min e
- // desce ao múltiplo de 10 minutos, que é o passo da varredura.
- const base=Math.floor((Date.now()-35*60000)/6e5)*6e5;
- // uma hora de imagem real, de 10 em 10 minutos
- const N=7;
+ // O atraso do GOES varia de uns 20 a 40 minutos, então pede desde 10 minutos
+ // atrás e deixa os quadros que ainda não existem caírem fora sozinhos: o
+ // serviço devolve uma imagem toda preta para a hora que não tem, e essa a
+ // gente descarta no onload.
+ const base=Math.floor((Date.now()-10*60000)/6e5)*6e5;
+ // pede mais quadros do que vai mostrar: os primeiros costumam estar vazios
+ const N=9;
  const cx=$("sat-quadros");
  cx.innerHTML="";
  const im=[], hs=[];
@@ -1016,7 +1030,11 @@ function satelite(la,lo){
   const t=new Date(base-(N-1-i)*6e5);
   hs.push(hhmm(t));
   el.dataset.ruim="";
-  el.onload=()=>{carregou++;if(carregou===1){sec.hidden=false;el.style.opacity=1}};
+  el.crossOrigin="anonymous";
+  el.onload=()=>{
+   if(vazia(el)){el.dataset.ruim="1";return}
+   carregou++; if(carregou===1){sec.hidden=false;el.style.opacity=1}
+  };
   el.onerror=()=>{el.dataset.ruim="1"};
   el.src="https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap"
    +"&VERSION=1.1.1&LAYERS=GOES-East_ABI_Band13_Clean_Infrared&STYLES=&SRS=EPSG:4326"
@@ -1044,6 +1062,7 @@ function satelite(la,lo){
  $("sat-menos").disabled=satN>=SATZ.length-1;
  const bar=$("sat-bar"), play=$("sat-play");
  bar.max=N-1;
+ const ajustaBarra=()=>{const b=im.filter(e=>!e.dataset.ruim).length; if(b)bar.max=b-1};
  const mostra=j=>{
   im.forEach(e=>e.style.opacity=0);
   if(im[j]){im[j].style.opacity=1;$("sat-hora").textContent=hs[j]}
@@ -1053,7 +1072,8 @@ function satelite(la,lo){
   bar.addEventListener("input",()=>{      // mexeu na barra: para e obedece
    satRoda=false; clearTimeout(satT);
    play.innerHTML="&#9654;"; play.setAttribute("aria-label","Rodar");
-   satMostra(+bar.value);
+   const bons=im.map((e,i)=>i).filter(i=>!im[i].dataset.ruim);
+   satMostra(bons[Math.min(+bar.value,bons.length-1)]);
   });
   play.addEventListener("click",()=>{
    satRoda=!satRoda;
@@ -1070,7 +1090,7 @@ function satelite(la,lo){
   const bons=im.map((e,i)=>i).filter(i=>!im[i].dataset.ruim&&im[i].complete&&im[i].naturalWidth>0);
   if(!bons.length){satT=setTimeout(passo,700);return}
   const j=bons[k%bons.length];
-  bar.value=j;
+  ajustaBarra(); bar.value=bons.indexOf(j);
   im.forEach(e=>e.style.opacity=0);
   im[j].style.opacity=1;
   $("sat-hora").textContent=hs[j];
