@@ -103,6 +103,31 @@ body{padding-bottom:86px}
 .v3.ok{background:#e6f6ec;color:#0d3f22;border:1.5px solid #b9e3c8}
 .v3.warn{background:#ffd84d;color:#3d2a00;border:1.5px solid #f0c227}
 .v3.bad{background:#e8402c;color:#fff;border:1.5px solid #c92d1b}
+.rot{font-size:13px;color:var(--mut);margin-bottom:9px;font-weight:600}
+.gcab{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:11px}
+.gnome{font-size:22px;font-weight:700;color:var(--ink);line-height:1.1}
+.gnumw{display:flex;align-items:baseline;gap:3px}
+.gnumw input{width:86px;border:0;background:0;padding:0;text-align:right;
+ font:700 30px Inter,system-ui,sans-serif;color:#2e9e78;line-height:1;-moz-appearance:textfield}
+.gnumw input::-webkit-outer-spin-button,.gnumw input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.gnumw em{font-size:13px;font-style:normal;color:var(--mut)}
+.gnumw input:focus{outline:0;border-bottom:2px solid #2e9e78;border-radius:0}
+.regua{position:relative;height:26px;margin:2px 0 1px}
+.barras{display:flex;height:13px;border-radius:999px;overflow:hidden;position:absolute;top:7px;left:0;right:0}
+.barras span:nth-child(1){flex:99}.barras span:nth-child(2){flex:47}.barras span:nth-child(3){flex:75}
+.barras span:nth-child(4){flex:81}.barras span:nth-child(5){flex:134}.barras span:nth-child(6){flex:14}
+.fx0{background:#cfe9ff}.fx1{background:#9fd3f5}.fx2{background:#5fb6e0}
+.fx3{background:#3f93bf}.fx4{background:#2f6f97}.fx5{background:#234f6d}
+.marca{position:absolute;top:1px;width:5px;height:25px;border-radius:3px;background:#0f3d2e;
+ box-shadow:0 0 0 3px var(--card),0 1px 4px rgba(0,0,0,.3);transform:translateX(-50%);pointer-events:none}
+.regua input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;-webkit-appearance:none;appearance:none;background:0}
+.regua input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px}
+.regua input[type=range]::-moz-range-thumb{width:34px;height:34px;border:0;background:0}
+.escala{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-bottom:17px}
+.pills{display:flex;flex-wrap:wrap;gap:7px}
+.pill{padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);
+ font:400 13.5px Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.pill.on{border-color:#2e9e78;background:#2e9e78;color:#fff;font-weight:600}
 .satbt{width:38px;height:38px;border-radius:11px;border:0;background:rgba(10,22,18,.72);
  color:#fff;font-size:21px;font-weight:600;line-height:1;cursor:pointer;backdrop-filter:blur(7px);
  -webkit-backdrop-filter:blur(7px);box-shadow:0 1px 6px rgba(0,0,0,.35);touch-action:manipulation}
@@ -206,21 +231,33 @@ body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 <div class="cards" id="cards"></div>
 <div class="out" style="margin-top:16px">
 <h3 style="margin:0 0 12px;font-size:17px">Do seu trabalho</h3>
-<p class="sub" style="margin:0 0 14px">O clima vem pronto. O que depende da sua escolha continua aqui.</p>
-<div class="grid">
-<div><label for="tipo">Tipo de produto</label><select id="tipo">
-<option value="0">Não informar</option><option value="hs">Herbicida sistêmico</option><option value="hc">Herbicida de contato</option><option value="fi">Fungicida ou inseticida</option><option value="des">Dessecação</option></select></div>
-<div><label for="gclasse">Classe de gota</label><select id="gclasse">
-<option value="">Escolher pela classe</option>
-<option value="100">Muito fina &mdash; 50 a 149 µm</option>
-<option value="173">Fina &mdash; 150 a 196 µm</option>
-<option value="234">Média &mdash; 197 a 271 µm</option>
-<option value="312">Grossa &mdash; 272 a 352 µm</option>
-<option value="420">Muito grossa &mdash; 353 a 486 µm</option>
-<option value="493">Extremamente grossa &mdash; 487 a 500 µm</option></select></div>
-<div><label for="gota">ou o número exato, DV0.5 (µm)</label><input id="gota" type="number" inputmode="decimal" step="10" min="50" max="500" value="200"></div>
-<div><label for="alvo">Sensível a favor do vento</label><select id="alvo"><option value="0">Nada por perto</option><option value="1">Lavoura, apiário ou casa a favor</option></select></div>
+<p class="sub" style="margin:0 0 16px">O clima vem pronto. O que depende da sua escolha continua aqui.</p>
+
+<div class="gcab">
+ <div><div class="rot" style="margin:0">Tamanho de gota</div><div class="gnome" id="gnome">Média</div></div>
+ <div class="gnumw"><input id="gota" type="number" inputmode="numeric" min="50" max="500" step="1" value="200" aria-label="Tamanho de gota em micrômetros"><em>µm</em></div>
 </div>
+<div class="regua">
+ <div class="barras"><span class="fx0"></span><span class="fx1"></span><span class="fx2"></span><span class="fx3"></span><span class="fx4"></span><span class="fx5"></span></div>
+ <div class="marca" id="gmarca"></div>
+ <input id="gbar" type="range" min="50" max="500" step="1" value="200" aria-label="Arraste para mudar o tamanho de gota">
+</div>
+<div class="escala"><span>50</span><span>fina</span><span>média</span><span>grossa</span><span>500</span></div>
+
+<div class="rot">Tipo de produto <span style="font-weight:400;opacity:.75">(muda o limite de vento)</span></div>
+<div class="pills" id="p-tipo">
+ <button type="button" class="pill" data-v="hs">Herbicida sistêmico</button>
+ <button type="button" class="pill" data-v="hc">Herbicida de contato</button>
+ <button type="button" class="pill" data-v="fi">Fungicida ou inseticida</button>
+ <button type="button" class="pill" data-v="des">Dessecação</button>
+</div>
+
+<div class="rot" style="margin-top:17px">Sensível a favor do vento</div>
+<div class="pills" id="p-alvo">
+ <button type="button" class="pill on" data-v="0">Nada por perto</button>
+ <button type="button" class="pill" data-v="1">Lavoura, apiário ou casa</button>
+</div>
+<input type="hidden" id="tipo" value="0"><input type="hidden" id="alvo" value="0">
 </div>
 <h3 class="sec3">Por que esse veredito</h3>
 <div class="motivos" id="n-cond"></div>
@@ -1226,20 +1263,46 @@ function tudo(){calib();condicoes();calda();posvoo();
  $("r-calda").textContent=`Da calibração: ${fm(cal.taxa,1)} L/ha, faixa de ${fm(cal.faixa,1)} m, tanque de ${d.tk} L.`;
  $("r-pos").textContent=`Planejado: ${fm(cal.taxa,1)} L/ha a ${fm(cal.v,1)} km/h e ${fm(cal.alt,1)} m de altura.`;
 }
-// A classe e o número são a mesma informação em duas formas: escolher a
-// classe põe o meio da faixa, digitar o número acerta a classe sozinho.
+// Régua, número e nome da classe mostram a mesma gota de três jeitos.
+// Mexer em um acerta os outros, e nada aqui inventa valor fora de 50 a 500,
+// que é o que o T70P alcança.
 (function(){
- const gc=$("gclasse"), gn=$("gota");
- if(!gc||!gn)return;
- const FX=[[50,149,"100"],[150,196,"173"],[197,271,"234"],[272,352,"312"],[353,486,"420"],[487,500,"493"]];
- const acerta=()=>{
-  const g=Number(gn.value);
-  const f=Number.isFinite(g)?FX.find(x=>g>=x[0]&&g<=x[1]):null;
-  gc.value=f?f[2]:"";
+ const gn=$("gota"), gb=$("gbar"), gm=$("gmarca"), gnm=$("gnome");
+ if(!gn||!gb)return;
+ const lim=g=>Math.min(500,Math.max(50,Math.round(g)));
+ const pinta=g=>{
+  gm.style.left=((g-50)/450*100)+"%";
+  gnm.textContent=classe(g);
  };
- gc.addEventListener("change",()=>{if(gc.value)gn.value=gc.value});
- gn.addEventListener("input",acerta);
- acerta();
+ gb.addEventListener("input",()=>{gn.value=gb.value;pinta(+gb.value);
+  gn.dispatchEvent(new Event("input",{bubbles:true}))});
+ gn.addEventListener("input",()=>{
+  const g=Number(gn.value);
+  if(!Number.isFinite(g))return;
+  gb.value=lim(g); pinta(lim(g));
+ });
+ // sai do campo com valor impossível: volta para dentro do que o drone faz
+ gn.addEventListener("change",()=>{
+  const g=Number(gn.value);
+  gn.value=Number.isFinite(g)?lim(g):200;
+  gb.value=gn.value; pinta(+gn.value);
+  gn.dispatchEvent(new Event("input",{bubbles:true}));
+ });
+ gb.value=gn.value; pinta(+gn.value);
+})();
+// Pílulas no lugar das listas: o valor continua guardado num campo oculto,
+// então o resto do app lê exatamente como lia antes.
+(function(){
+ [["p-tipo","tipo"],["p-alvo","alvo"]].forEach(([cx,alvo])=>{
+  const c=$(cx), e=$(alvo);
+  if(!c||!e)return;
+  c.addEventListener("click",ev=>{
+   const b=ev.target.closest(".pill"); if(!b)return;
+   c.querySelectorAll(".pill").forEach(x=>x.classList.toggle("on",x===b));
+   e.value=b.dataset.v;
+   e.dispatchEvent(new Event("change",{bubbles:true}));
+  });
+ });
 })();
 document.addEventListener("input",tudo);document.addEventListener("change",tudo);
 tabela();tudo();abre(location.hash.slice(1),false);
