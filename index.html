@@ -2051,7 +2051,10 @@ function convLe(){
 }
 function convUsa(){
  if(!lgConv||!USU)return;
- if(USU.papel!=="piloto"||USU.emp){$("ct-idx").textContent="Este link de convite é para piloto sem empresa.";lgConv="";return}
+ const c=lgConv;lgConv="";
+ if(USU.papel!=="piloto"){alert(`Este link de convite é para criar conta de piloto, e você está na conta ${USU.nome}. Saia desta conta e abra o link de novo, ou mande o link para o piloto.`);return}
+ if(USU.emp){alert("Você já está numa empresa. Para trocar, peça ao administrador para tirar você da empresa atual.");return}
+ lgConv=c;
  $("ct-id").value=idBonito(lgConv);lgConv="";
  abre("conta",true);$("ct-idx").textContent="ID do convite preenchido. Toque em Enviar pedido.";
 }
@@ -3864,7 +3867,11 @@ $("b-menu").addEventListener("click",e=>{e.stopPropagation();menu($("menu").hidd
 $("menu").addEventListener("click",e=>{const b=e.target.closest("button[data-ir]");if(b)abre(b.dataset.ir,true)});
 document.addEventListener("click",e=>{if(!$("menu").hidden&&!e.target.closest("#menu,#b-menu"))menu(false)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});
-addEventListener("hashchange",()=>abre(location.hash.slice(1),false));
+// o convite pode chegar com o app já aberto: aí só o endereço muda, sem recarregar
+addEventListener("hashchange",()=>{
+ if(/^#conv=/.test(location.hash)){convLe();if(USU)convUsa();else if(FB&&lgConv){lgModo(true);$("login").hidden=false;document.body.style.overflow="hidden"}return}
+ abre(location.hash.slice(1),false);
+});
 
 function tudo(){unPinta();plano();condicoes();calda();posvoo();
  $("cal-eq").hidden=!temConta()||!!MEQ.dr;

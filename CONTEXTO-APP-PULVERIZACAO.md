@@ -185,7 +185,9 @@ Conta → Meus pilotos, com Copiar ID, Copiar link de convite e Gerar outro ID
 
 O link é `…/#conv=CODIGO`: `convLe()` roda antes de tudo, guarda em `lgConv` e limpa o
 endereço (senão `abre()` trataria como aba); `convUsa()` preenche o campo depois do
-login. Decisão do dono: quem entra por ID é liberado pela empresa, sem passar por ele;
+login. **Com o app já aberto o link só troca o endereço, sem recarregar**: por isso o
+`hashchange` trata `#conv=` antes de chamar `abre()`. Quem abre o convite logado como
+empresa ou administrador, ou piloto que já tem empresa, recebe um aviso na tela. Decisão do dono: quem entra por ID é liberado pela empresa, sem passar por ele;
 ele segue podendo desativar, e a empresa não religa quem tem `bloq`.
 
 ### A empresa e os relatórios dos pilotos
