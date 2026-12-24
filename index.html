@@ -929,8 +929,8 @@ $("b-coord").addEventListener("click",e=>{
 
 // ---- Conta e nuvem (Firebase, sem biblioteca) ----
 // Identificação do projeto. Não é segredo: quem protege os dados são o login e
-// as regras em firebase/regras.rules. Enquanto for null, o app roda sem login.
-const FB=null;
+// as regras em firebase/regras.rules. Com null no lugar, o app roda sem login.
+const FB={apiKey:"AIzaSyDSLL14hvckDxhSaKMbOu4q7K97GMxKwMQ",projectId:"drone-01-e044d"};
 const SES="pulv.sess.v1", RSC="pulv.rasc.v1:", CUR="pulv.curs.v1:";
 let fbT=null, fbAte=0, nvRoda=false, nvDeNovo=false, nvErro="", nvHora=null, EQP=[], eqConvite="";
 let rcPronto=false, rcSujo=false, rcVer="", rcUlt="", rcTimer=0;
