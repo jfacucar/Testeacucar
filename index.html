@@ -78,6 +78,8 @@ button.ghost{background:transparent;color:var(--deep);border:1px solid var(--dee
 #calda #cd-mais{width:100%;min-height:56px;margin-top:12px;border-radius:28px;border:2px solid var(--deep);font-size:17px}
 :root[data-theme=dark] #calda #cd-mais{border-color:var(--lime)}
 #calda .pc-h label{margin:0}
+#calda .rm{margin-top:12px;min-height:48px;width:100%;color:#a32121;border-color:#e3b4b4;background:transparent;font-weight:600}
+#calda .pc{position:relative}#calda .rm-t{position:absolute;top:10px;right:12px;width:auto;margin:0;padding:0 16px;min-height:40px}
 @media(max-width:359px){#calda .cd-dose{grid-template-columns:1fr}#calda .pc{padding:12px}#calda .pc-h button{padding:0 12px;font-size:14px}}
 
 .verdict{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-size:clamp(20px,3.4vw,26px);
@@ -409,6 +411,7 @@ body.ceu #condicoes .sky{margin-top:0;border-radius:0 0 30px 30px}
 .sv{border-radius:12px;padding:12px 14px;margin-bottom:12px}.sv.ok{background:#d9f2dd;color:#0c3d1d}.sv.warn{background:#ffe8c9;color:#5a3300}.sv.bad{background:#ffd3ca;color:#5f1206}
 #relatorio .linha{border:0;padding:0;margin:0 0 18px}#relatorio .linha legend{font-weight:700;font-size:14px;padding:0;margin-bottom:8px}
 #mol{position:fixed;inset:0;z-index:66;overflow-y:auto;overscroll-behavior:contain;background:light-dark(#eef3ef,#071a14);color:var(--ink);padding:calc(12px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom))}#mol[hidden]{display:none}#mol>*{max-width:640px;margin-inline:auto}#mol .mt1{display:flex;align-items:center;gap:12px;margin-bottom:14px}#mol .mt1 b{font-size:19px;line-height:1.25;overflow-wrap:anywhere;min-width:0}#mol .mt1 button{flex:none;min-height:46px;padding-inline:16px}#mol-m{display:flex;gap:8px;margin:0 auto 14px}#mol-m[hidden]{display:none}#mol-m .pill{flex:1;margin:0;min-height:48px}#mol-m .pill:not(.on){background:var(--pap);color:var(--ink);border-color:var(--bor)}#mol label{display:block;font-weight:600;margin-bottom:6px}#mol input{display:block;width:100%;min-height:50px;font-size:17px}
+#mol-cat{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}#mol-cat .pill{flex:0 0 auto;margin:0;min-height:44px;padding-inline:14px}#mol .grp{margin:18px 2px 8px;font-size:15px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
 #mol-st{font-size:15px;color:var(--mut);margin:12px auto}#mol .it2{display:block;width:100%;text-align:left;background:var(--pap);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:13px 15px;margin:0 0 9px;min-height:56px;font:inherit;cursor:pointer;overflow-wrap:anywhere}#mol .it2 b{display:block;font-size:17px;line-height:1.3}#mol .it2 small{display:block;font-size:14px;line-height:1.4;color:var(--mut);margin-top:3px}#mol h4{margin:18px 0 9px;font-size:15px}#mol .fonte{font-size:13px;line-height:1.45;color:var(--mut);margin-top:16px}
 #assina{position:fixed;inset:0;z-index:65;background:#f4f8f5;color:#0d1a15;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));gap:12px}#assina[hidden]{display:none}
 #assina b{font-size:18px}#assina canvas{flex:1;min-height:0;width:100%;background:#dfe7e2;border-radius:14px;touch-action:none}
@@ -698,7 +701,7 @@ section:not(#calda),#navb{touch-action:manipulation}
 <div><label for="taxa" id="taxa-l">Vazão (L/ha)</label><input id="taxa" type="number" inputmode="decimal" step="0.5" value="15"></div>
 </div>
 <h3 class="cdh">2. Produtos da calda</h3>
-<div class="pc" id="cd-xad"><b class="pc-t">Adjuvante</b>
+<div class="pc" id="cd-xad"><b class="pc-t">Adjuvante</b><button class="ghost rm rm-t" type="button" data-rm="ad">Limpar</button>
 <div><label for="adn">Produto</label><input id="adn" type="text" list="dl-ad" placeholder="ex.: espalhante adesivo" autocomplete="off"><datalist id="dl-ad"></datalist></div>
 <div class="cd-dose"><div><label for="add">Dose</label><input id="add" type="number" inputmode="decimal" step="any" placeholder="da bula"></div>
 <div><label for="adu">Unidade</label><select id="adu"><option>L/ha</option><option>mL/ha</option><option>% v/v</option></select></div></div></div>
@@ -710,7 +713,7 @@ section:not(#calda),#navb{touch-action:manipulation}
 <div><label for="un">Unidade</label><select id="un"><option>L/ha</option><option>mL/ha</option><option>kg/ha</option><option>g/ha</option></select></div></div></div>
 <div class="cd2"><div><label for="c1f">Formulação</label><select id="c1f"><option value="">—</option><option value="WP">WP · pó molhável</option><option value="WG">WG · granulado dispersível</option><option value="SG">SG · granulado solúvel</option><option value="SC">SC · suspensão concentrada</option><option value="SL">SL · concentrado solúvel</option><option value="EC">EC · concentrado emulsionável</option><option value="EW">EW · emulsão óleo em água</option><option value="SE">SE · suspo-emulsão</option><option value="ME">ME · microemulsão</option><option value="OD">OD · dispersão em óleo</option><option value="CS">CS · suspensão de cápsulas</option><option value="SP">SP · pó solúvel</option><option value="DF">DF · granulado fluido</option><option value="GR">GR · granulado</option></select></div>
 <div><label for="c1r">Função na mistura</label><select id="c1r"><option value="">Automático (pela formulação)</option><option value="cond">Condicionador, antiespumante ou redutor de deriva</option><option value="adj">Adjuvante ou óleo</option><option value="fol">Fertilizante foliar</option></select></div></div>
-</div>
+<button class="ghost rm" type="button" data-rm="1">Limpar produto 1</button></div>
 <div class="pc" id="cd-r2" hidden><details open><summary><b>Produto 2</b><span class="pc-n" data-n="c2n"></span></summary>
 <div class="pc-h"><label for="c2n">Produto</label><button class="ghost" data-mol="2" type="button">Procurar produto</button></div>
 <div class="escw" hidden><label for="cpe2">Meus produtos</label><select class="esc" id="cpe2" data-pe="2"></select></div>
@@ -719,7 +722,7 @@ section:not(#calda),#navb{touch-action:manipulation}
 <div><label for="c2u">Unidade</label><select id="c2u"><option>L/ha</option><option>mL/ha</option><option>kg/ha</option><option>g/ha</option></select></div></div>
 <div class="cd2"><div><label for="c2f">Formulação</label><select id="c2f"><option value="">—</option><option value="WP">WP · pó molhável</option><option value="WG">WG · granulado dispersível</option><option value="SG">SG · granulado solúvel</option><option value="SC">SC · suspensão concentrada</option><option value="SL">SL · concentrado solúvel</option><option value="EC">EC · concentrado emulsionável</option><option value="EW">EW · emulsão óleo em água</option><option value="SE">SE · suspo-emulsão</option><option value="ME">ME · microemulsão</option><option value="OD">OD · dispersão em óleo</option><option value="CS">CS · suspensão de cápsulas</option><option value="SP">SP · pó solúvel</option><option value="DF">DF · granulado fluido</option><option value="GR">GR · granulado</option></select></div>
 <div><label for="c2r">Função na mistura</label><select id="c2r"><option value="">Automático (pela formulação)</option><option value="cond">Condicionador, antiespumante ou redutor de deriva</option><option value="adj">Adjuvante ou óleo</option><option value="fol">Fertilizante foliar</option></select></div></div>
-<p class="sub" id="c2x"></p></details></div>
+<p class="sub" id="c2x"></p><button class="ghost rm" type="button" data-rm="2">Excluir produto 2</button></details></div>
 <div class="pc" id="cd-r3" hidden><details open><summary><b>Produto 3</b><span class="pc-n" data-n="c3n"></span></summary>
 <div class="pc-h"><label for="c3n">Produto</label><button class="ghost" data-mol="3" type="button">Procurar produto</button></div>
 <div class="escw" hidden><label for="cpe3">Meus produtos</label><select class="esc" id="cpe3" data-pe="3"></select></div>
@@ -728,7 +731,7 @@ section:not(#calda),#navb{touch-action:manipulation}
 <div><label for="c3u">Unidade</label><select id="c3u"><option>L/ha</option><option>mL/ha</option><option>kg/ha</option><option>g/ha</option></select></div></div>
 <div class="cd2"><div><label for="c3f">Formulação</label><select id="c3f"><option value="">—</option><option value="WP">WP · pó molhável</option><option value="WG">WG · granulado dispersível</option><option value="SG">SG · granulado solúvel</option><option value="SC">SC · suspensão concentrada</option><option value="SL">SL · concentrado solúvel</option><option value="EC">EC · concentrado emulsionável</option><option value="EW">EW · emulsão óleo em água</option><option value="SE">SE · suspo-emulsão</option><option value="ME">ME · microemulsão</option><option value="OD">OD · dispersão em óleo</option><option value="CS">CS · suspensão de cápsulas</option><option value="SP">SP · pó solúvel</option><option value="DF">DF · granulado fluido</option><option value="GR">GR · granulado</option></select></div>
 <div><label for="c3r">Função na mistura</label><select id="c3r"><option value="">Automático (pela formulação)</option><option value="cond">Condicionador, antiespumante ou redutor de deriva</option><option value="adj">Adjuvante ou óleo</option><option value="fol">Fertilizante foliar</option></select></div></div>
-<p class="sub" id="c3x"></p></details></div>
+<p class="sub" id="c3x"></p><button class="ghost rm" type="button" data-rm="3">Excluir produto 3</button></details></div>
 <div class="pc" id="cd-r4" hidden><details open><summary><b>Produto 4</b><span class="pc-n" data-n="c4n"></span></summary>
 <div class="pc-h"><label for="c4n">Produto</label><button class="ghost" data-mol="4" type="button">Procurar produto</button></div>
 <div class="escw" hidden><label for="cpe4">Meus produtos</label><select class="esc" id="cpe4" data-pe="4"></select></div>
@@ -737,7 +740,7 @@ section:not(#calda),#navb{touch-action:manipulation}
 <div><label for="c4u">Unidade</label><select id="c4u"><option>L/ha</option><option>mL/ha</option><option>kg/ha</option><option>g/ha</option></select></div></div>
 <div class="cd2"><div><label for="c4f">Formulação</label><select id="c4f"><option value="">—</option><option value="WP">WP · pó molhável</option><option value="WG">WG · granulado dispersível</option><option value="SG">SG · granulado solúvel</option><option value="SC">SC · suspensão concentrada</option><option value="SL">SL · concentrado solúvel</option><option value="EC">EC · concentrado emulsionável</option><option value="EW">EW · emulsão óleo em água</option><option value="SE">SE · suspo-emulsão</option><option value="ME">ME · microemulsão</option><option value="OD">OD · dispersão em óleo</option><option value="CS">CS · suspensão de cápsulas</option><option value="SP">SP · pó solúvel</option><option value="DF">DF · granulado fluido</option><option value="GR">GR · granulado</option></select></div>
 <div><label for="c4r">Função na mistura</label><select id="c4r"><option value="">Automático (pela formulação)</option><option value="cond">Condicionador, antiespumante ou redutor de deriva</option><option value="adj">Adjuvante ou óleo</option><option value="fol">Fertilizante foliar</option></select></div></div>
-<p class="sub" id="c4x"></p></details></div>
+<p class="sub" id="c4x"></p><button class="ghost rm" type="button" data-rm="4">Excluir produto 4</button></details></div>
 <div class="pc" id="cd-r5" hidden><details open><summary><b>Produto 5</b><span class="pc-n" data-n="c5n"></span></summary>
 <div class="pc-h"><label for="c5n">Produto</label><button class="ghost" data-mol="5" type="button">Procurar produto</button></div>
 <div class="escw" hidden><label for="cpe5">Meus produtos</label><select class="esc" id="cpe5" data-pe="5"></select></div>
@@ -746,9 +749,9 @@ section:not(#calda),#navb{touch-action:manipulation}
 <div><label for="c5u">Unidade</label><select id="c5u"><option>L/ha</option><option>mL/ha</option><option>kg/ha</option><option>g/ha</option></select></div></div>
 <div class="cd2"><div><label for="c5f">Formulação</label><select id="c5f"><option value="">—</option><option value="WP">WP · pó molhável</option><option value="WG">WG · granulado dispersível</option><option value="SG">SG · granulado solúvel</option><option value="SC">SC · suspensão concentrada</option><option value="SL">SL · concentrado solúvel</option><option value="EC">EC · concentrado emulsionável</option><option value="EW">EW · emulsão óleo em água</option><option value="SE">SE · suspo-emulsão</option><option value="ME">ME · microemulsão</option><option value="OD">OD · dispersão em óleo</option><option value="CS">CS · suspensão de cápsulas</option><option value="SP">SP · pó solúvel</option><option value="DF">DF · granulado fluido</option><option value="GR">GR · granulado</option></select></div>
 <div><label for="c5r">Função na mistura</label><select id="c5r"><option value="">Automático (pela formulação)</option><option value="cond">Condicionador, antiespumante ou redutor de deriva</option><option value="adj">Adjuvante ou óleo</option><option value="fol">Fertilizante foliar</option></select></div></div>
-<p class="sub" id="c5x"></p></details></div>
+<p class="sub" id="c5x"></p><button class="ghost rm" type="button" data-rm="5">Excluir produto 5</button></details></div>
 <button class="ghost largo" id="cd-mais" type="button">+ Adicionar produto</button>
-<div class="pc" id="cd-xol"><b class="pc-t">Óleo mineral</b>
+<div class="pc" id="cd-xol"><b class="pc-t">Óleo mineral</b><button class="ghost rm rm-t" type="button" data-rm="ol">Limpar</button>
 <div><label for="oln">Produto</label><input id="oln" type="text" list="dl-ol" placeholder="ex.: óleo mineral" autocomplete="off"><datalist id="dl-ol"></datalist><p class="sub" id="ol-f"></p></div>
 <div class="cd-dose"><div><label for="old">Dose</label><input id="old" type="number" inputmode="decimal" step="any" placeholder="da bula"></div>
 <div><label for="olu">Unidade</label><select id="olu"><option>L/ha</option><option>mL/ha</option><option>% v/v</option></select></div></div></div>
@@ -1028,6 +1031,7 @@ section:not(#calda),#navb{touch-action:manipulation}
 <div id="mol" role="dialog" aria-modal="true" aria-labelledby="mol-t" hidden>
 <div class="mt1"><button class="ghost" id="mol-v" type="button">Voltar</button><b id="mol-t">Procurar produto</b></div>
 <div class="pills" id="mol-m" role="group" aria-label="Procurar por"><button type="button" class="pill" data-mm="mol">Molécula</button><button type="button" class="pill" data-mm="com">Nome comercial</button></div>
+<div class="pills" id="mol-cat" role="group" aria-label="Categoria"><button type="button" class="pill" data-ct="">Todos</button><button type="button" class="pill" data-ct="Herbicida">Herbicidas</button><button type="button" class="pill" data-ct="Fungicida">Fungicidas</button><button type="button" class="pill" data-ct="Inseticida">Inseticidas</button><button type="button" class="pill" data-ct="Acaricida">Acaricidas</button><button type="button" class="pill" data-ct="Outros">Outros</button></div>
 <label for="mol-q" id="mol-ql">Nome da molécula</label><input id="mol-q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="ex.: 2,4-D picloram">
 <p id="mol-st" role="status"></p><div id="mol-l"></div>
 <p class="fonte" id="mol-f"></p></div>
@@ -1381,6 +1385,18 @@ function prodsCalda(){
  }
  return L;
 }
+// excluir produto: os de baixo sobem, o último some. O Relatório acompanha (p2n.., prodN).
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-rm]");if(!b)return;const k=b.dataset.rm, ev=id=>evIn($(id)), ch=id=>evIn($(id),"change");
+ const zera=(ids)=>ids.forEach(id=>{const e=$(id);e.value=e.tagName==="SELECT"?(e.options[0]?e.options[0].value:""):"";ev(id);ch(id)});
+ if(k==="ad"||k==="ol"){zera([k+"n",k+"d"]);$(k+"u").selectedIndex=0;ch(k+"u");return calda()}
+ if(k==="1"){zera(["prod","dose","p1f","p1c","p1a","p1s","p1q","c1f"]);$("c1r").value="";$("un").value="L/ha";ch("un");$("mol-c").textContent="";return tudo()}
+ const n=+k, F=["n","d","f","c","a","s","q"];
+ for(let i=n;i<prodN;i++){F.forEach(f=>{$(`p${i}${f}`).value=$(`p${i+1}${f}`).value});$(`c${i}r`).value=$(`c${i+1}r`).value}
+ F.forEach(f=>{$(`p${prodN}${f}`).value=""});$(`c${prodN}r`).value="";
+ ["d","n"].forEach(c=>{$(`c${prodN}${c}`).value=""});
+ prodN=Math.max(1,prodN-1);prodMostra();tudo();rascMexeu();
+});
 // sugestões: óleo mineral com registro no Agrofit; adjuvante dos "Meus produtos" (adjuvante puro é de venda livre, sem registro no MAPA)
 let olOk=false, olFoco=false;
 $("oln").addEventListener("focus",()=>{olFoco=true;cdListas()},{once:true});
@@ -2995,13 +3011,14 @@ $("pdt-g").addEventListener("click",async()=>{
 });
 $("pdt-nome").addEventListener("input",()=>{pdtMol="";$("pdt-mol").textContent=""});
 // ---- Procurar pela molécula: agrofit.json, feito por tools/agrofit.py
-let AG=null, molK="", molI=-1, molM="mol"; // molM: procurar pela molécula ou pelo nome comercial
+let AG=null, molK="", molI=-1, molM="mol", molC=""; // molC: categoria escolhida
+const CATS=["Herbicida","Fungicida","Inseticida","Acaricida"], catTem=(p,c)=>!c||(c==="Outros"?!CATS.some(x=>cliNorm(p.k).includes(cliNorm(x))):cliNorm(p.k).includes(cliNorm(c))), catDe=p=>CATS.find(x=>cliNorm(p.k).includes(cliNorm(x)))||"Outros"; // molM: procurar pela molécula ou pelo nome comercial
 // perdoa o jeito de escrever: picloran, 2.4 d, glyphosate
 const molN=t=>cliNorm(t).replace(/[^a-z0-9]/g,"").replace(/ph/g,"f").replace(/th/g,"t").replace(/y/g,"i").replace(/m/g,"n").replace(/k/g,"c").replace(/z/g,"s").replace(/(.)\1/g,"$1");
 async function molLe(){
  if(AG)return AG;
  const q=await fetch("agrofit.json");if(!q.ok)throw 0;const d=await q.json();
- d.P=d.p.flatMap(([b,m,c,f,t,k,r])=>b.map(n=>({n,m,c,f,t,k,r,b:molN(n)})));d.M=d.m.map((n,i)=>({n,i,b:molN(n),q:0,c:n.split(" + ").length}));d.P.forEach(p=>d.M[p.m].q++);
+ d.P=d.p.flatMap(([b,m,c,f,t,k,r])=>b.map(n=>({n,m,c,f,t,k,r,b:molN(n)})));d.M=d.m.map((n,i)=>({n,i,b:molN(n),q:0,c:n.split(" + ").length}));d.P.forEach(p=>{d.M[p.m].q++;(d.M[p.m].cs=d.M[p.m].cs||new Set()).add(catDe(p))});
  $("mol-f").textContent=`Fonte: Agrofit, Ministério da Agricultura, lista de ${dataBonita(d.data)}. Estar aqui quer dizer que tem registro no Brasil, não que pode ir por drone nem que serve para a sua cultura: confira a bula e o receituário.`;
  return AG=d;
 }
@@ -3015,33 +3032,36 @@ addEventListener("popstate",()=>{if(voltando||$("mol").hidden)return;$("mol").hi
 function molMostra(){
  if($("mol").hidden)return;
  const com=molM==="com", dentro=molI>=0;
- $("mol-m").hidden=dentro;$("mol-m").querySelectorAll("button").forEach(b=>{const o=b.dataset.mm===molM;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)});
+ $("mol-m").hidden=dentro;$("mol-cat").querySelectorAll("button").forEach(b=>{const o=b.dataset.ct===molC;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)});$("mol-m").querySelectorAll("button").forEach(b=>{const o=b.dataset.mm===molM;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)});
  $("mol-t").textContent=dentro?AG.m[molI]:"Procurar produto";$("mol-ql").textContent=dentro?"Procurar nesta lista":com?"Nome comercial":"Nome da molécula";$("mol-q").placeholder=dentro||com?"ex.: Padron":"ex.: 2,4-D picloram";
  if(!AG)return;
  // "padrão" também acha Padron
  const T=$("mol-q").value.split(/\s*\+\s*|\s+e\s+|\s+/).map(molN).filter(Boolean), junto=molN($("mol-q").value), acha=(b,t)=>b.includes(t)||b.includes(t.replace(/ao$/,"on"));
  const tem=b=>T.every(t=>acha(b,t))||!!junto&&acha(b,junto), it=(a,b,c)=>`<button class="it2" type="button" ${a}><b>${esc(b)}</b><small>${esc(c)}</small></button>`;
  const marca=([p,i])=>it(`data-p="${i}"`,p.n,[p.c,p.f,p.t&&(p.t.length>4?p.t:"classe "+p.t),p.k].filter(Boolean).join(" · ")), mais=n=>n>0?`<p class="fonte">E mais ${n}. Escreva mais para achar.</p>`:"";
+const agrupa=L=>{if(molC)return L.map(marca).join("");let o="",g="";const ord=[...CATS,"Outros"];[...L].sort((a,b)=>ord.indexOf(catDe(a[0]))-ord.indexOf(catDe(b[0]))).forEach(x=>{const c=catDe(x[0]);if(c!==g){g=c;o+=`<h4 class="grp">${c==="Outros"?"Outros":c+"s"}</h4>`}o+=marca(x)});return o};
  const nada=t=>`Não achei ${t}. Confira o nome, ou volte e digite à mão.`;
  if(dentro){
-  const L=AG.P.map((p,i)=>[p,i]).filter(([p])=>p.m===molI&&tem(p.b)).sort((a,b)=>a[0].n.localeCompare(b[0].n,"pt-BR"));
+  const L=AG.P.map((p,i)=>[p,i]).filter(([p])=>p.m===molI&&tem(p.b)&&catTem(p,molC)).sort((a,b)=>a[0].n.localeCompare(b[0].n,"pt-BR"));
   $("mol-st").textContent=L.length?`${L.length} nome${L.length>1?"s comerciais":" comercial"}. Toque no que você vai usar.`:"Nenhum nome assim com essa molécula.";
-  $("mol-l").innerHTML=L.map(marca).join("");return;
+  $("mol-l").innerHTML=agrupa(L);return;
  }
  if(com){
   if(!T.length){$("mol-st").textContent="Escreva o nome que está no rótulo. Ao tocar, o produto já fica escolhido.";$("mol-l").innerHTML="";return}
   // primeiro os que começam com o que foi escrito
   const c=p=>[junto,junto.replace(/ao$/,"on")].some(t=>p.b.startsWith(t))?0:1;
-  const L=AG.P.map((p,i)=>[p,i]).filter(([p])=>tem(p.b)).sort((a,b)=>c(a[0])-c(b[0])||a[0].n.length-b[0].n.length||a[0].n.localeCompare(b[0].n,"pt-BR"));
+  const L=AG.P.map((p,i)=>[p,i]).filter(([p])=>tem(p.b)&&catTem(p,molC)).sort((a,b)=>c(a[0])-c(b[0])||a[0].n.length-b[0].n.length||a[0].n.localeCompare(b[0].n,"pt-BR"));
   $("mol-st").textContent=L.length?"Toque no que você vai usar.":nada("esse nome comercial");
-  $("mol-l").innerHTML=L.slice(0,40).map(marca).join("")+mais(L.length-40);return;
+  const ct={},V=molC?L.slice(0,40):L.filter(x=>{const g=catDe(x[0]);ct[g]=(ct[g]||0)+1;return ct[g]<=10});
+  $("mol-l").innerHTML=agrupa(V)+mais(L.length-V.length)+(molC?"":'<p class="fonte">Mostrando os 10 primeiros de cada categoria. Toque numa categoria para ver mais.</p>');return;
  }
- const M=AG.M.filter(m=>tem(m.b)).sort((a,b)=>(T.length?a.c-b.c:0)||b.q-a.q);
+ const M=AG.M.filter(m=>tem(m.b)&&(!molC||m.cs.has(molC))).sort((a,b)=>(T.length?a.c-b.c:0)||b.q-a.q);
  $("mol-st").textContent=!T.length?"As moléculas com mais produtos. Escreva para procurar.":M.length?"":AG.P.some(p=>tem(p.b))?"Isso é nome comercial. Toque em Nome comercial, ali em cima.":nada("essa molécula");
  $("mol-l").innerHTML=M.slice(0,40).map(m=>it(`data-m="${m.i}"`,m.n,`${m.q} nome${m.q>1?"s comerciais":" comercial"}`)).join("")+(T.length?mais(M.length-40):"");
 }
 $("mol-m").addEventListener("click",e=>{const b=e.target.closest("[data-mm]");if(!b)return;molM=b.dataset.mm;molMostra();$("mol-q").focus()});
 $("mol-q").addEventListener("input",molMostra);
+$("mol-cat").addEventListener("click",e=>{const b=e.target.closest("[data-ct]");if(!b)return;molC=b.dataset.ct;molMostra()});
 $("mol-v").addEventListener("click",()=>{if(molI<0)return molFecha();molI=-1;$("mol-q").value="";molMostra();$("mol").scrollTop=0});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-mol]");if(b)molAbre(b.dataset.mol)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")molFecha()});
