@@ -457,6 +457,10 @@ function calib(){
 
 let cond={};
 function tw(T,RH){return T*Math.atan(0.151977*Math.sqrt(RH+8.313659))+Math.atan(T+RH)-Math.atan(RH-1.676331)+0.00391838*Math.pow(RH,1.5)*Math.atan(0.023101*RH)-4.686035}
+// Tabela de Delta T: temperatura cruzada com umidade. Verde de 2 a 8, amarelo
+// abaixo de 2 e de 8 a 10, vermelho acima de 10. Arredonda como a tela mostra,
+// para a cor nunca discordar do número escrito.
+function zonaDT(dt){if(!isFinite(dt))return 3;const x=Math.round(dt*10)/10;return x>10?2:x>8||x<2?1:0}
 const ALVO={hs:[250,"herbicida sistêmico"],hc:[200,"herbicida de contato"],fi:[175,"fungicida ou inseticida"],des:[250,"dessecação"]};
 function classe(g){return !isFinite(g)?"—":g<150?"Muito fina":g<197?"Fina":g<272?"Média":g<353?"Grossa":g<487?"Muito grossa":"Extrem. grossa"}
 function condicoes(){
@@ -474,15 +478,11 @@ function condicoes(){
   $("cards").innerHTML="";$("n-cond").innerHTML="";return}
  const T=CL.T,RH=CL.RH,W=CL.W,G=CL.G,dt=CL.dt,hora=CL.momento;
  cond={T,RH,W,dt,g};
- if(dt>12)push(2,"Delta T acima de 12: a gota evapora antes de depositar. Pare a aplicação.");
- else if(dt>10)push(isFinite(g)&&g>=353?1:2,isFinite(g)&&g>=353
-  ?"Delta T entre 10 e 12, aceitável só porque a gota está em 353 µm ou mais. Baixe a altura e encurte a passada."
-  :`Delta T entre 10 e 12 exige gota de 353 µm para cima, e a sua está em ${isFinite(g)?fm(g,0)+" µm":"tamanho não informado"}. Com essa gota, não aplique.`);
- else if(dt>8)push(1,"Delta T entre 8 e 10: faixa de cautela, aumente a gota e baixe a altura.");
- else if(dt<2)push(1,"Delta T abaixo de 2: ar quase saturado, típico de inversão térmica. A nuvem de gotas fica suspensa e caminha longe.");
- if(RH<50)push(1,"Umidade abaixo de 50%: evaporação alta, perda de gota fina. Confira o Delta T, que é o critério que manda.");
- if(T>32)push(1,"Acima de 32 °C a evaporação e o risco de fitotoxidez sobem. Confira o Delta T e prefira o fim do dia.");
- else if(T>30)push(1,"Acima de 30 °C: prefira o começo da manhã ou o fim da tarde.");
+ const z=zonaDT(dt), par=`${fm(T)} °C com ${fm(RH,0)}% de umidade dá Delta T ${fm(dt)}`;
+ if(z===2)push(2,par+": vermelho na tabela, acima de 10. A gota evapora antes de depositar. Não aplique.");
+ else if(z===1&&dt>5)push(1,par+": amarelo na tabela, entre 8 e 10. Aumente a gota e baixe a altura.");
+ else if(z===1)push(1,par+": amarelo na tabela, abaixo de 2. Ar quase saturado, típico de inversão térmica: a nuvem de gotas fica suspensa e caminha longe.");
+ else if(z===0)push(0,par+": verde na tabela, entre 2 e 8.");
  if(T<d.t[0]||T>d.t[1])push(2,`Fora da faixa de operação do ${d.n} (${d.t[0]} a ${d.t[1]} °C).`);
  if(isFinite(W)){
   if(W>=d.wind)push(2,`Vento de ${fm(W)} km/h chega ao limite de voo do ${d.n}, que é ${fm(d.wind)} km/h. A própria DJI proíbe voar daí para cima.`);
@@ -551,7 +551,6 @@ function condicoes(){
   return `<div class="m"><span class="mi" style="color:${cor}">${(o.l?ICO.alerta:ICO.ok).replace('width="25" height="25"','width="22" height="22"')}</span><span class="mt">${o.t}</span></div>`;
  }).join("");
 }
-const nv=(x,at,no)=>!isFinite(x)?3:x>=no?2:x>=at?1:0;
 const SV=(d,extra="")=>`<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${d}${extra}</svg>`;
 const ICO={
  temp:SV('<path d="M10 13.5V5a2 2 0 1 1 4 0v8.5a4.5 4.5 0 1 1-4 0Z"/>'),
@@ -579,9 +578,10 @@ function desenha(lvl,cg,g){
  const d=dr(),c=[],T=CL.T,RH=CL.RH,W=CL.W,G=CL.G,dt=CL.dt;
  const u=(x,un)=>`${x}<small>${un}</small>`;
  c.push(card("Temperatura",u(fm(T),"°C"),`UR ${fm(RH,0)}%`,
-  nv(T,30,Math.min(32.1,d.t[1]))||(T<d.t[0]?2:0),"temp"));
- c.push(card("Delta T",fm(dt),dt>8?"faixa boa: 2 a 8":dt<2?"abaixo de 2: ar quase saturado":"dentro de 2 a 8",
-  !isFinite(dt)?3:(dt>12?2:(dt>8||dt<2)?1:0),"dt"));
+  !isFinite(T)?3:(T<d.t[0]||T>d.t[1])?2:zonaDT(dt),"temp"));
+ c.push(card("Delta T",fm(dt),
+  ["dentro de 2 a 8",dt>5?"entre 8 e 10: cautela":"abaixo de 2: ar quase saturado","acima de 10: não aplique","sem leitura"][zonaDT(dt)],
+  zonaDT(dt),"dt"));
  c.push(card("Vento",u(fm(W),"km/h"),`limite do voo ${fm(d.wind)}`,
   !isFinite(W)?3:(W>=d.wind||W>15)?2:(W>10||W<4)?1:0,"vento"));
  c.push(card("Rajadas",isFinite(G)?u(fm(G),"km/h"):"—",

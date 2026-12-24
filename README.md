@@ -18,7 +18,9 @@ Abre no navegador do celular, em abas:
 - Limites do drone: página de especificações e manual do T70P, em ag.dji.com.
 - Clima: [Open-Meteo](https://open-meteo.com), sem chave de API.
 
-As faixas isoladas de temperatura e umidade, os limites de uso da bomba e a tolerância do pós-voo são regra interna deste app, sem norma que as sustente.
+As cores de temperatura, umidade e Delta T seguem a tabela que cruza temperatura com umidade: verde de 2 a 8, amarelo abaixo de 2 e de 8 a 10, vermelho acima de 10 (Grupo Coxilha, UFSM).
+
+Os limites de uso da bomba e a tolerância do pós-voo são regra interna deste app, sem norma que as sustente.
 
 A Portaria MAPA nº 298/2021 não fixa limite de vento, temperatura ou umidade: obriga a avaliar as condições, registrar os dados de cada aplicação, manter 20 m de povoação, moradia isolada, manancial, APP e reserva legal, e guardar os registros por dois anos. Quem fixa limite é a bula.
 

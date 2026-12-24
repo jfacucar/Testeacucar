@@ -30,7 +30,7 @@ EXPLICA = {
     "Fórmulas de calibração": ["calib"],
     "Chaves de localStorage": ["salvar", "tabela", "mostraChave", "mostraToken"],
     "5. Fontes de dados": ["fonteOM", "fonteGoogle", "satelite", "kp", "avisos"],
-    "6. Normas e cálculos": ["tw", "classe", "condicoes"],
+    "6. Normas e cálculos": ["tw", "zonaDT", "classe", "condicoes"],
     "7. Inversão térmica": ["inversao", "condicoes"],
     "8. Satélite": ["satelite", "vazia", "frente"],
     "9. Layout da aba Condições": ["condicoes", "desenha", "card"],
