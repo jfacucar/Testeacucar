@@ -6,56 +6,57 @@
 <style>
 body{font:17px/1.45 system-ui,Segoe UI,Roboto,sans-serif;margin:0;padding:18px;background:#eef2ef;color:#13201b}
 h1{font-size:23px;margin:0 0 6px}p{margin:6px 0}.sub{color:#4b5b54;font-size:15px}
-button{font:inherit;font-weight:700;background:#0b4f43;color:#fff;border:0;border-radius:14px;padding:14px 18px;width:100%;margin:12px 0}
+button{font:inherit;font-weight:700;background:#0b4f43;color:#fff;border:0;border-radius:14px;padding:14px 18px;width:100%;margin:10px 0}
+button.g{background:#fff;color:#0b4f43;border:2px solid #0b4f43}
 .it{background:#fff;border-radius:14px;padding:12px 14px;margin:10px 0;border-left:8px solid #b9c4be}
 .it.ok{border-color:#1f8a4c}.it.cors{border-color:#d49a00}.it.no{border-color:#b3261e}
 .it b{display:block;font-size:16px}.u{font:12.5px ui-monospace,Menlo,monospace;word-break:break-all;color:#4b5b54}
 pre{font:12.5px ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-all;margin:6px 0 0;color:#13201b}
 </style></head><body>
 <h1>Teste do INMET</h1>
-<p class="sub">Esta página tenta ler os dados do INMET do mesmo jeito que o app faz, e mostra o que o seu aparelho conseguiu. Não grava nada e não pede senha.</p>
+<p class="sub">Esta página tenta ler os dados do INMET e do IBGE do mesmo jeito que o app, e mostra o que o seu aparelho conseguiu. Não grava nada e não pede senha.</p>
 <button id="b" type="button">Começar o teste</button>
+<button id="c" class="g" type="button" hidden>Copiar o resultado</button>
 <p class="sub" id="st"></p>
 <div id="r"></div>
 <script>
-const hoje=new Date(), d=t=>t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0"), ont=new Date(hoje.getTime()-864e5);
-const ont2=new Date(hoje.getTime()-2*864e5), ant=new Date(hoje.getTime()-7*864e5);
-const L=[
- ["Estação A221 Barra do Corda, hoje e ontem",`https://apitempo.inmet.gov.br/estacao/${d(ont)}/${d(hoje)}/A221`],
- ["Estação A207 Grajaú, ontem",`https://apitempo.inmet.gov.br/estacao/${d(ont)}/${d(ont)}/A207`],
- ["Estação A204 Balsas, ontem",`https://apitempo.inmet.gov.br/estacao/${d(ont)}/${d(ont)}/A204`],
- ["Estação A312 Teresina, 7 dias atrás",`https://apitempo.inmet.gov.br/estacao/${d(ant)}/${d(ant)}/A312`],
- ["Todas as estações, ontem às 12h",`https://apitempo.inmet.gov.br/estacao/dados/${d(ont)}/1200`],
- ["Dados diários, ontem",`https://apitempo.inmet.gov.br/estacao/diaria/${d(ont2)}/${d(ont)}/A221`],
- ["Pelo endereço do token, com chave de mentira (para ver a resposta)",`https://apitempo.inmet.gov.br/token/estacao/${d(ont)}/${d(hoje)}/A221/teste`],
- ["Previsão por cidade, São Luís (servidor de previsão)","https://apiprevmet3.inmet.gov.br/previsao/2111300"],
- ["Estação mais próxima, São Luís (servidor de previsão)","https://apiprevmet3.inmet.gov.br/estacao/proxima/2111300"],
- ["Avisos do INMET (o app já usa este)","https://apiprevmet3.inmet.gov.br/avisos/ativos"]
-];
 const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-async function tenta(u){
- const ac=new AbortController(), t=setTimeout(()=>ac.abort(),12000);
- try{
-  const r=await fetch(u,{signal:ac.signal});clearTimeout(t);
-  const txt=await r.text();return {ok:true,status:r.status,txt};
- }catch(e){
-  clearTimeout(t);
-  // não leu: ou o servidor não respondeu, ou o navegador barrou a leitura (CORS). no-cors separa os dois.
-  const ac2=new AbortController(), t2=setTimeout(()=>ac2.abort(),12000);
-  try{await fetch(u,{mode:"no-cors",signal:ac2.signal});clearTimeout(t2);return {ok:false,alcancou:true}}
-  catch(x){clearTimeout(t2);return {ok:false,alcancou:false}}
- }
+const sem=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+let relato="";
+async function pega(u){
+ const ac=new AbortController(), t=setTimeout(()=>ac.abort(),15000);
+ try{const r=await fetch(u,{signal:ac.signal});clearTimeout(t);return {ok:true,status:r.status,txt:await r.text()}}
+ catch(e){clearTimeout(t);return {ok:false}}
 }
+function card(c,nome,t,u,corpo){
+ relato+=`[${c}] ${nome}\n${t}\n${u}\n${corpo||""}\n\n`;
+ document.getElementById("r").insertAdjacentHTML("beforeend",`<div class="it ${c}"><b>${esc(nome)}</b>${esc(t)}<div class="u">${esc(u)}</div>${corpo?`<pre>${esc(corpo)}</pre>`:""}</div>`);
+}
+const CIDADES=["São Luís","Barra do Corda","Grajaú","Balsas","Imperatriz","Caxias","Bacabal","Chapadinha","Estreito","Zé Doca","Carolina","Colinas"];
 document.getElementById("b").addEventListener("click",async()=>{
- const b=document.getElementById("b"),r=document.getElementById("r"),st=document.getElementById("st");
- b.disabled=true;r.innerHTML="";let n=0;
- const todos=await Promise.all(L.map(async([nome,u],i)=>{const x=await tenta(u);st.textContent=`Testado ${++n} de ${L.length}…`;return [nome,u,x]}));
- todos.forEach(([nome,u,x])=>{
-  let c="no",t="Não alcançou. O servidor não respondeu a este aparelho.",corpo="";
-  if(x.ok){c=x.status===204||!x.txt.length?"cors":x.status<300?"ok":"no";t=x.status===204?"Respondeu, mas vazio (204: sem dados).":`Leu. Resposta ${x.status}, ${x.txt.length} caracteres.`;corpo=x.txt.slice(0,260)}
-  else if(x.alcancou){c="cors";t="Alcançou o servidor, mas o navegador não deixa o app ler a resposta (bloqueio de CORS)."}
-  r.insertAdjacentHTML("beforeend",`<div class="it ${c}"><b>${esc(nome)}</b>${esc(t)}<div class="u">${esc(u)}</div>${corpo?`<pre>${esc(corpo)}</pre>`:""}</div>`);
- });
- st.textContent="Pronto. Tire um print desta tela inteira e mande para mim.";b.disabled=false;b.textContent="Testar de novo";
+ const b=document.getElementById("b"),st=document.getElementById("st");
+ b.disabled=true;document.getElementById("r").innerHTML="";relato="";
+ st.textContent="Lendo a lista de cidades do IBGE…";
+ const uI="https://servicodados.ibge.gov.br/api/v1/localidades/estados/21/municipios";
+ const i=await pega(uI);let mun=[];
+ if(i.ok&&i.status===200){try{mun=JSON.parse(i.txt)}catch(e){}}
+ card(mun.length?"ok":"no","Lista de cidades do Maranhão (IBGE)",mun.length?`Leu ${mun.length} cidades.`:"Não conseguiu ler a lista.",uI,mun.length?JSON.stringify(mun.slice(0,2).map(m=>({id:m.id,nome:m.nome}))):"");
+ let n=0;
+ for(const nome of CIDADES){
+  st.textContent=`Cidade ${++n} de ${CIDADES.length}: ${nome}…`;
+  const m=mun.find(x=>sem(x.nome)===sem(nome));
+  if(!m){card("no",nome,"Não achei o código dessa cidade na lista do IBGE.","");continue}
+  const u=`https://apiprevmet3.inmet.gov.br/estacao/proxima/${m.id}`, x=await pega(u);
+  if(!x.ok){card("no",`${nome} (código ${m.id})`,"Não alcançou.",u);continue}
+  let corpo=x.txt;
+  try{const j=JSON.parse(x.txt);corpo=n<=2?JSON.stringify(j,null,1).slice(0,2500):`estação ${j.estacao&&j.estacao.NOME} (${j.estacao&&j.estacao.CODIGO}), a ${j.estacao&&j.estacao.DISTANCIA_EM_KM} km. Campos: ${j.dados?Object.keys(j.dados).join(", "):"nenhum"}`}catch(e){}
+  card(x.status===200?"ok":"no",`${nome} (código ${m.id})`,`Leu. Resposta ${x.status}, ${x.txt.length} caracteres.`,u,corpo);
+ }
+ st.textContent="Pronto. Toque em Copiar o resultado, cole na conversa e mande para mim.";
+ b.disabled=false;b.textContent="Testar de novo";document.getElementById("c").hidden=false;
+});
+document.getElementById("c").addEventListener("click",async e=>{
+ try{await navigator.clipboard.writeText(relato);e.target.textContent="Copiado ✓ (agora cole na conversa)"}
+ catch(x){e.target.textContent="Não deu para copiar: tire print da tela"}
 });
 </script></body></html>
