@@ -75,7 +75,8 @@ Conferência que deve bater: taxa 15 L/ha, faixa 9 m, 25 km/h →
 ### Chaves de localStorage
 
 ```
-voos.pulv.v1     histórico de voos
+voos.pulv.v1     histórico de voos (campo reg: registro completo em texto)
+pulv.equip.v1    identificação do drone na ANAC e modelo do bico
 pulv.gkey.v1     chave da API do Google (o usuário põe no aparelho)
 pulv.ikey.v1     token do INMET (ainda não recebido)
 ```
@@ -118,7 +119,9 @@ ped.cemaden.gov.br com JWT de 4 h.
   function classe(g){return !isFinite(g)?"—":g<150?"Muito fina":g<197?"Fina"
     :g<272?"Média":g<353?"Grossa":g<487?"Muito grossa":"Extrem. grossa"}
   ```
-- **Portaria MAPA nº 298/2021** como base regulatória.
+- **Portaria MAPA nº 298/2021** como base regulatória. O art. 10 define os
+  campos do registro; `faltaReg` confere quais faltam. O diário não tem limite
+  de voos, porque a guarda é de 2 anos.
 
 ## 7. Inversão térmica — leia antes de mexer
 
