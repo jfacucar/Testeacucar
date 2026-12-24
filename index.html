@@ -268,6 +268,12 @@ body.logado header h1{padding-right:104px}
 #relatorio .volta a.bt{background:transparent;color:var(--forte)}#relatorio .volta #b-dji{background:var(--forte);color:var(--sobre)}
 #relatorio #b-mapa{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:56px;font-size:17px}
 #relatorio .lugar{display:grid;gap:10px;margin-top:10px}
+#relatorio #b-print{width:100%;margin-top:10px}#pr-v{display:flex;align-items:center;gap:12px;margin-top:10px}#pr-v[hidden]{display:none}
+#relatorio #pr-m{padding:0;background:none;width:84px;height:112px;flex:none;border:1px solid var(--line);border-radius:10px;overflow:hidden}#pr-m img{width:100%;height:100%;object-fit:cover;display:block}
+#print{position:fixed;inset:0;z-index:60;background:#111;color:#fff;display:flex;flex-direction:column}#print[hidden]{display:none}
+#print .cab{display:flex;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px}#print .cab button{flex:1;background:#fff;color:#0d1a15}
+#pr-g{flex:1;overflow:auto;text-align:center;touch-action:pan-x pan-y pinch-zoom}#pr-g img{max-width:100%;height:auto;display:block;margin:0 auto}#pr-x{margin:0;padding:14px 18px;font-size:15px}#pr-x:empty{display:none}
+#relatorio #pr-st:not(:empty){margin-top:8px;color:var(--ink)}
 #relatorio #mapa-st:not(:empty){margin-top:10px;color:var(--ink);font-weight:500}
 #relatorio #dji-st:not(:empty),#relatorio #clv-st:not(:empty){margin-top:12px;color:var(--ink)}
 #relatorio #b-clv{margin-top:10px}
@@ -504,7 +510,11 @@ body.logado header h1{padding-right:104px}
 <div><label for="talhao">Talhão</label><input id="talhao" type="text" autocomplete="off"></div>
 <div class="t"><label for="coord">Coordenadas da área</label><input id="coord" type="text" placeholder="latitude, longitude" autocomplete="off">
 <div class="lugar"><button id="b-mapa" type="button"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Abrir mapa da área</button><button class="ghost" id="b-coord" type="button">Pegar daqui</button></div>
-<p class="sub" id="mapa-st"></p></div>
+<p class="sub" id="mapa-st"></p>
+<input id="pr-arq" type="file" hidden accept="image/*">
+<button class="ghost" id="b-print" type="button">Anexar print do mapa da DJI</button>
+<div id="pr-v" hidden><button id="pr-m" type="button" aria-label="Ver o print"><img id="pr-i" alt="Print do mapa anexado"></button><button class="ghost" id="pr-t" type="button">Tirar o print</button></div>
+<p class="sub" id="pr-st" role="status"></p></div>
 </div></div>
 <div class="cx">
 <h3><i>3</i>Drone e aplicação</h3>
@@ -569,6 +579,9 @@ body.logado header h1{padding-right:104px}
 <p class="sub" id="eq-st" role="status" style="margin:4px 0 0"></p>
 <div id="eq-l"></div>
 </div></section>
+<div id="print" role="dialog" aria-modal="true" aria-label="Print do mapa" hidden>
+<div class="cab"><button id="pr-f" type="button">Voltar</button><button id="pr-c" type="button">Mandar ou guardar</button></div>
+<p id="pr-x" role="status"></p><div id="pr-g"><img id="pr-z" alt="Print do mapa da aplicação" hidden></div></div>
 <div id="mapa" role="dialog" aria-modal="true" aria-label="Mapa da área" hidden>
 <div id="mapa-l"></div>
 <div class="topo"><div class="cab"><button class="red" id="mp-volta" type="button" aria-label="Voltar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span>Mapa da área</span></div>
@@ -813,7 +826,7 @@ function calda(){
 let pos={};
 // Clima que vai para o registro. A leitura de agora só serve para voo de hoje;
 // para outro dia vale o clima buscado para aquela data e horário.
-let CLV=null, clvMsg="", semPlano=false, djiAtual="", djiNave="", djiL=[];
+let PRT=null, CLV=null, clvMsg="", semPlano=false, djiAtual="", djiNave="", djiL=[];
 const diaLocal=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
 const chaveVoo=()=>["data","hini","hfim","coord","munic"].map(i=>$(i).value.trim()).join("|");
 function vooDeHoje(){const d=$("data").value;return !d||d===diaLocal()}
@@ -827,14 +840,14 @@ function faltaReg(){
  return [[v("data"),"data"],[v("hini"),"hora de início"],[v("hfim"),"hora de término"],[v("coord"),"coordenadas"],
   [v("cultura"),"cultura"],[num("exarea")>0,"área aplicada"],[num("exvol")>0,"calda gasta"],
   [v("prod"),"nome do produto (aba Calda)"],[num("dose")>0,"dose (aba Calda)"],[cal.alt>0,"altura de voo"],
-  [(c=>isFinite(c.T)&&isFinite(c.RH)&&isFinite(c.W)&&isFinite(c.dir))(climaReg()),vooDeHoje()?"clima (leia na aba Condições)":"clima do dia do voo"],[v("anac"),"identificação do drone"]]
+  [(c=>isFinite(c.T)&&isFinite(c.RH)&&isFinite(c.W)&&isFinite(c.dir))(climaReg()),vooDeHoje()?"clima (leia na aba Condições)":"clima do dia do voo"],[v("anac"),"identificação do drone"],[PRT||temMapa(MAPA),"mapa da aplicação (print ou área no mapa)"]]
   .filter(x=>!x[0]).map(x=>x[1]);
 }
 function posvoo(){
  rascMexeu();
  const f=faltaReg();
  $("n-pos").innerHTML=`<li class="${f.length?"falta":"pronto"}">`+(f.length?"Falta para o registro da Portaria 298: "+f.map(x=>`<span class="it">${x}</span>`).join('<span class="vg">, </span>')+'<span class="vg">.</span>':"Registro com todos os campos da Portaria 298.")+"</li>"
-  +"<li>Anexe o mapa da aplicação e, se for o caso, o receituário. "+(vooDeHoje()?"O clima é o da última leitura do app: leia durante a aplicação.":"O voo não é de hoje, então a leitura de agora não entra no registro.")+"</li>";
+  +"<li>Se for o caso, guarde junto o receituário. "+(vooDeHoje()?"O clima é o da última leitura do app: leia durante a aplicação.":"O voo não é de hoje, então a leitura de agora não entra no registro.")+"</li>";
  const cr=climaReg();
  $("b-clv").hidden=vooDeHoje();
  $("clv-st").textContent=vooDeHoje()?"":clvMsg||(isFinite(cr.T)?`Clima do voo: ${fm(cr.T)} °C, ${fm(cr.RH,0)}% de umidade, Delta T ${fm(cr.dt)}, vento ${fm(cr.W)} km/h de ${rosa(cr.dir)}. Fonte: ${cr.fonte}.`:"");
@@ -868,7 +881,7 @@ function texto(){
  "Altura de voo: "+fm(cal.alt)+" m   Velocidade: "+fm(cal.v)+" km/h   Faixa: "+fm(cal.faixa)+" m",
  (c=>"Meteorologia na aplicação: "+fm(c.T)+" °C, UR "+fm(c.RH,0)+"%, Delta T "+fm(c.dt)+" °C, vento "+fm(c.W)+" km/h "+(isFinite(c.dir)?"de "+rosa(c.dir):"(direção não informada)")+(c.fonte?" ("+c.fonte+")":""))(climaReg()),
  "Tamanho de gota: "+fm(cond.g,0)+" µm",
- "Receituário: "+($("receita").value||"não informado")+"   Anexar: mapa da aplicação"].join("\n");
+ "Receituário: "+($("receita").value||"não informado")+"   Mapa da aplicação: "+(PRT?"print anexado no app":temMapa(MAPA)?"área marcada no app":"anexar")].join("\n");
 }
 
 const KEY="voos.pulv.v1";
@@ -893,7 +906,7 @@ function tabela(){
  $("tb").innerHTML=ver.length?ver.map(([v,i])=>"<tr>"+[["Data",dia(v.data)],["Cultura",v.cultura],["Talhão",v.talhao],
    ["Área",v.area,"ha"],["Taxa real",v.taxa,"L/ha"],["Diferença",v.dif],["Delta T",v.dt],["Vento",v.vento,"km/h"],...(USU&&USU.papel==="admin"&&v.quem?[["Registrado por",v.quem]]:[])]
    .map(([l,x,u])=>`<td data-l="${l}">${esc(x)}${u&&x!=null&&x!=="—"?" "+u:""}</td>`).join("")
-  +`<td class="sem"><div class="bts">${v.reg?bt("c",i,"Copiar"):""}${temMapa(v.mapa)?bt("m",i,"Mapa"):""}${bt("i",i,"Apagar")}</div></td></tr>`).join("")
+  +`<td class="sem"><div class="bts">${v.reg?bt("c",i,"Copiar"):""}${temMapa(v.mapa)?bt("m",i,"Mapa"):""}${v.pr?bt("p",i,"Print"):""}${bt("i",i,"Apagar")}</div></td></tr>`).join("")
   :'<tr><td colspan="9" class="sem" style="color:var(--mut)">Nenhuma aplicação salva ainda.</td></tr>';
 }
 function esc(s){return String(s??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -901,9 +914,10 @@ function salvar(){
  if(!(pos.a>0&&pos.vol>0)){setV($("v-pos"),"warn","Preencha área e calda gasta antes de salvar.");return}
  voos.unshift({data:$("data").value||new Date().toLocaleDateString("pt-BR"),cultura:$("cultura").value||"—",
   talhao:$("talhao").value||"—",area:fm(pos.a,2),taxa:fm(pos.tr,2),
-  dif:(isFinite(pos.dif)?(pos.dif>0?"+":"")+fm(pos.dif,0)+"%":"—"),dt:fm(climaReg().dt),vento:fm(climaReg().W),reg:texto(),dji:djiAtual||undefined,mapa:MAPA||undefined,
+  dif:(isFinite(pos.dif)?(pos.dif>0?"+":"")+fm(pos.dif,0)+"%":"—"),dt:fm(climaReg().dt),vento:fm(climaReg().W),reg:texto(),dji:djiAtual||undefined,mapa:MAPA||undefined,pr:PRT?PRT.id:undefined,
   ...(USU?{id:novoId(),uid:USU.uid,quem:USU.nome,em:Date.now(),env:1}:{})});
  if(!guarda()){voos.shift();setV($("v-pos"),"bad","Não deu para guardar neste aparelho. Copie o registro e guarde em outro lugar.");return}
+ if(PRT)prPoe({...PRT,uid:USU?USU.uid:"",env:USU?1:0}).then(()=>sincroniza());
  novoReg=true;
  tabela();sincroniza();
  const f=faltaReg();
@@ -915,10 +929,12 @@ async function copia(b,t,rotulo){
  setTimeout(()=>b.textContent=rotulo,1800);
 }
 $("tb").addEventListener("click",e=>{const c=e.target.closest("button[data-c]");if(c){copia(c,voos[+c.dataset.c].reg,"Copiar");return}
+ const pb=e.target.closest("button[data-p]");if(pb){prAbre(voos[+pb.dataset.p]);return}
  const m=e.target.closest("button[data-m]");if(m){abreMapa(voos[+m.dataset.m].mapa);return}
  const b=e.target.closest("button[data-i]");if(!b)return;
  if(!confirm("Apagar este registro? A Portaria 298 manda guardar por 2 anos."))return;
  const i=+b.dataset.i;
+ if(voos[i].pr)prApaga(voos[i]);
  // com conta, o registro só sai de vez depois que a nuvem souber que foi apagado
  if(USU&&voos[i].id){voos[i].apag=true;voos[i].env=(voos[i].env||0)+1}else voos.splice(i,1);
  guarda();tabela();djiMostra();sincroniza()});
@@ -1043,10 +1059,11 @@ async function trocaSenha(){
  try{await mandaLink(USU.email);alert("Mandamos um link para "+USU.email+". Abra o e-mail e crie a senha nova. Olhe também o spam.")}
  catch(e){alert(dizErro(e))}
 }
-function sair(){
- const n=voos.filter(v=>v.env).length;
+async function sair(){
+ const np=(await prTodos()).filter(q=>q.uid===USU.uid&&q.env).length, n=voos.filter(v=>v.env).length+np;
  if(!confirm(n||rcSujo?"Há dados que ainda não subiram para a nuvem. Eles ficam neste aparelho e sobem quando você entrar de novo. Sair mesmo assim?":"Sair da conta neste aparelho?"))return;
  try{if(!n&&!rcSujo)[KEY+":",RSC,CUR].forEach(k=>localStorage.removeItem(k+USU.uid));localStorage.removeItem(SES)}catch(e){}
+ if(!n&&!rcSujo)await prLimpa(USU.uid);
  location.reload();
 }
 const ctAbre=on=>{$("ct-p").hidden=!on;$("ct-b").setAttribute("aria-expanded",on?"true":"false")};
@@ -1100,6 +1117,7 @@ async function sincroniza(){
    P.forEach((v,i)=>{if(v.env===marca[i])delete v.env});
    voos=voos.filter(v=>!(v.apag&&!v.env));guarda();
   }
+  await prSobe();
   // 2. desce o que mudou nos outros aparelhos
   if(USU.papel==="admin")await leEquipe();
   const gente=USU.papel==="admin"?EQP:[{uid:USU.uid,nome:USU.nome}];
@@ -1109,18 +1127,27 @@ async function sincroniza(){
   for(const g of gente){
    for(;;){
     const de=cur[g.uid]?new Date(Date.parse(cur[g.uid])-12e4).toISOString():"2020-01-01T00:00:00Z", ini=g.ult||de;
-    const R=(await fs("/usuarios/"+g.uid+":runQuery",{structuredQuery:{from:[{collectionId:"voos"}],where:{fieldFilter:{field:{fieldPath:"atualizado"},op:"GREATER_THAN_OR_EQUAL",value:{timestampValue:ini}}},orderBy:[{field:{fieldPath:"atualizado"}}],limit:200}})).filter(x=>x.document);
+    // primeiro só as datas; o conteúdo vem depois, e os prints só quando alguém abre
+    const R=(await fs("/usuarios/"+g.uid+":runQuery",{structuredQuery:{select:{fields:[{fieldPath:"atualizado"},{fieldPath:"apagado"}]},from:[{collectionId:"voos"}],where:{fieldFilter:{field:{fieldPath:"atualizado"},op:"GREATER_THAN_OR_EQUAL",value:{timestampValue:ini}}},orderBy:[{field:{fieldPath:"atualizado"}}],limit:200}})).filter(x=>x.document);
+    const quer=[], ultimo=R.length?deFs(R[R.length-1].document).atualizado:null;
     R.forEach(({document:d})=>{
-     const id=d.name.split("/").pop(), o=deFs(d), k=voos.findIndex(v=>v.id===id);
-     if(!cur[g.uid]||Date.parse(o.atualizado)>Date.parse(cur[g.uid]))cur[g.uid]=o.atualizado;
-     g.ult=o.atualizado;
-     if(k>=0&&voos[k].env)return; // mudou aqui também e ainda não subiu
-     if(o.apagado){if(k>=0){voos.splice(k,1);mudou=true}return}
-     let v;try{v=JSON.parse(o.dados)}catch(e){return}
-     if(!v||typeof v!=="object")return;
-     v={...v,id,uid:g.uid,quem:g.nome};
-     if(k<0){voos.push(v);mudou=true}else if(JSON.stringify(voos[k])!==JSON.stringify(v)){voos[k]=v;mudou=true}
+     const id=d.name.split("/").pop(), k=voos.findIndex(v=>v.id===id);
+     if(/_p$/.test(id)||(k>=0&&voos[k].env))return; // print, ou mudou aqui também e ainda não subiu
+     if(deFs(d).apagado){if(k>=0){voos.splice(k,1);mudou=true}return}
+     quer.push(d.name);
     });
+    for(let i=0;i<quer.length;i+=20){
+     (await fs(":batchGet",{documents:quer.slice(i,i+20)})).forEach(({found:d})=>{
+      if(!d)return;
+      const id=d.name.split("/").pop(), o=deFs(d), k=voos.findIndex(v=>v.id===id);
+      if(o.apagado||(k>=0&&voos[k].env))return;
+      let v;try{v=JSON.parse(o.dados)}catch(e){return}
+      if(!v||typeof v!=="object")return;
+      v={...v,id,uid:g.uid,quem:g.nome};
+      if(k<0){voos.push(v);mudou=true}else if(JSON.stringify(voos[k])!==JSON.stringify(v)){voos[k]=v;mudou=true}
+     });
+    }
+    if(ultimo){g.ult=ultimo;if(!cur[g.uid]||Date.parse(ultimo)>Date.parse(cur[g.uid]))cur[g.uid]=ultimo}
     if(R.length<200)break;
    }
    delete g.ult;
@@ -1144,13 +1171,18 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)sincroniza
 $("quem").addEventListener("change",()=>tabela());
 // ---- Rascunho: o que está sendo digitado também passa de um aparelho para o outro
 const rcCampos=()=>[...document.querySelectorAll("#calda input[id],#calda select[id],#relatorio input[id],#relatorio select[id]")].filter(e=>e.type!=="file"&&e.id!=="quem");
-const rascTira=()=>({f:Object.fromEntries(rcCampos().map(e=>[e.id,e.value])),x:{MAPA,mpRasc,semPlano,djiAtual,djiNave,exMapa,novoReg,CLV}});
+const rascTira=()=>({f:Object.fromEntries(rcCampos().map(e=>[e.id,e.value])),x:{MAPA,mpRasc,semPlano,djiAtual,djiNave,exMapa,novoReg,CLV,prt:PRT?PRT.id:""}});
 function rascPoe(d){
  const era=rcPronto;rcPronto=false;
  if(d.f&&typeof d.f==="object")rcCampos().forEach(e=>{if(typeof d.f[e.id]==="string")e.value=d.f[e.id]});
  const x=d.x||{}, tx=v=>typeof v==="string"?v:"";
  MAPA=temMapa(x.MAPA)?x.MAPA:null;mpRasc=x.mpRasc&&Array.isArray(x.mpRasc.p)&&Array.isArray(x.mpRasc.t)?x.mpRasc:null;
  semPlano=!!x.semPlano;djiAtual=tx(x.djiAtual);djiNave=tx(x.djiNave);exMapa=tx(x.exMapa);novoReg=!!x.novoReg;CLV=x.CLV&&typeof x.CLV==="object"?{...x.CLV,dir:x.CLV.dir??NaN}:null;clvMsg="";
+ const pid=tx(x.prt);
+ if(!PRT||PRT.id!==pid){
+  PRT=null;prSt();
+  if(pid)prPega(pid).then(q=>{const eraP=rcPronto;if(q&&!PRT){rcPronto=false;PRT={id:q.id,img:q.img};prSt();posvoo();rcPronto=eraP;rcUlt=JSON.stringify(rascTira())}else if(!q)$("pr-st").textContent="O print foi anexado no outro aparelho. Salve por lá, ou anexe de novo aqui."});
+ }
  tudo();mapaSt();rcPronto=era;
 }
 function rascGuarda(d){try{localStorage.setItem(RSC+USU.uid,JSON.stringify({d,sujo:rcSujo,ver:rcVer}))}catch(e){}}
@@ -1397,13 +1429,104 @@ $("dji-lista").addEventListener("click",e=>{
  semPlano=true;djiAtual=g.id;djiNave=ehT70(g.nave)?"":g.nave;
  if(djiNave)$("ponta").value="Outro";else if($("ponta").value==="Outro")$("ponta").selectedIndex=0;
  $("dji-st").textContent=djiNave?`Este voo é do drone ${djiNave}. Confira os bicos: os limites do app são os do T70P.`:"";
-MAPA=null;mpRasc=null;exMapa="";novoReg=false;mapaSt();CLV=null;clvMsg="";
+MAPA=null;mpRasc=null;exMapa="";novoReg=false;PRT=null;prSt();mapaSt();CLV=null;clvMsg="";
  tudo();$("r-onde").scrollIntoView({block:"start"});
  climaVoo();
 });
 // quem confirma a taxa na aba Calda volta a ter comparação com o planejado
 $("taxa").addEventListener("input",()=>{semPlano=false});
 ["data","hini","talhao"].forEach(i=>$(i).addEventListener("input",()=>{djiAtual="";djiNave=""}));
+
+// ---- Print do mapa ----
+// Imagem é grande para o localStorage: fica no IndexedDB, e na nuvem num
+// documento separado (id terminado em _p), baixado só quando alguém abre.
+const prMem=new Map();let prDbP=null, prFila=true; // prFila: pode haver print para subir
+const prDb=()=>prDbP||(prDbP=new Promise((ok,no)=>{const q=indexedDB.open("pulv",1);q.onupgradeneeded=()=>q.result.createObjectStore("prints",{keyPath:"id"});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}));
+async function prLoja(modo,f){
+ const db=await prDb();
+ return new Promise((ok,no)=>{const t=db.transaction("prints",modo), q=f(t.objectStore("prints"));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error)});
+}
+async function prPoe(o){if(o.env)prFila=true;prMem.set(o.id,o);try{await prLoja("readwrite",l=>l.put(o))}catch(e){}}
+async function prPega(id){if(prMem.has(id))return prMem.get(id);try{return await prLoja("readonly",l=>l.get(id))}catch(e){return null}}
+async function prTodos(){let L=[];try{L=await prLoja("readonly",l=>l.getAll())||[]}catch(e){}prMem.forEach(o=>{if(!L.some(x=>x.id===o.id))L.push(o)});return L}
+async function prTira(id){prMem.delete(id);try{await prLoja("readwrite",l=>l.delete(id))}catch(e){}}
+async function prLimpa(uid){for(const q of await prTodos())if(!q.uid||q.uid===uid)await prTira(q.id)}
+async function prSobe(){
+ if(!prFila)return;
+ prFila=false;
+ try{
+ for(const q of await prTodos()){
+  if(!q.env||q.uid!==USU.uid)continue;
+  await fsGrava([["/usuarios/"+q.uid+"/voos/"+q.id,{dados:JSON.stringify(q.img),apagado:false}]]);
+  await prPoe({...q,env:0});
+ }
+ }catch(e){prFila=true;throw e}
+}
+async function prApaga(v){
+ if(voos.some(x=>x!==v&&x.pr===v.pr&&!x.apag))return; // outro registro usa o mesmo print
+ await prTira(v.pr);
+ if(USU&&v.uid)fsGrava([["/usuarios/"+v.uid+"/voos/"+v.pr,{dados:'""',apagado:true}]]).catch(()=>{});
+}
+// encolhe até caber com folga no limite da nuvem
+async function prEncolhe(f){
+ const u=URL.createObjectURL(f);
+ try{
+  const im=new Image();im.src=u;await im.decode();
+  let lado=1600, q=.72, d="";
+  for(let i=0;i<8;i++){
+   const z=Math.min(1,lado/Math.max(im.naturalWidth,im.naturalHeight)), c=document.createElement("canvas");
+   c.width=Math.max(1,Math.round(im.naturalWidth*z));c.height=Math.max(1,Math.round(im.naturalHeight*z));
+   const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+   d=c.toDataURL("image/jpeg",q);
+   if(d.length<420000)return d;
+   lado*=.85;q=Math.max(.5,q-.05);
+  }
+  if(d.length<850000)return d;throw new Error("grande");
+ }finally{URL.revokeObjectURL(u)}
+}
+function prSt(){
+ $("pr-v").hidden=!PRT;$("b-print").textContent=PRT?"Trocar o print":"Anexar print do mapa da DJI";
+ if(PRT)$("pr-i").src=PRT.img;else $("pr-i").removeAttribute("src");
+ $("pr-st").textContent="";
+}
+$("b-print").addEventListener("click",()=>$("pr-arq").click());
+$("pr-arq").addEventListener("change",async e=>{
+ const f=e.target.files[0];e.target.value="";if(!f)return;
+ $("pr-st").textContent="Preparando a imagem…";
+ try{
+  const img=await prEncolhe(f);
+  PRT={id:novoId()+"_p",img};novoReg=false;await prPoe({...PRT,uid:"",env:0});prSt();posvoo();
+ }catch(x){$("pr-st").textContent="Não consegui abrir essa imagem. Tire o print de novo e escolha pela galeria."}
+});
+$("pr-t").addEventListener("click",()=>{const id=PRT&&PRT.id;PRT=null;if(id&&!voos.some(v=>v.pr===id))prTira(id);prSt();posvoo();$("b-print").focus()});
+let prVez=0;
+function prMostra(img,msg){
+ $("print").hidden=false;document.body.style.overflow="hidden";$("pr-x").textContent=msg||"";
+ $("pr-z").hidden=!img;$("pr-c").disabled=!img;if(img)$("pr-z").src=img;else $("pr-z").removeAttribute("src");
+}
+function prFecha(){prVez++;if($("print").hidden)return;$("print").hidden=true;document.body.style.overflow="";if(history.state&&history.state.print){voltando=true;history.back()}}
+async function prAbre(v){
+ const vez=++prVez;
+ if($("print").hidden)history.pushState({print:1},"");
+ prMostra("","Abrindo o print…");$("pr-f").focus();
+ let q=v.img?v:await prPega(v.pr);
+ if(!q&&USU&&v.uid)try{
+  const img=JSON.parse(deFs(await fs("/usuarios/"+v.uid+"/voos/"+v.pr)).dados);
+  if(typeof img==="string"&&/^data:image\/jpeg;base64,/.test(img)){q={id:v.pr,img,uid:USU.uid,env:0};prPoe(q)}
+ }catch(e){if(vez===prVez)prMostra("",e.x===404?"O print ainda não subiu do aparelho de quem registrou.":dizErro(e));return}
+ if(vez!==prVez)return;
+ prMostra(q&&q.img,q?"":"O print não está neste aparelho.");
+}
+$("pr-m").addEventListener("click",()=>{if(PRT)prAbre(PRT)});
+$("pr-f").addEventListener("click",prFecha);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")prFecha()});
+addEventListener("popstate",()=>{if(!voltando&&!$("print").hidden){prVez++;$("print").hidden=true;document.body.style.overflow=""}});
+$("pr-c").addEventListener("click",async()=>{
+ const d=$("pr-z").src, b=atob(d.split(",")[1]), u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+ const f=new File([u],"mapa-da-aplicacao.jpg",{type:"image/jpeg"});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}return}
+ const a=document.createElement("a");a.href=d;a.download=f.name;a.click();
+});
 
 // ---- Mapa da área ----
 // p: cantos marcados no mapa; t: trajetos vindos do KML. Tudo em [lat, lon].
@@ -1415,7 +1538,7 @@ const meioDe=m=>{const t=m.p.length>2?m.p:m.t.flat(), c=k=>{let a=1e9,b=-1e9;t.f
 function tiraMapa(){
  if(MAPA&&$("coord").value===meioDe(MAPA))$("coord").value="";
  if(exMapa&&$("exarea").value===exMapa)$("exarea").value="";
- MAPA=null;mpRasc=null;exMapa="";
+ MAPA=null;mpRasc=null;exMapa="";PRT=null;prSt();
 }
 const parOk=x=>Array.isArray(x)&&isFinite(x[0])&&isFinite(x[1])&&Math.abs(x[0])<=90&&Math.abs(x[1])<=180;
 const temMapa=m=>!!(m&&Array.isArray(m.p)&&Array.isArray(m.t)&&m.p.every(parOk)&&m.t.every(l=>Array.isArray(l)&&l.every(parOk))&&(m.p.length>2||m.t.length));
@@ -1662,7 +1785,7 @@ $("mp-usa").addEventListener("click",()=>{
 });
 // salvou e agora digita outro talhão: o mapa antigo não pode ir junto
 ["data","munic","talhao"].forEach(i=>$(i).addEventListener("change",()=>{
- if(!novoReg||!(MAPA||mpRasc))return;
+ if(!novoReg||!(MAPA||mpRasc||PRT))return;
  novoReg=false;
  if(confirm("Você já salvou esse mapa em outro registro. É outra área? Toque em OK para tirar o mapa deste relatório.")){tiraMapa();mapaSt();posvoo()}
 }));
