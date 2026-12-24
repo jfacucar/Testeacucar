@@ -113,6 +113,13 @@ por **mu** (666,67 m²), velocidade em **m/s**, altura e faixa em metros. Linha
 que não fecha entre área, volume e uso por mu fica de fora. "Body Code" é o
 número de série, não o cadastro da ANAC.
 
+Voo manual vem sem velocidade, altura e faixa: a área conta, a média usa só quem
+tem valor. O município é o nome antes de "Região Geográfica" (`cidDJI`). Voos de
+drones diferentes não se misturam, e o registro leva o nome do drone na DJI.
+
+A planilha não tem coordenada nenhuma. O trajeto só sai em `.zip` de KML, pela
+plataforma agms-us.dji.com, no computador. A maioria da equipe só tem celular.
+
 Voo de outro dia não usa a leitura de agora: `climaVoo` busca o clima passado em
 `historical-forecast-api.open-meteo.com` e o registro diz que é modelo.
 Nunca pôr planilha real no repositório: tem nome de piloto e de propriedade.

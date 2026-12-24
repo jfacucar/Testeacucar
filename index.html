@@ -521,7 +521,7 @@ body.logado header h1{padding-right:104px}
 <div class="l"><label for="piloto">Piloto remoto</label><input id="piloto" type="text" autocomplete="off"></div>
 <div class="l"><label for="anac">Identificação do drone na ANAC</label><input id="anac" type="text" placeholder="cadastro SISANT" autocomplete="off"></div>
 <div class="l"><label for="bicos">Quantos bicos</label><select id="bicos"><option value="2">2 bicos (padrão)</option><option value="4">4 bicos</option></select></div>
-<div class="l"><label for="ponta">Modelo do bico</label><select id="ponta"><option value="LX07550SX">LX07550SX (padrão)</option><option value="LX09550SX">LX09550SX (névoa)</option></select></div>
+<div class="l"><label for="ponta">Modelo do bico</label><select id="ponta"><option value="LX07550SX">LX07550SX (padrão)</option><option value="LX09550SX">LX09550SX (névoa)</option><option value="Outro">Outro</option></select></div>
 </div></div>
 <div class="cx">
 <h3><i>4</i>Resultado e o que falta</h3>
@@ -578,7 +578,7 @@ body.logado header h1{padding-right:104px}
 <button id="mp-kml" type="button" aria-label="KML: importar o trajeto do drone"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h9a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h9"/></svg>KML</button>
 <button id="mp-aqui" type="button" aria-label="Aqui: ir para a minha localização"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Aqui</button>
 <button id="mp-limpa" type="button" aria-label="Limpar os cantos e o trajeto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>Limpar</button></div>
-<input id="mp-arq" type="file" hidden accept=".kml,.kmz,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz">
+<input id="mp-arq" type="file" hidden accept=".kml,.kmz,.zip,application/zip,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz">
 <div class="pe"><button id="mp-desf" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L4 9l4 4M4 9h10a5 5 0 0 1 0 10h-4"/></svg>Desfazer</button><button id="mp-usa" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span id="mp-usa-t">Usar no relatório</span></button></div>
 </div>
 <section class="band" id="planejar"><div class="wrap">
@@ -813,7 +813,7 @@ function calda(){
 let pos={};
 // Clima que vai para o registro. A leitura de agora só serve para voo de hoje;
 // para outro dia vale o clima buscado para aquela data e horário.
-let CLV=null, clvMsg="", semPlano=false, djiAtual="", djiL=[];
+let CLV=null, clvMsg="", semPlano=false, djiAtual="", djiNave="", djiL=[];
 const diaLocal=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
 const chaveVoo=()=>["data","hini","hfim","coord","munic"].map(i=>$(i).value.trim()).join("|");
 function vooDeHoje(){const d=$("data").value;return !d||d===diaLocal()}
@@ -861,7 +861,7 @@ function texto(){
  ...(MAPA&&MAPA.p.length>2?["Área medida no mapa: "+fm(medeArea(MAPA.p).ha,2)+" ha   Vértices: "+MAPA.p.map(x=>x[0].toFixed(5)+","+x[1].toFixed(5)).join(" | ")]:[]),
  "Piloto remoto: "+($("piloto").value||"—"),
  "Cultura: "+($("cultura").value||"—")+"   Talhão: "+($("talhao").value||"—"),
- "Aeronave: DJI "+d.n+"  ("+$("bicos").value+" bicos "+$("ponta").value+")   Identificação ANAC: "+($("anac").value||"—"),
+ "Aeronave: "+(djiNave?djiNave+" (nome na DJI)":"DJI "+d.n)+"  ("+$("bicos").value+" bicos, modelo "+$("ponta").value+")   Identificação ANAC: "+($("anac").value||"—"),
  "Produto: "+($("prod").value||"—")+"   Dose: "+fm(num("dose"),2)+" "+$("un").value,
  "Taxa planejada: "+(semPlano?"não informada":fm(cal.taxa,2)+" L/ha")+"   Taxa real: "+fm(pos.tr,2)+" L/ha ("+(isFinite(pos.dif)?(pos.dif>0?"+":"")+fm(pos.dif,0)+"%":"—")+")",
  "Área aplicada: "+fm(pos.a,2)+" ha   Calda gasta: "+fm(pos.vol,1)+" L   Produto: "+fm(num("dose")*pos.a,2)+" "+u,
@@ -1144,13 +1144,13 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)sincroniza
 $("quem").addEventListener("change",()=>tabela());
 // ---- Rascunho: o que está sendo digitado também passa de um aparelho para o outro
 const rcCampos=()=>[...document.querySelectorAll("#calda input[id],#calda select[id],#relatorio input[id],#relatorio select[id]")].filter(e=>e.type!=="file"&&e.id!=="quem");
-const rascTira=()=>({f:Object.fromEntries(rcCampos().map(e=>[e.id,e.value])),x:{MAPA,mpRasc,semPlano,djiAtual,exMapa,novoReg,CLV}});
+const rascTira=()=>({f:Object.fromEntries(rcCampos().map(e=>[e.id,e.value])),x:{MAPA,mpRasc,semPlano,djiAtual,djiNave,exMapa,novoReg,CLV}});
 function rascPoe(d){
  const era=rcPronto;rcPronto=false;
  if(d.f&&typeof d.f==="object")rcCampos().forEach(e=>{if(typeof d.f[e.id]==="string")e.value=d.f[e.id]});
  const x=d.x||{}, tx=v=>typeof v==="string"?v:"";
  MAPA=temMapa(x.MAPA)?x.MAPA:null;mpRasc=x.mpRasc&&Array.isArray(x.mpRasc.p)&&Array.isArray(x.mpRasc.t)?x.mpRasc:null;
- semPlano=!!x.semPlano;djiAtual=tx(x.djiAtual);exMapa=tx(x.exMapa);novoReg=!!x.novoReg;CLV=x.CLV&&typeof x.CLV==="object"?{...x.CLV,dir:x.CLV.dir??NaN}:null;clvMsg="";
+ semPlano=!!x.semPlano;djiAtual=tx(x.djiAtual);djiNave=tx(x.djiNave);exMapa=tx(x.exMapa);novoReg=!!x.novoReg;CLV=x.CLV&&typeof x.CLV==="object"?{...x.CLV,dir:x.CLV.dir??NaN}:null;clvMsg="";
  tudo();mapaSt();rcPronto=era;
 }
 function rascGuarda(d){try{localStorage.setItem(RSC+USU.uid,JSON.stringify({d,sujo:rcSujo,ver:rcVer}))}catch(e){}}
@@ -1318,6 +1318,13 @@ async function lePlanilha(buf){
 }
 // A ordem das colunas é a da DJI. O nome em inglês manda; sem ele, vale a posição.
 const DJIC=[["quando",/^flight time/i],["local",/^location/i],["nave",/^aircraft/i],["tarefa",/^task type/i],["area",/^sprayed area/i],["total",/^total amount/i],["mu",/^usage per mu/i],["dur",/^flight duration/i],["cultura",/^crop/i],["piloto",/^p[li]+ot name/i],["equipe",/^team/i],["talhao",/^field name/i],["serie",/^serial/i],["b1",/^starting bat/i],["b2",/^ending bat/i],["bat",/^battery sn/i],["vel",/^speed/i],["alt",/^height/i],["faixa",/^row spacing/i],["corpo",/^body/i],["plot",/^plot/i]];
+// "Povoado, Município, Região Geográfica Imediata de..., Estado": o município é o
+// que vem antes da primeira região; sem região, vale o primeiro nome
+function cidDJI(t){
+ const L=t.split(",").map(x=>x.trim()), i=L.findIndex(x=>/^Região Geográfica/i.test(x)), e=L.find(x=>UFS[x]);
+ return [L[i>0?i-1:0]||"",e?UFS[e]:""];
+}
+const ehT70=n=>!n||/70/.test(n);
 function voosDJI(linhas){
  const cab=linhas[0]||[], ing=DJIC.filter(([,re])=>cab.some(c=>re.test(String(c||"").trim()))).length;
  const ix={};DJIC.forEach(([k,re],i)=>{const a=cab.findIndex(c=>re.test(String(c||"").trim()));ix[k]=ing>=10?a:i});
@@ -1330,28 +1337,28 @@ function voosDJI(linhas){
   const area=n("area")/1e4,total=n("total"),mu=n("mu"),vel=n("vel"),d=c("dur").split(":").map(Number);
   // A DJI não escreve as unidades. Área em m², volume e uso por mu têm de
   // fechar entre si (1 mu = 666,67 m²); se não fecham, não adivinha.
-  if(!(area>0&&total>0&&mu>0)||Math.abs(area*15*mu/total-1)>0.1||!(vel>0&&vel<=25)){fora++;return}
+  if(!(area>0&&total>0&&mu>0)||Math.abs(area*15*mu/total-1)>0.1||vel>25){fora++;return}
   const ini=new Date(m[1]+"T"+m[2]).getTime();let fim=new Date(m[1]+"T"+m[3]).getTime();if(fim<ini)fim+=864e5;
-  L.push({dia:m[1],hi:m[2],hf:m[3],ini,fim,area,total,vel:vel*3.6,alt:n("alt"),faixa:n("faixa"),
+  L.push({dia:m[1],hi:m[2],hf:m[3],ini,fim,area,total,vel:vel>0?vel*3.6:NaN,alt:n("alt")>0?n("alt"):NaN,faixa:n("faixa")>0?n("faixa"):NaN,
    min:d.length===2&&d.every(isFinite)?d[0]+d[1]/60:(fim-ini)/6e4,
-   cultura:/^other$/i.test(c("cultura"))?"":c("cultura"),piloto:c("piloto"),talhao:c("talhao"),plot:c("plot")||c("talhao"),local:c("local")});
+   cultura:/^other$/i.test(c("cultura"))?"":c("cultura"),piloto:c("piloto"),talhao:c("talhao"),plot:c("plot")||[c("corpo"),cidDJI(c("local"))[0],c("talhao")].join("/"),corpo:c("corpo"),nave:c("nave"),local:c("local")});
  });
  // Mesmo talhão vira um relatório; parada de mais de 2 h separa a aplicação
  L.sort((a,b)=>a.ini-b.ini);const G=[];
- L.forEach(v=>{const g=G.findLast?G.findLast(x=>x.plot===v.plot):[...G].reverse().find(x=>x.plot===v.plot);
-  if(g&&v.ini-g.fim<=2*36e5){g.v.push(v);g.fim=Math.max(g.fim,v.fim)}else G.push({plot:v.plot,fim:v.fim,v:[v]})});
+ L.forEach(v=>{const g=G.findLast?G.findLast(x=>x.plot===v.plot&&x.corpo===v.corpo):[...G].reverse().find(x=>x.plot===v.plot&&x.corpo===v.corpo);
+  if(g&&v.ini-g.fim<=2*36e5){g.v.push(v);g.fim=Math.max(g.fim,v.fim)}else G.push({plot:v.plot,corpo:v.corpo,fim:v.fim,v:[v]})});
  const lista=G.map(({plot,v})=>{
-  const som=k=>v.reduce((a,x)=>a+x[k],0), area=som("area"), pond=k=>v.reduce((a,x)=>a+x[k]*x.area,0)/area, p=v[0], u=v.reduce((a,b)=>b.fim>a.fim?b:a);
-  const uf=Object.keys(UFS).find(e=>p.local.split(",").some(x=>x.trim()===e)), cid=p.local.split(",")[0].trim();
+  const som=k=>v.reduce((a,x)=>a+x[k],0), area=som("area"), pond=k=>{const c=v.filter(x=>isFinite(x[k]));return c.length?c.reduce((a,x)=>a+x[k]*x.area,0)/c.reduce((a,x)=>a+x.area,0):NaN}, p=v[0], u=v.reduce((a,b)=>b.fim>a.fim?b:a);
+  const [cid,uf]=cidDJI(p.local);
   return {id:plot+"|"+p.dia+"|"+p.hi,n:v.length,dia:p.dia,hi:p.hi,hf:u.hf,area,total:som("total"),min:som("min"),vel:pond("vel"),alt:pond("alt"),faixa:pond("faixa"),
    cultura:p.cultura,piloto:[...new Set(v.map(x=>x.piloto).filter(Boolean))].join(", "),
-   talhao:/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(p.talhao)?"":p.talhao,munic:cid?cid+(uf?", "+UFS[uf]:""):""};
+   talhao:/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(p.talhao)?"":p.talhao,munic:cid?cid+(uf?", "+uf:""):"",nave:p.nave};
  });
  return {lista:lista.reverse(),fora};
 }
 function djiMostra(){
  $("dji-lista").innerHTML=djiL.map((g,i)=>`<div class="dji">
-  <b>${esc(g.talhao||"Talhão sem nome")}</b>${voos.some(v=>v.dji===g.id&&!v.apag)?' <span class="sub">· já salvo no diário</span>':""}
+  <b>${esc(g.talhao||"Talhão sem nome")}</b> <span class="sub">${esc([g.munic,g.nave].filter(Boolean).join(" · "))}</span>${voos.some(v=>v.dji===g.id&&!v.apag)?' <span class="sub">· já salvo no diário</span>':""}
   <div class="sub">${g.dia.split("-").reverse().join("/")}, ${g.hi} às ${g.hf} · ${g.n} voo${g.n>1?"s":""} · ${fm(g.area,2)} ha · ${fm(g.total,1)} L · ${fm(g.total/g.area,1)} L/ha</div>
   <button class="ghost largo" type="button" data-g="${i}">Preencher relatório</button></div>`).join("");
 }
@@ -1376,7 +1383,7 @@ $("dji-arq").addEventListener("change",async e=>{
   if(typeof DecompressionStream==="undefined"){diz("Este navegador é antigo e não abre a planilha. Atualize o celular ou use outro navegador.");return}
   const r=voosDJI(await lePlanilha(await f.arrayBuffer()));
   djiL=r.lista;djiMostra();
-  const av=r.fora?` ${r.fora} linha${r.fora>1?"s":""} ${r.fora>1?"ficaram":"ficou"} de fora, por não ser pulverização ou por ter número que não fecha.`:"";
+  const av=r.fora?` ${r.fora} linha${r.fora>1?"s":""} ${r.fora>1?"ficaram":"ficou"} de fora, por não ter área pulverizada ou por ter número que não fecha.`:"";
   diz(djiL.length?`${djiL.reduce((a,g)=>a+g.n,0)} voos em ${djiL.length} aplicaç${djiL.length>1?"ões":"ão"}.${av}`:"Não achei voo de pulverização nessa planilha."+av);
  }catch(x){diz("Não consegui ler esse arquivo. Use a planilha .xlsx baixada do DJI SmartFarm.")}
  e.target.value="";
@@ -1387,13 +1394,16 @@ $("dji-lista").addEventListener("click",e=>{
  const P={data:g.dia,hini:g.hi,hfim:g.hf,munic:g.munic,cultura:g.cultura,talhao:g.talhao,piloto:g.piloto,coord:"",receita:"",
   exarea:n(g.area,2),exvol:n(g.total,1),extempo:n(g.min,0),vel:n(g.vel,1),alt:n(g.alt,1),faixa:n(g.faixa,1)};
  Object.entries(P).forEach(([k,v])=>{$(k).value=v});
- semPlano=true;djiAtual=g.id;MAPA=null;mpRasc=null;exMapa="";novoReg=false;mapaSt();CLV=null;clvMsg="";
+ semPlano=true;djiAtual=g.id;djiNave=ehT70(g.nave)?"":g.nave;
+ if(djiNave)$("ponta").value="Outro";else if($("ponta").value==="Outro")$("ponta").selectedIndex=0;
+ $("dji-st").textContent=djiNave?`Este voo é do drone ${djiNave}. Confira os bicos: os limites do app são os do T70P.`:"";
+MAPA=null;mpRasc=null;exMapa="";novoReg=false;mapaSt();CLV=null;clvMsg="";
  tudo();$("r-onde").scrollIntoView({block:"start"});
  climaVoo();
 });
 // quem confirma a taxa na aba Calda volta a ter comparação com o planejado
 $("taxa").addEventListener("input",()=>{semPlano=false});
-["data","hini","talhao"].forEach(i=>$(i).addEventListener("input",()=>{djiAtual=""}));
+["data","hini","talhao"].forEach(i=>$(i).addEventListener("input",()=>{djiAtual="";djiNave=""}));
 
 // ---- Mapa da área ----
 // p: cantos marcados no mapa; t: trajetos vindos do KML. Tudo em [lat, lon].
@@ -1591,12 +1601,15 @@ function enxuga(l,tol=1.5){
  return l.filter((_,i)=>fica.has(i));
 }
 async function leKML(f){
- const buf=await f.arrayBuffer();let txt;
- if(new Uint8Array(buf,0,2).join()==="80,75"){const z=await abreZip(buf),n=Object.keys(z).find(x=>/\.kml$/i.test(x));if(!n)throw new Error("kml");txt=await z[n]()}
- else txt=new TextDecoder().decode(buf);
- const x=new DOMParser().parseFromString(txt,"application/xml");
- if(x.getElementsByTagName("parsererror").length)throw new Error("kml");
- const par=t=>{const a=t.split(",").map(Number);return [+(a[1]).toFixed(5),+(a[0]).toFixed(5)]}, T=n=>[...x.getElementsByTagNameNS("*",n)];
+ const buf=await f.arrayBuffer(), txts=[];
+ if(new Uint8Array(buf,0,2).join()==="80,75"){
+  // KMZ ou o .zip da DJI, que traz um KML por voo
+  const z=await abreZip(buf);
+  for(const n of Object.keys(z).filter(x=>/\.kml$/i.test(x)&&!/(^|\/)(\.|__MACOSX)/.test(x)).slice(0,200))txts.push(await z[n]());
+ }else txts.push(new TextDecoder().decode(buf));
+ const D=txts.map(t=>new DOMParser().parseFromString(t,"application/xml")).filter(x=>!x.getElementsByTagName("parsererror").length);
+ if(!D.length)throw new Error("kml");
+ const par=t=>{const a=t.split(",").map(Number);return [+(a[1]).toFixed(5),+(a[0]).toFixed(5)]}, T=n=>D.flatMap(x=>[...x.getElementsByTagNameNS("*",n)]);
  const L1=T("LineString").concat(T("LinearRing")).map(e=>e.getElementsByTagNameNS("*","coordinates")[0]).filter(Boolean).map(c=>c.textContent.trim().split(/\s+/).map(par));
  const L2=T("Track").map(e=>[...e.getElementsByTagNameNS("*","coord")].map(c=>par(c.textContent.trim().split(/\s+/).join(","))));
  const bom=L=>L.map(l=>l.filter(p=>parOk(p)&&(p[0]||p[1]))).filter(l=>l.length>1);
@@ -1631,7 +1644,7 @@ $("mp-arq").addEventListener("change",async e=>{
   if(!k.t.length&&!k.p)throw new Error("kml");
   mpGuarda();if(k.p){mpP=k.p;mpSel=-1}else mpT=k.t;
   mpDesenha();mpDiz(k.p?mpNumeros()||"Contorno do KML no mapa. Confira os cantos.":"Trajeto do drone no mapa. Se quiser a área, toque nos cantos em volta dele.");mpEnquadra();
- }catch(x){if(vez===mpVez)mpDiz("Não achei trajeto nesse arquivo. Use o KML baixado da DJI.")}
+ }catch(x){if(vez===mpVez)mpDiz("Não achei trajeto nesse arquivo. Use o arquivo KML ou .zip baixado da DJI.")}
  finally{e.target.value=""}
 });
 $("mp-usa").addEventListener("click",()=>{
